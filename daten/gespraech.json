@@ -1,7 +1,9 @@
 {
   "abstandSekunden": 9,
   "gleichesSekunden": 30,
-  "blase": { "breite": 126, "grundSekunden": 1.5, "sekundenJeZeichen": 0.058, "pauseSekunden": 0.25 },
+  "blase": { "breite": 126, "grundSekunden": 2.2, "sekundenJeZeichen": 0.085, "pauseSekunden": 0.25 },
+  "hinweis": { "sekunden": 9, "mindestens": 5 },
+  "schild": { "grundSekunden": 3.5, "sekundenJeZeichen": 0.075 },
   "leerlaufSekunden": 14,
   "mopsenJedes": 3,
   "kuehlschrank": { "von": 35, "bis": 70, "danachSekunden": 2.2 },

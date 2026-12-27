@@ -1,7 +1,9 @@
 import * as Phaser from 'phaser';
 import { BREITE, HOEHE, richteAnzeigeEin, vergroesserung } from './anzeige';
+import { richteMenueknopfEin } from './oberflaeche/Menueknopf';
 import { richteTonknopfEin } from './oberflaeche/Tonknopf';
 import { Abspann } from './szenen/Abspann';
+import { Geschichte } from './szenen/Geschichte';
 import { Karte } from './szenen/Karte';
 import { Levelszene } from './szenen/Levelszene';
 import { Rekord } from './szenen/Rekord';
@@ -17,11 +19,12 @@ const spiel = new Phaser.Game({
   pixelArt: true,
   roundPixels: true,
   scale: { mode: Phaser.Scale.NONE, zoom: vergroesserung() },
-  scene: [Startbildschirm, Karte, Levelszene, Rekord, Abspann],
+  scene: [Startbildschirm, Karte, Levelszene, Rekord, Abspann, Geschichte],
 });
 
 richteAnzeigeEin(spiel);
 richteTonknopfEin();
+richteMenueknopfEin();
 // Ton darf erst nach einer Eingabe beginnen, egal in welcher Szene sie kommt.
 for (const art of ['pointerdown', 'keydown']) window.addEventListener(art, weckeTon, { once: true });
 

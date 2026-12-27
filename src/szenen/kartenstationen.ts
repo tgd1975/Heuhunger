@@ -1,12 +1,13 @@
+import garten from '../../daten/garten.json';
 import daten from '../../daten/welten.json';
 import { reihenfolge } from '../leveldaten';
-import { istGartenFrei, istLevelFrei } from '../spielstand';
+import { istLevelFrei } from '../spielstand';
 
 export interface Station {
   id: string;
   x: number;
   y: number;
-  /** Das Gartentürl führt zwischen Welten und Garten hin und her. */
+  /** Das Gartentürl führt aus dem Garten zurück auf die Heuspur. */
   tor?: boolean;
   frei: boolean;
 }
@@ -29,25 +30,25 @@ export function weltkarte(): { stationen: Station[]; felder: Feld[] } {
   const felder = daten.welten.map((w, i): Feld => {
     const x = feld.x + i * (feld.b + feld.luecke);
     const ids = reihenfolge.geschichte.filter((id) => id.startsWith(`${w.nr}-`));
-    if (i === daten.welten.length - 1) ids.push(TOR);
+    // Jede Welt endet bei ihrem eigenen Garten.
+    ids.push(...garten.level.filter((l) => ids.includes(l.nach)).map((l) => l.id));
     const orte = PLAETZE[ids.length] ?? PLAETZE['5'];
     ids.forEach((id, n) => {
       const [dx, dy] = orte[Math.min(n, orte.length - 1)];
-      const tor = id === TOR;
-      stationen.push({ id, x: x + dx, y: feld.y + dy, tor, frei: tor ? istGartenFrei() : istLevelFrei(id) });
+      stationen.push({ id, x: x + dx, y: feld.y + dy, frei: istLevelFrei(id) });
     });
-    return { welt: w.welt, text: w.text, x, b: feld.b, frei: ids.some((id) => id !== TOR && istLevelFrei(id)) };
+    return { welt: w.welt, text: w.text, x, b: feld.b, frei: ids.some(istLevelFrei) };
   });
   return { stationen, felder };
 }
 
-/** Der Garten: links das Türl zurück, dann die drei Beete. */
+/** Der Garten: links das Türl zurück, dann die Beete. */
 export function gartenkarte(): { stationen: Station[]; felder: Feld[] } {
-  const { garten } = daten;
+  const ansicht = daten.garten;
   const stationen = [TOR, ...reihenfolge.garten].map((id, i): Station => {
-    const [x, y] = garten.plaetze[i];
+    const [x, y] = ansicht.plaetze[i];
     return { id, x: feld.x + x, y: feld.y + y, tor: id === TOR, frei: id === TOR || istLevelFrei(id) };
   });
   const b = daten.welten.length * (feld.b + feld.luecke) - feld.luecke;
-  return { stationen, felder: [{ welt: garten.welt, text: garten.text, x: feld.x, b, frei: true }] };
+  return { stationen, felder: [{ welt: ansicht.welt, text: ansicht.text, x: feld.x, b, frei: true }] };
 }

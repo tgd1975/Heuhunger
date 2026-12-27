@@ -46,6 +46,11 @@ export class Steuerung {
     return e;
   }
 
+  /** Ein Druck von anderswo, etwa vom Menüknopf auf der Seite. */
+  druecke(t: Taste): void {
+    this.frisch.add(t);
+  }
+
   /** Verbraucht einen frischen Druck, für Menüs. */
   nimm(t: Taste): boolean {
     return this.frisch.delete(t);

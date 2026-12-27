@@ -4,13 +4,13 @@ import { EBENE } from '../darstellung/ebenen';
 import { mitTasten } from '../eingabe';
 import { KACHEL, mitteX } from '../welt/geometrie';
 import type { Welt } from '../welt/Welt';
+import daten from '../../daten/gespraech.json';
 import hinweise from '../../daten/texte/hinweise.json';
 import { FARBE } from './farben';
 import { Pixeltext, ZEILENHOEHE } from './Pixeltext';
 import { umbrich } from './schrift';
 
 const HOECHSTBREITE = 270;
-const HINWEIS_SEKUNDEN = 5;
 
 /** Kurze Bedienhinweise am unteren Rand, mit den Tasten des zuletzt benutzten Geräts. */
 export class Hilfezeile {
@@ -19,6 +19,9 @@ export class Hilfezeile {
   private jetzt = '';
   private hinweis = '';
   private hinweisBis = 0;
+  /** Der letzte Satz zum Ort: Er bleibt noch stehen, wenn man rasch weiterläuft. */
+  private satz = '';
+  private satzBis = 0;
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -38,14 +41,17 @@ export class Hilfezeile {
     const text = (hinweise as Record<string, string>)[ereignis];
     if (!text) return;
     this.hinweis = text;
-    this.hinweisBis = this.welt.zeit + HINWEIS_SEKUNDEN;
+    this.hinweisBis = this.welt.zeit + daten.hinweis.sekunden;
   }
 
   zeichne(): void {
     const { figur, level } = this.welt;
     const spalte = mitteX(figur) / KACHEL;
     const treffer = (level.hilfe ?? []).filter((h) => spalte >= h.von && spalte <= h.bis + 1 && (!h.wer || h.wer === figur.wer));
-    const saetze = this.welt.zeit < this.hinweisBis ? [this.hinweis] : treffer.map((h) => h.text);
+    const hier = treffer.map((h) => h.text).join('\n');
+    if (hier && hier !== this.satz) this.satzBis = this.welt.zeit + daten.hinweis.mindestens;
+    if (hier || this.welt.zeit >= this.satzBis) this.satz = hier;
+    const saetze = (this.welt.zeit < this.hinweisBis ? this.hinweis : this.satz).split('\n').filter(Boolean);
     const text = saetze.map((h) => mitTasten(h).replace(/ {2,}/g, ' - ')).join('\n');
     if (text === this.jetzt) return;
     this.jetzt = text;

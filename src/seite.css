@@ -147,6 +147,23 @@ body {
   cursor: pointer;
 }
 
+/* Menü: nur im Level und nur mit Maus oder Tastatur, links neben dem Lautsprecher. */
+#menue {
+  --k: 44px;
+  position: fixed;
+  right: calc(62px + env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: 60px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  display: none;
+}
+
+.imspiel:not(.touch) #menue {
+  display: grid;
+}
+
 #ton.aus {
   background: rgb(74 66 80 / 0.8);
 }

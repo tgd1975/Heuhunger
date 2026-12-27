@@ -11,12 +11,12 @@ import { t } from '../oberflaeche/texte';
 import { KEINE, stand } from '../spielstand';
 import { klick, starteMusik } from '../ton';
 import { gartenkarte, weltkarte, type Feld, type Station } from './kartenstationen';
-import { insLevel, zumGarten, zumStart, zurKarte, type Kartenziel } from './wege';
+import { insLevel, zumStart, zurKarte, type Kartenziel } from './wege';
 
 const { y: Y, h: H } = daten.feld;
 const BODEN = 16;
 
-/** Levelauswahl: eine Heuspur durch die vier Welten, oder die drei Beete im Garten. */
+/** Levelauswahl: eine Heuspur durch die vier Welten, oder die Beete im Garten. */
 export class Karte extends Phaser.Scene {
   private stationen: Station[] = [];
   private felder: Feld[] = [];
@@ -33,9 +33,9 @@ export class Karte extends Phaser.Scene {
     this.gartenansicht = ziel.garten ?? false;
     ({ stationen: this.stationen, felder: this.felder } = this.gartenansicht ? gartenkarte() : weltkarte());
     const gewollt = this.stationen.findIndex((s) => s.id === ziel.level);
-    // Sonst steht der Zeiger auf dem neuesten freien Level.
-    const letztes = this.stationen.reduce((n, s, i) => (s.frei && !s.tor ? i : n), 0);
-    this.auswahl = gewollt >= 0 ? gewollt : letztes;
+    // Sonst steht der Zeiger im Garten beim ersten Beet, auf der Heuspur beim neuesten freien Level.
+    const letztes = this.stationen.reduce((n, s, i) => (s.frei && !istGarten(s.id) ? i : n), 0);
+    this.auswahl = gewollt >= 0 ? gewollt : this.gartenansicht ? 1 : letztes;
   }
 
   preload(): void {
@@ -82,7 +82,7 @@ export class Karte extends Phaser.Scene {
     const wer = alleLevel.get(s.id)?.figuren[0] ?? 'brownie';
     const { textur, teil } = bild(this, `kopf_${wer}`);
     this.zeiger.setTexture(textur, teil);
-    this.info.zeige(s, this.gartenansicht);
+    this.info.zeige(s);
   }
 
   private los(): void {
@@ -93,8 +93,7 @@ export class Karte extends Phaser.Scene {
     }
     klick();
     if (!s.tor) insLevel(this, s.id);
-    else if (this.gartenansicht) zurKarte(this);
-    else zumGarten(this);
+    else zurKarte(this);
   }
 
   private zurueck(): void {
@@ -157,6 +156,7 @@ export class Karte extends Phaser.Scene {
     }
     if (s.tor) this.maleTuerl(g, s);
     else if (!istGarten(s.id)) this.beschrifte(g, s);
+    else if (!this.gartenansicht) neuesBild(this, s.x, s.y + 13, 'gaensebluemchen').setDepth(7).setAlpha(s.frei ? 1 : 0.45);
     const flaeche = this.add.zone(s.x, s.y + 1, 28, 30).setInteractive({ cursor: 'pointer' });
     flaeche.on('pointerup', () => (i === this.auswahl ? this.los() : this.waehle(i)));
   }
