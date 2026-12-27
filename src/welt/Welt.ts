@@ -100,7 +100,7 @@ export class Welt {
       else if (c === 'Z') this.ziel = { x: x - 12, y: boden - 24, b: 40, h: 24 };
       else if (c === 'o') this.funde.push({ art: 'salat', x: x + 3, y: boden - 10, b: 10, h: 9, weg: false });
       else if (c === 'L') this.funde.push({ art: 'leckerli', x: x + 4, y: boden - 11, b: 8, h: 8, weg: false });
-      else if (c === 'O') this.funde.push({ art: 'blatt', x: x - 4, y: boden - 7, b: 24, h: 7, weg: false });
+      else if (c === 'O') this.legeBlatt({ x: x - 4, y: boden - 7 });
       else if (c === 'x') this.loecher.push({ x, y: boden - KACHEL, b: KACHEL, h: KACHEL });
       else if (c === 'd') this.duftmarken.push({ x: x + 8, y: boden - 8 });
       else if (c === 'R') this.roboter.push({ x: x - 5, y: boden - 10, b: 26, h: 10, richtung: 1, an: true, saugt: 0 });
@@ -110,6 +110,17 @@ export class Welt {
       else throw new Error(`Level ${this.level.id}: unbekanntes Zeichen „${c}“ in Zeile ${zeile + 1}, Spalte ${spalte + 1}`);
     }
     this.figuren.sort((a, b) => this.level.figuren.indexOf(a.wer) - this.level.figuren.indexOf(b.wer));
+  }
+
+  private legeBlatt(heim: { x: number; y: number }, ort = heim): void {
+    this.funde.push({ art: 'blatt', ...ort, b: 24, h: 7, weg: false, heim });
+  }
+
+  /** Bringt alle großen Blätter an ihren ersten Platz, sonst käme Muffin allein nicht mehr weiter. */
+  private raeumeBlaetterHeim(f: Figurkoerper): void {
+    for (const d of this.funde) if (d.art === 'blatt' && !d.weg && d.heim) Object.assign(d, d.heim);
+    if (f.blatt && f.blattHeim) this.legeBlatt(f.blattHeim);
+    f.blatt = false;
   }
 
   private legeHin(art: string, spalte: number, zeile: number, haengt?: boolean): void {
@@ -263,7 +274,7 @@ export class Welt {
       f.traeger = undefined;
       if (f.blatt) {
         f.blatt = false;
-        this.funde.push({ art: 'blatt', x: mitteX(f) - 12, y: unten(f) - 7, b: 24, h: 7, weg: false });
+        this.legeBlatt(f.blattHeim!, { x: mitteX(f) - 12, y: unten(f) - 7 });
       }
       this.melde('sprung', f, { wer: f.wer });
     }
@@ -275,7 +286,8 @@ export class Welt {
     if (f.wer !== 'muffin') return;
     const b = this.hole('brownie');
     const nah = b && Math.hypot(mitteX(b) - mitteX(f), unten(b) - unten(f)) <= this.daten.bewegung.naeheKacheln * KACHEL;
-    if (f.deckung || nah || this.level.zeit) {
+    const imBoot = f.traeger instanceof Brocken && f.traeger.boot;
+    if (f.deckung || nah || imBoot || this.level.zeit) {
       f.anker = mitteX(f);
       f.mutlos = false;
       return;
@@ -404,7 +416,7 @@ export class Welt {
   erwische(f: Figurkoerper, wodurch: string): void {
     if (f.gefangen > 0) return;
     f.gefangen = 0.9;
-    f.blatt = false;
+    if (f.wer === 'muffin') this.raeumeBlaetterHeim(f);
     this.erwischt++;
     this.melde('erwischt', f, { wer: f.wer });
     this.melde(wodurch, f, { wer: f.wer });
@@ -438,17 +450,20 @@ export class Welt {
           b.schwimmt = true;
           b.y = kante - 4;
           b.vx = b.vy = 0;
+          this.treibe(b);
           continue;
         }
         if (unten(b) > kante + 6) {
-          this.versenke(b);
+          this.melde('platsch', b);
+          this.bringeNach(b);
           continue;
         }
       }
       b.schwimmt = false;
       if (b.vx) {
         const weit = this.physik.bewegeX(b, b.vx * DT);
-        if (Math.abs(weit) < Math.abs(b.vx * DT) - 0.01) b.vx = 0;
+        // Rollendes prallt mit halbem Schwung ab, damit es in keiner Ecke festliegt.
+        if (Math.abs(weit) < Math.abs(b.vx * DT) - 0.01) b.vx = b.werte.rollt && Math.abs(b.vx) > 30 ? -b.vx / 2 : 0;
       }
       b.vy = Math.min(300, b.vy + this.daten.bewegung.schwerkraft * DT);
       const vorher = b.aufBoden;
@@ -478,12 +493,20 @@ export class Welt {
     }
   }
 
-  /** Was ins Wasser fällt, liegt kurz darauf wieder heil an seinem alten Platz. */
-  private versenke(b: Brocken): void {
+  /** Ein verlassenes Boot treibt langsam dorthin zurück, wo es ins Wasser kam. */
+  private treibe(b: Brocken): void {
+    b.ufer ??= b.x;
+    b.leer = this.figuren.some((f) => f.traeger === b) ? 0 : b.leer + DT;
+    const weg = b.ufer - b.x;
+    const tempo = this.daten.bewegung.treibtempo * DT;
+    if (b.boot && b.leer > this.daten.bewegung.treibtNach) this.physik.bewegeX(b, Math.sign(weg) * Math.min(Math.abs(weg), tempo));
+  }
+
+  /** Verlorenes Futter liegt kurz darauf wieder heil an seinem ersten Platz. */
+  bringeNach(b: Brocken): void {
     b.weg = true;
     const ort = this.herkunft.get(b)!;
     this.versunken.push({ b, art: b.art, spalte: ort.spalte, zeile: ort.zeile, in: 1.5 });
-    this.melde('platsch', b);
   }
 
   private schalte(s: Schalter): void {
@@ -559,6 +582,7 @@ export class Welt {
       if (d.art === 'blatt') {
         if (f.wer !== 'muffin' || f.blatt || !f.aufBoden || f.seitBoden > 0) continue;
         f.blatt = true;
+        f.blattHeim = d.heim;
       }
       d.weg = true;
       this.melde(d.art, d, { wer: f.wer });

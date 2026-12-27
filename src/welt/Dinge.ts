@@ -27,6 +27,8 @@ export interface Schalter extends Rechteck {
 export interface Fundstueck extends Rechteck {
   art: 'salat' | 'leckerli' | 'blatt';
   weg: boolean;
+  /** Nur beim großen Salatblatt: wohin es zurückkehrt, wenn Muffin erwischt wird. */
+  heim?: { x: number; y: number };
 }
 
 export interface Pflanze extends Rechteck {

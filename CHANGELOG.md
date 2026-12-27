@@ -4,6 +4,15 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.1.1 – 2026-12-27
+
+### Behoben
+
+- Das große Salatblatt kommt an seinen Platz zurück, wenn Muffin erwischt wird. Bisher war es weg und 1-3 nicht mehr zu schaffen.
+- Nach dem Saugroboter liegt wieder altes Heu als Köder bereit.
+- Ein leeres Paprikaboot treibt ans Ufer zurück, und Muffin kann auch allein übersetzen.
+- Gurken prallen von Wänden ab und bleiben nicht mehr in Ecken liegen.
+
 ## 0.1.0 – 2026-12-27
 
 ### Neu

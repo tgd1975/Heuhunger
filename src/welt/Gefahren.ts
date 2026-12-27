@@ -60,7 +60,7 @@ export class Gefahren {
         if (r.saugt === 0) this.welt.melde('saugt', r);
         r.saugt += dt;
         if (r.saugt >= this.welt.daten.bewegung.roboterSaugt) {
-          koeder.weg = true;
+          this.welt.bringeNach(koeder);
           r.saugt = 0;
         }
         this.fange(r);
