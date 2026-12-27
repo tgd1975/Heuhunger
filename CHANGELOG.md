@@ -7,6 +7,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 ### Neu
 
 - Auswahl der Spiele: Heuhunger ist Teil 1 einer Reihe und liegt jetzt unter `heuhunger/`. Spielstände bleiben erhalten.
+- Zehn Pfoten: Tippen lernen in zehn Lektionen, bis der Brief an die Heupost fertig ist und das Heu kommt. Dazu Schnellschreiben gegen die eigene Bestzeit.
 
 ## 0.2.1 – 2026-12-27
 

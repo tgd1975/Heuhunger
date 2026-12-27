@@ -1,0 +1,33 @@
+{
+  "hinweis": "Zeiten in Millisekunden. Anteile von 0 bis 1.",
+  "tasten": {
+    "pauseMs": 5000,
+    "mitHinweisMs": 2400,
+    "gleitend": 0.3,
+    "kennt": { "versuche": 3, "fehler": 0.5, "ms": 5000 },
+    "gut": { "versuche": 5, "fehler": 0.2, "ms": 1800 },
+    "gewicht": { "grund": 1, "fehler": 5, "langsamAbMs": 900, "jeSekunde": 1, "hoechstensLangsam": 3, "unbekannt": 1.5 }
+  },
+  "finden": {
+    "anzahl": 36,
+    "mindestensNeu": 6,
+    "anteilNeu": 0.7,
+    "hinweisMs": [0, 1200, 2500, 4000, 6000],
+    "fehlerBisHinweis": 2
+  },
+  "woerter": { "hinweisMs": 4000, "fehlerBisHinweis": 2, "anzahl": 10, "wiederholt": 4, "bonusNeu": 3, "folgenJeUebung": 3, "woerterJeFolge": 1, "folgeMal": 3 },
+  "regen": {
+    "blaetter": 16,
+    "hoechstensZeichen": 9,
+    "fallzeitMs": 13000,
+    "kuerzestens": 6500,
+    "laengstens": 26000,
+    "gefangen": 0.95,
+    "gelandet": 1.18,
+    "abstand": 0.36,
+    "bahnen": 3,
+    "punkte": { "jeZeichen": 10, "fehlerfrei": 20, "gefressen": 5 }
+  },
+  "schnell": { "abLektion": 4, "anzahl": 8, "bekannte": 5 },
+  "ablauf": { "grossAbLektion": 10, "zeigtWoerter": 4, "zeigtTasten": 6 }
+}

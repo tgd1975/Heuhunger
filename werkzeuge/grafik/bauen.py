@@ -8,6 +8,7 @@ from figuren import POSE, draw
 from futter import futter
 import hintergruende
 import kacheln
+import pfoten
 import startbildschirm as start
 
 DATEN = Path(__file__).resolve().parents[2] / "gemeinsam" / "daten"
@@ -55,6 +56,7 @@ def main():
     bogen([start.rstufe(k) for k in range(7)], 28, 36).save(ZIEL / "start-r.png")
     start.schild().save(ZIEL / "start-schild.png")
     bogen([start.bueschel(True), start.bueschel(False)], 28, 14).save(ZIEL / "heubueschel.png")
+    pfoten.baue(ZIEL)
 
 
 if __name__ == "__main__":
