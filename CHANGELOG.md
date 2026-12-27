@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.2.1 – 2026-12-27
+
 ### Behoben
 
 - Muffins Schauen ist jetzt zu verstehen: Der Knopf heißt SCHAU statt SINN, ein Auge zeigt, wo es geht, und beim Schauen wird das Bild dunkel. Rot bricht ein, Grün hält, Leckerli funkeln, Linien verbinden Schalter und Gatter.
