@@ -8,6 +8,7 @@ from figuren import POSE, draw
 from futter import futter
 import hintergruende
 import kacheln
+import kuckuck
 import startbildschirm as start
 
 DATEN = Path(__file__).resolve().parents[2] / "gemeinsam" / "daten"
@@ -55,6 +56,8 @@ def main():
     bogen([start.rstufe(k) for k in range(7)], 28, 36).save(ZIEL / "start-r.png")
     start.schild().save(ZIEL / "start-schild.png")
     bogen([start.bueschel(True), start.bueschel(False)], 28, 14).save(ZIEL / "heubueschel.png")
+    for name, im in kuckuck.bilder(bogen).items():
+        im.save(ZIEL / f"kuckuck-{name}.png")
 
 
 if __name__ == "__main__":

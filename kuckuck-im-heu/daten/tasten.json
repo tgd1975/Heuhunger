@@ -1,0 +1,9 @@
+{
+  "Q": { "code": "KeyQ", "finger": "ring" },
+  "W": { "code": "KeyW", "finger": "mittel" },
+  "E": { "code": "KeyE", "finger": "zeige" },
+  "R": { "code": "KeyR", "finger": "zeige" },
+  "A": { "code": "KeyA", "finger": "ring" },
+  "S": { "code": "KeyS", "finger": "mittel" },
+  "D": { "code": "KeyD", "finger": "zeige" }
+}

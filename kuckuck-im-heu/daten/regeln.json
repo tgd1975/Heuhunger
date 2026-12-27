@@ -1,0 +1,38 @@
+{
+  "rundeMs": 60000,
+  "ersterGastMs": 500,
+  "letzterGastMs": 1500,
+  "pauseMs": 640,
+  "gehtMs": 260,
+  "mampftMs": 620,
+  "mampftMindestensMs": 400,
+  "saugtMs": 1100,
+  "buchstabeZurueckMs": 1600,
+  "gaeste": {
+    "muffin": { "bleibtMs": 2100, "mindestensMs": 720, "naseChance": 0.7, "naseMs": 480 },
+    "brownie": { "bleibtMs": 3300, "mindestensMs": 1000, "nachbarChance": 0.6, "nachbarPauseMs": 260 },
+    "roboter": { "bleibtMs": 1700, "mindestensMs": 1100, "abMs": 9000, "chance": 0.14 }
+  },
+  "tempo": {
+    "steigerung": 0.45,
+    "kleinstes": 0.6,
+    "groesstes": 2.1,
+    "treffer": 1.035,
+    "flotterTreffer": 1.06,
+    "flottMs": 750,
+    "verpasst": 0.88,
+    "daneben": 0.92
+  },
+  "gewichtung": { "langsam": 1.6, "fehler": 3, "unbekannt": 1.3, "hoechstens": 3.5, "halbwert": 2 },
+  "punkte": {
+    "hoechstens": 100, "mindestens": 20, "schnellMs": 450, "langsamMs": 2400, "rundung": 5,
+    "serieJe": 5, "serieBonus": 10, "serieHoechstens": 50,
+    "zuZweit": 25, "aufgegessen": 50, "roboterAbzug": 30
+  },
+  "zuZweit": {
+    "gaesteDavorMin": 1, "gaesteDavorMax": 3,
+    "wartetMs": 4500, "haeltMs": 5200, "nochmalMs": 2200, "pauseMs": 420,
+    "dazu": { "A": ["W", "E", "S", "R"], "D": ["Q", "W", "A", "S"] }
+  },
+  "note": { "flottMs": 950, "uebenMs": 1700, "flottFehler": 0.2, "uebenFehler": 0.45 }
+}
