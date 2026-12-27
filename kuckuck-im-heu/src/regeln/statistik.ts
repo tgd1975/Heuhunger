@@ -1,4 +1,4 @@
-import { TASTEN, type Taste } from './typen';
+import type { Taste } from './typen';
 
 /** Was auf einer Taste bisher geschah. */
 export interface Tastenwert {
@@ -9,24 +9,25 @@ export interface Tastenwert {
 }
 export type Tastenstand = Record<Taste, Tastenwert>;
 
-export function leererStand(): Tastenstand {
-  return Object.fromEntries(TASTEN.map((t) => [t, { treffer: 0, fehler: 0, ms: 0 }])) as Tastenstand;
+export function leererStand(tasten: Taste[]): Tastenstand {
+  return Object.fromEntries(tasten.map((t) => [t, { treffer: 0, fehler: 0, ms: 0 }]));
 }
 
-/** Zählt zwei Stände zusammen, der erste zählt nur mit dem angegebenen Anteil. */
+/** Zählt zwei Stände derselben Tasten zusammen, der erste zählt nur mit dem angegebenen Anteil. */
 export function vereine(alt: Tastenstand, neu: Tastenstand, anteil = 1): Tastenstand {
-  const summe = leererStand();
-  for (const t of TASTEN) {
+  const tasten = Object.keys(neu);
+  const summe = leererStand(tasten);
+  for (const t of tasten) {
     for (const feld of ['treffer', 'fehler', 'ms'] as const) summe[t][feld] = alt[t][feld] * anteil + neu[t][feld];
   }
   return summe;
 }
 
 /** Liest einen gespeicherten Stand. Alles, was keine brauchbare Zahl ist, zählt als null. */
-export function liesStand(roh: unknown): Tastenstand {
-  const stand = leererStand();
+export function liesStand(roh: unknown, tasten: Taste[]): Tastenstand {
+  const stand = leererStand(tasten);
   const quelle = (roh ?? {}) as Partial<Record<Taste, Partial<Tastenwert>>>;
-  for (const t of TASTEN) {
+  for (const t of tasten) {
     for (const feld of ['treffer', 'fehler', 'ms'] as const) {
       const wert = quelle[t]?.[feld];
       if (typeof wert === 'number' && Number.isFinite(wert) && wert >= 0) stand[t][feld] = wert;

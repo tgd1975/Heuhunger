@@ -1,9 +1,10 @@
 import type * as Phaser from 'phaser';
-import loecher from '../../daten/loecher.json';
-import { TASTEN, type Taste } from '../regeln/typen';
-import { tasteZu } from '../tasten';
+import { LEERTASTE, type Satz } from '../regeln/Satz';
+import type { Taste } from '../regeln/typen';
+import { mitZusatztaste } from '../tasten';
 
-const FELD = { b: 58, h: 56, hoeher: 18 };
+const FELD = { b: 54, h: 54, hoeher: 17 };
+const FELD_LEERTASTE = { b: 104, h: 34, hoeher: 14 };
 
 /** Meldet Drücken und Loslassen, egal ob Taste, Maus oder mehrere Finger zugleich. */
 export class Tasteneingabe {
@@ -12,21 +13,23 @@ export class Tasteneingabe {
 
   constructor(
     szene: Phaser.Scene,
+    satz: Satz,
     private readonly druecke: (t: Taste) => void,
     private readonly lasse: (t: Taste) => void,
   ) {
     szene.input.addPointer(2);
     szene.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
-      const t = tasteZu(e);
-      if (t && !e.repeat) this.runter(t);
+      const t = satz.zuCode(e.code);
+      if (t && !e.repeat && !mitZusatztaste(e)) this.runter(t);
     });
     szene.input.keyboard?.on('keyup', (e: KeyboardEvent) => {
-      const t = TASTEN.find((x) => `Key${x}` === e.code);
+      const t = satz.zuCode(e.code);
       if (t) this.hoch(t);
     });
-    for (const t of TASTEN) {
-      const [x, y] = loecher.orte[t];
-      const feld = szene.add.zone(x - FELD.b / 2, y - FELD.hoeher, FELD.b, FELD.h).setOrigin(0).setInteractive({ cursor: 'pointer' });
+    for (const t of satz.tasten) {
+      const [x, y] = satz.angaben[t].ort;
+      const { b, h, hoeher } = t === LEERTASTE ? FELD_LEERTASTE : FELD;
+      const feld = szene.add.zone(x - b / 2, y - hoeher, b, h).setOrigin(0).setInteractive({ cursor: 'pointer' });
       feld.on('pointerdown', (p: Phaser.Input.Pointer) => {
         this.zeiger.set(p.id, t);
         this.runter(t);

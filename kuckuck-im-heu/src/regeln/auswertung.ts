@@ -1,7 +1,7 @@
 import regeln from '../../daten/regeln.json';
 import type { Runde } from './Runde';
 import { mittlereZeit, type Tastenstand, type Tastenwert } from './statistik';
-import { TASTEN, type Taste } from './typen';
+import type { Taste } from './typen';
 
 const N = regeln.note;
 export type Note = 'flott' | 'gehtso' | 'ueben' | 'offen';
@@ -31,12 +31,12 @@ export function note(wert: Tastenwert): Note {
 
 export function werteAus(runde: Runde): Ergebnis {
   const { stand, punkte, daneben, gesaugt, laengsteSerie, verpasst } = runde;
-  const treffer = TASTEN.reduce((s, t) => s + stand[t].treffer, 0);
+  const treffer = Object.values(stand).reduce((s, w) => s + w.treffer, 0);
   const alles = treffer + verpasst + daneben + gesaugt;
   return {
     punkte, treffer, verpasst, daneben, gesaugt, laengsteSerie, stand,
     quote: alles ? treffer / alles : 0,
     mittelMs: mittlereZeit(Object.values(stand)),
-    noten: Object.fromEntries(TASTEN.map((t) => [t, note(stand[t])])) as Record<Taste, Note>,
+    noten: Object.fromEntries(Object.entries(stand).map(([t, w]) => [t, note(w)])),
   };
 }

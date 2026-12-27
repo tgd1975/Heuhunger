@@ -13,8 +13,9 @@ import { zeigePause } from '../oberflaeche/Pausentafel';
 import { schreibeGross } from '../oberflaeche/grossschrift';
 import { werteAus } from '../regeln/auswertung';
 import { Runde } from '../regeln/Runde';
-import { TASTEN, type Stufe } from '../regeln/typen';
-import { istErklaert, merkeErklaerung, merkeRunde, vorwissen } from '../spielstand';
+import { Satz } from '../regeln/Satz';
+import type { Stufe } from '../regeln/typen';
+import { gewaehlterSatz, istErklaert, merkeErklaerung, merkeRunde, vorwissen, willLeertaste } from '../spielstand';
 import { TOUCH } from '../tasten';
 import { texte } from '../texte';
 import { reagiere } from './reaktionen';
@@ -27,6 +28,8 @@ const LAENGSTER_SCHRITT = 60;
 export class Rundenszene extends Phaser.Scene {
   runde!: Runde;
   private stufe!: Stufe;
+  private satz!: Satz;
+  private kennung = '';
   private zustand: 'wartet' | 'laeuft' | 'pause' | 'aus' = 'wartet';
   private loecher: Loch[] = [];
   private leiste!: Leiste;
@@ -38,6 +41,8 @@ export class Rundenszene extends Phaser.Scene {
   }
 
   init(daten: { stufe: string }): void {
+    this.satz = new Satz(gewaehlterSatz(), willLeertaste());
+    this.kennung = this.satz.kennung(daten.stufe);
     this.stufe = stufen.find((s) => s.id === daten.stufe) as Stufe;
     this.zustand = 'wartet';
   }
@@ -48,14 +53,14 @@ export class Rundenszene extends Phaser.Scene {
 
   create(): void {
     starteMusik('auslauf');
-    stelleKulisseAuf(this);
-    this.add.image(0, 0, 'kuckuck-lippen').setOrigin(0).setDepth(ansicht.ebenen.lippen);
-    this.runde = new Runde(this.stufe, Math.random, vorwissen());
-    this.loecher = TASTEN.map((t) => new Loch(this, t, this.stufe.id === stufen[0].id));
+    stelleKulisseAuf(this, this.satz);
+    this.runde = new Runde(this.stufe, this.satz, Math.random, vorwissen(this.kennung, this.satz.tasten));
+    this.loecher = this.satz.tasten.map((t) => new Loch(this, t, this.satz.angaben[t], this.stufe.id === stufen[0].id));
     this.leiste = new Leiste(this, () => this.pausiere());
     this.effekte = new Effekte(this);
     this.eingabe = new Tasteneingabe(
       this,
+      this.satz,
       (t) => this.zustand === 'laeuft' && this.runde.druecke(t),
       (t) => this.runde.lasse(t),
     );
@@ -65,11 +70,11 @@ export class Rundenszene extends Phaser.Scene {
     this.events.once('shutdown', () => ['blur', 'hidden'].forEach((art) => this.game.events.off(art, beiWeg)));
 
     const los = (): void => {
-      merkeErklaerung(this.stufe.id);
-      this.zaehleAn(TOUCH ? texte.bereit_touch : texte.bereit);
+      merkeErklaerung(this.kennung);
+      this.zaehleAn(TOUCH ? texte.bereit_touch : texte.saetze[this.satz.id as keyof typeof texte.saetze].bereit);
     };
-    if (istErklaert(this.stufe.id)) los();
-    else zeigeErklaerung(this, this.stufe.id, los, () => this.insMenue());
+    if (istErklaert(this.kennung)) los();
+    else zeigeErklaerung(this, this.stufe.id, this.satz, los, () => this.insMenue());
   }
 
   update(_zeit: number, delta: number): void {
@@ -78,7 +83,7 @@ export class Rundenszene extends Phaser.Scene {
     if (this.zustand === 'laeuft') runde.schritt(ms);
     for (const e of runde.nimmEreignisse()) {
       if (e.art === 'ende') this.beende();
-      else reagiere(e, this.effekte, (t) => this.loecher[TASTEN.indexOf(t)].kappe);
+      else reagiere(e, this.effekte, (t) => this.loecher[this.satz.tasten.indexOf(t)]);
     }
     this.leiste.zeige(runde.zeit, runde.punkte, runde.serie);
     if (this.zustand === 'pause') return;
@@ -95,7 +100,7 @@ export class Rundenszene extends Phaser.Scene {
 
   /** Drei, zwei, eins, und erst dann läuft die Uhr. Inzwischen blinken die Tasten, auf denen die Finger warten. */
   private zaehleAn(text: string): void {
-    for (const loch of this.loecher) if (ansicht.grundstellung.includes(loch.taste)) loch.kappe.zeigHer(ansicht.bereitMs * 3);
+    for (const loch of this.loecher) if (this.satz.grundstellung.includes(loch.taste)) loch.kappe.zeigHer(ansicht.bereitMs * 3);
     zaehleAn(this, text, () => {
       geraeusch('wechsel');
       this.zustand = 'laeuft';
@@ -112,7 +117,7 @@ export class Rundenszene extends Phaser.Scene {
     };
     zeigePause(this, {
       weiter,
-      hilfe: () => zeigeErklaerung(this, this.stufe.id, weiter, weiter),
+      hilfe: () => zeigeErklaerung(this, this.stufe.id, this.satz, weiter, weiter),
       neu: () => this.scene.restart({ stufe: this.stufe.id }),
       aufhoeren: () => this.insMenue(),
     });
@@ -123,11 +128,11 @@ export class Rundenszene extends Phaser.Scene {
     geraeusch('fertig');
     schreibeGross(this, 160, 82, texte.aus, 3).setDepth(ansicht.ebenen.zahlen);
     const ergebnis = werteAus(this.runde);
-    const rekord = merkeRunde(this.stufe.id, ergebnis.punkte, this.runde.stand);
+    const rekord = merkeRunde(this.kennung, ergebnis.punkte, this.runde.stand);
     this.time.delayedCall(ansicht.schlussMs, () => this.scene.start('ergebnis', { stufe: this.stufe.id, ergebnis, rekord }));
   }
 
   private insMenue(): void {
-    this.scene.start('menue');
+    this.scene.start('menue', { stufe: this.stufe.id });
   }
 }

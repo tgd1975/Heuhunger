@@ -4,20 +4,43 @@
     "ohne": { "name": "OHNE BUCHSTABEN", "text": "DIE FINGER WISSEN'S EH SCHON" },
     "zuzweit": { "name": "ZU ZWEIT IM HEU", "text": "EINE HALTEN, EINE TIPPEN" }
   },
+  "saetze": {
+    "links": {
+      "name": "Q W E R UND A S D",
+      "zweck": "WIE IN HEUHUNGER, ZU ZWEIT LINKS",
+      "hand": "LINKE HAND, FINGER BLEIBEN LIEGEN:",
+      "bereit": "FINGER AUF A, S UND D"
+    },
+    "pfeile": {
+      "name": "PFEILE UND Q E R",
+      "zweck": "WIE IN HEUHUNGER, BEIDE HÄNDE",
+      "hand": "LINKE HAND AUF Q E R, RECHTE AUF DIE PFEILE:",
+      "bereit": "FINGER AUF Q E R UND PFEILE"
+    },
+    "rechts": {
+      "name": "PFEILE, PUNKT, STRICH, UMSCHALT",
+      "zweck": "HEUHUNGER ZU ZWEIT, RECHTS",
+      "hand": "LINKE HAND AUF PUNKT, STRICH, UMSCHALT, RECHTE AUF DIE PFEILE:",
+      "bereit": "FINGER AUF DIE TASTEN"
+    }
+  },
+  "leertaste": "LEERTASTE",
+  "mit_leertaste": "MIT LEERTASTE ZUM SPRINGEN",
+  "ohne_leertaste": "GESPRUNGEN WIRD HIER MIT PFEIL HOCH",
+  "an": "AN",
+  "aus_schalter": "AUS",
   "best": "BEST {n}",
   "noch_nichts": "NOCH NIX",
-  "hinweis_tastatur": "PFEILE UND ENTER, ODER DIE MAUS",
+  "hinweis_tastatur": "◀ ▶ TASTEN WECHSELN, ENTER LOS",
   "hinweis_touch": "MIT TASTATUR BRINGT'S MEHR",
   "erklaerung": {
     "mit": ["WER SCHAUT DA RAUS? DRÜCK DIE TASTE BEIM LOCH,", "DANN GIBT'S SALAT.", "BEIM SAUGROBOTER: FINGER WEG!"],
     "ohne": ["DIE BUCHSTABEN VERSCHWINDEN NACH UND NACH.", "LIEGST DU DANEBEN, KOMMT DER RICHTIGE", "KURZ WIEDER. KEIN STRESS."],
     "zuzweit": ["BROWNIE HAT EIN LANGES BLATT? TASTE HALTEN!", "KOMMT MUFFIN DAZU, TIPP SEINE TASTE,", "OHNE BROWNIE LOSZULASSEN."]
   },
-  "linke_hand": "LINKE HAND, FINGER BLEIBEN LIEGEN:",
-  "finger": { "ring": "RINGFINGER", "mittel": "MITTELFINGER", "zeige": "ZEIGEFINGER" },
+  "finger": { "ring": "RINGFINGER", "mittel": "MITTELFINGER", "zeige": "ZEIGEFINGER", "daumen": "DAUMEN" },
   "ohne_tastatur": "OHNE TASTATUR: TIPP AUF DIE LÖCHER.",
   "los": "LOS GEHT'S",
-  "bereit": "FINGER AUF A, S UND D",
   "bereit_touch": "FINGER BEREIT",
   "weiter_gehts": "WEITER GEHT'S",
   "punkte": "PUNKTE {n}",

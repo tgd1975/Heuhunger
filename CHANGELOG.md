@@ -4,6 +4,16 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.4.0 – 2026-12-27
+
+### Neu
+
+- Kuckuck im Heu: drei Tastensätze zum Blättern (Q W E R A S D, Pfeile mit Q E R, rechte Seite zu zweit), auf Wunsch mit Leertaste zum Springen. Danebendrücken kostet jetzt ein paar Punkte.
+
+### Geändert
+
+- Heuhunger zu zweit öffnet sich erst, wenn die Geschichte allein bis 4-4 durchgespielt ist.
+
 ## 0.3.0 – 2026-12-27
 
 ### Neu

@@ -19,7 +19,7 @@ import { levelpunkte } from '../punkte';
 import { Wetttafel } from '../oberflaeche/Wetttafel';
 import zuZweit from '../../daten/texte/zuzweit.json';
 import { aktuelleRunde, beendeRunde, type Runde } from '../runde';
-import { istLevelFrei, merkeLevel, rekordPlatz, sichere, stand, type Auszeichnungen, type Listenart } from '../spielstand';
+import { istLevelFrei, istZuZweitFrei, merkeLevel, rekordPlatz, sichere, stand, type Auszeichnungen, type Listenart } from '../spielstand';
 import { geraeusch, klick, pfeife, starteMusik } from '../../../gemeinsam/ton';
 import { DT, Welt } from '../welt/Welt';
 import type { Eingabe } from '../welt/typen';
@@ -253,7 +253,9 @@ export class Levelszene extends Phaser.Scene {
     };
     const beet = gartenNach(this.id);
     const neuerGarten = beet !== undefined && !istLevelFrei(beet);
+    const warZuZweitFrei = istZuZweitFrei();
     merkeLevel(this.id, geholt, gefunden);
+    const neuZuZweit = !warZuZweitFrei && istZuZweitFrei();
     const { summe } = levelpunkte(this.welt);
     const platz = rekordPlatz(this.id, summe, this.liste);
     steuerung.leere();
@@ -264,6 +266,7 @@ export class Levelszene extends Phaser.Scene {
       unerwischt: this.welt.erwischt ? `${this.welt.erwischt} MAL` : 'NIE',
     };
     const zeilen = [platz ? `${t('dein_ergebnis', summe)} - ${t('platz', platz)}` : t('dein_ergebnis', summe)];
+    if (neuZuZweit) zeilen.push(t('zuzweit_offen'));
     if (neuerGarten) zeilen.push(t('garten_offen', leveltext(beet).name));
     const gehe = (danach: Danach) => (): void => (platz ? zumRekord(this, this.id, summe, danach, this.liste) : geheDanach(this, this.id, danach));
     this.ende = new Endtafel(this, this.id, geholt, zahlen, zeilen, [

@@ -1,15 +1,14 @@
 import regeln from '../../daten/regeln.json';
 import { mittlereZeit, type Tastenstand } from './statistik';
-import { TASTEN, type Taste, type Zufall } from './typen';
+import type { Taste, Zufall } from './typen';
 
 const G = regeln.gewichtung;
 
 /** Wie oft eine Taste drankommt: langsame und oft verfehlte öfter, sichere seltener, keine nie. */
 export function gewichte(stand: Tastenstand): Record<Taste, number> {
   const schnitt = mittlereZeit(Object.values(stand));
-  const ergebnis = {} as Record<Taste, number>;
-  for (const t of TASTEN) {
-    const wert = stand[t];
+  const ergebnis: Record<Taste, number> = {};
+  for (const [t, wert] of Object.entries(stand)) {
     const versuche = wert.treffer + wert.fehler;
     if (!versuche) {
       ergebnis[t] = G.unbekannt;

@@ -8,6 +8,8 @@
   "mampftMindestensMs": 400,
   "saugtMs": 1100,
   "buchstabeZurueckMs": 1600,
+  "nachbarPixel": 75,
+  "einrasten": { "fenster": 9, "hoechstens": 3 },
   "gaeste": {
     "muffin": { "bleibtMs": 2100, "mindestensMs": 720, "naseChance": 0.7, "naseMs": 480 },
     "brownie": { "bleibtMs": 3300, "mindestensMs": 1000, "nachbarChance": 0.6, "nachbarPauseMs": 260 },
@@ -27,12 +29,13 @@
   "punkte": {
     "hoechstens": 100, "mindestens": 20, "schnellMs": 450, "langsamMs": 2400, "rundung": 5,
     "serieJe": 5, "serieBonus": 10, "serieHoechstens": 50,
-    "zuZweit": 25, "aufgegessen": 50, "roboterAbzug": 30
+    "zuZweit": 25, "aufgegessen": 50, "roboterAbzug": 30,
+    "fehlgriff": 10, "fehlgriffHoechstens": 40
   },
   "zuZweit": {
     "gaesteDavorMin": 1, "gaesteDavorMax": 3,
     "wartetMs": 4500, "haeltMs": 5200, "nochmalMs": 2200, "pauseMs": 420,
-    "dazu": { "A": ["W", "E", "S", "R"], "D": ["Q", "W", "A", "S"] }
+    "leertasteGewicht": 2.5
   },
   "note": { "flottMs": 950, "uebenMs": 1700, "flottFehler": 0.2, "uebenFehler": 0.45 }
 }

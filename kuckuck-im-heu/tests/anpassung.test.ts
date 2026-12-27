@@ -4,8 +4,10 @@ import { Buchstaben } from '../src/regeln/Buchstaben';
 import { gewichte, ziehe } from '../src/regeln/gewichtung';
 import { leererStand, liesStand, vereine } from '../src/regeln/statistik';
 import { dauer, passeAn, tempo } from '../src/regeln/tempo';
-import { TASTEN, type Taste } from '../src/regeln/typen';
-import { spiele, stufe, wuerfel } from './hilfen';
+import type { Taste } from '../src/regeln/typen';
+import { LINKS, spiele, stufe, wuerfel } from './hilfen';
+
+const TASTEN = LINKS.tasten;
 
 describe('Tempo', () => {
   test('Treffer machen schneller, Fehler langsamer, ein Fehler wiegt mehr als ein Treffer', () => {
@@ -40,7 +42,7 @@ describe('Tempo', () => {
 });
 
 describe('Gewichtung', () => {
-  const stand = leererStand();
+  const stand = leererStand(TASTEN);
   for (const t of TASTEN) stand[t] = { treffer: 10, fehler: 0, ms: 7000 };
 
   test('gleich gute Tasten kommen gleich oft', () => {
@@ -85,22 +87,22 @@ describe('Gewichtung', () => {
 
   test('Vorwissen verblasst, kaputte Stände schaden nicht', () => {
     expect(vereine(stand, stand, 0.5).Q).toEqual({ treffer: 15, fehler: 0, ms: 10500 });
-    const gelesen = liesStand({ Q: { treffer: 'x', fehler: -3, ms: 5 }, W: null, Z: 1 });
+    const gelesen = liesStand({ Q: { treffer: 'x', fehler: -3, ms: 5 }, W: null, Z: 1 }, TASTEN);
     expect(gelesen.Q).toEqual({ treffer: 0, fehler: 0, ms: 5 });
-    expect(liesStand(undefined)).toEqual(leererStand());
+    expect(liesStand(undefined, TASTEN)).toEqual(leererStand(TASTEN));
   });
 });
 
 describe('Buchstaben', () => {
   test('in Stufe 1 und 3 bleiben sie immer stehen', () => {
     for (const id of ['mit', 'zuzweit']) {
-      const b = new Buchstaben(stufe(id), wuerfel(1));
+      const b = new Buchstaben(stufe(id), TASTEN, wuerfel(1));
       expect(TASTEN.every((t) => b.sichtbar(t, 59999))).toBe(true);
     }
   });
 
   test('in Stufe 2 verschwindet einer nach dem anderen und kommt auf Abruf kurz wieder', () => {
-    const b = new Buchstaben(stufe('ohne'), wuerfel(1));
+    const b = new Buchstaben(stufe('ohne'), TASTEN, wuerfel(1));
     const sichtbar = (zeit: number): number => TASTEN.filter((t) => b.sichtbar(t, zeit)).length;
     expect(sichtbar(0)).toBe(7);
     expect(sichtbar(15000)).toBeLessThan(6);

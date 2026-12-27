@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import regeln from '../daten/regeln.json';
 import { note, werteAus } from '../src/regeln/auswertung';
-import { serienbonus, trefferpunkte } from '../src/regeln/punkte';
+import { fehlgriffabzug, serienbonus, trefferpunkte } from '../src/regeln/punkte';
 import { lobart, type Lob } from '../src/regeln/spruch';
-import { spiele } from './hilfen';
+import { ALLE_SAETZE, neueRunde, SCHRITT, spiele } from './hilfen';
 
 const P = regeln.punkte;
 
@@ -22,9 +22,32 @@ describe('Punkte', () => {
     expect(trefferpunkte(200, 1, true)).toBe(P.hoechstens + P.zuZweit);
   });
 
+  test('ein Fehlgriff tut kaum weh, viele hintereinander schon, und unter null geht es nie', () => {
+    expect(fehlgriffabzug(1)).toBeLessThan(P.mindestens);
+    expect(fehlgriffabzug(3)).toBeGreaterThan(fehlgriffabzug(1));
+    expect(fehlgriffabzug(100)).toBe(P.fehlgriffHoechstens);
+    const runde = neueRunde('mit');
+    for (let i = 0; i < 20; i++) runde.druecke('Q');
+    expect(runde.punkte).toBe(0);
+  });
+
+  test.each(ALLE_SAETZE)('%s: wildes Drücken aller Tasten bringt fast nichts', (_name, satz) => {
+    for (let saat = 1; saat <= 5; saat++) {
+      const runde = neueRunde('mit', saat, satz);
+      let schritt = 0;
+      // Zehn Tasten in der Sekunde, reihum.
+      while (!runde.vorbei) {
+        runde.schritt(SCHRITT);
+        if (++schritt % 6 === 0) runde.druecke(satz.tasten[(schritt / 6) % satz.tasten.length]);
+      }
+      const gemuetlich = spiele('mit', { reaktionMs: () => 1500 }, saat, satz).runde.punkte;
+      expect(runde.punkte, `Saat ${saat}`).toBeLessThan(gemuetlich / 5);
+    }
+  });
+
   test('die Summe der Ereignisse ergibt die Punkte der Runde', () => {
-    const { runde, ereignisse } = spiele('zuzweit', { reaktionMs: () => 600, fuettertRoboter: true }, 4);
-    const summe = ereignisse.reduce((s, e) => s + ('punkte' in e ? e.punkte : e.art === 'gesaugt' ? -e.abzug : 0), 0);
+    const { runde, ereignisse } = spiele('zuzweit', { reaktionMs: () => 600, fuettertRoboter: true, verwechselt: (g) => (g.taste === 'E' ? 'W' : undefined) }, 4);
+    const summe = ereignisse.reduce((s, e) => s + ('punkte' in e ? e.punkte : 'abzug' in e ? -e.abzug : 0), 0);
     expect(runde.gesaugt).toBeGreaterThan(0);
     expect(summe).toBe(runde.punkte);
   });

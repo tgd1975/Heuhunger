@@ -12,15 +12,17 @@ import { Zaungaeste } from '../darstellung/Zaungaeste';
 import { ladeBilder } from '../grafik';
 import { Auswahl } from '../oberflaeche/Auswahl';
 import type { Ergebnis, Note } from '../regeln/auswertung';
+import { Satz } from '../regeln/Satz';
 import { lobart, waehleSpruch } from '../regeln/spruch';
-import { bestleistung } from '../spielstand';
+import { bestleistung, gewaehlterSatz, willLeertaste } from '../spielstand';
 import { mit, texte } from '../texte';
 
 const T = texte.ergebnis;
 const B = 292;
 const H = 132;
 const TAFEL_Y = 40;
-const RECHTS = 172;
+const BILD_X = 158;
+const LISTE_X = 186;
 const KNOPF = { b: 100, h: 15 };
 const PUNKTE: Record<Note, number> = { flott: 3, gehtso: 2, ueben: 1, offen: 0 };
 
@@ -28,9 +30,16 @@ function anstrich(n: Note): Anstrich {
   return { farbe: Number(farben.noten[n]), punkte: PUNKTE[n] };
 }
 
+interface Rundenende {
+  stufe: string;
+  ergebnis: Ergebnis;
+  rekord: boolean;
+}
+
 /** Nach der Runde: Punkte, Zahlen, Tastatur mit Noten und ein trockener Satz. */
 export class Ergebnistafel extends Phaser.Scene {
-  private daten!: { stufe: string; ergebnis: Ergebnis; rekord: boolean };
+  private daten!: Rundenende;
+  private satz!: Satz;
   private gaeste!: Zaungaeste;
   private tafel!: Holztafel;
 
@@ -38,8 +47,9 @@ export class Ergebnistafel extends Phaser.Scene {
     super('ergebnis');
   }
 
-  init(daten: { stufe: string; ergebnis: Ergebnis; rekord: boolean }): void {
+  init(daten: Rundenende): void {
     this.daten = daten;
+    this.satz = new Satz(gewaehlterSatz(), willLeertaste());
   }
 
   preload(): void {
@@ -48,14 +58,14 @@ export class Ergebnistafel extends Phaser.Scene {
 
   create(): void {
     starteMusik('gehege');
-    stelleKulisseAuf(this);
+    stelleKulisseAuf(this, this.satz);
     const { ergebnis: e, rekord } = this.daten;
-    this.gaeste = new Zaungaeste(this, TAFEL_Y + 1, { muffin: 60, brownie: 260 }, e.treffer > 0);
+    this.gaeste = new Zaungaeste(this, TAFEL_Y + 1, { muffin: 60, brownie: 260 }, { froh: e.treffer > 0 });
     this.tafel = new Holztafel(this, B, H);
     this.tafel.setY(TAFEL_Y);
     this.schreibePunkte(e, rekord);
     this.zeigeTasten(e);
-    this.tafel.schreibe(98, waehleSpruch(sprueche, lobart(e, rekord), Math.random), FARBE.schrift);
+    this.tafel.schreibe(101, waehleSpruch(sprueche, lobart(e, rekord), Math.random), FARBE.schrift);
     if (rekord) geraeusch('treffen');
     // Wer noch wild auf den Tasten ist, soll nicht gleich wegklicken.
     this.time.delayedCall(ansicht.sperreMs, () => this.zeigeKnoepfe());
@@ -69,7 +79,7 @@ export class Ergebnistafel extends Phaser.Scene {
     const { tafel } = this;
     const zahl = new Pixeltext(this, 14, 10, String(e.punkte), FARBE.schrift).setScale(4);
     tafel.add([zahl, new Pixeltext(this, 14 + zahl.breite * 4 + 6, 31, T.punkte, FARBE.tafel)]);
-    const best = rekord ? T.neue_best : mit(T.best, bestleistung(this.daten.stufe));
+    const best = rekord ? T.neue_best : mit(T.best, bestleistung(this.satz.kennung(this.daten.stufe)));
     tafel.add(new Pixeltext(this, 14, 43, best, rekord ? FARBE.warnung : FARBE.tafel));
     const ms = e.mittelMs;
     const zeilen = [
@@ -85,13 +95,13 @@ export class Ergebnistafel extends Phaser.Scene {
 
   private zeigeTasten(e: Ergebnis): void {
     const { tafel } = this;
-    tafel.add(new Tastaturbild(this, RECHTS + 8, 10, (t) => anstrich(e.noten[t])));
+    tafel.add(new Tastaturbild(this, BILD_X, 8, this.satz, (t) => anstrich(e.noten[t])));
     const g = this.add.graphics();
     tafel.add(g);
     (['flott', 'gehtso', 'ueben'] as const).forEach((n, i) => {
-      const y = 54 + i * 13;
-      maleTaste(g, RECHTS + 8, y, 14, 11, anstrich(n));
-      tafel.add(new Pixeltext(this, RECHTS + 28, y + 2, texte.noten[n], FARBE.schrift));
+      const y = 65 + i * 12;
+      maleTaste(g, LISTE_X, y, 14, 11, anstrich(n));
+      tafel.add(new Pixeltext(this, LISTE_X + 20, y + 2, texte.noten[n], FARBE.schrift));
     });
   }
 
@@ -99,14 +109,14 @@ export class Ergebnistafel extends Phaser.Scene {
     const { stufe } = this.daten;
     const y = H - KNOPF.h - 5;
     const mitte = B / 2;
-    const insMenue = (): void => void this.scene.start('menue');
+    const insMenue = (): void => void this.scene.start('menue', { stufe: this.daten.stufe });
     new Auswahl(
       this.tafel,
       [
         { x: mitte - KNOPF.b - 6, y, ...KNOPF, tue: () => void this.scene.start('runde', { stufe }) },
         { x: mitte + 6, y, ...KNOPF, tue: insMenue },
       ],
-      insMenue,
+      { raus: insMenue, ohneLeertaste: true },
     );
     this.tafel.schreibe(y + 4, T.nochmal).zentriere(mitte - 6 - KNOPF.b / 2);
     this.tafel.schreibe(y + 4, T.menue).zentriere(mitte + 6 + KNOPF.b / 2);
