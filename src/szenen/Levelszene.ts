@@ -6,18 +6,20 @@ import { Eigenheiten } from '../darstellung/Eigenheiten';
 import { Gespraech } from '../darstellung/Gespraech';
 import { Weltbild } from '../darstellung/Weltbild';
 import { beruehrung, steuerung } from '../eingabe';
-import { alleLevel, istGarten, spieldaten } from '../leveldaten';
+import { alleLevel, gartenNach, istGarten, leveltext, spieldaten } from '../leveldaten';
 import { Anzeige } from '../oberflaeche/Anzeige';
 import { Endtafel } from '../oberflaeche/Endtafel';
 import { Hilfezeile } from '../oberflaeche/Hilfezeile';
 import { Levelschild } from '../oberflaeche/Levelschild';
+import { Tastentafel } from '../oberflaeche/Tastentafel';
 import { Pausentafel } from '../oberflaeche/Pausentafel';
 import { t } from '../oberflaeche/texte';
-import { merkeLevel, sichere, stand, type Auszeichnungen } from '../spielstand';
+import { levelpunkte } from '../punkte';
+import { istLevelFrei, merkeLevel, rekordPlatz, sichere, stand, type Auszeichnungen } from '../spielstand';
 import { geraeusch, klick, pfeife, starteMusik } from '../ton';
 import { DT, Welt } from '../welt/Welt';
 import { RUHE, type Eingabe } from '../welt/typen';
-import { insLevel, weiterNach, zumRekord, zurKarte } from './wege';
+import { geheDanach, insLevel, zumRekord, zurKarte, type Danach } from './wege';
 
 const HOECHSTENS_SCHRITTE = 5;
 /** So lange feiern die beiden im Ziel, bevor die Tafel kommt. */
@@ -34,6 +36,7 @@ export class Levelszene extends Phaser.Scene {
   private hilfe!: Hilfezeile;
   private schild?: Levelschild;
   private pause?: Pausentafel;
+  private tasten?: Tastentafel;
   private ende?: Endtafel;
   private rest = 0;
   private jubel = 0;
@@ -46,7 +49,7 @@ export class Levelszene extends Phaser.Scene {
 
   init(daten: { id: string }): void {
     this.id = daten.id;
-    this.schild = this.pause = this.ende = undefined;
+    this.schild = this.pause = this.tasten = this.ende = undefined;
     this.rest = this.jubel = 0;
     this.eingabe = RUHE;
     this.getippt = false;
@@ -87,6 +90,7 @@ export class Levelszene extends Phaser.Scene {
 
   update(_zeit: number, delta: number): void {
     const dt = Math.min(delta / 1000, 0.1);
+    if (this.tasten) return void (steuerung.nimmIrgendeine() && this.schliesseTasten());
     if (this.pause) return this.pause.aktualisiere(), this.pruefePausenende();
     if (this.ende) this.ende.aktualisiere();
     else if (steuerung.nimm('pause')) return this.halteAn();
@@ -155,7 +159,16 @@ export class Levelszene extends Phaser.Scene {
       weiter: () => this.setzeFort(),
       nochmal: () => insLevel(this, this.id),
       karte: () => zurKarte(this, this.id),
+      // Erst nach dem laufenden Klick öffnen, sonst schließt derselbe Klick sie wieder.
+      tasten: () => this.time.delayedCall(0, () => (this.tasten = new Tastentafel(this, () => this.schliesseTasten()))),
     });
+  }
+
+  private schliesseTasten(): void {
+    this.tasten?.tafel.destroy();
+    this.tasten = undefined;
+    steuerung.leere();
+    klick();
   }
 
   private pruefePausenende(): void {
@@ -183,7 +196,11 @@ export class Levelszene extends Phaser.Scene {
       teller: salat.da >= salat.alle,
       unerwischt: this.welt.erwischt === 0,
     };
+    const beet = gartenNach(this.id);
+    const neuerGarten = beet !== undefined && !istLevelFrei(beet);
     merkeLevel(this.id, geholt, gefunden);
+    const { summe } = levelpunkte(this.welt);
+    const platz = rekordPlatz(this.id, summe);
     steuerung.leere();
     stelleAnsichtEin('menue', true);
     const zahlen = {
@@ -191,10 +208,14 @@ export class Levelszene extends Phaser.Scene {
       teller: `${salat.da}/${salat.alle}`,
       unerwischt: this.welt.erwischt ? `${this.welt.erwischt} MAL` : 'NIE',
     };
-    this.ende = new Endtafel(this, this.id, geholt, zahlen, [
-      { text: () => t('naechstes'), tue: () => weiterNach(this, this.id) },
-      { text: () => t('nochmal'), tue: () => insLevel(this, this.id) },
-      { text: () => t('karte'), tue: () => zurKarte(this, this.id) },
+    const zeilen = [platz ? `${t('dein_ergebnis', summe)} - ${t('platz', platz)}` : t('dein_ergebnis', summe)];
+    if (neuerGarten) zeilen.push(t('garten_offen', leveltext(beet).name));
+    const gehe = (danach: Danach) => (): void => (platz ? zumRekord(this, this.id, summe, danach) : geheDanach(this, this.id, danach));
+    this.ende = new Endtafel(this, this.id, geholt, zahlen, zeilen, [
+      { text: () => t('naechstes'), tue: gehe('weiter') },
+      ...(beet ? [{ text: () => t('in_den_garten'), tue: gehe('garten') }] : []),
+      { text: () => t('nochmal'), tue: gehe('nochmal') },
+      { text: () => t('karte'), tue: gehe('karte') },
     ]);
   }
 
@@ -203,6 +224,7 @@ export class Levelszene extends Phaser.Scene {
     this.hilfe.ordne();
     this.schild?.ordne();
     this.pause?.tafel.mittig();
+    this.tasten?.tafel.mittig();
     this.ende?.ordne();
   }
 }

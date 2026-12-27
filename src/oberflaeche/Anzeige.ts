@@ -3,6 +3,7 @@ import { raender } from '../anzeige';
 import { neuesBild } from '../darstellung/bilder';
 import { EBENE } from '../darstellung/ebenen';
 import type { Welt } from '../welt/Welt';
+import { levelpunkte } from '../punkte';
 import { FARBE } from './farben';
 import { Pixeltext } from './Pixeltext';
 
@@ -39,7 +40,7 @@ export class Anzeige {
     if (welt.level.zeit) {
       this.bild('gaensebluemchen');
       this.punkte = text();
-    }
+    } else this.punkte = text();
     this.koepfe = welt.figuren.map((f) => ({
       bild: this.fest(neuesBild(szene, 0, 0, `kopf_${f.wer}`)),
       folgt: this.fest(neuesBild(szene, 0, 0, 'note')),
@@ -66,15 +67,16 @@ export class Anzeige {
     const reihe: [Pixeltext | undefined, string][] = [
       [this.salat, String(w.zaehle('salat').da)],
       [this.leckerli, `${w.zaehle('leckerli').da}/${w.zaehle('leckerli').alle}`],
-      [this.punkte, String(w.punkte)],
+      [this.punkte, w.level.zeit ? String(w.punkte) : `${levelpunkte(w).gesammelt} P`],
     ];
     let nr = 0;
     for (const [text, wert] of reihe) {
       if (!text) continue;
-      const bild = this.bilder[nr++];
-      bild.setPosition(x + bild.width / 2, 10.5);
-      text.setze(wert).setPosition(x + bild.width + 3, 6);
-      x += bild.width + 3 + text.breite + 7;
+      const bild = this.bilder.at(nr++);
+      bild?.setPosition(x + bild.width / 2, 10.5);
+      const platz = bild ? bild.width + 3 : 0;
+      text.setze(wert).setPosition(x + platz, 6);
+      x += platz + text.breite + 7;
     }
     this.breiteLinks = Math.max(0, x - this.links - 4);
     this.maleGrund(x);

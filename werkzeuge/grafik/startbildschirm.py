@@ -60,9 +60,9 @@ def rstufe(k):
     for bx,by,r in BISSE[:k]: dd.ellipse((bx-r,by-r,bx+r,by+r),fill=(0,0,0,0))
     return im
 def schild():
-    im=Image.new('RGBA',(67,92));dd=ImageDraw.Draw(im)
+    im=Image.new('RGBA',(67,105));dd=ImageDraw.Draw(im)
     for x in(10,55): dd.rectangle((x,0,x+1,24),fill=(120,84,54))
-    dd.rectangle((0,24,66,90),fill=woodd);dd.rectangle((1,25,65,88),fill=wood);dd.rectangle((1,25,65,25),fill=woodl)
+    dd.rectangle((0,24,66,103),fill=woodd);dd.rectangle((1,25,65,101),fill=wood);dd.rectangle((1,25,65,25),fill=woodl)
     return im
 def bueschel(voll):
     im=Image.new('RGBA',(28,14));hay(ImageDraw.Draw(im),14,13,16,7,70 if voll else 28,random.Random(8));return im

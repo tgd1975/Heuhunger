@@ -3,6 +3,7 @@
     { "id": "spielen", "text": "spielen" },
     { "id": "garten", "text": "garten", "gesperrt": "garten_gesperrt" },
     { "id": "rekorde", "text": "rekorde" },
+    { "id": "tasten", "text": "tasten" },
     { "id": "ton", "text": "ton_an", "textAus": "ton_aus" }
   ]
 }

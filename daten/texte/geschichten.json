@@ -1,0 +1,28 @@
+{
+  "vorspann": {
+    "welt": "gehege",
+    "musik": "start",
+    "raufe": true,
+    "zeilen": [
+      { "text": "PUTZTAG. DAS GEHEGE IST AUSGERÄUMT, DIE HEURAUFE LEER." },
+      { "wer": "brownie", "text": "ICH HAB HUNGER. SO EINEN HUNGER HAT ES NOCH NIE GEGEBEN." },
+      { "wer": "muffin", "text": "ICH AUCH. DAS LETZTE HEU WAR VOR EINER STUNDE. VIELLEICHT ZWEI." },
+      { "wer": "brownie", "text": "IN DER KÜCHE STEHT EIN GANZER SACK FRISCHES HEU!" },
+      { "wer": "muffin", "text": "DIE KÜCHE IST SEHR WEIT WEG. UND SEHR OHNE DACH." },
+      { "wer": "brownie", "text": "DANN BRECHEN WIR AUS UND HOLEN ES UNS SELBST. DAS TÜRL IST OFFEN!", "ab": "brownie" },
+      { "wer": "muffin", "text": "WARTE! ICH NEHM DEN WEG UNTEN DURCH.", "ab": "muffin" }
+    ]
+  },
+  "garten": {
+    "welt": "garten",
+    "musik": "garten",
+    "zeilen": [
+      { "text": "IM GARTEN GIBT ES KEINE RÄTSEL. NUR FUTTER." },
+      { "wer": "brownie", "text": "FRISS SO VIEL DU KANNST, BIS DIE ZEIT UM IST. DAFÜR BIN ICH GEBOREN." },
+      { "wer": "muffin", "text": "DIE ZEIT LÄUFT OBEN AB. {fressen} HALTEN, DANN FRISST MAN DURCH." },
+      { "wer": "muffin", "text": "KLEE BRINGT AM MEISTEN. ABER DREI HINTEREINANDER MACHEN KUGELRUND." },
+      { "wer": "brownie", "text": "UND LORBEER IST GIFTIG. IM ZWEIFEL VORHER {sinn}." },
+      { "text": "DIE BESTEN ERNTEN KOMMEN IN DIE REKORDE." }
+    ]
+  }
+}

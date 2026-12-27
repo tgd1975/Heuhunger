@@ -1,0 +1,35 @@
+{
+  "tastatur": [
+    ["PFEILE ODER A D", "LAUFEN"],
+    ["LEERTASTE", "SPRINGEN"],
+    ["PFEIL RUNTER ODER S", "KRIECHEN (MUFFIN)"],
+    ["PFEIL HOCH ODER W", "MÄNNCHEN (BROWNIE)"],
+    ["E HALTEN", "SCHAUEN ODER SCHNUPPERN"],
+    ["F", "FRESSEN"],
+    ["Q", "FIGUR WECHSELN"],
+    ["R", "PFEIFEN: KOMM ODER BLEIB"],
+    ["ESC ODER P", "MENÜ"],
+    ["M", "TON AUS UND AN"]
+  ],
+  "gamepad": [
+    ["STICK", "LAUFEN"],
+    ["A", "SPRINGEN"],
+    ["STICK RUNTER", "KRIECHEN (MUFFIN)"],
+    ["STICK HOCH", "MÄNNCHEN (BROWNIE)"],
+    ["B HALTEN", "SCHAUEN ODER SCHNUPPERN"],
+    ["X", "FRESSEN"],
+    ["Y", "FIGUR WECHSELN"],
+    ["LB", "PFEIFEN: KOMM ODER BLEIB"],
+    ["START", "MENÜ"]
+  ],
+  "touch": [
+    ["◀ ▶", "LAUFEN"],
+    ["SPRUNG", "SPRINGEN"],
+    ["DUCKEN", "KRIECHEN (MUFFIN)"],
+    ["MANDL", "MÄNNCHEN (BROWNIE)"],
+    ["SINN HALTEN", "SCHAUEN ODER SCHNUPPERN"],
+    ["FRISS", "FRESSEN"],
+    ["KOPF", "FIGUR WECHSELN"],
+    ["KOMM, BLEIB", "ANDERE RUFEN ODER WARTEN LASSEN"]
+  ]
+}
