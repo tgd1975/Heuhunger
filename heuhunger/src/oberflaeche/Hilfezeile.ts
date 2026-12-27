@@ -1,48 +1,61 @@
 import type * as Phaser from 'phaser';
-import { raender } from '../anzeige';
-import { EBENE } from '../darstellung/ebenen';
+import { raender, type Raender } from '../anzeige';
+import type { Blickfeld } from '../darstellung/Blickfeld';
 import { mitTasten } from '../eingabe';
+import type { Ereignis } from '../welt/Dinge';
+import type { Figurkoerper } from '../welt/Figurkoerper';
 import { KACHEL, mitteX } from '../welt/geometrie';
+import type { Hilfetext } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
 import daten from '../../daten/gespraech.json';
 import hinweise from '../../daten/texte/hinweise.json';
-import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
-import { Pixeltext, ZEILENHOEHE } from '../../../gemeinsam/schrift/Pixeltext';
-import { umbrich } from '../../../gemeinsam/schrift/schrift';
+import zuZweit from '../../daten/texte/zuzweit.json';
+import { Hinweisfeld } from './Hinweisfeld';
 
-const HOECHSTBREITE = 270;
-
-/** Kurze Bedienhinweise am unteren Rand, mit den Tasten des zuletzt benutzten Geräts. */
-export class Hilfezeile {
-  private readonly grund: Phaser.GameObjects.Graphics;
-  private readonly text: Pixeltext;
-  private jetzt = '';
-  private hinweis = '';
-  private hinweisBis = 0;
+/** Was für eine Person gerade unten stehen soll. */
+class Merkzettel {
+  hinweis = '';
+  hinweisBis = 0;
   /** Der letzte Satz zum Ort: Er bleibt noch stehen, wenn man rasch weiterläuft. */
-  private satz = '';
-  private satzBis = 0;
+  satz = '';
+  satzBis = 0;
+}
+
+/** Kurze Bedienhinweise am unteren Rand, mit den Tasten der Person, die sie braucht. */
+export class Hilfezeile {
+  private readonly felder: Hinweisfeld[];
+  private readonly zettel = { muffin: new Merkzettel(), brownie: new Merkzettel() };
+  private readonly allein = new Merkzettel();
   private erklaert = false;
+  private rand?: Raender['unten'];
+  private zuletzt = '';
 
   constructor(
-    private readonly szene: Phaser.Scene,
+    szene: Phaser.Scene,
     private readonly welt: Welt,
+    private readonly blick: () => Blickfeld,
   ) {
-    this.grund = szene.add.graphics().setScrollFactor(0).setDepth(EBENE.anzeige);
-    this.text = new Pixeltext(szene, 0, 0, ' ', FARBE.hell).fest().setDepth(EBENE.anzeige + 1);
+    this.felder = [new Hinweisfeld(szene), new Hinweisfeld(szene)];
   }
 
   /** Erzwingt den Neuaufbau, etwa nach einer Änderung der Bildgröße. */
   ordne(): void {
-    this.jetzt = '\n';
+    this.rand = undefined;
+    this.felder.forEach((f) => f.vergiss());
   }
 
   /** Zeigt für ein paar Sekunden den Hinweis zu einem Ereignis, falls es einen gibt. */
-  bei(ereignis: string): void {
-    const text = ereignis === 'sondiert' ? this.gesehen() : (hinweise as Record<string, string>)[ereignis];
+  bei(e: Ereignis): void {
+    const eigene: Record<string, string> = this.welt.zuZweit ? zuZweit.hinweise : {};
+    const text = e.art === 'sondiert' ? this.gesehen() : eigene[e.art] ?? (hinweise as Record<string, string>)[e.art];
     if (!text) return;
-    this.hinweis = text;
-    this.hinweisBis = this.welt.zeit + daten.hinweis.sekunden;
+    for (const f of this.welt.gespielte) {
+      // Was Muffin sieht, sehen beide. Alles andere betrifft nur, wem es passiert ist.
+      if (this.welt.zuZweit && e.art !== 'sondiert' && e.wer && e.wer !== f.wer) continue;
+      const z = this.zettelVon(f);
+      z.hinweis = text;
+      z.hinweisBis = this.welt.zeit + daten.hinweis.sekunden;
+    }
   }
 
   /** Beim ersten Schauen im Level: was die Farben und Linien bedeuten. */
@@ -59,28 +72,46 @@ export class Hilfezeile {
   }
 
   zeichne(): void {
-    const { figur, level } = this.welt;
-    const spalte = mitteX(figur) / KACHEL;
-    const treffer = (level.hilfe ?? []).filter((h) => spalte >= h.von && spalte <= h.bis + 1 && (!h.wer || h.wer === figur.wer));
-    const hier = treffer.map((h) => h.text).join('\n');
-    if (hier && hier !== this.satz) this.satzBis = this.welt.zeit + daten.hinweis.mindestens;
-    if (hier || this.welt.zeit >= this.satzBis) this.satz = hier;
-    const saetze = (this.welt.zeit < this.hinweisBis ? this.hinweis : this.satz).split('\n').filter(Boolean);
-    const text = saetze.map((h) => mitTasten(h).replace(/ {2,}/g, ' - ')).join('\n');
-    if (text === this.jetzt) return;
-    this.jetzt = text;
-    this.grund.clear();
-    this.text.setVisible(text !== '');
-    if (!text) return;
-    const { unten } = raender();
-    const { width, height } = this.szene.scale;
-    const links = unten.links + 4;
-    const platz = width - links - unten.rechts - 4;
-    const zeilen = text.split('\n').flatMap((z) => umbrich(z, Math.min(HOECHSTBREITE, platz - 10)));
-    const h = zeilen.length * ZEILENHOEHE + 5;
-    const y = height - h - 2;
-    this.text.setze(zeilen, FARBE.hell, true).zentriere(links + platz / 2).setY(y + 2);
-    const b = this.text.breite + 12;
-    this.grund.fillStyle(FARBE.dunkel, 0.82).fillRect(this.text.x - 6, y, b, h).fillRect(this.text.x - 7, y + 1, b + 2, h - 2);
+    const { ausschnitte } = this.blick();
+    const texte = this.welt.gespielte.map((f) => ({ f, zeilen: this.zeilen(f) }));
+    // Wo Knöpfe stören, wird nur nachgemessen, wenn ein neuer Text kommt.
+    const alles = texte.map((t) => t.zeilen.join('\n')).join('\n');
+    if (alles !== this.zuletzt) this.rand = undefined;
+    this.zuletzt = alles;
+    const rand = (this.rand ??= raender().unten);
+    const breite = ausschnitte.reduce((b, a) => b + a.breite, 0);
+    this.felder.forEach((feld, i) => {
+      const a = ausschnitte[i];
+      if (!a) return feld.zeige([], 0, 0);
+      const hier = texte.filter(({ f }) => this.blick().fuer(f).bildX === a.bildX).flatMap((t) => t.zeilen);
+      const von = a.bildX + (a.bildX === 0 ? rand.links : 0) + 4;
+      const bis = a.bildX + a.breite - (a.bildX + a.breite >= breite ? rand.rechts : 0) - 4;
+      feld.zeige([...new Set(hier)], von, bis);
+    });
+  }
+
+  private zeilen(f: Figurkoerper): string[] {
+    const { level, zeit } = this.welt;
+    const z = this.zettelVon(f);
+    const spalte = mitteX(f) / KACHEL;
+    const hier = (level.hilfe ?? [])
+      .filter((h) => spalte >= h.von && spalte <= h.bis + 1 && (!h.wer || h.wer === f.wer))
+      .map((h) => this.text(h))
+      .filter(Boolean)
+      .join('\n');
+    if (hier && hier !== z.satz) z.satzBis = zeit + daten.hinweis.mindestens;
+    if (hier || zeit >= z.satzBis) z.satz = hier;
+    const saetze = (zeit < z.hinweisBis ? z.hinweis : z.satz).split('\n').filter(Boolean);
+    // Im gemeinsamen Bild lesen beide dieselbe Zeile, dann stehen die Tasten von beiden dort.
+    const wer = this.welt.zuZweit && this.blick().ausschnitte.length > 1 ? f.wer : undefined;
+    return saetze.map((h) => mitTasten(h, wer).replace(/ {2,}/g, ' - '));
+  }
+
+  private text(h: Hilfetext): string {
+    return this.welt.zuZweit ? h.zuZweit ?? h.text : h.text;
+  }
+
+  private zettelVon(f: Figurkoerper): Merkzettel {
+    return this.welt.zuZweit ? this.zettel[f.wer] : this.allein;
   }
 }

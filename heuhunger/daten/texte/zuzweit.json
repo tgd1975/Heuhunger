@@ -1,0 +1,56 @@
+{
+  "titel": "ZU ZWEIT AN EINEM GERÄT",
+  "beitreten": "DRÜCKT BEIDE EINE TASTE AN EUREM PLATZ",
+  "bereit": "BEREIT? ENTER, A ODER LOS",
+  "wartet": "WER SPIELT MICH?",
+  "tauschen": "◀ TAUSCHEN ▶",
+  "los": "LOS",
+  "zurueck": "ZURÜCK",
+  "handy": "AM HANDY IST ZU ZWEIT ZU WENIG PLATZ. TABLET, TASTATUR ODER GAMEPADS GEHEN.",
+  "nur_allein": "HIER IST VORERST NUR PLATZ FÜR EINEN. ZU ZWEIT GEHT ES BEI 2-1 LOS.",
+  "gartenfrage": "WIE WOLLT IHR FRESSEN?",
+  "gemeinsam": "GEMEINSAM ERNTEN",
+  "gemeinsam_text": "ALLES ZÄHLT ZUSAMMEN",
+  "wettfressen": "WETTFRESSEN",
+  "wettfressen_text": "JEDER BISS ZÄHLT FÜR EUCH SELBST. WEGSCHNAPPEN ERLAUBT.",
+  "allein_weiter": "ALLEIN WEITER",
+  "wer_wart_ihr": "WER WART IHR?",
+  "liste_allein": "REKORDE ALLEIN ▲▼",
+  "liste_zuzweit": "REKORDE ZU ZWEIT ▲▼",
+  "abzeichen": "ZU ZWEIT",
+  "wett_titel": "GEFRESSEN IST GEFRESSEN",
+  "mehr": "MEHR GEFRESSEN",
+  "auch": "AUCH SATT",
+  "gleich": "GLEICH VIEL",
+  "bisse": "{n} PUNKTE",
+  "nochmal": "NOCH EINMAL",
+  "plaetze": {
+    "tastenLinks": "LINKE TASTEN",
+    "tastenRechts": "RECHTE TASTEN",
+    "gamepad": "GAMEPAD {n}",
+    "touchLinks": "TABLET LINKS",
+    "touchRechts": "TABLET RECHTS"
+  },
+  "angebot": [
+    ["LINKE TASTEN", "A D W S"],
+    ["RECHTE TASTEN", "◀ ▶ ▲ ▼"],
+    ["GAMEPADS", "IRGENDEIN KNOPF"],
+    ["TABLET", "LINKS, RECHTS ANTIPPEN"]
+  ],
+  "legende": [
+    ["laufen", "LAUFEN"],
+    ["springen", "SPRINGEN"],
+    ["koerper", "DUCKEN, MÄNNCHEN"],
+    ["sinn", "SCHAUEN, RIECHEN"],
+    ["fressen", "FRESSEN"],
+    ["pfeifen", "PFEIFEN"]
+  ],
+  "eigen": {
+    "koerper": { "muffin": "DUCKEN", "brownie": "MÄNNCHEN" },
+    "sinn": { "muffin": "SCHAUEN (HALTEN)", "brownie": "RIECHEN (HALTEN)" }
+  },
+  "legende_menue": "MENÜ: ESC, START ODER PAUSEZEICHEN",
+  "hinweise": {
+    "zu_schwer": "ZU SCHWER FÜR EINEN. GEMEINSAM SCHIEBEN: BEIDE IN DIESELBE RICHTUNG."
+  }
+}

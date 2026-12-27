@@ -24,6 +24,17 @@ Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. D
 | Menü | P oder Esc | Start | Pausezeichen |
 | Ton aus und an | M | in der Pause | Lautsprecher |
 
+Zu zweit an einem Gerät (ab 2-1) hat jede Person ihren eigenen Platz:
+
+| | Linke Tasten | Rechte Tasten | Gamepad | Tablet |
+|---|---|---|---|---|
+| Laufen | A, D | ← → | Stick oder Steuerkreuz | ◀ ▶ |
+| Springen | W | ↑ | A | SPRUNG |
+| Ducken, Männchen | S | ↓ | Stick runter | DUCKEN, MANDL |
+| Halten: Schauen, Riechen | E | Punkt | B | SCHAU, RIECH |
+| Fressen | Q | Strich | X | FRISS |
+| Pfeifen | R | rechte Umschalttaste | LB | PFIFF |
+
 Die Belegung steht in `heuhunger/daten/belegung.json` und `heuhunger/daten/knoepfe.json`.
 
 ## Entwicklung

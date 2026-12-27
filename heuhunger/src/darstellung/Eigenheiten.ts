@@ -1,6 +1,5 @@
 import daten from '../../daten/gespraech.json';
 import { geraeusch } from '../../../gemeinsam/ton';
-import type { Eingabe } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
 import type { Gespraech } from './Gespraech';
 import type { Weltbild } from './Weltbild';
@@ -22,8 +21,7 @@ export class Eigenheiten {
     this.tuer = welt.level.welt === 'kueche' ? zwischen(daten.kuehlschrank.von, daten.kuehlschrank.bis) : Infinity;
   }
 
-  zeichne(dt: number, e: Eingabe): void {
-    const tutWas = e.links || e.rechts || e.hoch || e.runter || e.sprung || e.sinn || e.fressen;
+  zeichne(dt: number, tutWas: boolean): void {
     this.ruhe = tutWas ? 0 : this.ruhe + dt;
     if (this.ruhe > daten.leerlaufSekunden) this.langeweile();
     this.kuehlschrank(dt);

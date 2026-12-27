@@ -10,6 +10,7 @@
   "boottempo": 40,
   "treibtempo": 24,
   "treibtNach": 2.5,
+  "uferKacheln": 5,
   "robotertempo": 100,
   "roboterSaugt": 6.5,
   "sichtSekunden": 10,

@@ -2,7 +2,9 @@ import type * as Phaser from 'phaser';
 import type { Ereignis } from '../welt/Dinge';
 import type { Welt } from '../welt/Welt';
 import { Blickfang } from './Blickfang';
+import type { Blickfeld } from './Blickfeld';
 import { Dingbilder } from './Dingbilder';
+import { Doppelblick } from './Doppelblick';
 import { Durchblick } from './Durchblick';
 import { Effekte } from './Effekte';
 import { Figurbild } from './Figurbild';
@@ -19,14 +21,15 @@ export class Weltbild {
   readonly effekte: Effekte;
   readonly figuren: Figurbild[];
   private readonly stempel: Stempel;
-  private readonly hintergrund: Hintergrund;
+  private hintergruende: Hintergrund[];
   private readonly kacheln: Kachelbild;
   private readonly dinge: Dingbilder;
   private readonly gefahren: Gefahrenbild;
   private readonly sicht: Sicht;
   private readonly durchblick: Durchblick;
   private readonly sinnzeichen: Sinnzeichen;
-  private readonly kamera: Blickfang;
+  /** Was gerade von der Welt zu sehen ist. */
+  blick: Blickfeld;
   private readonly zaun?: Zaunschatten;
   private kennt = false;
 
@@ -34,17 +37,18 @@ export class Weltbild {
     private readonly szene: Phaser.Scene,
     private readonly welt: Welt,
   ) {
-    this.stempel = new Stempel(szene);
-    this.hintergrund = new Hintergrund(szene, welt.level.welt);
+    const blick = (): Blickfeld => this.blick;
+    this.stempel = new Stempel(szene, blick);
+    this.hintergruende = ([0, 1] as const).slice(0, welt.zuZweit ? 2 : 1).map((i) => new Hintergrund(szene, welt.level.welt, i));
     this.kacheln = new Kachelbild(szene, welt);
     this.dinge = new Dingbilder(welt, this.stempel);
     this.figuren = welt.figuren.map((f, i) => new Figurbild(szene, f, i));
-    this.gefahren = new Gefahrenbild(szene, welt, this.stempel);
+    this.gefahren = new Gefahrenbild(szene, welt, this.stempel, blick);
     this.sicht = new Sicht(szene, welt, this.stempel);
     this.durchblick = new Durchblick(szene, welt);
     this.sinnzeichen = new Sinnzeichen(szene, welt);
     this.effekte = new Effekte(szene, welt, this.stempel);
-    this.kamera = new Blickfang(szene, welt);
+    this.blick = welt.zuZweit ? new Doppelblick(szene, welt) : new Blickfang(szene, welt);
     if (welt.level.zeit) this.zaun = new Zaunschatten(szene, welt);
   }
 
@@ -52,6 +56,14 @@ export class Weltbild {
     if (e.art === 'sondiert') this.kennt = true;
     this.effekte.bei(e);
     this.sinnzeichen.bei(e.art);
+  }
+
+  /** Aus zwei Kameras wird wieder eine, die von dort zur gespielten Figur fährt. */
+  zeigeAllein(): void {
+    const von = this.blick.fuer(this.welt.figur);
+    this.blick.loese();
+    this.hintergruende.splice(1).forEach((h) => h.loese());
+    this.blick = new Blickfang(this.szene, this.welt, von);
   }
 
   zeichne(dt: number): void {
@@ -64,8 +76,8 @@ export class Weltbild {
     this.durchblick.zeichne(dt);
     this.sinnzeichen.zeichne(dt);
     this.effekte.zeichne(dt);
-    this.kamera.zeichne(dt, this.gefahren.beben);
-    this.hintergrund.zeichne(this.szene.cameras.main.scrollX, this.kamera.senkrecht);
+    this.blick.zeichne(dt, this.gefahren.beben);
+    this.hintergruende.forEach((h, i) => h.zeichne(this.blick.ausschnitte[i]));
     this.zaun?.zeichne();
     this.stempel.raeumeAuf();
   }

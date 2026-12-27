@@ -13,7 +13,7 @@
     {"wer": "muffin", "x": 54, "text": "WER BAUT EINEN HEBEL IN EIN BEET? EGAL. ZIEH."}
   ],
   "hilfe": [
-    {"von": 2, "bis": 14, "text": "KUGELRUND? {wechseln}, DER ANDERE HAT NOCH PLATZ"},
+    {"von": 2, "bis": 14, "text": "KUGELRUND? {wechseln}, DER ANDERE HAT NOCH PLATZ", "zuZweit": "KUGELRUND? DANN KURZ WARTEN"},
     {"von": 30, "bis": 49, "text": "EIN GANZER KOHLRABI IST EINE STUFE, EIN HALBER NICHT"},
     {"von": 56, "bis": 64, "wer": "brownie", "text": "{maennchen} UNTER DEM HEBEL: DER STEG KOMMT"}
   ],

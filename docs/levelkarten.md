@@ -77,6 +77,6 @@ Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen
 - `gefahr`: Riesenfüße (`fuesse`) oder Raubvogel (`vogel`) zwischen zwei Spalten, mit Dauer von Ruhe, Warnung und Gefahr in Sekunden.
 - `erstSchauen`: Spalte, die Muffin erst überschreitet, wenn er in diesem Level einmal geschaut hat. Nur für das Einführungslevel, davor muss ein Dach sein.
 - `zeit`: macht daraus ein Gartenlevel mit Punkten.
-- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`.
+- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`. Ein Hinweis mit `zuZweit` zeigt diesen Text statt `text`, wenn zwei Personen spielen, mit einem leeren gar keinen. Nötig, sobald `{wechseln}` oder Folgen vorkommt.
 
 Texte nur in Großbuchstaben und mit Zeichen aus `gemeinsam/daten/schrift.json`. Name und Einleitung stehen in `heuhunger/daten/texte/level.json`, die Reihenfolge in `heuhunger/daten/level/reihenfolge.json`.

@@ -3,18 +3,39 @@ import type { Wer } from '../welt/typen';
 import { maleKnopf, maleKopfknopf } from './pixelbild';
 import type { Quelle, Taste } from './Quelle';
 
-export type Feld = 'spiel' | 'menue' | 'keins';
+export type Feld = 'spiel' | 'zuzweit' | 'menue' | 'keins';
+export type Seite = 'links' | 'rechts';
+const SEITEN: Seite[] = ['links', 'rechts'];
 interface Knopfdaten {
   id: string;
   tasten: string[];
   bild: string;
   text?: string;
   gruppe: string;
+  seite?: Seite;
 }
 interface Knopf {
   tasten: Taste[];
   element: HTMLElement;
   bild: HTMLCanvasElement;
+  seite?: Seite;
+}
+
+/** Die Knöpfe einer Person am Tablet. */
+class Halbfeld implements Quelle {
+  readonly geraet = 'touch';
+  readonly gehalten = new Set<Taste>();
+  frisch: Taste[] = [];
+
+  aktualisiere(): void {
+    // Die Ereignisse kommen von selbst.
+  }
+
+  nimmFrische(): Taste[] {
+    const liste = this.frisch;
+    this.frisch = [];
+    return liste;
+  }
 }
 
 /** Finger dürfen ein Stück neben den Knopf rutschen (CSS-Pixel). */
@@ -24,6 +45,8 @@ const SPIEL = 10;
 export class Beruehrung implements Quelle {
   readonly geraet = 'touch';
   readonly gehalten = new Set<Taste>();
+  /** Zu zweit: links und rechts am Tablet. */
+  readonly haelften: Record<Seite, Halbfeld> = { links: new Halbfeld(), rechts: new Halbfeld() };
   private frisch: Taste[] = [];
   private readonly finger = new Map<number, Knopf | undefined>();
   private readonly huelle = document.createElement('div');
@@ -35,6 +58,8 @@ export class Beruehrung implements Quelle {
     document.body.append(this.huelle);
     this.felder.set('spiel', this.baue('spiel', knoepfe.spiel));
     this.felder.set('menue', this.baue('menue', knoepfe.menue));
+    const paar = SEITEN.flatMap((seite) => knoepfe.zuzweit.map((d) => ({ ...d, id: `${d.id}-${seite}`, gruppe: `paar ${seite}`, seite })));
+    this.felder.set('zuzweit', this.baue('zuzweit', [...paar, knoepfe.pause]));
     this.huelle.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       this.setze(e.pointerId, this.treffer(e));
@@ -68,6 +93,21 @@ export class Beruehrung implements Quelle {
     for (const id of ['wechsel', 'pfiff']) feld.get(id)!.element.classList.toggle('weg', !zuZweit);
   }
 
+  /** Zu zweit: wer am Tablet auf welcher Seite sitzt. Eine freie Seite hat keine Knöpfe. */
+  zeigePaar(sitzt: Partial<Record<Seite, Wer>>): void {
+    const feld = this.felder.get('zuzweit')!;
+    const { koerper, sinn, schild } = knoepfe;
+    for (const seite of SEITEN) {
+      const wer = sitzt[seite];
+      const knopf = (id: string): Knopf => feld.get(`${id}-${seite}`)!;
+      knopf('pfiff').element.parentElement!.classList.toggle('weg', !wer);
+      if (!wer) continue;
+      maleKnopf(knopf('koerper').bild, koerper[wer].bild, koerper[wer].text);
+      maleKnopf(knopf('sinn').bild, sinn[wer].bild, sinn[wer].text);
+      maleKopfknopf(knopf('schild').bild, schild[wer].kopf, schild[wer].text, false);
+    }
+  }
+
   aktualisiere(): void {
     // Die Ereignisse kommen von selbst.
   }
@@ -93,12 +133,12 @@ export class Beruehrung implements Quelle {
         rahmen.append(gruppe);
       }
       const element = document.createElement('div');
-      element.className = `knopf ${d.id}`;
+      element.className = `knopf ${d.id.split('-')[0]}`;
       const bild = document.createElement('canvas');
       maleKnopf(bild, d.bild, d.text);
       element.append(bild);
       gruppe.append(element);
-      liste.set(d.id, { tasten: d.tasten as Taste[], element, bild });
+      liste.set(d.id, { tasten: d.tasten as Taste[], element, bild, seite: d.seite });
     }
     return liste;
   }
@@ -122,7 +162,10 @@ export class Beruehrung implements Quelle {
   private setze(finger: number, knopf: Knopf | undefined): void {
     const vorher = this.finger.get(finger);
     this.finger.set(finger, knopf);
-    if (knopf && knopf !== vorher) this.frisch.push(...knopf.tasten);
+    if (knopf && knopf !== vorher) {
+      this.frisch.push(...knopf.tasten);
+      if (knopf.seite) this.haelften[knopf.seite].frisch.push(...knopf.tasten);
+    }
     this.rechneNeu();
   }
 
@@ -132,11 +175,13 @@ export class Beruehrung implements Quelle {
 
   private rechneNeu(): void {
     this.gehalten.clear();
+    for (const seite of SEITEN) this.haelften[seite].gehalten.clear();
     const gedrueckt = new Set([...this.finger.values()]);
     for (const feld of this.felder.values()) {
       for (const k of feld.values()) {
         k.element.classList.toggle('gedrueckt', gedrueckt.has(k));
-        if (gedrueckt.has(k)) k.tasten.forEach((t) => this.gehalten.add(t));
+        if (!gedrueckt.has(k)) continue;
+        for (const ziel of [this, ...(k.seite ? [this.haelften[k.seite]] : [])]) k.tasten.forEach((t) => ziel.gehalten.add(t));
       }
     }
   }

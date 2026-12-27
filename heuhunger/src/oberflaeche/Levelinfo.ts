@@ -4,7 +4,10 @@ import daten from '../../daten/welten.json';
 import { BREITE } from '../anzeige';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import { alleLevel, istGarten, leveltext } from '../leveldaten';
-import { KEINE, rekorde, stand } from '../spielstand';
+import { aktuelleRunde } from '../runde';
+import { KEINE, rekorde, stand, type Listenart } from '../spielstand';
+import { istNurAllein } from '../zugang';
+import zuZweit from '../../daten/texte/zuzweit.json';
 import type { Station } from '../szenen/kartenstationen';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { maleHolz } from '../../../gemeinsam/oberflaeche/Holztafel';
@@ -17,6 +20,7 @@ const { y: Y, h: H, texte, orden } = daten.tafel;
 /** Die Tafel unter der Karte: Name, Einleitung und Auszeichnungen der gewählten Station. */
 export class Levelinfo {
   private inhalt: Phaser.GameObjects.GameObject[] = [];
+  private readonly liste: Listenart = aktuelleRunde() ? 'zuzweit' : 'allein';
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -28,6 +32,7 @@ export class Levelinfo {
     g.fillStyle(FARBE.holzDunkel).fillRect(8, Y + H - 17, BREITE - 16, 1);
     this.knopf(6, t('zurueck'), beiZurueck);
     this.knopf(BREITE - 62, t('starten'), beiLos);
+    if (aktuelleRunde()) new Pixeltext(szene, 0, Y + H - 14, zuZweit.abzeichen, FARBE.tafel).zentriere(BREITE / 2);
   }
 
   zeige(station: Station): void {
@@ -37,6 +42,7 @@ export class Levelinfo {
     const { name, einleitung } = leveltext(station.id);
     const titel = istGarten(station.id) ? name : `${station.id}  ${name}`;
     if (!station.frei) {
+      if (aktuelleRunde() && istNurAllein(station.id)) return this.schreibe(titel, zuZweit.nur_allein);
       const beet = garten.level.find((l) => l.id === station.id);
       return this.schreibe(titel, beet ? t('beet_gesperrt', beet.nach) : t('level_gesperrt'));
     }
@@ -51,7 +57,7 @@ export class Levelinfo {
   }
 
   private bester(id: string): void {
-    const [erster] = rekorde(id);
+    const [erster] = rekorde(id, this.liste);
     if (!erster) return this.zeile(t('rekorde_leer'), Y + 20, FARBE.gesperrt);
     this.zeile(erster.name, Y + 14, FARBE.tafel);
     this.zeile(t('dein_ergebnis', erster.punkte), Y + 25, FARBE.schrift);
@@ -75,7 +81,7 @@ export class Levelinfo {
     });
     const gefunden = stand.gefunden[id]?.length ?? 0;
     this.merke(new Pixeltext(this.szene, 0, Y + 32, `${gefunden}/3`, FARBE.tafel).zentriere(orden[0]));
-    const [erster] = rekorde(id);
+    const [erster] = rekorde(id, this.liste);
     if (erster) this.merke(new Pixeltext(this.szene, 0, Y + 32, `${erster.name} ${erster.punkte}`, FARBE.schrift).zentriere((orden[1] + orden[2]) / 2));
   }
 

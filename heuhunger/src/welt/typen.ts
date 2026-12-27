@@ -33,6 +33,9 @@ export const RUHE: Eingabe = {
   neu: { sprung: false, fressen: false, wechsel: false, pfiff: false },
 };
 
+/** Zu zweit bekommt jede Figur ihre eigene Eingabe. */
+export type Paareingabe = Record<Wer, Eingabe>;
+
 export interface Sprechtext {
   wer: Wer;
   /** Spalte, ab der die Figur das sagt. */
@@ -47,6 +50,8 @@ export interface Hilfetext {
   bis: number;
   text: string;
   wer?: Wer;
+  /** Ersetzt den Text, wenn zwei Personen spielen. Leer: dann kein Hinweis. */
+  zuZweit?: string;
 }
 
 export interface Blickgefahr {
@@ -102,6 +107,8 @@ export interface Bewegungswerte {
   /** Tempo, mit dem ein leeres Boot zur gespielten Figur treibt, und nach wie vielen Sekunden es beginnt. */
   treibtempo: number;
   treibtNach: number;
+  /** Zu zweit: So nah am Wasser gilt eine Figur als wartend, dann kommt das leere Boot zu ihr. */
+  uferKacheln: number;
   robotertempo: number;
   /** Sekunden, die der Roboter an einem Haufen alten Heus hängt. */
   roboterSaugt: number;

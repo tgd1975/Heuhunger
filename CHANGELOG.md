@@ -7,6 +7,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 ### Neu
 
 - Auswahl der Spiele: Heuhunger ist Teil 1 einer Reihe und liegt jetzt unter `heuhunger/`. Spielstände bleiben erhalten.
+- Heuhunger zu zweit an einem Gerät, ab 2-1: eine Tastatur, Gamepads oder ein Tablet, das Bild teilt sich bei Bedarf, im Garten gemeinsam oder als Wettfressen, mit eigenen Bestenlisten. Am Startbildschirm führt SPIELE zurück zur Auswahl.
 
 ## 0.2.1 – 2026-12-27
 

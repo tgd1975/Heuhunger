@@ -22,6 +22,8 @@ export class Figurkoerper implements Rechteck {
   seitBoden = 1;
   sprungWunsch = 1;
   schiebt = false;
+  /** Wohin diese Figur in diesem Schritt laufen will. Nur zu zweit gesetzt. */
+  will: -1 | 0 | 1 = 0;
   /** Sekunden, die die Figur schon vergeblich schiebt. */
   druck = 0;
   deckung = false;
@@ -39,6 +41,8 @@ export class Figurkoerper implements Rechteck {
   kauZeit = 0;
   gefangen = 0;
   folgt = false;
+  /** Was diese Figur im Garten selbst gefressen hat. */
+  ernte = 0;
   rueckzug: { x: number; y: number };
   kleeZeiten: number[] = [];
 

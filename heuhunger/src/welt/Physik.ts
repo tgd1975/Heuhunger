@@ -3,6 +3,7 @@ import { Figurkoerper, MASSE } from './Figurkoerper';
 import { mitteX, trifft, unten } from './geometrie';
 import type { Haltung, Rechteck } from './typen';
 import type { Welt } from './Welt';
+import { haeltDagegen } from './ZuZweit';
 
 type Koerper = Figurkoerper | Brocken;
 const EPS = 0.01;
@@ -64,6 +65,14 @@ export class Physik {
   private schiebe(f: Figurkoerper, b: Brocken, dx: number): number {
     if (!b.werte.schiebbar || b.schwimmt) return dx;
     f.schiebt = true;
+    if (this.welt.zuZweit) {
+      if (haeltDagegen(this.welt, f, b, dx)) {
+        this.druecke(f, b, 'klemmt');
+        return dx;
+      }
+      // Schieben beide, soll es nicht doppelt so schnell gehen.
+      if (b.geschobenUm === this.welt.zeit) return dx;
+    }
     if (b.werte.zuZweit && b.stufe === 0 && !this.hilft(f, dx)) {
       this.druecke(f, b, 'zu_schwer');
       return dx;
@@ -75,6 +84,7 @@ export class Physik {
       }
       return dx;
     }
+    b.geschobenUm = this.welt.zeit;
     const tempo = this.welt.daten.bewegung.schiebetempo / 60;
     const schub = this.bisRast(b, Math.sign(dx) * Math.min(Math.abs(dx), tempo));
     if (schub === 0) return 0;
@@ -104,10 +114,11 @@ export class Physik {
     return rest;
   }
 
-  /** Steht die andere Figur dicht hinter oder neben der schiebenden? */
+  /** Steht die andere Figur dicht hinter oder neben der schiebenden? Zu zweit muss sie auch wirklich mitschieben. */
   private hilft(f: Figurkoerper, dx: number): boolean {
     const g = this.welt.andere(f);
     if (!g || !g.aufBoden || Math.abs(unten(g) - unten(f)) > 4) return false;
+    if (this.welt.zuZweit && g.will !== Math.sign(dx)) return false;
     const dahinter = (mitteX(f) - mitteX(g)) * Math.sign(dx);
     return dahinter > -8 && dahinter < 48;
   }

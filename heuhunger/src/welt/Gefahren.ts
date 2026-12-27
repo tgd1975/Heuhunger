@@ -42,7 +42,7 @@ export class Gefahren {
 
   /** Unbemerkt ist, wer Deckung hat, gerade nicht gespielt wird oder still neben dem gedeckten Muffin sitzt. */
   sicher(f: Figurkoerper): boolean {
-    if (f.deckung || (f !== this.welt.figur && !f.folgt)) return true;
+    if (f.deckung || !this.welt.istGespielt(f)) return true;
     const m = this.welt.hole('muffin');
     return (
       f.wer === 'brownie' && m !== undefined && m.deckung && Math.abs(f.vx) < 1 && Math.abs(mitteX(m) - mitteX(f)) < 36 && Math.abs(unten(m) - unten(f)) < 8

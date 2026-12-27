@@ -20,6 +20,10 @@ export class Brocken implements Rechteck {
   schwimmt = false;
   /** Sekunden, seit niemand mehr im Boot ist. */
   leer = 0;
+  /** Wer zuletzt im Boot war. */
+  zuletzt: object[] = [];
+  /** Weltzeit, zu der es zuletzt geschoben wurde. */
+  geschobenUm = -1;
   aufBoden = false;
 
   constructor(

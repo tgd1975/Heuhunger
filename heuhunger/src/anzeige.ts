@@ -1,6 +1,8 @@
 import type * as Phaser from 'phaser';
+import { knopfstreifen } from '../daten/zuzweit.json';
 import { beruehrung, steuerung } from './eingabe';
 import type { Feld } from './eingabe/Beruehrung';
+import { aktuelleRunde } from './runde';
 
 export const BREITE = 320;
 export const HOEHE = 180;
@@ -15,9 +17,9 @@ export interface Raender {
 }
 
 /** Größte Vergrößerung, bei der jeder Spielpixel ganze Bildschirmpixel belegt. */
-export function vergroesserung(): number {
+export function vergroesserung(streifen = 0): number {
   const dichte = window.devicePixelRatio || 1;
-  const platz = Math.min(window.innerWidth / BREITE, window.innerHeight / HOEHE);
+  const platz = Math.min(window.innerWidth / BREITE, (window.innerHeight - streifen) / HOEHE);
   return Math.max(1, Math.floor(platz * dichte)) / dichte;
 }
 
@@ -26,8 +28,15 @@ let schmalErlaubt = false;
 let gewuenscht: Feld = 'keins';
 let zustand = '';
 
+/** Zu zweit bleiben die Knöpfe stehen, solange jemand am Tablet sitzt, auch wenn zuletzt eine Taste kam. */
+function zeigtTouch(): boolean {
+  if (gewuenscht === 'zuzweit') return Object.keys(aktuelleRunde()?.amTablet ?? {}).length > 0;
+  return steuerung.letztes === 'touch';
+}
+
 function masse(): { breite: number; zoom: number } {
-  const zoom = vergroesserung();
+  // Zwei Knopffelder verdecken zu viel, darum bleibt unter dem Bild ein Streifen für sie frei.
+  const zoom = vergroesserung(gewuenscht === 'zuzweit' && zeigtTouch() ? knopfstreifen : 0);
   if (!schmalErlaubt || zoom >= LESBAR || window.innerHeight <= window.innerWidth) return { breite: BREITE, zoom };
   const dichte = window.devicePixelRatio || 1;
   const groesser = Math.ceil(LESBAR * dichte) / dichte;
@@ -38,13 +47,13 @@ function masse(): { breite: number; zoom: number } {
 function ordne(): void {
   if (!spiel) return;
   const { breite, zoom } = masse();
-  const touch = steuerung.letztes === 'touch';
+  const touch = zeigtTouch();
   const hochkant = window.innerHeight > window.innerWidth;
   // In Menüs tippt man direkt; nur am hochkant gehaltenen Handy ist das Bild dafür zu klein.
   const feld = !touch || (gewuenscht === 'menue' && !hochkant) ? 'keins' : gewuenscht;
   document.body.classList.toggle('touch', touch);
   document.body.classList.toggle('menueszene', !schmalErlaubt);
-  document.body.classList.toggle('imspiel', gewuenscht === 'spiel');
+  document.body.classList.toggle('imspiel', gewuenscht === 'spiel' || gewuenscht === 'zuzweit');
   beruehrung.zeige(feld);
   spiel.scale.setZoom(zoom);
   if (spiel.scale.width !== breite) spiel.scale.resize(breite, HOEHE);
@@ -60,6 +69,7 @@ export function richteAnzeigeEin(neues: Phaser.Game): void {
   window.addEventListener('resize', ordne);
   spiel.events.on('prestep', () => {
     steuerung.lies();
+    aktuelleRunde()?.lies();
     const neu = `${steuerung.letztes}/${gewuenscht}/${schmalErlaubt}`;
     if (neu !== zustand) {
       zustand = neu;
@@ -81,7 +91,7 @@ export function raender(): Raender {
   if (!spiel) return leer;
   const bild = spiel.canvas.getBoundingClientRect();
   const zoom = spiel.scale.zoom;
-  for (const g of document.querySelectorAll(steuerung.letztes === 'touch' ? '#knoepfe .gruppe' : '#menue, #ton')) {
+  for (const g of document.querySelectorAll(zeigtTouch() ? '#knoepfe .gruppe' : '#menue, #ton')) {
     const r = g.getBoundingClientRect();
     if (r.width === 0 || r.top >= bild.bottom - 2 || r.left >= bild.right) continue;
     const hoehe = r.top - bild.top < bild.height / 2 ? leer.oben : leer.unten;

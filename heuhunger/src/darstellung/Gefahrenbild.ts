@@ -2,7 +2,9 @@ import * as Phaser from 'phaser';
 import { KACHEL, mitteX, unten } from '../welt/geometrie';
 import type { Welt } from '../welt/Welt';
 import { EBENE } from './ebenen';
+import type { Ausschnitt, Blickfeld } from './Blickfeld';
 import type { Stempel } from './Stempel';
+import type { Figurkoerper } from '../welt/Figurkoerper';
 
 const FUSSABSTAND = 118;
 const FUSS = { b: 60, h: 130 };
@@ -19,14 +21,15 @@ export class Gefahrenbild {
   private uhr = 0;
   private readonly schatten: Phaser.GameObjects.Graphics;
   private tritte: { x: number; y: number }[] = [];
-  private zielX = 0;
-  private zielY = 0;
+  /** Worauf es die Gefahr abgesehen hat: die gespielte Figur, zu zweit beide. */
+  private ziele: { f: Figurkoerper; x: number; y: number }[] = [];
   private phase = 'ruhe';
 
   constructor(
-    private readonly szene: Phaser.Scene,
+    szene: Phaser.Scene,
     private readonly welt: Welt,
     private readonly stempel: Stempel,
+    private readonly blick: () => Blickfeld,
   ) {
     this.schatten = szene.add.graphics().setDepth(EBENE.schatten);
   }
@@ -58,11 +61,9 @@ export class Gefahrenbild {
 
   /** Ein Fuß landet nahe der gespielten Figur, die übrigen in gleichmäßigen Abständen daneben. */
   private merkeOrte(von: number, bis: number): void {
-    const f = this.welt.figur;
-    this.zielX = Math.max(von + 30, Math.min(bis - 30, mitteX(f)));
-    this.zielY = unten(f);
+    this.ziele = this.welt.gespielte.map((f) => ({ f, x: Math.max(von + 30, Math.min(bis - 30, mitteX(f))), y: unten(f) }));
     this.tritte = [];
-    const erster = von + ((this.zielX - von) % FUSSABSTAND);
+    const erster = von + ((this.ziele[0].x - von) % FUSSABSTAND);
     for (let x = erster; x < bis; x += FUSSABSTAND) if (x > von + 10) this.tritte.push({ x, y: this.grund(x) });
   }
 
@@ -107,27 +108,38 @@ export class Gefahrenbild {
   }
 
   private vogel(phase: string, teil: number, sekunden: number, von: number, bis: number): void {
-    const kamera = this.szene.cameras.main;
-    const links = Math.max(von, kamera.scrollX) - 60;
-    const rechts = Math.min(bis, kamera.scrollX + kamera.width) + 60;
+    // Im geteilten Bild sieht jede Person ihren eigenen Vogel.
+    this.blick().ausschnitte.forEach((a, i) => this.vogelIn(a, i, phase, teil, sekunden, von, bis));
+  }
+
+  private vogelIn(a: Ausschnitt, nr: number, phase: string, teil: number, sekunden: number, von: number, bis: number): void {
+    const links = Math.max(von, a.x) - 60;
+    const rechts = Math.min(bis, a.x + a.breite) + 60;
     if (rechts - links < 120) return;
     if (phase === 'warnung') {
       // Der Schatten zieht zweimal vorbei, beim zweiten Mal dunkler und dichter.
       const runde = teil < 0.5 ? teil * 2 : (teil - 0.5) * 2;
       const x = teil < 0.5 ? links + (rechts - links) * runde : rechts - (rechts - links) * runde;
-      this.stempel.setze('vogelschatten', 'vogel_schatten', x, this.grund(x) + 9, {
+      this.stempel.setze(`vogelschatten-${nr}`, 'vogel_schatten', x, this.grund(x) + 9, {
         ebene: EBENE.schatten, alpha: teil < 0.5 ? 0.45 : 0.75, spiegeln: teil >= 0.5,
       });
       return;
     }
     if (phase !== 'aktiv') return;
     const q = Math.min(1, sekunden / STURZ_S);
-    if (q >= 1) return;
-    const x = this.zielX - 190 + 380 * q;
+    const ziel = this.zielIn(a);
+    if (q >= 1 || !ziel) return;
+    const x = ziel.x - 190 + 380 * q;
     const tiefe = Math.sin(q * Math.PI);
-    const y = kamera.scrollY - 30 + (this.zielY - 6 - (kamera.scrollY - 30)) * tiefe;
-    this.stempel.setze('vogelschatten', 'vogel_schatten', x, this.zielY + 9, { ebene: EBENE.schatten, alpha: 0.3 + tiefe * 0.5 });
-    this.stempel.setze('vogel', 'vogel', x, y, { ebene: EBENE.gefahr });
+    const y = a.y - 30 + (ziel.y - 6 - (a.y - 30)) * tiefe;
+    this.stempel.setze(`vogelschatten-${nr}`, 'vogel_schatten', x, ziel.y + 9, { ebene: EBENE.schatten, alpha: 0.3 + tiefe * 0.5 });
+    this.stempel.setze(`vogel-${nr}`, 'vogel', x, y, { ebene: EBENE.gefahr });
+  }
+
+  /** Sind beide im selben Bild, stößt der Vogel auf die herab, die im Freien sitzt. */
+  private zielIn(a: Ausschnitt): { x: number; y: number } | undefined {
+    const hier = this.ziele.filter((z) => this.blick().fuer(z.f).bildX === a.bildX);
+    return hier.find((z) => !this.welt.gefahren.sicher(z.f)) ?? hier[0];
   }
 
   private fleck(x: number, y: number, breite: number, staerke: number): void {

@@ -1,5 +1,9 @@
 import * as Phaser from 'phaser';
 import { bild } from '../../../gemeinsam/grafik/bilder';
+import { sichtbar, type Blickfeld } from './Blickfeld';
+
+/** So weit neben dem Bild wird noch gezeichnet. */
+const RAND = 70;
 
 export interface Stempelart {
   ebene: number;
@@ -20,15 +24,17 @@ export class Stempel {
   private readonly bilder = new Map<string, { bild: Phaser.GameObjects.Image; name: string; runde: number }>();
   private runde = 0;
 
-  constructor(private readonly szene: Phaser.Scene) {}
+  constructor(
+    private readonly szene: Phaser.Scene,
+    private readonly blick: () => Blickfeld,
+  ) {}
 
   beginne(): void {
     this.runde++;
   }
 
   setze(schluessel: string, name: string, x: number, y: number, art: Stempelart): void {
-    const kamera = this.szene.cameras.main;
-    if (x < kamera.scrollX - 70 || x > kamera.scrollX + kamera.width + 70) return;
+    if (!sichtbar(this.blick().ausschnitte, x, RAND)) return;
     let eintrag = this.bilder.get(schluessel);
     if (!eintrag) {
       eintrag = { bild: this.szene.add.image(0, 0, '__DEFAULT').setOrigin(0.5, 1), name: '', runde: 0 };
