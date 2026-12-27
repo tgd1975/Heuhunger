@@ -23,11 +23,11 @@ Alle PNGs in `public/grafik/` erzeugt `npm run grafik` (Python 3, Pillow). Geän
 
 ## Neues Bild
 
-1. Größe in `masse.json` und gleich in `daten/bilder.json` eintragen. Bei Futter wie in `daten/futter.json`.
+1. Größe in `masse.json` und gleich in `gemeinsam/daten/bilder.json` eintragen. Bei Futter wie in `heuhunger/daten/futter.json`.
 2. Bis etwa 16 x 16 Pixel als Muster in `muster/`, Größeres als Funktion in `futter.py` oder `dinge.py`, dort unten eintragen.
 3. Blätter dürfen oben über die Zielhöhe ragen. Breite und Unterkante müssen stimmen, sonst bricht `atlas.py` ab.
 
-Neue Pose: in `POSE` hinten anhängen und in `daten/figuren.json` unter `posen` an dieselbe Stelle. Die Reihenfolge der vorhandenen bleibt. Ein Posenbild ist 44 x 36, Füße unten mittig.
+Neue Pose: in `POSE` hinten anhängen und in `gemeinsam/daten/figuren.json` unter `posen` an dieselbe Stelle. Die Reihenfolge der vorhandenen bleibt. Ein Posenbild ist 44 x 36, Füße unten mittig.
 
 ## Stil
 

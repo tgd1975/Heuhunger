@@ -1,0 +1,6 @@
+{
+  "tabletAb": 600,
+  "knopfstreifen": 196,
+  "teilen": { "abstand": 28, "vereinen": 4, "hoehe": 104, "hoeheVereinen": 72, "seitentausch": 32, "ausblickSekunden": 0.7 },
+  "beitrittRuheMs": 350
+}

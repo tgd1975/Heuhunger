@@ -57,7 +57,7 @@ jobs:
           path: spiel
       - name: Spiel und Beschreibung packen
         run: |
-          (cd spiel && zip -qr "../heuhunger-$VERSION.zip" .)
+          (cd spiel && zip -qr "../muffin-und-brownie-$VERSION.zip" .)
           node werkzeuge/release/version-pruefen.mjs --auszug beschreibung.md
       # Ein Tag aus einem abgebrochenen Versuch desselben Commits ist in Ordnung, jeder andere nicht.
       - name: Tag setzen
@@ -73,8 +73,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" "heuhunger-$VERSION.zip" --verify-tag \
-            --title "Heuhunger $VERSION" --notes-file beschreibung.md
+          gh release create "v$VERSION" "muffin-und-brownie-$VERSION.zip" --verify-tag \
+            --title "Muffin und Brownie $VERSION" --notes-file beschreibung.md
 
   ausliefern:
     name: Spiel ausliefern

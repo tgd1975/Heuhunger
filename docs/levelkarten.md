@@ -1,8 +1,8 @@
 # Levelkarten
 
-Jedes Level ist eine Datei `daten/level/<id>.json`, Form `Leveldaten` in `src/welt/typen.ts`. Die Karte ist eine Liste gleich langer Zeilen, ein Zeichen ist eine Kachel (16 x 16 Pixel). Üblich sind 11 Zeilen, davon unten zwei Zeilen `#`.
+Jedes Level ist eine Datei `heuhunger/daten/level/<id>.json`, Form `Leveldaten` in `heuhunger/src/welt/typen.ts`. Die Karte ist eine Liste gleich langer Zeilen, ein Zeichen ist eine Kachel (16 x 16 Pixel). Üblich sind 11 Zeilen, davon unten zwei Zeilen `#`.
 
-Was hier steht, lesen `src/welt/Karte.ts` (Gelände) und `src/welt/Welt.ts` (`richteEin`, Dinge) sowie `daten/futter.json` und `daten/pflanzen.json`. Ändert sich dort etwas, diese Seite mitziehen.
+Was hier steht, lesen `heuhunger/src/welt/Karte.ts` (Gelände) und `heuhunger/src/welt/Welt.ts` (`richteEin`, Dinge) sowie `heuhunger/daten/futter.json` und `heuhunger/daten/pflanzen.json`. Ändert sich dort etwas, diese Seite mitziehen.
 
 ## Gelände
 
@@ -77,6 +77,6 @@ Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen
 - `gefahr`: Riesenfüße (`fuesse`) oder Raubvogel (`vogel`) zwischen zwei Spalten, mit Dauer von Ruhe, Warnung und Gefahr in Sekunden.
 - `erstSchauen`: Spalte, die Muffin erst überschreitet, wenn er in diesem Level einmal geschaut hat. Nur für das Einführungslevel, davor muss ein Dach sein.
 - `zeit`: macht daraus ein Gartenlevel mit Punkten.
-- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`.
+- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`. Ein Hinweis mit `zuZweit` zeigt diesen Text statt `text`, wenn zwei Personen spielen, mit einem leeren gar keinen. Nötig, sobald `{wechseln}` oder Folgen vorkommt.
 
-Texte nur in Großbuchstaben und mit Zeichen aus `daten/schrift.json`. Name und Einleitung stehen in `daten/texte/level.json`, die Reihenfolge in `daten/level/reihenfolge.json`.
+Texte nur in Großbuchstaben und mit Zeichen aus `gemeinsam/daten/schrift.json`. Name und Einleitung stehen in `heuhunger/daten/texte/level.json`, die Reihenfolge in `heuhunger/daten/level/reihenfolge.json`.

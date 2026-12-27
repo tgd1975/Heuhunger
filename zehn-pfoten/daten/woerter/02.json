@@ -1,0 +1,16 @@
+{
+  "laute": [
+    { "laut": "lalala", "heisst": "BROWNIE SINGT" },
+    { "laut": "öööö", "heisst": "MUFFIN ÜBERLEGT" },
+    { "laut": "aaa", "heisst": "BEIM ZAHNARZT" },
+    { "laut": "sasa", "heisst": "STREICHELN, WEITER SO" },
+    { "laut": "jajaja", "heisst": "BROWNIE IST DAFÜR" },
+    { "laut": "ölöl", "heisst": "EIN LEERER MAGEN" },
+    { "laut": "fasafasa", "heisst": "WÜHLEN IM HEU" },
+    { "laut": "slsl", "heisst": "AUSGERUTSCHT" }
+  ],
+  "woerter": [
+    "da", "das", "dass", "als", "all", "las", "lass", "jö", "öd", "fad", "falls", "Fall", "Saal", "Aal", "Fass",
+    "Öl", "Skala", "Salsa", "Kassa", "Alaska", "Ass", "jaja"
+  ]
+}

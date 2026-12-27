@@ -1,27 +1,38 @@
-# Heuhunger
+# Muffin und Brownie
 
-Browser-Jump-and-Run mit den Meerschweinchen Muffin (vorsichtig, kriecht) und Brownie (mutig, macht Männchen). TypeScript, Phaser 4, Vite, Vitest. Pixelgrafik 320 x 180, Kachel 16 Pixel.
+Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, kriecht; „er“) und Brownie (mutig, macht Männchen; „sie“). TypeScript, Phaser 4, Vite, Vitest. Pixelgrafik 320 x 180.
+
+| Ordner | Inhalt |
+|---|---|
+| `heuhunger/` | Jump-and-Run, Kachel 16 Pixel |
+| `kuckuck-im-heu/` | Tastentrainer für Q W E R A S D |
+| `zehn-pfoten/` | Tippen lernen |
+| `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
+| `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json` |
+
+Ein Ordner mit `index.html` ist ein eigenes Spiel und wird von selbst mitgebaut. Spiele greifen auf `gemeinsam/` zu, nie aufeinander. Alle haben eine gemeinsame Version.
 
 ## Regeln
 
 - Sprache ist Deutsch: Namen im Code, Kommentare, Texte, Commits. Texte im Spiel österreichisch gefärbt, kurz und trocken, für ältere Kinder und Jugendliche.
-- Code und Daten trennen: Zahlen, Texte, Karten und Belegungen nach `daten/`, nicht in den Code. Viele kleine Dateien statt einer großen.
-- `src/welt/` ist die Simulation: ohne Phaser, ohne Browser, ohne Zufall. Nur so laufen die Lösungstests. Was passiert, meldet sie als Ereignis, Bild und Ton reagieren darauf.
-- Jedes Level braucht einen Lösungstest in `tests/`, gespielt über dieselben Eingaben wie ein Mensch.
+- Code und Daten trennen: Zahlen, Texte, Karten und Belegungen nach `heuhunger/daten/`, nicht in den Code. Viele kleine Dateien statt einer großen.
+- `heuhunger/src/welt/` ist die Simulation: ohne Phaser, ohne Browser, ohne Zufall. Nur so laufen die Lösungstests. Was passiert, meldet sie als Ereignis, Bild und Ton reagieren darauf.
+- Jedes Level braucht einen Lösungstest in `heuhunger/tests/`, gespielt über dieselben Eingaben wie ein Mensch.
 - PNGs in `public/grafik/` nie von Hand ändern, sie kommen aus `werkzeuge/grafik/`.
-- Spielstände: Felder in `src/spielstand.ts` und Kennungen von Leveln nicht umbenennen, sonst verlieren Leute ihren Fortschritt (MAJOR).
-- Alles muss mit Tastatur, Gamepad und Berührung gehen.
+- Spielstände: Felder in `heuhunger/src/spielstand.ts` und Kennungen von Leveln nicht umbenennen, sonst verlieren Leute ihren Fortschritt (MAJOR).
+- Heuhunger muss ganz mit Tastatur, Gamepad und Berührung gehen. Die beiden Tastenspiele brauchen kein Gamepad.
 
-## Aufbau
+## Aufbau von Heuhunger
 
-- `src/welt/` Simulation · `src/szenen/` Bildschirme · `src/darstellung/` Welt zeichnen · `src/oberflaeche/` Tafeln und Schrift · `src/eingabe/` Geräte · `src/ton/` Musik und Geräusche · `src/dev/` nur Entwicklung
-- `daten/level/` Karten und Reihenfolge, Zeichenlegende in [docs/levelkarten.md](docs/levelkarten.md) · `daten/texte/` Texte · `daten/*.json` Werte
-- `tests/Spieler.ts` spielt Level im Test · `werkzeuge/` Grafik und Release
+- `heuhunger/src/welt/` Simulation · `heuhunger/src/szenen/` Bildschirme · `heuhunger/src/darstellung/` Welt zeichnen · `heuhunger/src/oberflaeche/` Tafeln und Schrift · `heuhunger/src/eingabe/` Geräte · `gemeinsam/ton/` Musik und Geräusche · `heuhunger/src/dev/` nur Entwicklung
+- `heuhunger/daten/level/` Karten und Reihenfolge, Zeichenlegende in [docs/levelkarten.md](docs/levelkarten.md) · `heuhunger/daten/texte/` Texte · `heuhunger/daten/*.json` Werte
+- Zu zweit: `heuhunger/src/runde.ts` (wer wo sitzt), `heuhunger/src/welt/ZuZweit.ts` (Regeln), `heuhunger/src/darstellung/Doppelblick.ts` (Kameras) · `heuhunger/daten/zuzweit.json`, `heuhunger/daten/texte/zuzweit.json`
+- `heuhunger/tests/Spieler.ts` spielt Level im Test, `heuhunger/tests/Paar.ts` zu zweit · `werkzeuge/` Grafik und Release
 
 ## Befehle
 
 - `npm run dev` Entwicklung, mit `?level=2-2` und `?frei=1`
-- `npm test` alle Tests, einzeln: `npx vitest run tests/welt2.test.ts`
+- `npm test` alle Tests, einzeln: `npx vitest run heuhunger/tests/welt2.test.ts`
 - `npm run build` Typen prüfen und bauen
 - `npm run grafik` PNGs erzeugen (Python 3 mit Pillow)
 

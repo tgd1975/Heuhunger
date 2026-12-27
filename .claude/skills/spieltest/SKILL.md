@@ -5,19 +5,21 @@ description: Heuhunger im Browser ausprobieren und Bildschirmfotos ansehen, mit 
 
 # Spieltest
 
-Die Tests in `tests/` prüfen die Regeln, nicht das Bild. Was man sieht, hier prüfen.
+Die Tests in `heuhunger/tests/` prüfen die Regeln, nicht das Bild. Was man sieht, hier prüfen.
 
 ## Starten
 
 `npm run dev` (vorher ansehen, ob schon einer läuft: Vite lässt je Projekt nur einen Entwicklungsserver zu und nennt dann dessen Adresse). Den eigenen Server am Schluss beenden, fremde nicht.
 
-Nur im Entwicklungsserver, nicht im fertigen Build (`src/dev/pruefhilfen.ts`):
+Nur im Entwicklungsserver, nicht im fertigen Build (`heuhunger/src/dev/pruefhilfen.ts`):
 
 | Adresse | Wirkung |
 |---|---|
 | `?level=2-2` | springt in dieses Level |
 | `?frei=1` | alle Level offen |
-| `?szene=karte` | zeigt eine Szene: `karte`, `rekord`, `abspann` (`&garten`, `&punkte=42`) |
+| `?szene=karte` | zeigt eine Szene: `karte`, `rekord`, `abspann`, `beitritt`, `gartenwahl` (`&garten`, `&punkte=42`) |
+| `&zuzweit=1` | mit `level` oder `szene`: zu zweit an der Tastatur, Muffin links, Brownie rechts. `pads`: zwei Gamepads, `tablet`: Knöpfe auf beiden Seiten |
+| `&wett=1` | dazu im Garten Wettfressen statt gemeinsamer Ernte |
 
 In der Konsole gibt `heuhunger.welt` die laufende Simulation, etwa `heuhunger.welt.figur.x`.
 
@@ -26,7 +28,7 @@ In der Konsole gibt `heuhunger.welt` die laufende Simulation, etwa `heuhunger.we
 Mit Python und Playwright: [foto.py](foto.py)
 
 ```sh
-python3 .claude/skills/spieltest/foto.py http://localhost:5173 /tmp/foto.png --level 2-2 --tasten "ArrowRight:800 Space:300"
+python3 .claude/skills/spieltest/foto.py http://localhost:5173/heuhunger /tmp/foto.png --level 2-2 --tasten "ArrowRight:800 Space:300"
 ```
 
 `--groesse 844x390 --touch` stellt ein Handy im Querformat nach. Das Programm meldet Fehler der Seite und den Ort der Figur. Das Bild danach **ansehen**.

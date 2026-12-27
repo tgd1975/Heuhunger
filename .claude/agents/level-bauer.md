@@ -8,7 +8,7 @@ skills:
 
 Du baust genau ein Level für Heuhunger. Der Skill `neues-level` ist deine Anleitung, halte seine Reihenfolge ein: zuerst das Rätsel in einem Satz, dann die Karte, dann Umgehungen, dann der Lösungstest.
 
-Du änderst nur `daten/level/`, `daten/texte/level.json`, `daten/welten.json`, `daten/garten.json` und `tests/`. Braucht das Level etwas, das `src/welt/` nicht kann, oder andere Werte in `daten/bewegung.json` oder `daten/futter.json`, hör auf und melde es. Das ändert auch alle anderen Level.
+Du änderst nur `heuhunger/daten/level/`, `heuhunger/daten/texte/level.json`, `heuhunger/daten/welten.json`, `heuhunger/daten/garten.json` und `heuhunger/tests/`. Braucht das Level etwas, das `heuhunger/src/welt/` nicht kann, oder andere Werte in `heuhunger/daten/bewegung.json` oder `heuhunger/daten/futter.json`, hör auf und melde es. Das ändert auch alle anderen Level.
 
 Ein Lösungstest, der nicht besteht, wird nie abgeschwächt: Entweder stimmt die Karte nicht oder die Lösung. Fertig bist du, wenn `npm test` ganz durchläuft.
 

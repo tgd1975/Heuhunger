@@ -1,0 +1,21 @@
+{
+  "laute": [
+    { "laut": "fff", "heisst": "MUFFIN SCHNAUFT" },
+    { "laut": "kkk", "heisst": "BROWNIE KNABBERT" },
+    { "laut": "jjj", "heisst": "JUBEL, ABER LEISE" },
+    { "laut": "dkdk", "heisst": "KLEINE PFOTEN AUF HOLZ" },
+    { "laut": "fjfj", "heisst": "POPCORNEN, ZWEIMAL" },
+    { "laut": "kfk", "heisst": "EIN HALM STECKT IM HALS" },
+    { "laut": "ffj", "heisst": "NIESEN" },
+    { "laut": "djdj", "heisst": "ZÄHNE WETZEN" },
+    { "laut": "jkj", "heisst": "WER WAR DAS?" },
+    { "laut": "ddd", "heisst": "EIN DUMPFER TRAUM" },
+    { "laut": "kdk", "heisst": "DIE KISTE KLEMMT" },
+    { "laut": "dfd", "heisst": "DECKEL ZU, BITTE" },
+    { "laut": "jjk", "heisst": "JA JA, KOMM SCHON" },
+    { "laut": "fdfd", "heisst": "EINE FLOTTE DREHUNG" },
+    { "laut": "kjk", "heisst": "DER KIEFER KNACKT" },
+    { "laut": "dkf", "heisst": "DA KOMMT FUTTER" }
+  ],
+  "woerter": []
+}

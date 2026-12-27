@@ -1,0 +1,13 @@
+{
+  "ebenen": { "hintergrund": 0, "haufen": 1, "koepfe": 10, "lippen": 20, "tasten": 30, "salat": 40, "schilder": 45, "leiste": 50, "zahlen": 60 },
+  "gartenY": -38,
+  "kopf": { "nasePixel": 15, "vollPixel": 35, "tempo": 0.24, "kauMs": 130, "schnupperMs": 160, "blinzelAlleMs": 2300, "blinzelMs": 130 },
+  "taste": { "erfolgMs": 260, "tippMs": 900, "buchstabeProMs": 0.004 },
+  "salat": { "flugMs": 110, "liegtMs": 1300 },
+  "zahlMs": 750,
+  "bereitMs": 700,
+  "grundstellung": ["A", "S", "D"],
+  "schlussMs": 1500,
+  "sperreMs": 700,
+  "serieFeierAlle": 5
+}

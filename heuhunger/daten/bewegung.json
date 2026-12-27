@@ -1,0 +1,20 @@
+{
+  "schwerkraft": 900,
+  "popcornSprung": 1,
+  "popcornSekunden": 5,
+  "naeheKacheln": 4,
+  "schiebetempo": 48,
+  "rastSekunden": 0.6,
+  "nachschubSekunden": 1.5,
+  "blattHeimSekunden": 4,
+  "boottempo": 40,
+  "treibtempo": 24,
+  "treibtNach": 2.5,
+  "uferKacheln": 5,
+  "robotertempo": 100,
+  "roboterSaugt": 6.5,
+  "sichtSekunden": 10,
+  "schnupperKacheln": 18,
+  "muffin": { "tempo": 82, "kriechtempo": 48, "sprung": 2 },
+  "brownie": { "tempo": 95, "kriechtempo": 0, "sprung": 3 }
+}
