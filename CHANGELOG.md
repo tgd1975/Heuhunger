@@ -4,6 +4,11 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Behoben
+
+- Das Spiel friert nicht mehr ein, wenn man nach einem Level mit Holzsteg neu startet oder ins nächste Level geht, etwa von 4-3 nach 4-4.
+- In 3-2 und 4-4 bleibt die Karotte nicht mehr halb über der Kante hängen und versperrt Muffin den Weg hinauf.
+
 ## 0.1.4 – 2026-12-27
 
 ### Behoben
