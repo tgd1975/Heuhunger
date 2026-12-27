@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.1.2 – 2026-12-27
+
 ### Behoben
 
 - Man kann nicht mehr feststecken, weil Futter weg ist: Aufgefressenes Werkzeugfutter liegt kurz darauf wieder am alten Platz. Klemmt etwas, frisst man es auf.
