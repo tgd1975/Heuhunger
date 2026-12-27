@@ -207,3 +207,25 @@ test('Niemand sprintet von der Platte durchs Gatter', () => {
     }
   }
 });
+
+test('3-2 und 4-4 Eine Karotte an der Kante versperrt Muffin nicht den Aufstieg', () => {
+  // Überall, wo die Karotte auf der Kante liegen kann, von fast unten bis ganz oben.
+  for (const [id, kante, oben] of [['3-2', 26, 64], ['4-4', 42, 64]] as const) {
+    for (let mitte = kante * 16 - 10; mitte <= kante * 16 + 24; mitte += 2) {
+      const s = new Spieler(id);
+      const k = s.welt.brocken.find((b) => b.art === 'karotte')!;
+      k.haengt = false;
+      k.x = mitte - k.b / 2;
+      k.y = oben - k.h;
+      const e = s.welt.brocken.find((b) => b.art === 'suesskartoffel')!;
+      e.x = kante * 16 - e.b;
+      s.welt.hole('brownie')!.x = (kante - 1.8) * 16;
+      s.welt.hole('brownie')!.y = e.y - 14;
+      s.welt.hole('muffin')!.x = (kante - 4) * 16;
+      s.warte(1);
+      s.als('muffin').geh(kante - 1.8, { springt: true }).als('brownie').halte(['hoch'], 0.3);
+      s.tick(['hoch'], ['wechsel']);
+      s.spring().spring('rechts').geh(kante + 0.8).spring('rechts').geh(kante + 3, { springt: true });
+    }
+  }
+});

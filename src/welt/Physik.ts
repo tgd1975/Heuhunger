@@ -15,11 +15,13 @@ export class Physik {
   /** Alles rundum Feste im Bereich. Was `k` schon berührt, zählt nicht, damit nichts stecken bleibt. */
   feste(k: Rechteck | undefined, bereich: Rechteck): Rechteck[] {
     const { karte, gatter, brocken } = this.welt;
+    // Von unten springt man durch Karotten durch, sonst versperren sie einen Aufstieg.
+    const steigt = k instanceof Figurkoerper && k.vy < 0;
     const liste: Rechteck[] = [
       ...karte.feste(bereich),
       // Auch ein offenes Gatter lässt kein Futter durch, nur der Spalt darunter. Sonst käme es auf die falsche Seite.
       ...gatter.map((g) => this.welt.gatterRechteck(g, k instanceof Brocken ? 0 : g.offen)).filter((r) => r.h > 0),
-      ...brocken.filter((b) => b !== k && !b.weg && !b.steckt && !b.haengt && !b.boot),
+      ...brocken.filter((b) => b !== k && !b.weg && !b.steckt && !b.haengt && !b.boot && !(steigt && b.werte.steckt)),
     ];
     return liste.filter((r) => trifft(r, bereich) && !(k && trifft(r, k)));
   }
@@ -153,9 +155,19 @@ export class Physik {
     }
   }
 
+  /** Liegt die Mitte über der Kante, rutscht das Stück hinunter, statt halb in der Luft zu hängen. */
+  kippe(b: Brocken): void {
+    const y = unten(b);
+    const haelt = (x: number): boolean => this.traegt({ x: x - 1, y, b: 2, h: 2 }, b);
+    if (!b.aufBoden || haelt(mitteX(b))) return;
+    const links = haelt(b.x + 1);
+    const rechts = haelt(b.x + b.b - 1);
+    if (links !== rechts) this.bewegeX(b, links ? 1 : -1);
+  }
+
   /** Gibt es im Bereich irgendetwas, worauf man stehen kann? */
-  traegt(bereich: Rechteck, f: Figurkoerper): boolean {
-    return this.feste(undefined, bereich).length > 0 || this.flaechen(f, bereich).some(({ r }) => trifft(r, bereich));
+  traegt(bereich: Rechteck, k: Koerper): boolean {
+    return this.feste(undefined, bereich).length > 0 || this.flaechen(k, bereich).some(({ r }) => trifft(r, bereich));
   }
 
   private stelle(f: Figurkoerper, haltung: Haltung): Rechteck | undefined {

@@ -72,6 +72,8 @@ export function bild(szene: Phaser.Scene, name: string): { textur: string; teil?
     const textur = kacheltextur(szene, welt);
     const kacheln = szene.textures.get(textur);
     if (!kacheln.has(nr)) kacheln.add(nr, 0, Number(nr) * 16, 0, 16, 16);
+    // Phaser nähme sonst dieses Stück als ganze Textur, und das nächste Level fände seine Kacheln nicht.
+    kacheln.firstFrame = '__BASE';
     return { textur, teil: nr };
   }
   if (szene.textures.exists(ATLAS) && szene.textures.get(ATLAS).has(name)) return { textur: ATLAS, teil: name };
