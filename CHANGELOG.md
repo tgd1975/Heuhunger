@@ -4,6 +4,14 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.1.3 – 2026-12-27
+
+### Behoben
+
+- In 1-3 schließt sich der hohle Boden nicht mehr über Muffin, solange er in der Grube sitzt.
+- Futter lässt sich nicht mehr durch offene Gatter schieben. So kann es niemanden mehr auf der falschen Seite zurücklassen.
+- Ein leeres Boot treibt zu der Figur, die man gerade spielt, auch ans andere Ufer.
+
 ## 0.1.2 – 2026-12-27
 
 ### Behoben
