@@ -16,7 +16,7 @@ def gesicht(pose):
 def flankerl(pose, b, hoch):
     """Eine Fluse aus lauter losen Fäden, fast nur Luft, mit zwei Knopfaugen."""
     zwei = pose.endswith("2")
-    farben = {"sauber": ((160, 170, 190), (236, 242, 248), (255, 255, 255)), "gereizt": ((128, 52, 60), (222, 120, 110), (250, 176, 150))}.get(pose.rstrip("2"), ((104, 92, 140), (176, 164, 210), (222, 214, 242)))
+    farben = {"sauber": ((160, 170, 190), (236, 242, 248), (255, 255, 255)), "gereizt": ((128, 52, 60), (222, 120, 110), (250, 176, 150))}.get(pose.rstrip("2"), ((62, 38, 104), (128, 92, 190), (204, 180, 248)))
     im = neu(b, hoch)
     d = ImageDraw.Draw(im)
     mx, my = b // 2, hoch - 9

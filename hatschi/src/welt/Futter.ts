@@ -84,7 +84,7 @@ export class Futter implements Koerper {
   }
 
   static salat(nr: number, x: number, y: number, bleibt = true): Futter {
-    const { art, bild, punkte } = daten.stufen[0];
+    const { art, bild, punkte } = daten.salatImHeu;
     return new Futter(nr, art, bild, punkte, x, y, bleibt);
   }
 

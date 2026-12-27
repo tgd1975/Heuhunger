@@ -7,7 +7,7 @@ Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, krie
 | `heuhunger/` | Jump-and-Run, Kachel 16 Pixel |
 | `kuckuck-im-heu/` | Tastentrainer für Q W E R A S D |
 | `zehn-pfoten/` | Tippen lernen |
-| `hatschi/` | Seifenblasen gegen den Lurch, ein Bild je Level, Feld 8 Pixel. Probe mit drei Leveln |
+| `hatschi/` | Seifenblasen gegen den Lurch, ein Bild je Level, Feld 8 Pixel. Zehn Level in zwei Zimmern, zwei weitere Zimmer folgen. Zeichenlegende in `hatschi/src/welt/Karte.ts` |
 | `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
 | `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json` |
 

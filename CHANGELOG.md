@@ -4,6 +4,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Hatschi! hat jetzt zehn Level in Badezimmer und Vorzimmer: Flankerl, Einzelsocken, Kluppen und der Sockenkönig, dazu Wasser- und Föhnblasen, Fundstücke, H-E-U-Buchstaben für das Heu-Zimmer, eine Karte mit Türen und Bestenlisten je Level. Spielstände der Probe gelten weiter.
+
 ## 0.5.0 – 2026-12-27
 
 ### Neu
