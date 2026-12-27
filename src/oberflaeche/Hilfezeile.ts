@@ -22,6 +22,7 @@ export class Hilfezeile {
   /** Der letzte Satz zum Ort: Er bleibt noch stehen, wenn man rasch weiterläuft. */
   private satz = '';
   private satzBis = 0;
+  private erklaert = false;
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -38,10 +39,23 @@ export class Hilfezeile {
 
   /** Zeigt für ein paar Sekunden den Hinweis zu einem Ereignis, falls es einen gibt. */
   bei(ereignis: string): void {
-    const text = (hinweise as Record<string, string>)[ereignis];
+    const text = ereignis === 'sondiert' ? this.gesehen() : (hinweise as Record<string, string>)[ereignis];
     if (!text) return;
     this.hinweis = text;
     this.hinweisBis = this.welt.zeit + daten.hinweis.sekunden;
+  }
+
+  /** Beim ersten Schauen im Level: was die Farben und Linien bedeuten. */
+  private gesehen(): string {
+    if (this.erklaert) return '';
+    this.erklaert = true;
+    const { karte, level, roboter, funde } = this.welt;
+    return [
+      karte.enthaelt('f') && hinweise.gesehen_hohl,
+      level.verbindungen && hinweise.gesehen_linien,
+      roboter.some((r) => r.an) && hinweise.gesehen_roboter,
+      funde.some((d) => d.art === 'leckerli' && !d.weg) && hinweise.gesehen_leckerli,
+    ].filter(Boolean).join('. ');
   }
 
   zeichne(): void {

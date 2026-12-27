@@ -92,6 +92,10 @@ export class Karte {
     }
   }
 
+  enthaelt(zeichen: string): boolean {
+    return this.felder.some((zeile) => zeile.includes(zeichen));
+  }
+
   private jedes(r: Rechteck, f: (c: string, spalte: number, zeile: number) => void): void {
     const x2 = Math.floor((r.x + r.b - 0.001) / KACHEL);
     const y2 = Math.floor((r.y + r.h - 0.001) / KACHEL);

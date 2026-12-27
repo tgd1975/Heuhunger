@@ -13,7 +13,7 @@ Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. D
 | Springen | Leertaste | A | SPRUNG |
 | Kriechen (Muffin) | Pfeil runter oder S | Stick runter | DUCKEN |
 | Männchen (Brownie) | Pfeil hoch oder W | Stick hoch | MANDL |
-| Sinn, halten: Muffin schaut, Brownie schnuppert | E | B oder RB | SINN |
+| Halten: Muffin schaut (unter einem Dach), Brownie schnuppert | E | B oder RB | SCHAU, RIECH |
 | Fressen | F | X | FRISS |
 | Figur wechseln | Q | Y | TAUSCH |
 | Pfeifen: Folgen oder Warten | R | LB | PFIFF |

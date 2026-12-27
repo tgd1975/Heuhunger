@@ -31,6 +31,8 @@ export class Figurkoerper implements Rechteck {
   /** Ort der letzten Deckung (Mitte), von dort zählt Muffins Reichweite. */
   anker: number;
   mutlos = false;
+  /** Bleibt stehen, weil er zuerst schauen will. */
+  zoegert = false;
   popcorn = 0;
   rund = 0;
   sinnZeit = 0;
