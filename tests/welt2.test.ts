@@ -20,11 +20,11 @@ test('2-2 Zwei Platten, ein Kohlrabi', () => {
   s.bis((w) => w.brocken[0].aufBoden).links('kohlrabi').friss(1);
   s.bis(() => s.an('a'), ['rechts']).spring('rechts').geh(23.4).geh(31.5, { springt: true }).geh(34);
   s.als('muffin');
-  s.bis((w) => s.an('b') && w.figur.x > 31 * 16, ['runter', 'rechts'], 25).spring('rechts').geh(38, { springt: true });
-  s.als('brownie').geh(48.5).spring().geh(48).spring('links').geh(45.5).geh(41.5).geh(43.4).maennchen();
+  s.bis((w) => s.an('b') && w.figur.x > 31 * 16, ['runter', 'rechts'], 25).spring('rechts').geh(39, { springt: true });
+  s.als('brownie').geh(49.5).spring().geh(49).spring('links').geh(46.5).geh(42.5).geh(44.4).maennchen();
   s.bis((w) => w.brocken[1].aufBoden).links('kohlrabi', 1).bis(() => s.an('c'), ['rechts']);
-  s.bis((w) => w.gatter[2].offen === 1).spring('rechts').geh(67, { springt: true });
-  s.als('muffin').links('kohlrabi', 1).spring('rechts').geh(56, { springt: true }).geh(61, { mit: ['runter'], egal: true, hoechstens: 5 }).geh(56, { mit: ['runter'] }).geh(67, { springt: true });
+  s.bis((w) => w.gatter[2].offen === 1).spring('rechts').geh(68, { springt: true });
+  s.als('muffin').links('kohlrabi', 1).spring('rechts').geh(57, { springt: true }).geh(62, { mit: ['runter'], egal: true, hoechstens: 5 }).geh(57, { mit: ['runter'] }).geh(68, { springt: true });
   geschafft(s);
 });
 
