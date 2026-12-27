@@ -12,8 +12,14 @@
     {"wer": "brownie", "x": 29, "text": "DIE RUTSCHE! NOCH EINMAL! NOCH EINMAL!"}
   ],
   "hilfe": [
-    {"von": 8, "bis": 16, "text": "DIE SÜSSKARTOFFEL BEWEGT SICH NUR ZU ZWEIT: {pfeifen}, DANN SCHIEBEN"},
-    {"von": 17, "bis": 25, "text": "BROWNIE BLEIBT IM MÄNNCHEN, WENN DU BEI GEHALTENER TASTE WECHSELST"}
+    {
+      "von": 8, "bis": 16, "text": "DIE SÜSSKARTOFFEL BEWEGT SICH NUR ZU ZWEIT: {pfeifen}, DANN SCHIEBEN",
+      "zuZweit": "DIE SÜSSKARTOFFEL BEWEGT SICH NUR, WENN BEIDE SCHIEBEN"
+    },
+    {
+      "von": 17, "bis": 25, "text": "BROWNIE BLEIBT IM MÄNNCHEN, WENN DU BEI GEHALTENER TASTE WECHSELST",
+      "zuZweit": "{maennchen} HALTEN: SO KOMMT MUFFIN ÜBER BROWNIE HINAUF"
+    }
   ],
   "karte": [
     "#.................................................#....................#",

@@ -2,7 +2,7 @@ import type * as Phaser from 'phaser';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { KACHEL, mitteX } from '../welt/geometrie';
 import type { Welt } from '../welt/Welt';
-import { EBENE } from './ebenen';
+import { EBENE, NAME } from './ebenen';
 
 /** So lange ist das Bild nach dem Schauen deutlich abgedunkelt, danach nur noch ein wenig. */
 const DUNKEL_S = 2.6;
@@ -25,7 +25,7 @@ export class Durchblick {
     private readonly szene: Phaser.Scene,
     private readonly welt: Welt,
   ) {
-    this.decke = szene.add.rectangle(0, 0, 10, 10, FARBE.dunkel).setOrigin(0).setScrollFactor(0).setDepth(EBENE.sicht - 2);
+    this.decke = szene.add.rectangle(0, 0, 10, 10, FARBE.dunkel).setOrigin(0).setScrollFactor(0).setDepth(EBENE.sicht - 2).setName(NAME.jeHaelfte);
     this.stift = szene.add.graphics().setDepth(EBENE.sicht - 1);
     const { karte } = welt;
     for (let y = 0; y < karte.hoehe; y++) {

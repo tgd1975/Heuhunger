@@ -14,7 +14,10 @@
     {"wer": "brownie", "x": 36, "text": "KOMM, ICH MACH DIR DIE LEITER."}
   ],
   "hilfe": [
-    {"von": 20, "bis": 30, "text": "{wechseln} FIGUR WECHSELN   {pfeifen} DIE ANDERE FIGUR RUFEN"},
+    {
+      "von": 20, "bis": 30, "text": "{wechseln} FIGUR WECHSELN   {pfeifen} DIE ANDERE FIGUR RUFEN",
+      "zuZweit": "{pfeifen} RUFEN   {fressen} FRESSEN, AUCH WEGSCHNAPPEN"
+    },
     {"von": 36, "bis": 42, "text": "MUFFIN KANN AUF BROWNIE STEIGEN", "wer": "muffin"}
   ],
   "karte": [

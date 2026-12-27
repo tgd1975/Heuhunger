@@ -5,7 +5,8 @@ import { Gefahren } from './Gefahren';
 import { KACHEL, mitteX, trifft, unten } from './geometrie';
 import { Karte } from './Karte';
 import { Physik } from './Physik';
-import { RUHE, type Eingabe, type Haltung, type Leveldaten, type Rechteck, type Spieldaten, type Wer } from './typen';
+import { RUHE, type Eingabe, type Haltung, type Leveldaten, type Paareingabe, type Rechteck, type Spieldaten, type Wer } from './typen';
+import { istPaar, nurWarten, wartetAmUfer } from './ZuZweit';
 
 export const DT = 1 / 60;
 const SINN_DAUER = 0.5;
@@ -63,6 +64,8 @@ export class Welt {
   constructor(
     readonly level: Leveldaten,
     readonly daten: Spieldaten,
+    /** Zwei Personen spielen: beide Figuren sind immer gesteuert, niemand wechselt oder läuft nach. */
+    public zuZweit = false,
   ) {
     this.karte = new Karte(level.karte);
     this.physik = new Physik(this);
@@ -77,6 +80,16 @@ export class Welt {
 
   hole(wer: Wer): Figurkoerper | undefined {
     return this.figuren.find((f) => f.wer === wer);
+  }
+
+  /** Alle Figuren, die gerade jemand steuert. */
+  get gespielte(): Figurkoerper[] {
+    return this.zuZweit ? this.figuren : [this.figur];
+  }
+
+  /** Steuert gerade jemand diese Figur, oder läuft sie nach? */
+  istGespielt(f: Figurkoerper): boolean {
+    return this.zuZweit || f === this.figur || f.folgt;
   }
 
   andere(f: Figurkoerper): Figurkoerper | undefined {
@@ -163,20 +176,16 @@ export class Welt {
 
   // --- Ablauf ------------------------------------------------------------------
 
-  schritt(e: Eingabe): void {
+  /** Allein kommt eine Eingabe für die gespielte Figur, zu zweit eine für jede. */
+  schritt(e: Eingabe | Paareingabe): void {
     if (this.fertig) return;
     this.zeit += DT;
     this.sondiert = Math.max(0, this.sondiert - DT);
     this.geschnuppert = Math.max(0, this.geschnuppert - DT);
     this.karte.altere(DT, (spalte, zeile) => this.sitztUnter(spalte, zeile));
 
-    if (e.neu.wechsel) this.wechsle();
-    if (e.neu.pfiff) this.pfeife();
-
-    this.figuren.forEach((f, i) => {
-      const eingabe = i === this.aktiv ? e : f.folgt ? this.folge(f) : undefined;
-      this.bewegeFigur(f, eingabe ?? RUHE, eingabe !== undefined);
-    });
+    if (this.zuZweit) this.bewegeBeide(istPaar(e) ? e : { muffin: RUHE, brownie: RUHE, [this.figur.wer]: e });
+    else this.bewegeEine(istPaar(e) ? e[this.figur.wer] : e);
     this.bewegeBrocken();
     this.werteSchalterAus();
     this.boeden();
@@ -186,8 +195,35 @@ export class Welt {
     this.pruefeZiel();
   }
 
+  private bewegeEine(e: Eingabe): void {
+    if (e.neu.wechsel) this.wechsle();
+    if (e.neu.pfiff) this.pfeife();
+    this.figuren.forEach((f, i) => {
+      const eingabe = i === this.aktiv ? e : f.folgt ? this.folge(f) : undefined;
+      this.bewegeFigur(f, eingabe ?? RUHE, eingabe !== undefined);
+    });
+  }
+
+  private bewegeBeide(paar: Paareingabe): void {
+    const eingaben = this.figuren.map((f, i) => (this.getrennt && i !== this.aktiv ? nurWarten(paar[f.wer]) : paar[f.wer]));
+    this.figuren.forEach((f, i) => {
+      const { links, rechts, neu } = eingaben[i];
+      f.will = links === rechts ? 0 : rechts ? 1 : -1;
+      if (neu.pfiff) this.melde('pfiff', f, { wer: f.wer });
+    });
+    this.figuren.forEach((f, i) => this.bewegeFigur(f, eingaben[i], true));
+  }
+
+  /** Mitten im Level: Eine Person spielt mit dieser Figur weiter und kann ab jetzt wechseln. */
+  spieleAllein(wer: Wer): void {
+    if (!this.zuZweit) return;
+    this.zuZweit = false;
+    // Vor dem Treffen lässt sich nur die erste Figur spielen.
+    if (!this.getrennt) this.aktiv = Math.max(0, this.figuren.findIndex((f) => f.wer === wer));
+  }
+
   wechsle(): void {
-    if (this.figuren.length < 2 || this.getrennt) return;
+    if (this.figuren.length < 2 || this.getrennt || this.zuZweit) return;
     this.aktiv = 1 - this.aktiv;
     this.figur.folgt = false;
     this.melde('wechsel', this.figur, { wer: this.figur.wer });
@@ -408,10 +444,12 @@ export class Welt {
     f.kauZeit = 0.22;
     if (art.giftig) {
       this.punkte = Math.floor(this.punkte / 2);
+      f.ernte = Math.floor(f.ernte / 2);
       this.melde('bauchweh', f, { wer: f.wer });
       return this.erwische(f, 'gift');
     }
     this.punkte += art.punkte;
+    f.ernte += art.punkte;
     this.melde('ernte', p, { wert: art.punkte, wer: f.wer });
     if (!art.blaeht) return;
     f.kleeZeiten = [...f.kleeZeiten.filter((z) => this.zeit - z < 5), this.zeit];
@@ -518,11 +556,15 @@ export class Welt {
     }
   }
 
-  /** Ein verlassenes Boot treibt langsam an das Ufer, auf dessen Seite die gespielte Figur ist. */
+  /** Ein verlassenes Boot treibt langsam an das Ufer, auf dessen Seite die gespielte Figur ist. Zu zweit zu der, die wartet. */
   private treibe(b: Brocken): void {
-    b.leer = this.figuren.some((f) => f.traeger === b) ? 0 : b.leer + DT;
+    const drin = this.figuren.filter((f) => f.traeger === b);
+    if (drin.length) b.zuletzt = drin;
+    b.leer = drin.length ? 0 : b.leer + DT;
     if (!b.boot || b.leer <= this.daten.bewegung.treibtNach) return;
-    const weg = mitteX(this.figur) - mitteX(b);
+    const ziel = this.zuZweit ? wartetAmUfer(this, b) : this.figur;
+    if (!ziel) return;
+    const weg = mitteX(ziel) - mitteX(b);
     this.physik.bewegeX(b, Math.sign(weg) * Math.min(Math.abs(weg), this.daten.bewegung.treibtempo * DT));
   }
 

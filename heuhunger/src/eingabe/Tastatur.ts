@@ -1,7 +1,7 @@
 import belegung from '../../daten/belegung.json';
 import type { Quelle, Taste } from './Quelle';
 
-const TASTEN = belegung.tastatur as Record<string, Taste[]>;
+export type Tastenbelegung = Record<string, string[]>;
 const ZEICHENTASTE = /^(Key|Digit|Space)/;
 
 export class Tastatur implements Quelle {
@@ -12,7 +12,8 @@ export class Tastatur implements Quelle {
   private readonly unten = new Set<string>();
   private frisch: Taste[] = [];
 
-  constructor() {
+  /** Zu zweit hat jede Seite der Tastatur ihre eigene Belegung. */
+  constructor(private readonly belegt: Tastenbelegung = belegung.tastatur) {
     window.addEventListener('keydown', (e) => this.druecke(e));
     window.addEventListener('keyup', (e) => {
       this.unten.delete(e.code);
@@ -37,7 +38,7 @@ export class Tastatur implements Quelle {
   private druecke(e: KeyboardEvent): void {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (this.tippen && ZEICHENTASTE.test(e.code)) return;
-    const tasten = TASTEN[e.code];
+    const tasten = this.belegt[e.code] as Taste[] | undefined;
     if (!tasten) return;
     e.preventDefault();
     if (e.repeat || this.unten.has(e.code)) return;
@@ -48,6 +49,6 @@ export class Tastatur implements Quelle {
 
   private rechneNeu(): void {
     this.gehalten.clear();
-    for (const code of this.unten) for (const t of TASTEN[code]) this.gehalten.add(t);
+    for (const code of this.unten) for (const t of this.belegt[code]) this.gehalten.add(t as Taste);
   }
 }

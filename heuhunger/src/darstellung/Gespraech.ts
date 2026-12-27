@@ -6,6 +6,7 @@ import type { Figurkoerper } from '../welt/Figurkoerper';
 import { KACHEL, mitteX } from '../welt/geometrie';
 import type { Sprechtext, Wer } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
+import type { Blickfeld } from './Blickfeld';
 import { Sprechblase } from './Sprechblase';
 
 const SPRUECHE = sprueche as Record<Wer, Record<string, string[]>>;
@@ -25,8 +26,9 @@ export class Gespraech {
   constructor(
     szene: Phaser.Scene,
     private readonly welt: Welt,
+    blick: () => Blickfeld,
   ) {
-    this.blase = new Sprechblase(szene, welt);
+    this.blase = new Sprechblase(szene, welt, blick);
     this.offen = [...(welt.level.texte ?? [])];
   }
 

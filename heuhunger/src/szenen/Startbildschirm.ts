@@ -13,9 +13,11 @@ import { beiTonwechsel, schalteTon } from '../oberflaeche/ton';
 import { Tastentafel } from '../oberflaeche/Tastentafel';
 import { istFrei, Schild } from '../oberflaeche/Schild';
 import { t } from '../oberflaeche/texte';
+import { zeigeSpieleknopf, zurAuswahl } from '../oberflaeche/Spieleknopf';
+import { beendeRunde } from '../runde';
 import { stand } from '../spielstand';
 import { klick, knabbere, starteMusik, weckeTon } from '../../../gemeinsam/ton';
-import { insLevel, zumGarten, zurKarte } from './wege';
+import { insLevel, zumBeitritt, zumGarten, zurKarte } from './wege';
 import { GRAFIK } from '../../../gemeinsam/grafik/pfad';
 
 const LETZTER_BISS = 6;
@@ -61,6 +63,8 @@ export class Startbildschirm extends Phaser.Scene {
 
   create(): void {
     stelleAnsichtEin('menue');
+    zeigeSpieleknopf(true);
+    this.events.once('shutdown', () => zeigeSpieleknopf(false));
     starteMusik('start');
     steuerung.leere();
     this.add.image(0, 0, 'start-kulisse').setOrigin(0);
@@ -108,6 +112,7 @@ export class Startbildschirm extends Phaser.Scene {
     if (!this.wach || !schild || this.tafel || this.tasten) {
       if (this.tafel && steuerung.nimm('links')) this.tafel.blaettere(-1);
       if (this.tafel && steuerung.nimm('rechts')) this.tafel.blaettere(1);
+      if (this.tafel && (steuerung.nimm('hoch') || steuerung.nimm('runter'))) this.tafel.wechsleListe();
       if (!steuerung.nimmIrgendeine() || this.beiEingabe()) return;
       if (this.tafel || this.tasten) this.schliesseTafel();
       return;
@@ -115,6 +120,7 @@ export class Startbildschirm extends Phaser.Scene {
     if (steuerung.nimm('hoch')) schild.bewege(-1, () => this.beiWechsel());
     if (steuerung.nimm('runter')) schild.bewege(1, () => this.beiWechsel());
     if (steuerung.nimm('ok')) this.waehle(schild.gewaehlt);
+    else if (steuerung.nimm('zurueck')) zurAuswahl();
     steuerung.nimmIrgendeine();
   }
 
@@ -126,11 +132,15 @@ export class Startbildschirm extends Phaser.Scene {
   private waehle(punkt: { id: string; gesperrt?: string }): void {
     if (this.tafel || this.tasten) return;
     if (!istFrei(punkt.id) && punkt.gesperrt) return this.meldung.zeige(t(punkt.gesperrt), 4500);
+    if (['spielen', 'garten'].includes(punkt.id)) beendeRunde();
     switch (punkt.id) {
       case 'spielen':
         // Wer noch nie gespielt hat, landet ohne Umweg im ersten Level.
         if (stand.geschafft.length) zurKarte(this);
         else insLevel(this, reihenfolge.geschichte[0]);
+        break;
+      case 'zuzweit':
+        zumBeitritt(this);
         break;
       case 'garten':
         zumGarten(this);

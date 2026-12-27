@@ -8,7 +8,7 @@ export type Geraet = 'tastatur' | 'gamepad' | 'touch';
 
 /**
  * Eine Eingabequelle. Eine Steuerung fasst beliebig viele davon zusammen;
- * für zwei Personen bekäme jede ihre eigene Steuerung mit eigenen Quellen.
+ * zu zweit hat jede Person ihre eigene Steuerung mit eigener Quelle.
  */
 export interface Quelle {
   readonly geraet: Geraet;

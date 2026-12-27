@@ -1,7 +1,9 @@
 import type * as Phaser from 'phaser';
 import knoepfe from '../../daten/knoepfe.json';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
+import type { Figurkoerper } from '../welt/Figurkoerper';
 import { mitteX, unten } from '../welt/geometrie';
+import type { Wer } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
 import { EBENE } from './ebenen';
 
@@ -17,7 +19,7 @@ const HALTEN_S = 0.5;
 export class Sinnzeichen {
   private readonly stift: Phaser.GameObjects.Graphics;
   private readonly kann = { muffin: false, brownie: false };
-  private steht = 0;
+  private readonly steht = { muffin: 0, brownie: 0 };
 
   constructor(
     szene: Phaser.Scene,
@@ -32,21 +34,27 @@ export class Sinnzeichen {
   }
 
   zeichne(dt: number): void {
-    const f = this.welt.figur;
     this.stift.clear();
-    this.steht = f.aufBoden && Math.abs(f.vx) < 1 && f.haltung === 'normal' ? this.steht + dt : 0;
+    for (const f of this.welt.figuren) {
+      if (this.welt.gespielte.includes(f)) this.zeige(f, dt);
+      else this.steht[f.wer] = 0;
+    }
+  }
+
+  private zeige(f: Figurkoerper, dt: number): void {
+    this.steht[f.wer] = f.aufBoden && Math.abs(f.vx) < 1 && f.haltung === 'normal' ? this.steht[f.wer] + dt : 0;
     const haelt = f.sinnZeit > 0;
     const verboten = haelt && f.wer === 'muffin' && !f.deckung;
-    const bereit = this.steht > NACH_S && !this.kann[f.wer] && (f.wer === 'brownie' || f.deckung) && this.lohntSich();
+    const bereit = this.steht[f.wer] > NACH_S && !this.kann[f.wer] && (f.wer === 'brownie' || f.deckung) && this.lohntSich(f.wer);
     if (!verboten && !bereit && !(haelt && f.sinnZeit < HALTEN_S)) return;
     // Vor der Schnauze statt über dem Kopf, dort sitzen Sprechblasen.
     this.male(Math.round(mitteX(f)) - 9 + f.blick * 27, Math.round(unten(f)) - 29, BILD[f.wer], verboten, haelt ? Math.min(1, f.sinnZeit / HALTEN_S) : 0);
   }
 
   /** In Leveln, in denen es nichts zu entdecken gibt, soll das Zeichen nicht ablenken. */
-  private lohntSich(): boolean {
-    const { karte, level, roboter, duftmarken, figur } = this.welt;
-    if (figur.wer === 'brownie') return duftmarken.length > 0 || level.zeit === undefined;
+  private lohntSich(wer: Wer): boolean {
+    const { karte, level, roboter, duftmarken } = this.welt;
+    if (wer === 'brownie') return duftmarken.length > 0 || level.zeit === undefined;
     return level.erstSchauen !== undefined || level.verbindungen !== undefined || roboter.length > 0 || karte.enthaelt('f');
   }
 

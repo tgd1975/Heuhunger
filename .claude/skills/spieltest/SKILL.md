@@ -17,7 +17,9 @@ Nur im Entwicklungsserver, nicht im fertigen Build (`heuhunger/src/dev/pruefhilf
 |---|---|
 | `?level=2-2` | springt in dieses Level |
 | `?frei=1` | alle Level offen |
-| `?szene=karte` | zeigt eine Szene: `karte`, `rekord`, `abspann` (`&garten`, `&punkte=42`) |
+| `?szene=karte` | zeigt eine Szene: `karte`, `rekord`, `abspann`, `beitritt`, `gartenwahl` (`&garten`, `&punkte=42`) |
+| `&zuzweit=1` | mit `level` oder `szene`: zu zweit an der Tastatur, Muffin links, Brownie rechts. `pads`: zwei Gamepads, `tablet`: Knöpfe auf beiden Seiten |
+| `&wett=1` | dazu im Garten Wettfressen statt gemeinsamer Ernte |
 
 In der Konsole gibt `heuhunger.welt` die laufende Simulation, etwa `heuhunger.welt.figur.x`.
 

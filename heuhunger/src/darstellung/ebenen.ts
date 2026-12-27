@@ -13,6 +13,13 @@ export const EBENE = {
   schatten: 42,
   sicht: 50,
   zeichen: 55,
+  trennlinie: 58,
   blasen: 60,
   anzeige: 800,
+} as const;
+
+/** Namen für Bilder, die zu zweit nicht einfach auf den gemeinsamen Schirm gehören, obwohl sie am Bild kleben. */
+export const NAME = {
+  hintergrund: ['hintergrund-links', 'hintergrund-rechts'],
+  jeHaelfte: 'je-haelfte',
 } as const;

@@ -25,18 +25,18 @@ const KOPF_BREITE = 34;
 const KOPF_HOEHE = 25;
 const bogen = new Image();
 
-/** Knopf zum Wechseln: Pfeil, Kopf und Name der Figur, die man damit übernimmt. */
-export function maleKopfknopf(flaeche: HTMLCanvasElement, kopf: string, name: string): void {
+/** Kopf und Name einer Figur. Mit Pfeil ist es der Knopf, mit dem man sie übernimmt. */
+export function maleKopfknopf(flaeche: HTMLCanvasElement, kopf: string, name: string, pfeil = true): void {
   if (!bogen.src) bogen.src = `${GRAFIK}dinge.png`;
   flaeche.width = KOPF_BREITE;
   flaeche.height = KOPF_HOEHE;
   const stift = flaeche.getContext('2d');
   if (!stift) return;
   stift.fillStyle = '#fffadc';
-  setze(stift, BILDER.zu, 2, 5);
+  if (pfeil) setze(stift, BILDER.zu, 2, 5);
   schreibe(stift, name, KOPF_BREITE, KOPF_HOEHE);
   const { x, y, w, h } = (atlas.frames as Record<string, { frame: { x: number; y: number; w: number; h: number } }>)[kopf].frame;
-  const male = (): void => stift.drawImage(bogen, x, y, w, h, 9, 0, w, h);
+  const male = (): void => stift.drawImage(bogen, x, y, w, h, pfeil ? 9 : 7, 0, w, h);
   if (bogen.complete) male();
   else bogen.addEventListener('load', male, { once: true });
 }

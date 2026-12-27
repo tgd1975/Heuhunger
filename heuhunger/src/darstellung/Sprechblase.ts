@@ -7,6 +7,7 @@ import type { Figurkoerper } from '../welt/Figurkoerper';
 import { mitteX, unten } from '../welt/geometrie';
 import type { Haltung } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
+import type { Blickfeld } from './Blickfeld';
 import { EBENE } from './ebenen';
 
 const RAND = 4;
@@ -26,8 +27,9 @@ export class Sprechblase {
   private h = 0;
 
   constructor(
-    private readonly szene: Phaser.Scene,
+    szene: Phaser.Scene,
     private readonly welt: Welt,
+    private readonly blick: () => Blickfeld,
   ) {
     this.blase = szene.add.graphics().setScrollFactor(0).setDepth(EBENE.blasen).setVisible(false);
     this.text = new Pixeltext(szene, 0, 0, ' ', FARBE.schrift).fest().setDepth(EBENE.blasen + 1).setVisible(false);
@@ -64,14 +66,13 @@ export class Sprechblase {
     this.text.setVisible(sichtbar);
     if (!sichtbar || !this.figur) return;
 
-    const kamera = this.szene.cameras.main;
-    const breite = this.szene.scale.width;
     const f = this.figur;
-    const maulX = Math.round(mitteX(f) + f.blick * 8 - kamera.scrollX);
-    const kopfY = Math.round(this.scheitel(f) - kamera.scrollY) - 2;
+    const a = this.blick().fuer(f);
+    const maulX = Math.round(mitteX(f) + f.blick * 8 - a.x) + a.bildX;
+    const kopfY = Math.round(this.scheitel(f) - a.y) - 2;
     const drunter = kopfY - SPITZE - this.h < OBEN;
-    const y = drunter ? Math.max(OBEN, Math.round(unten(f) - kamera.scrollY) + SPITZE + 3) : kopfY - SPITZE - this.h;
-    const x = Math.max(3, Math.min(breite - this.b - 3, maulX - Math.round(this.b / 2)));
+    const y = drunter ? Math.max(OBEN, Math.round(unten(f) - a.y) + SPITZE + 3) : kopfY - SPITZE - this.h;
+    const x = Math.max(a.bildX + 3, Math.min(a.bildX + a.breite - this.b - 3, maulX - Math.round(this.b / 2)));
     const spitzeX = Math.max(x + 6, Math.min(x + this.b - 7, maulX));
 
     this.blase.clear().fillStyle(FARBE.blaseRand);

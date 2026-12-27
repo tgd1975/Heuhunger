@@ -20,6 +20,9 @@ interface Stand {
   gefunden: Record<string, number[]>;
   /** Zuletzt eingetragener Name für die Bestenliste. */
   name: string;
+  /** Bestenlisten und Name zu zweit, getrennt vom Alleinspiel. */
+  rekordeZuZweit: Record<string, Eintrag[]>;
+  nameZuZweit: string;
   /** Schon erzählte Geschichten: Vorspann, Garten. */
   gesehen: string[];
 }
@@ -29,7 +32,7 @@ const SCHLUESSEL = location.pathname.includes('/vorschau/') ? 'heuhunger-vorscha
 export const KEINE: Auszeichnungen = { leckerli: false, teller: false, unerwischt: false };
 
 function leer(): Stand {
-  return { ton: true, getroffen: false, rekorde: {}, geschafft: [], auszeichnungen: {}, gefunden: {}, name: '', gesehen: [] };
+  return { ton: true, getroffen: false, rekorde: {}, geschafft: [], auszeichnungen: {}, gefunden: {}, name: '', rekordeZuZweit: {}, nameZuZweit: '', gesehen: [] };
 }
 
 /** Übernimmt aus alten oder beschädigten Ständen nur, was zur heutigen Form passt. */
@@ -72,7 +75,7 @@ export function istLevelFrei(id: string): boolean {
   if (allesFrei) return true;
   const beet = garten.level.find((l) => l.id === id);
   // Wer dort schon gespielt hat, behält den Zugang, auch wenn sich die Regel geändert hat.
-  if (beet) return stand.geschafft.includes(beet.nach) || rekorde(id).length > 0;
+  if (beet) return stand.geschafft.includes(beet.nach) || rekorde(id).length > 0 || rekorde(id, 'zuzweit').length > 0;
   const platz = reihenfolge.geschichte.indexOf(id);
   return platz === 0 || stand.geschafft.includes(id) || stand.geschafft.includes(reihenfolge.geschichte[platz - 1]);
 }
@@ -101,26 +104,31 @@ export function merkeLevel(id: string, neu: Auszeichnungen, leckerli: number[]):
 
 // --- Rekorde -------------------------------------------------------------------
 
-export function rekorde(level: string): Eintrag[] {
-  return stand.rekorde[level] ?? [];
+/** Wer allein spielt und wer zu zweit spielt, steht auf verschiedenen Listen. */
+export type Listenart = 'allein' | 'zuzweit';
+
+const listen = (art: Listenart): Record<string, Eintrag[]> => (art === 'zuzweit' ? stand.rekordeZuZweit : stand.rekorde);
+
+export function rekorde(level: string, art: Listenart = 'allein'): Eintrag[] {
+  return listen(art)[level] ?? [];
 }
 
 /** Alle Level zusammen, je Name das beste Ergebnis. */
-export function gesamtrekorde(): Eintrag[] {
-  return gesamtliste(stand.rekorde, garten.plaetze);
+export function gesamtrekorde(art: Listenart = 'allein'): Eintrag[] {
+  return gesamtliste(listen(art), garten.plaetze);
 }
 
 /** Welchen Platz diese Punkte bekämen, 0 wenn keinen. */
-export function rekordPlatz(level: string, punkte: number): number {
+export function rekordPlatz(level: string, punkte: number, art: Listenart = 'allein'): number {
   if (punkte <= 0) return 0;
-  const platz = rekorde(level).filter((e) => e.punkte >= punkte).length + 1;
+  const platz = rekorde(level, art).filter((e) => e.punkte >= punkte).length + 1;
   return platz <= garten.plaetze ? platz : 0;
 }
 
 /** Trägt ein Ergebnis ein und liefert den Platz (ab 1) oder 0, wenn es nicht reicht. */
-export function trageRekordEin(level: string, eintrag: Eintrag): number {
-  const liste = [...rekorde(level), eintrag].sort((a, b) => b.punkte - a.punkte).slice(0, garten.plaetze);
-  stand.rekorde[level] = liste;
+export function trageRekordEin(level: string, eintrag: Eintrag, art: Listenart = 'allein'): number {
+  const liste = [...rekorde(level, art), eintrag].sort((a, b) => b.punkte - a.punkte).slice(0, garten.plaetze);
+  listen(art)[level] = liste;
   sichere();
   return liste.indexOf(eintrag) + 1;
 }

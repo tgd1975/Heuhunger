@@ -9,6 +9,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 - Auswahl der Spiele: Heuhunger ist Teil 1 einer Reihe und liegt jetzt unter `heuhunger/`. Spielstände bleiben erhalten.
 - Neues Spiel „Kuckuck im Heu“: Muffin und Brownie schauen aus dem Heuhaufen, wer rechtzeitig Q W E R A S D drückt, füttert sie. Drei Stufen, das Tempo passt sich an.
 - Zehn Pfoten: Tippen lernen in zehn Lektionen, bis der Brief an die Heupost fertig ist und das Heu kommt. Dazu Schnellschreiben gegen die eigene Bestzeit.
+- Heuhunger zu zweit an einem Gerät, ab 2-1: eine Tastatur, Gamepads oder ein Tablet, das Bild teilt sich bei Bedarf, im Garten gemeinsam oder als Wettfressen, mit eigenen Bestenlisten. Am Startbildschirm führt SPIELE zurück zur Auswahl.
 
 ## 0.2.1 – 2026-12-27
 
