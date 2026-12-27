@@ -3,6 +3,7 @@
   "level": [
     { "id": "wiese", "nach": "1-4" },
     { "id": "kleehang", "nach": "2-3" },
-    { "id": "lorbeerhecke", "nach": "3-3" }
+    { "id": "lorbeerhecke", "nach": "3-3" },
+    { "id": "gemuesebeet", "nach": "4-4" }
   ]
 }

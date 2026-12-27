@@ -66,5 +66,9 @@
   "lorbeerhecke": {
     "name": "DIE LORBEERHECKE",
     "einleitung": "DER BESTE KLEE WÄCHST NEBEN DEM GIFT."
+  },
+  "gemuesebeet": {
+    "name": "DAS GEMÜSEBEET",
+    "einleitung": "HOCHBEETE, DAMIT KEINER DRANKOMMT. KEINER ALLEIN, HEISST DAS."
   }
 }
