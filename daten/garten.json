@@ -3,6 +3,7 @@
   "level": [
     { "id": "wiese", "leckerli": 10 },
     { "id": "kleehang", "leckerli": 20 },
-    { "id": "lorbeerhecke", "leckerli": 30 }
+    { "id": "lorbeerhecke", "leckerli": 30 },
+    { "id": "gemuesebeet", "leckerli": 36 }
   ]
 }

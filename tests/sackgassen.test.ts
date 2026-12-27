@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Leveldaten } from '../src/welt/typen';
 import { mitteX } from '../src/welt/geometrie';
-import { Spieler } from './Spieler';
+import { ladeLevel, Spieler } from './Spieler';
 
 /** Wer erwischt wird, muss das Level danach immer noch schaffen können. */
 
@@ -226,6 +226,32 @@ test('3-2 und 4-4 Eine Karotte an der Kante versperrt Muffin nicht den Aufstieg'
       s.als('muffin').geh(kante - 1.8, { springt: true }).als('brownie').halte(['hoch'], 0.3);
       s.tick(['hoch'], ['wechsel']);
       s.spring().spring('rechts').geh(kante + 0.8).spring('rechts').geh(kante + 3, { springt: true });
+    }
+  }
+});
+
+test('gemuesebeet: Von überall kommt jede Figur allein zum Häuschen zurück', () => {
+  // Spalte und Zeile: Boden, unter beiden Hochbeeten, darauf, Pergola, Brett darüber, Gartenbank, oberes Beet.
+  const orte = [[33, 8], [46, 8], [77, 8], [22, 5], [60, 6], [38, 4], [47, 4], [44, 2], [69, 6], [77, 2]];
+  const unterBeeten = [[17, 8], [22, 8], [27, 8], [57, 8], [62, 8]];
+  // Der Kohlrabi hängt oder liegt an einer Stelle, wo er im Weg sein könnte.
+  for (const kohlrabi of [undefined, 30, 40, 54]) {
+    for (const wer of ['muffin', 'brownie'] as const) {
+      for (const [spalte, zeile] of wer === 'muffin' ? [...orte, ...unterBeeten] : orte) {
+        const s = new Spieler({ ...ladeLevel('gemuesebeet'), gefahr: undefined });
+        if (kohlrabi) Object.assign(s.welt.brocken[0], { haengt: false, x: kohlrabi * 16 + 1, y: 130 });
+        const f = s.als(wer).welt.figur;
+        Object.assign(f, { x: spalte * 16 - 5, y: (zeile + 1) * 16 - 14 });
+        s.warte(0.2);
+        if (wer === 'brownie') s.geh(4, { springt: true, hoechstens: 40 });
+        else {
+          if (unterBeeten.some(([x]) => x === spalte)) s.geh(spalte > 50 ? 53 : 13, { mit: ['runter'], hoechstens: 40 });
+          if (spalte > 29) s.geh(32, { springt: true, hoechstens: 40 });
+          // Schiebt sie den Kohlrabi vor den Durchschlupf, frisst sie ihn auf. Er liegt dann wieder unter der Pergola.
+          if (spalte > 29 && s.welt.brocken[0].x < 32 * 16) s.geh(31.3).bis((w) => w.brocken[0].weg, ['fressen'], 6);
+          s.geh(13, { mit: ['runter'], hoechstens: 40 }).geh(4);
+        }
+      }
     }
   }
 });
