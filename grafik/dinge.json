@@ -25,7 +25,7 @@
     "leckerli": {"frame": {"x": 44, "y": 202, "w": 8, "h": 8}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 8, "h": 8}, "sourceSize": {"w": 8, "h": 8}, "ziel": {"b": 8, "h": 8}},
     "haus": {"frame": {"x": 120, "y": 0, "w": 56, "h": 44}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 56, "h": 44}, "sourceSize": {"w": 56, "h": 44}, "ziel": {"b": 56, "h": 44}},
     "haus_vorne": {"frame": {"x": 178, "y": 0, "w": 56, "h": 44}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 56, "h": 44}, "sourceSize": {"w": 56, "h": 44}, "ziel": {"b": 56, "h": 44}},
-    "ziel_heu": {"frame": {"x": 74, "y": 132, "w": 48, "h": 32}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 48, "h": 32}, "sourceSize": {"w": 48, "h": 32}, "ziel": {"b": 48, "h": 32}},
+    "ziel_heu": {"frame": {"x": 74, "y": 132, "w": 48, "h": 36}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 48, "h": 36}, "sourceSize": {"w": 48, "h": 36}, "ziel": {"b": 48, "h": 36}},
     "heusack": {"frame": {"x": 62, "y": 0, "w": 56, "h": 64}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 56, "h": 64}, "sourceSize": {"w": 56, "h": 64}, "ziel": {"b": 56, "h": 64}},
     "gatter": {"frame": {"x": 0, "y": 170, "w": 10, "h": 16}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 10, "h": 16}, "sourceSize": {"w": 10, "h": 16}, "ziel": {"b": 10, "h": 16}},
     "gatter_fuss": {"frame": {"x": 32, "y": 202, "w": 10, "h": 8}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 10, "h": 8}, "sourceSize": {"w": 10, "h": 8}, "ziel": {"b": 10, "h": 8}},
