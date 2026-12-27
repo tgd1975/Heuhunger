@@ -24,6 +24,8 @@ export class Figurkoerper implements Rechteck {
   schiebt = false;
   deckung = false;
   blatt = false;
+  /** Ursprünglicher Platz des getragenen Blatts. */
+  blattHeim?: { x: number; y: number };
   /** Ort der letzten Deckung (Mitte), von dort zählt Muffins Reichweite. */
   anker: number;
   mutlos = false;

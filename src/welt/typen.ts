@@ -90,6 +90,9 @@ export interface Bewegungswerte {
   naeheKacheln: number;
   schiebetempo: number;
   boottempo: number;
+  /** Tempo, mit dem ein leeres Boot zum Ufer zurücktreibt, und nach wie vielen Sekunden es beginnt. */
+  treibtempo: number;
+  treibtNach: number;
   robotertempo: number;
   /** Sekunden, die der Roboter an einem Haufen alten Heus hängt. */
   roboterSaugt: number;
