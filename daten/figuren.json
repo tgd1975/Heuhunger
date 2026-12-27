@@ -1,0 +1,6 @@
+{
+  "bild": { "breite": 44, "hoehe": 36 },
+  "posen": ["stehen", "laufen", "kriechen", "schnuppern", "maennchen", "popcornen"],
+  "muffin": { "pfiff": { "von": 700, "bis": 1900, "dauer": 0.28, "anzahl": 2 } },
+  "brownie": { "pfiff": { "von": 900, "bis": 2600, "dauer": 0.22, "anzahl": 3 } }
+}
