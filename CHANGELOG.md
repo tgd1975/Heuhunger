@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.2.0 – 2026-12-27
+
 ### Neu
 
 - Vorspann vor 1-1: warum Muffin und Brownie ausbrechen und wohin sie wollen
