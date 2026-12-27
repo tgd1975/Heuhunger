@@ -10,6 +10,8 @@ import { t } from './texte';
 
 const B = 208;
 const SPALTE = 64;
+/** Hier beginnen die Punktezeilen unter den drei Orden. */
+const OBEN = 71;
 const ORDEN: { art: keyof Auszeichnungen; bild: string }[] = [
   { art: 'leckerli', bild: 'symbol_leckerli' },
   { art: 'teller', bild: 'symbol_teller' },
@@ -21,8 +23,8 @@ export class Endtafel {
   private readonly tafel: Holztafel;
   private readonly liste: Auswahlliste;
 
-  constructor(szene: Phaser.Scene, id: string, geholt: Auszeichnungen, zahlen: Record<keyof Auszeichnungen, string>, wege: Listenpunkt[]) {
-    this.tafel = new Holztafel(szene, B, 84 + Auswahlliste.hoehe(wege.length));
+  constructor(szene: Phaser.Scene, id: string, geholt: Auszeichnungen, zahlen: Record<keyof Auszeichnungen, string>, zeilen: string[], wege: Listenpunkt[]) {
+    this.tafel = new Holztafel(szene, B, OBEN + zeilen.length * 10 + 8 + Auswahlliste.hoehe(wege.length));
     this.tafel.schreibe(6, `${id}  ${leveltext(id).name}`);
     ORDEN.forEach(({ art, bild }, i) => {
       const x = Math.round(B / 2 + (i - 1) * SPALTE);
@@ -37,7 +39,8 @@ export class Endtafel {
       } else orden.setScale(2);
       this.tafel.schreibe(50, [t(art), zahlen[art]], geholt[art] ? FARBE.schrift : FARBE.gesperrt).zentriere(x);
     });
-    this.liste = new Auswahlliste(this.tafel, 76, wege);
+    zeilen.forEach((z, i) => this.tafel.schreibe(OBEN + i * 10, z));
+    this.liste = new Auswahlliste(this.tafel, OBEN + zeilen.length * 10 + 3, wege);
   }
 
   aktualisiere(): void {

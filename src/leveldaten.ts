@@ -1,4 +1,5 @@
 import bewegung from '../daten/bewegung.json';
+import garten from '../daten/garten.json';
 import futter from '../daten/futter.json';
 import pflanzen from '../daten/pflanzen.json';
 import type { Leveldaten, Spieldaten } from './welt/typen';
@@ -31,6 +32,11 @@ export function leveltext(id: string): Leveltext {
 
 export function istGarten(id: string): boolean {
   return reihenfolge.garten.includes(id);
+}
+
+/** Das Gartenlevel, das nach diesem Level aufgeht. */
+export function gartenNach(id: string): string | undefined {
+  return garten.level.find((l) => l.nach === id)?.id;
 }
 
 /** Das nächste Level der Geschichte, falls es eines gibt. */

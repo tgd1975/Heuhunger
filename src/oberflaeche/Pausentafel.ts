@@ -9,6 +9,7 @@ export interface Pausenwege {
   weiter: () => void;
   nochmal: () => void;
   karte: () => void;
+  tasten: () => void;
 }
 
 export class Pausentafel {
@@ -20,6 +21,7 @@ export class Pausentafel {
       { text: () => t('weiter'), tue: wege.weiter },
       { text: () => t('nochmal'), tue: wege.nochmal },
       { text: () => t('karte'), tue: wege.karte },
+      { text: () => t('tasten'), tue: wege.tasten },
       { text: () => t(stand.ton ? 'ton_an' : 'ton_aus'), tue: schalteTon },
     ];
     this.tafel = new Holztafel(szene, 96, 26 + Auswahlliste.hoehe(punkte.length));

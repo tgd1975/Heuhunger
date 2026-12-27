@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { stelleAnsichtEin } from '../anzeige';
-import { hintergrundtextur, ladeGrundbilder, ladeWelt, neuesBild, richteBilderEin } from '../darstellung/bilder';
+import { hintergrundtextur, ladeGrundbilder, ladeWelt, richteBilderEin } from '../darstellung/bilder';
 import { steuerung } from '../eingabe';
 import { FARBE } from '../oberflaeche/farben';
 import { Holztafel } from '../oberflaeche/Holztafel';
@@ -10,14 +10,16 @@ import { Rekordtafel } from '../oberflaeche/Rekordtafel';
 import { t } from '../oberflaeche/texte';
 import { rekordPlatz, stand, trageRekordEin } from '../spielstand';
 import { klick } from '../ton';
-import { zurKarte } from './wege';
+import { alleLevel, leveltext } from '../leveldaten';
+import { geheDanach, type Danach } from './wege';
 
 const NAMENLOS = '???';
 
-/** Nach einem Gartenlevel: Name eintragen, wenn es für die Tafel reicht, dann die Tafel zeigen. */
+/** Nach einem Level: Name eintragen, wenn es für die Tafel reicht, dann die Tafel zeigen. */
 export class Rekord extends Phaser.Scene {
   private level = '';
   private punkte = 0;
+  private danach: Danach = 'karte';
   private eingabe?: Namenseingabe;
   private tafel?: Rekordtafel;
 
@@ -25,7 +27,8 @@ export class Rekord extends Phaser.Scene {
     super('rekord');
   }
 
-  init(daten: { level: string; punkte: number }): void {
+  init(daten: { level: string; punkte: number; danach?: Danach }): void {
+    this.danach = daten.danach ?? 'karte';
     this.level = daten.level;
     this.punkte = daten.punkte;
     this.eingabe = this.tafel = undefined;
@@ -33,22 +36,28 @@ export class Rekord extends Phaser.Scene {
 
   preload(): void {
     ladeGrundbilder(this);
-    ladeWelt(this, 'garten');
+    ladeWelt(this, this.welt);
   }
 
   create(): void {
     stelleAnsichtEin('menue');
     richteBilderEin(this);
     steuerung.leere();
-    this.add.image(0, this.scale.height, hintergrundtextur(this, 'garten')).setOrigin(0, 1);
+    this.add.image(0, this.scale.height, hintergrundtextur(this, this.welt)).setOrigin(0, 1);
     const platz = rekordPlatz(this.level, this.punkte);
     if (platz) this.frageNamen(platz);
     else this.zeigeTafel(0);
     this.events.once('shutdown', () => this.eingabe?.schliesse());
   }
 
+  private get welt(): string {
+    return alleLevel.get(this.level)?.welt ?? 'garten';
+  }
+
   update(): void {
     if (this.eingabe) return this.eingabe.aktualisiere();
+    if (this.tafel && steuerung.nimm('links')) this.tafel.blaettere(-1);
+    if (this.tafel && steuerung.nimm('rechts')) this.tafel.blaettere(1);
     if (this.tafel && steuerung.nimmIrgendeine()) this.weiter();
   }
 
@@ -73,14 +82,12 @@ export class Rekord extends Phaser.Scene {
   }
 
   private zeigeTafel(platz: number): void {
-    new Meldung(this, 34).zeige(`${t(this.level)}: ${t('dein_ergebnis', this.punkte)}`);
-    neuesBild(this, 60, 41, 'gaensebluemchen').setDepth(51);
-    neuesBild(this, 260, 41, 'gaensebluemchen').setDepth(51);
+    new Meldung(this, 34).zeige(`${leveltext(this.level).name}: ${t('dein_ergebnis', this.punkte)}`);
     this.tafel = new Rekordtafel(this, () => this.weiter(), platz ? { level: this.level, platz } : undefined);
   }
 
   private weiter(): void {
     klick();
-    zurKarte(this, this.level);
+    geheDanach(this, this.level, this.danach);
   }
 }

@@ -30,18 +30,15 @@ export class Levelinfo {
     this.knopf(BREITE - 62, t('starten'), beiLos);
   }
 
-  zeige(station: Station, gartenansicht: boolean): void {
+  zeige(station: Station): void {
     this.inhalt.forEach((o) => o.destroy());
     this.inhalt = [];
-    if (station.tor) {
-      if (gartenansicht) return this.schreibe(t('zur_karte'), t('karte_text'));
-      return this.schreibe(t('zum_garten'), t(station.frei ? 'garten_text' : 'garten_gesperrt'));
-    }
+    if (station.tor) return this.schreibe(t('zur_karte'), t('karte_text'));
     const { name, einleitung } = leveltext(station.id);
     const titel = istGarten(station.id) ? name : `${station.id}  ${name}`;
     if (!station.frei) {
       const beet = garten.level.find((l) => l.id === station.id);
-      return this.schreibe(titel, beet ? t('beet_gesperrt', beet.leckerli) : t('level_gesperrt'));
+      return this.schreibe(titel, beet ? t('beet_gesperrt', beet.nach) : t('level_gesperrt'));
     }
     const level = alleLevel.get(station.id);
     if (!level) return this.schreibe(titel, t('im_bau'));
@@ -78,6 +75,8 @@ export class Levelinfo {
     });
     const gefunden = stand.gefunden[id]?.length ?? 0;
     this.merke(new Pixeltext(this.szene, 0, Y + 32, `${gefunden}/3`, FARBE.tafel).zentriere(orden[0]));
+    const [erster] = rekorde(id);
+    if (erster) this.merke(new Pixeltext(this.szene, 0, Y + 32, `${erster.name} ${erster.punkte}`, FARBE.schrift).zentriere((orden[1] + orden[2]) / 2));
   }
 
   private schreibe(titel: string, text: string): void {

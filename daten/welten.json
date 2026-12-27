@@ -6,7 +6,7 @@
     { "nr": "3", "welt": "kinderzimmer", "text": "welt_3" },
     { "nr": "4", "welt": "kueche", "text": "welt_4" }
   ],
-  "garten": { "welt": "garten", "text": "welt_garten", "plaetze": [[34, 72], [106, 52], [186, 70], [266, 48]] },
+  "garten": { "welt": "garten", "text": "welt_garten", "plaetze": [[26, 72], [88, 50], [152, 72], [216, 50], [280, 72]] },
   "plaetze": {
     "3": [[14, 74], [40, 42], [64, 72]],
     "4": [[11, 76], [28, 42], [48, 72], [65, 44]],

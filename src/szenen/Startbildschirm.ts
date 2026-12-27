@@ -10,6 +10,7 @@ import { Meldung } from '../oberflaeche/Meldung';
 import { Pixeltext } from '../oberflaeche/Pixeltext';
 import { Rekordtafel } from '../oberflaeche/Rekordtafel';
 import { beiTonwechsel, schalteTon } from '../oberflaeche/ton';
+import { Tastentafel } from '../oberflaeche/Tastentafel';
 import { istFrei, Schild } from '../oberflaeche/Schild';
 import { t } from '../oberflaeche/texte';
 import { stand } from '../spielstand';
@@ -31,6 +32,7 @@ export class Startbildschirm extends Phaser.Scene {
   private meldung!: Meldung;
   private schild?: Schild;
   private tafel?: Rekordtafel;
+  private tasten?: Tastentafel;
   private wach = false;
   private bereit = false;
   private letzteEingabe = 0;
@@ -41,7 +43,7 @@ export class Startbildschirm extends Phaser.Scene {
 
   init(): void {
     this.wach = this.bereit = false;
-    this.schild = this.tafel = undefined;
+    this.schild = this.tafel = this.tasten = undefined;
   }
 
   preload(): void {
@@ -85,7 +87,7 @@ export class Startbildschirm extends Phaser.Scene {
 
   update(): void {
     this.fragSteuerung();
-    if (this.bereit && !this.tafel && this.time.now - this.letzteEingabe > d.leerlaufMs) void this.nasche();
+    if (this.bereit && !this.tafel && !this.tasten && this.time.now - this.letzteEingabe > d.leerlaufMs) void this.nasche();
   }
 
   // --- Eingabe ---------------------------------------------------------------
@@ -102,9 +104,11 @@ export class Startbildschirm extends Phaser.Scene {
 
   private fragSteuerung(): void {
     const { schild } = this;
-    if (!this.wach || !schild || this.tafel) {
+    if (!this.wach || !schild || this.tafel || this.tasten) {
+      if (this.tafel && steuerung.nimm('links')) this.tafel.blaettere(-1);
+      if (this.tafel && steuerung.nimm('rechts')) this.tafel.blaettere(1);
       if (!steuerung.nimmIrgendeine() || this.beiEingabe()) return;
-      if (this.tafel) this.schliesseTafel();
+      if (this.tafel || this.tasten) this.schliesseTafel();
       return;
     }
     if (steuerung.nimm('hoch')) schild.bewege(-1, () => this.beiWechsel());
@@ -119,8 +123,8 @@ export class Startbildschirm extends Phaser.Scene {
   }
 
   private waehle(punkt: { id: string; gesperrt?: string }): void {
-    if (this.tafel) return;
-    if (!istFrei(punkt.id) && punkt.gesperrt) return this.meldung.zeige(t(punkt.gesperrt), 2600);
+    if (this.tafel || this.tasten) return;
+    if (!istFrei(punkt.id) && punkt.gesperrt) return this.meldung.zeige(t(punkt.gesperrt), 4500);
     switch (punkt.id) {
       case 'spielen':
         // Wer noch nie gespielt hat, landet ohne Umweg im ersten Level.
@@ -138,6 +142,11 @@ export class Startbildschirm extends Phaser.Scene {
           this.tafel = new Rekordtafel(this, () => this.schliesseTafel());
         });
         break;
+      case 'tasten':
+        this.time.delayedCall(0, () => {
+          this.tasten = new Tastentafel(this, () => this.schliesseTafel());
+        });
+        break;
       case 'ton':
         schalteTon();
         this.schild?.zeichne();
@@ -148,7 +157,8 @@ export class Startbildschirm extends Phaser.Scene {
 
   private schliesseTafel(): void {
     this.tafel?.destroy();
-    this.tafel = undefined;
+    this.tasten?.tafel.destroy();
+    this.tafel = this.tasten = undefined;
     this.schild?.setVisible(true);
     klick();
   }

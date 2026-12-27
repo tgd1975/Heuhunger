@@ -44,6 +44,7 @@ function ordne(): void {
   const feld = !touch || (gewuenscht === 'menue' && !hochkant) ? 'keins' : gewuenscht;
   document.body.classList.toggle('touch', touch);
   document.body.classList.toggle('menueszene', !schmalErlaubt);
+  document.body.classList.toggle('imspiel', gewuenscht === 'spiel');
   beruehrung.zeige(feld);
   spiel.scale.setZoom(zoom);
   if (spiel.scale.width !== breite) spiel.scale.resize(breite, HOEHE);

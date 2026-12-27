@@ -1,19 +1,20 @@
 import type * as Phaser from 'phaser';
+import daten from '../../daten/gespraech.json';
 import { leveltext } from '../leveldaten';
 import { FARBE } from './farben';
 import { Holztafel } from './Holztafel';
 import { umbrich } from './schrift';
 
 const B = 200;
-const DAUER = 4.5;
 
 /** Name und Einleitung am Levelanfang. Verschwindet von selbst oder auf Tastendruck. */
 export class Levelschild {
   private readonly tafel: Holztafel;
-  private rest = DAUER;
+  private rest: number;
 
   constructor(szene: Phaser.Scene, id: string) {
     const { name, einleitung } = leveltext(id);
+    this.rest = daten.schild.grundSekunden + einleitung.length * daten.schild.sekundenJeZeichen;
     const zeilen = einleitung ? umbrich(einleitung, B - 24) : [];
     this.tafel = new Holztafel(szene, B, 26 + zeilen.length * 9 + (zeilen.length ? 8 : 0));
     this.tafel.schreibe(8, /^\d/.test(id) ? `${id}  ${name}` : name);

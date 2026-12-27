@@ -1,10 +1,6 @@
 import garten from '../daten/garten.json';
 import { reihenfolge } from './leveldaten';
-
-export interface Eintrag {
-  name: string;
-  punkte: number;
-}
+import { gesamtliste, type Eintrag } from './rangliste';
 
 export interface Auszeichnungen {
   leckerli: boolean;
@@ -23,6 +19,8 @@ interface Stand {
   gefunden: Record<string, number[]>;
   /** Zuletzt eingetragener Name für die Bestenliste. */
   name: string;
+  /** Schon erzählte Geschichten: Vorspann, Garten. */
+  gesehen: string[];
 }
 
 /** Vorschau und Release liegen auf derselben Adresse, sollen sich den Spielstand aber nicht teilen. */
@@ -30,7 +28,7 @@ const SCHLUESSEL = location.pathname.includes('/vorschau/') ? 'heuhunger-vorscha
 export const KEINE: Auszeichnungen = { leckerli: false, teller: false, unerwischt: false };
 
 function leer(): Stand {
-  return { ton: true, getroffen: false, rekorde: {}, geschafft: [], auszeichnungen: {}, gefunden: {}, name: '' };
+  return { ton: true, getroffen: false, rekorde: {}, geschafft: [], auszeichnungen: {}, gefunden: {}, name: '', gesehen: [] };
 }
 
 /** Übernimmt aus alten oder beschädigten Ständen nur, was zur heutigen Form passt. */
@@ -68,20 +66,22 @@ export function sichere(): void {
 
 // --- Fortschritt ---------------------------------------------------------------
 
-export function leckerliGesamt(): number {
-  return Object.values(stand.gefunden).reduce((n, liste) => n + liste.length, 0);
-}
-
 export function istLevelFrei(id: string): boolean {
   if (allesFrei) return true;
   const beet = garten.level.find((l) => l.id === id);
-  if (beet) return leckerliGesamt() >= beet.leckerli;
+  // Wer dort schon gespielt hat, behält den Zugang, auch wenn sich die Regel geändert hat.
+  if (beet) return stand.geschafft.includes(beet.nach) || rekorde(id).length > 0;
   const platz = reihenfolge.geschichte.indexOf(id);
   return platz === 0 || stand.geschafft.includes(id) || stand.geschafft.includes(reihenfolge.geschichte[platz - 1]);
 }
 
 export function istGartenFrei(): boolean {
-  return istLevelFrei(garten.level[0].id);
+  return garten.level.some((l) => istLevelFrei(l.id));
+}
+
+export function merkeGesehen(geschichte: string): void {
+  if (!stand.gesehen.includes(geschichte)) stand.gesehen.push(geschichte);
+  sichere();
 }
 
 /** Merkt ein geschafftes Level. Auszeichnungen gehen nicht mehr verloren. */
@@ -101,6 +101,11 @@ export function merkeLevel(id: string, neu: Auszeichnungen, leckerli: number[]):
 
 export function rekorde(level: string): Eintrag[] {
   return stand.rekorde[level] ?? [];
+}
+
+/** Alle Level zusammen, je Name das beste Ergebnis. */
+export function gesamtrekorde(): Eintrag[] {
+  return gesamtliste(stand.rekorde, garten.plaetze);
 }
 
 /** Welchen Platz diese Punkte bekämen, 0 wenn keinen. */
