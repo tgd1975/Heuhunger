@@ -4,6 +4,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Kuckuck im Heu: drei Tastensätze zum Blättern (Q W E R A S D, Pfeile mit Q E R, rechte Seite zu zweit), auf Wunsch mit Leertaste zum Springen. Danebendrücken kostet jetzt ein paar Punkte.
+
 ## 0.3.0 – 2026-12-27
 
 ### Neu

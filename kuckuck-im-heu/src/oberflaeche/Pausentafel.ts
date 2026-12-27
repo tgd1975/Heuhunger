@@ -21,6 +21,6 @@ export function zeigePause(szene: Phaser.Scene, tue: { weiter: () => void; hilfe
     was();
   };
   const felder = punkte.map((p, i) => ({ x: 8, y: 24 + i * ZEILE, b: B - 16, h: ZEILE - 2, tue: schliesse(p.tue) }));
-  new Auswahl(tafel, felder, schliesse(tue.weiter));
+  new Auswahl(tafel, felder, { raus: schliesse(tue.weiter) });
   punkte.forEach((p, i) => tafel.schreibe(felder[i].y + 4, p.text));
 }

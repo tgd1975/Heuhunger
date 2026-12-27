@@ -1,10 +1,12 @@
 import regeln from '../../daten/regeln.json';
 import { Buchstaben } from './Buchstaben';
+import { Einrastschutz } from './Einrastschutz';
 import { Gaesteliste } from './Gaesteliste';
-import { trefferpunkte } from './punkte';
+import { fehlgriffabzug, trefferpunkte } from './punkte';
+import type { Satz } from './Satz';
 import { leererStand, vereine, type Tastenstand } from './statistik';
 import { dauer, passeAn, tempo } from './tempo';
-import { TASTEN, type Ereignis, type Gast, type Stufe, type Taste, type Zufall } from './typen';
+import type { Ereignis, Gast, Stufe, Taste, Zufall } from './typen';
 
 const { gaeste: G, zuZweit: Z } = regeln;
 /** In diesen Phasen gilt ein Tastendruck als Treffer. Beim Abtauchen drücken wir ein Auge zu. */
@@ -24,21 +26,27 @@ export class Runde {
   anpassung = 1;
   gaeste: Gast[] = [];
   /** Nur diese Runde, ohne das Vorwissen */
-  readonly stand = leererStand();
+  readonly stand: Tastenstand;
   readonly buchstaben: Buchstaben;
   private readonly liste: Gaesteliste;
+  private readonly schutz: Einrastschutz;
+  /** Fehlgriffe seit dem letzten Treffer */
+  private fehlgriffe = 0;
   private ereignisse: Ereignis[] = [];
   private pause = regeln.ersterGastMs;
   private nr = 0;
 
   constructor(
     readonly stufe: Stufe,
+    readonly satz: Satz,
     private readonly zufall: Zufall,
     /** Aus früheren Runden: Welche Tasten sind schwer? */
-    private readonly vorwissen: Tastenstand = leererStand(),
+    private readonly vorwissen: Tastenstand = leererStand(satz.tasten),
   ) {
-    this.buchstaben = new Buchstaben(stufe, zufall);
-    this.liste = new Gaesteliste(stufe.zuZweit, zufall);
+    this.stand = leererStand(satz.tasten);
+    this.schutz = new Einrastschutz(satz);
+    this.buchstaben = new Buchstaben(stufe, satz.tasten, zufall);
+    this.liste = new Gaesteliste(stufe.zuZweit, satz, zufall);
   }
 
   get tempo(): number {
@@ -53,6 +61,7 @@ export class Runde {
 
   druecke(taste: Taste): void {
     if (this.vorbei) return;
+    this.schutz.gedrueckt(taste);
     const gast = this.gaeste.find((g) => g.taste === taste);
     if (!gast) this.triffLeeres(taste);
     else if (gast.wer === 'roboter') {
@@ -72,6 +81,7 @@ export class Runde {
       gast.gefuettert = true;
       const zuZweit = this.gehalten !== undefined;
       this.serie++;
+      this.fehlgriffe = 0;
       this.laengsteSerie = Math.max(this.laengsteSerie, this.serie);
       const punkte = trefferpunkte(gast.alter, this.serie, zuZweit);
       this.punkte += punkte;
@@ -99,11 +109,13 @@ export class Runde {
 
   private triffLeeres(taste: Taste): void {
     this.daneben++;
+    const abzug = Math.min(this.punkte, fehlgriffabzug(++this.fehlgriffe));
+    this.punkte -= abzug;
     this.serie = 0;
     this.anpassung = passeAn(this.anpassung, 'daneben');
     const gemeint = this.gaeste.find((g) => g.wer !== 'roboter' && SCHAUT.includes(g.phase));
     if (gemeint) this.merkeFehler(gemeint.taste);
-    this.ereignisse.push({ art: 'daneben', taste, richtig: gemeint?.taste });
+    this.ereignisse.push({ art: 'daneben', taste, richtig: gemeint?.taste, abzug });
   }
 
   // --- Ablauf ----------------------------------------------------------------
@@ -172,7 +184,7 @@ export class Runde {
   }
 
   private ladeEin(): void {
-    const frei = TASTEN.filter((t) => !this.gaeste.some((g) => g.taste === t));
+    const frei = this.satz.tasten.filter((t) => this.schutz.erlaubt(t) && !this.gaeste.some((g) => g.taste === t));
     const stand = vereine(this.vorwissen, this.stand);
     const da = this.gaeste.map((g) => g.wer);
     const einladung = this.liste.naechster({ zeit: this.zeit, frei, da, stand, gehalten: this.gehalten });
@@ -184,6 +196,7 @@ export class Runde {
     if (halten) Object.assign(gast, { phase: 'wartet', rest: Z.wartetMs, blatt: 1 });
     else if (mitNase) Object.assign(gast, { phase: 'nase', rest: dauer(G.muffin.naseMs, this.tempo) });
     this.gaeste.push(gast);
+    this.schutz.eingeladen(taste);
     this.ereignisse.push({ art: 'auftauchen', gast });
   }
 

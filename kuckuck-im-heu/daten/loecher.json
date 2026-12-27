@@ -1,10 +1,11 @@
 {
   "loch": { "breite": 48, "hoehe": 32 },
-  "orte": {
-    "Q": [62, 62], "W": [122, 62], "E": [182, 62], "R": [242, 62],
-    "A": [80, 119], "S": [140, 119], "D": [200, 119]
+  "mulde": { "breite": 92, "hoehe": 20 },
+  "kappen": {
+    "schmal": { "breite": 20, "hoehe": 20, "unterMitte": 25 },
+    "breit": { "breite": 34, "hoehe": 20, "unterMitte": 25 },
+    "leer": { "breite": 66, "hoehe": 13, "unterMitte": 13 }
   },
-  "taste": { "breite": 20, "hoehe": 20, "unterMitte": 25 },
   "kopf": { "breite": 40, "hoehe": 34, "posen": ["schauen", "blinzeln", "nase", "nase2", "kauen", "kauen2", "froh"] },
   "roboterposen": { "schauen": 0, "blinzeln": 1, "saugen": 4, "saugen2": 5, "satt": 6 }
 }

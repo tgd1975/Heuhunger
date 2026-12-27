@@ -1,7 +1,8 @@
 import stufen from '../daten/stufen.json';
 import { Runde } from '../src/regeln/Runde';
+import { Satz } from '../src/regeln/Satz';
 import type { Tastenstand } from '../src/regeln/statistik';
-import { TASTEN, type Ereignis, type Gast, type Stufe, type Taste } from '../src/regeln/typen';
+import type { Ereignis, Gast, Stufe, Taste } from '../src/regeln/typen';
 
 export const SCHRITT = 1000 / 60;
 
@@ -18,6 +19,20 @@ export function stufe(id: string): Stufe {
   return stufen.find((s) => s.id === id) as Stufe;
 }
 
+export const LINKS = new Satz('links');
+/** Alle Tastensätze, mit und ohne Leertaste, je mit einem Namen für die Tests. */
+export const ALLE_SAETZE: [string, Satz][] = [
+  ['links', LINKS],
+  ['links mit Leertaste', new Satz('links', true)],
+  ['pfeile', new Satz('pfeile')],
+  ['pfeile mit Leertaste', new Satz('pfeile', true)],
+  ['rechts', new Satz('rechts')],
+];
+
+export function neueRunde(id: string, saat = 1, satz = LINKS, vorwissen?: Tastenstand): Runde {
+  return new Runde(stufe(id), satz, wuerfel(saat), vorwissen);
+}
+
 export interface Kind {
   /** So lange braucht es, bis es drückt */
   reaktionMs: (gast: Gast) => number;
@@ -29,8 +44,8 @@ export interface Kind {
 }
 
 /** Spielt eine ganze Runde über dieselben Eingaben wie ein Mensch und sammelt alle Ereignisse. */
-export function spiele(id: string, kind: Kind, saat = 1, vorwissen?: Tastenstand): { runde: Runde; ereignisse: Ereignis[] } {
-  const runde = new Runde(stufe(id), wuerfel(saat), vorwissen);
+export function spiele(id: string, kind: Kind, saat = 1, satz = LINKS): { runde: Runde; ereignisse: Ereignis[] } {
+  const runde = neueRunde(id, saat, satz);
   const ereignisse: Ereignis[] = [];
   const erledigt = new Set<number>();
   const gehalten = new Set<Taste>();
@@ -57,7 +72,7 @@ export function zaehle(ereignisse: Ereignis[], art: Ereignis['art']): number {
 
 /** Eine Taste, an der gerade niemand ist. */
 export function leereTaste(runde: Runde): Taste {
-  return TASTEN.find((t) => !runde.gaeste.some((g) => g.taste === t))!;
+  return runde.satz.tasten.find((t) => !runde.gaeste.some((g) => g.taste === t))!;
 }
 
 /** Lässt die Zeit laufen, bis die Bedingung stimmt. */

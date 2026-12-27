@@ -1,6 +1,7 @@
 """Kuckuck im Heu: großer Heuhaufen mit sieben Löchern, Köpfe von vorn, Tasten, Titel.
 
-Die Orte der Löcher stehen in kuckuck-im-heu/daten/loecher.json, damit Bild und Spiel zusammenpassen.
+Die Orte der Löcher stehen in kuckuck-im-heu/daten/tastensaetze/, ihre Maße in loecher.json, damit Bild und
+Spiel zusammenpassen. Tastensätze mit demselben "heu" teilen sich einen Heuhaufen.
 """
 import json
 import math
@@ -10,11 +11,16 @@ from figuren import C, h as rausch
 from heu import GELB, GRUEN, ROSA, TIEF, UMRISS, WEISS, bluete, haufen
 from stift import FARBEN as F, ORT, dunkler, misch, neu, rand
 
-DATEN = json.loads((ORT.parents[1] / "kuckuck-im-heu" / "daten" / "loecher.json").read_text())
+SPIEL = ORT.parents[1] / "kuckuck-im-heu" / "daten"
+DATEN = json.loads((SPIEL / "loecher.json").read_text())
+SAETZE = [json.loads(p.read_text()) for p in sorted((SPIEL / "tastensaetze").glob("*.json"))]
+ORTE = {s["heu"]: [t["ort"] for t in s["tasten"].values()] for s in SAETZE}
 BREITE, HOEHE = 320, 180
-LOCH_B, LOCH_H = DATEN["loch"]["breite"], DATEN["loch"]["hoehe"]
+LOCH = DATEN["loch"]["breite"], DATEN["loch"]["hoehe"]
+MULDE = DATEN["mulde"]["breite"], DATEN["mulde"]["hoehe"]
 KOPF_B, KOPF_H = DATEN["kopf"]["breite"], DATEN["kopf"]["hoehe"]
 HOEHLE = [(38, 30, 26), (56, 46, 28), (76, 66, 32)]
+BLUETEN = ((20, 134), (252, 132), (290, 92), (14, 96), (152, 90), (92, 84), (236, 156), (56, 128), (290, 150), (116, 128), (36, 158), (196, 84), (262, 166))
 LIPPE = 12  # so viele Pixel Heu verdecken den Kopf unter dem Loch
 
 
@@ -24,23 +30,25 @@ def in_ellipse(x, y, mx, my, b, h):
     return ((x + 0.5 - mx) / (b / 2)) ** 2 + ((y + 0.5 - my) / (h / 2)) ** 2 <= 1
 
 
-def hoehle(im, mx, my):
+def hoehle(im, mx, my, mass=LOCH):
     """Dunkles Inneres, unten eine Spur heller, mit einzelnen Halmen an der Rückwand."""
-    for y in range(my - LOCH_H // 2, my + LOCH_H // 2):
-        for x in range(mx - LOCH_B // 2, mx + LOCH_B // 2):
-            if in_ellipse(x, y, mx, my, LOCH_B, LOCH_H):
-                tief = (y - my) / (LOCH_H / 2) + (rausch(x // 3, y, mx) - 0.5) * 0.7
+    b, h = mass
+    for y in range(my - h // 2, my + h // 2):
+        for x in range(mx - b // 2, mx + b // 2):
+            if in_ellipse(x, y, mx, my, b, h):
+                tief = (y - my) / (h / 2) + (rausch(x // 3, y, mx) - 0.5) * 0.7
                 im.putpixel((x, y), HOEHLE[0 if tief < 0.1 else 1 if tief < 0.75 else 2] + (255,))
 
 
-def kranz(im, mx, my, saat, von, bis, anzahl):
+def kranz(im, mx, my, saat, von, bis, anzahl, mass=LOCH):
     """Halme rund ums Loch, wie ein Nest geflochten. Winkel in Grad, 0 ist rechts, 90 unten."""
     r, d = random.Random(saat), ImageDraw.Draw(im)
+    b, h = mass
     for i in range(anzahl):
         w = math.radians(von + (bis - von) * (i + r.random()) / anzahl)
         weit = r.uniform(0.98, 1.16)
-        x, y = mx + math.cos(w) * LOCH_B / 2 * weit, my + math.sin(w) * LOCH_H / 2 * weit
-        lauf = math.atan2(math.cos(w) * LOCH_H, -math.sin(w) * LOCH_B) + r.uniform(-0.35, 0.35)
+        x, y = mx + math.cos(w) * b / 2 * weit, my + math.sin(w) * h / 2 * weit
+        lauf = math.atan2(math.cos(w) * h, -math.sin(w) * b) + r.uniform(-0.35, 0.35)
         lang = r.uniform(4, 8)
         dx, dy = math.cos(lauf) * lang / 2, math.sin(lauf) * lang / 2
         licht = -math.cos(w) * 0.5 - math.sin(w) * 0.7 + r.uniform(-0.4, 0.4)
@@ -70,28 +78,57 @@ def kruemel(im):
         d.line(halm, fill=r.choice(GELB[1:3] + GRUEN[1:]))
 
 
-def heuhaufen():
+def huegel(art):
+    """Der Haufen ohne Löcher: einer für die linke Hand, oder zwei nebeneinander für beide Hände."""
     im = neu(BREITE, HOEHE)
-    im.alpha_composite(beruhigt(haufen(312, 152, 21, 10, 74, (3, 4, 5, 6, 7), 2.7, 7, 0.17)), (0, 24))
+    laengen = (3, 4, 5, 6, 7)
+    if art == "links":
+        im.alpha_composite(beruhigt(haufen(312, 160, 21, 10, 74, laengen, 2.9, 7, 0.17)), (0, 16))
+    else:
+        im.alpha_composite(beruhigt(haufen(196, 154, 22, 10, 50, laengen, 3.4, 6, 0.17)), (0, 22))
+        im.alpha_composite(beruhigt(haufen(196, 160, 23, 10, 50, laengen, 2.7, 6, 0.17)), (122, 16))
+    return im
+
+
+def heuhaufen(art):
+    im = huegel(art)
     kruemel(im)
-    for i, (x, y) in enumerate(((20, 134), (252, 132), (272, 96), (30, 98), (152, 90), (92, 90), (232, 152), (110, 160), (288, 150), (172, 158), (48, 160))):
+    frei = [(x, y) for x, y in BLUETEN if all(not in_ellipse(x, y, mx, my + 8, 66, 66) for mx, my in ORTE[art])]
+    for i, (x, y) in enumerate(frei):
         bluete(im, x, y, ROSA if i % 3 == 1 else WEISS)
-    for i, (mx, my) in enumerate(DATEN["orte"].values()):
+    for i, (mx, my) in enumerate(ORTE[art]):
         hoehle(im, mx, my)
         kranz(im, mx, my, 40 + i, 150, 390, 70)
     return im
 
 
-def lippen(haufen_bild):
+def lippe(im, heu, mx, my, saat, mass=LOCH, anzahl=62):
+    """Das Heu unter einem Loch."""
+    b, h = mass
+    for x in range(mx - b // 2 - 2, mx + b // 2 + 2):
+        for y in range(my, min(im.height, my + h // 2 + LIPPE)):
+            if not in_ellipse(x, y, mx, my, b, h):
+                im.putpixel((x, y), heu.getpixel((x, y)))
+    kranz(im, mx, my, saat, 8, 172, anzahl, mass)
+
+
+def lippen(art, heu):
     """Nur das Heu unter den Löchern. Liegt im Spiel vor den Köpfen."""
     im = neu(BREITE, HOEHE)
-    for i, (mx, my) in enumerate(DATEN["orte"].values()):
-        for x in range(mx - LOCH_B // 2 - 2, mx + LOCH_B // 2 + 2):
-            for y in range(my, my + LOCH_H // 2 + LIPPE):
-                if not in_ellipse(x, y, mx, my, LOCH_B, LOCH_H):
-                    im.putpixel((x, y), haufen_bild.getpixel((x, y)))
-        kranz(im, mx, my, 60 + i, 8, 172, 62)
+    for i, (mx, my) in enumerate(ORTE[art]):
+        lippe(im, heu, mx, my, 60 + i)
     return im
+
+
+def mulde():
+    """Die breite Mulde am Fuß des Haufens für die Leertaste, hinten und vorne getrennt. Mitte des Bildes ist ihre Mitte."""
+    b, h = MULDE[0] + 20, MULDE[1] + 22
+    hinten, vorne = neu(b, h), neu(b, h)
+    heu = huegel("links").crop((100, 100, 100 + b, 100 + h))
+    hoehle(hinten, b // 2, h // 2, MULDE)
+    kranz(hinten, b // 2, h // 2, 81, 170, 370, 80, MULDE)
+    lippe(vorne, heu, b // 2, h // 2, 82, MULDE, 90)
+    return hinten, vorne
 
 
 # --- Köpfe von vorn ----------------------------------------------------------
@@ -286,27 +323,28 @@ def roboter(pose):
 
 # --- Tasten ------------------------------------------------------------------
 
-def taste(oben, licht, kante, tiefer):
+def taste(mass, oben, licht, kante, tiefer):
     """Eine Taste von schräg oben. `tiefer`: gedrückt."""
-    b, h = DATEN["taste"]["breite"], DATEN["taste"]["hoehe"]
+    b, h = mass
     im = neu(b, h)
     d = ImageDraw.Draw(im)
     d.rectangle((0, 2 + tiefer, b - 1, h - 1), fill=kante)
     d.rectangle((1, tiefer, b - 2, h - 2), fill=kante)
-    d.rectangle((1, 1 + tiefer, b - 2, h - 5 + tiefer), fill=oben)
+    d.rectangle((1, 1 + tiefer, b - 2, h - (5 if h > 15 else 4) + tiefer), fill=oben)
     d.line((2, 1 + tiefer, b - 3, 1 + tiefer), fill=licht)
     for x, y in ((0, 2 + tiefer), (b - 1, 2 + tiefer), (0, h - 1), (b - 1, h - 1), (1, tiefer), (b - 2, tiefer)):
         im.putpixel((x, y), (0, 0, 0, 0))
     return im
 
 
-def tasten():
+def tasten(mass):
     """Ruhe, gedrückt, richtig, halten."""
+    tief = 2 if mass[1] > 15 else 1
     return [
-        taste((246, 240, 230), (255, 255, 255), (112, 78, 56), 0),
-        taste((226, 214, 200), (240, 232, 220), (112, 78, 56), 2),
-        taste(F["d"], F["f"], F["a"], 2),
-        taste(F["Y"], (255, 240, 170), F["Z"], 0),
+        taste(mass, (246, 240, 230), (255, 255, 255), (112, 78, 56), 0),
+        taste(mass, (226, 214, 200), (240, 232, 220), (112, 78, 56), tief),
+        taste(mass, F["d"], F["f"], F["a"], tief),
+        taste(mass, F["Y"], (255, 240, 170), F["Z"], 0),
     ]
 
 
@@ -349,16 +387,22 @@ def titel(text):
 
 def bilder(bogen):
     """Alles, was nach public/grafik/kuckuck-*.png kommt."""
-    heu = heuhaufen()
     posen = DATEN["kopf"]["posen"]
     ersatz = {nr: name for name, nr in DATEN["roboterposen"].items()}
     tiere = {w: [nase(w, p == "nase2") if p.startswith("nase") else kopf(w, p) for p in posen] for w in ("muffin", "brownie")}
-    return {
+    hinten, vorne = mulde()
+    alle = {
         "titel": titel("KUCKUCK IM HEU"),
-        "haufen": heu,
-        "lippen": lippen(heu),
+        "mulde": hinten,
+        "mulde-lippe": vorne,
         "muffin": bogen(tiere["muffin"], KOPF_B, KOPF_H),
         "brownie": bogen(tiere["brownie"], KOPF_B, KOPF_H),
         "roboter": bogen([roboter(ersatz.get(i, "schauen")) for i in range(len(posen))], KOPF_B, KOPF_H),
-        "tasten": bogen(tasten(), DATEN["taste"]["breite"], DATEN["taste"]["hoehe"]),
     }
+    for art in ORTE:
+        alle[f"haufen-{art}"] = heuhaufen(art)
+        alle[f"lippen-{art}"] = lippen(art, alle[f"haufen-{art}"])
+    for name, k in DATEN["kappen"].items():
+        mass = k["breite"], k["hoehe"]
+        alle[f"taste-{name}"] = bogen(tasten(mass), *mass)
+    return alle

@@ -1,0 +1,16 @@
+{
+  "id": "links",
+  "heu": "links",
+  "tasten": {
+    "Q": {"code": "KeyQ", "ort": [62, 54], "raster": [0, 0], "finger": "ring"},
+    "W": {"code": "KeyW", "ort": [122, 54], "raster": [1, 0], "finger": "mittel"},
+    "E": {"code": "KeyE", "ort": [182, 54], "raster": [2, 0], "finger": "zeige"},
+    "R": {"code": "KeyR", "ort": [242, 54], "raster": [3, 0], "finger": "zeige"},
+    "A": {"code": "KeyA", "ort": [80, 109], "raster": [0.25, 1], "finger": "ring"},
+    "S": {"code": "KeyS", "ort": [140, 109], "raster": [1.25, 1], "finger": "mittel"},
+    "D": {"code": "KeyD", "ort": [200, 109], "raster": [2.25, 1], "finger": "zeige"}
+  },
+  "leertaste": {"code": "Space", "ort": [170, 160], "raster": [1.25, 2], "finger": "daumen", "kappe": "leer"},
+  "halten": {"A": ["W", "E", "S", "R"], "D": ["Q", "W", "A", "S"]},
+  "grundstellung": ["A", "S", "D"]
+}

@@ -1,8 +1,8 @@
-import nachbarn from '../../daten/nachbarn.json';
 import regeln from '../../daten/regeln.json';
 import { gewichte, ziehe } from './gewichtung';
+import { LEERTASTE, type Satz } from './Satz';
 import type { Tastenstand } from './statistik';
-import { TASTEN, type Gastart, type Taste, type Zufall } from './typen';
+import type { Gastart, Taste, Zufall } from './typen';
 
 export interface Einladung {
   wer: Gastart;
@@ -22,8 +22,6 @@ export interface Lage {
 }
 
 const { gaeste: G, zuZweit: Z } = regeln;
-const DAZU = Z.dazu as Partial<Record<Taste, Taste[]>>;
-const NACHBARN = nachbarn as Record<Taste, Taste[]>;
 /** Danach ginge sich das lange Blatt nicht mehr aus. */
 const LETZTES_HALTEN = regeln.rundeMs - Z.haeltMs - Z.wartetMs / 2;
 
@@ -36,6 +34,7 @@ export class Gaesteliste {
 
   constructor(
     private readonly zuZweit: boolean,
+    private readonly satz: Satz,
     private readonly zufall: Zufall,
   ) {
     this.bisHalten = this.gaesteDavor();
@@ -50,7 +49,7 @@ export class Gaesteliste {
 
   /** Niemand, wenn alle noch beschäftigt sind. */
   naechster(lage: Lage): Einladung | undefined {
-    const erlaubt = lage.gehalten ? (DAZU[lage.gehalten] ?? TASTEN) : TASTEN;
+    const erlaubt = lage.gehalten ? this.satz.neben(lage.gehalten) : this.satz.tasten;
     const frei = lage.frei.filter((t) => erlaubt.includes(t));
     const ohneLetzte = frei.filter((t) => t !== this.zuletzt?.taste);
     const wahl = this.waehle(lage, ohneLetzte.length ? ohneLetzte : frei);
@@ -65,10 +64,12 @@ export class Gaesteliste {
     if (!moeglich.length) return undefined;
     const brownieDa = !moeglich.includes('brownie');
     const gewicht = gewichte(lage.stand);
-    const nebenan = this.browniesLoch && !brownieDa ? NACHBARN[this.browniesLoch].filter((t) => frei.includes(t)) : [];
+    // Laufen und springen gehört zusammen.
+    if (lage.gehalten && this.satz.mitLeertaste) gewicht[LEERTASTE] *= Z.leertasteGewicht;
+    const nebenan = this.browniesLoch && !brownieDa ? this.satz.nachbarn(this.browniesLoch).filter((t) => frei.includes(t)) : [];
     if (nebenan.length) return { wer: 'brownie', taste: ziehe(nebenan, gewicht, this.zufall) };
     if (this.zuZweit && !brownieDa && lage.zeit < LETZTES_HALTEN && this.bisHalten-- <= 0) {
-      const haltbar = (Object.keys(DAZU) as Taste[]).filter((t) => lage.frei.includes(t));
+      const haltbar = this.satz.haltbar.filter((t) => lage.frei.includes(t));
       if (haltbar.length) {
         this.bisHalten = this.gaesteDavor();
         return { wer: 'brownie', taste: ziehe(haltbar, gewicht, this.zufall), halten: true };

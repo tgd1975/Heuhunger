@@ -12,9 +12,21 @@ export interface Punkt {
   tue: () => void;
 }
 
+export interface Wahl {
+  /** Bei Esc */
+  raus?: () => void;
+  /** Welches Feld am Anfang ausgesucht ist */
+  start?: number;
+  /** Bei Pfeil links und rechts. Ohne das wandert auch damit die Auswahl. */
+  blaettere?: (schritt: 1 | -1) => void;
+  /** Gleich nach einer Runde: Wer noch auf die Leertaste hämmert, wählt nichts aus */
+  ohneLeertaste?: boolean;
+}
+
 /** Auswählbare Felder auf einer Tafel, für Pfeile und Enter, Maus und Finger. */
 export class Auswahl {
-  private nr = 0;
+  /** Nummer des ausgesuchten Felds */
+  private nr: number;
   /** Der Tastendruck, der diese Tafel geöffnet hat, soll nicht auch gleich etwas auswählen. */
   private readonly seit = performance.now();
   private readonly balken: Phaser.GameObjects.Graphics;
@@ -22,8 +34,9 @@ export class Auswahl {
   constructor(
     tafel: Holztafel,
     private readonly punkte: Punkt[],
-    private readonly raus?: () => void,
+    private readonly wahl: Wahl = {},
   ) {
+    this.nr = Math.min(wahl.start ?? 0, punkte.length - 1);
     const szene = tafel.scene;
     this.balken = szene.add.graphics();
     tafel.addAt(this.balken, 1);
@@ -43,6 +56,9 @@ export class Auswahl {
 
   private taste(e: KeyboardEvent): void {
     if (e.repeat || e.timeStamp <= this.seit) return;
+    if (e.code === 'Space' && this.wahl.ohneLeertaste) return;
+    const { blaettere, raus } = this.wahl;
+    if (blaettere && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) return this.tue(() => blaettere(e.code === 'ArrowLeft' ? -1 : 1));
     const n = this.punkte.length;
     switch ((menuetasten as Record<string, string>)[e.code]) {
       case 'zurueck':
@@ -52,13 +68,17 @@ export class Auswahl {
       case 'ok':
         return this.tue(this.punkte[this.nr].tue);
       case 'raus':
-        if (this.raus) this.tue(this.raus);
+        if (raus) this.tue(raus);
     }
   }
 
   private tue(was: () => void): void {
     klick();
     was();
+  }
+
+  get gewaehlt(): number {
+    return this.nr;
   }
 
   private waehle(nr: number): void {

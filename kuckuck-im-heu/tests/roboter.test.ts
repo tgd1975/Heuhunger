@@ -1,8 +1,7 @@
 import { expect, test } from 'vitest';
 import regeln from '../daten/regeln.json';
 import { werteAus } from '../src/regeln/auswertung';
-import { Runde } from '../src/regeln/Runde';
-import { bis, spiele, stufe, wuerfel, zaehle } from './hilfen';
+import { bis, neueRunde, spiele, zaehle } from './hilfen';
 
 test('kommt in jeder Runde vor, aber nicht gleich und nicht dauernd', () => {
   let runden = 0;
@@ -25,7 +24,7 @@ test('in Ruhe gelassen kostet er nichts', () => {
 });
 
 test('gefüttert saugt er: kleiner Abzug, die Serie bleibt, unter null geht es nie', () => {
-  const runde = new Runde(stufe('mit'), wuerfel(2));
+  const runde = neueRunde('mit', 2);
   const gibRoboter = (): void => {
     bis(runde, () => runde.gaeste.some((g) => g.wer === 'roboter' && g.phase === 'da'));
     runde.druecke(runde.gaeste.find((g) => g.wer === 'roboter')!.taste);
