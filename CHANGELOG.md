@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.1.1 – 2026-12-27
+
 ### Behoben
 
 - Das große Salatblatt kommt an seinen Platz zurück, wenn Muffin erwischt wird. Bisher war es weg und 1-3 nicht mehr zu schaffen.
