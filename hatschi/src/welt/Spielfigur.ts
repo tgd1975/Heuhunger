@@ -118,7 +118,7 @@ export class Spielfigur implements Koerper {
 
   /** Von einer Blase abstoßen. */
   hupfe(oben: number, karte: Karte): void {
-    if (oben >= this.hoehe && !karte.verbaut(this.x, oben, this.halb, this.hoehe)) this.y = Math.min(this.y, oben);
+    if (oben >= 0 && !karte.verbaut(this.x, oben, this.halb, this.hoehe)) this.y = Math.min(this.y, oben);
     this.vy = -this.werte.hupfTempo;
     this.steigt = true;
     this.sprungpuffer = 0;
