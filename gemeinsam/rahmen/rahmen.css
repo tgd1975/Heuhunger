@@ -1,0 +1,46 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #2e2832;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#spiel {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+#spiel canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+#ecke {
+  position: fixed;
+  right: calc(10px + env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+}
+
+#ecke button {
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  background: #785436;
+  box-shadow: inset 0 3px 0 #ca9a60, inset 0 -4px 0 #4a2e1c;
+  cursor: pointer;
+}
+
+#ecke canvas {
+  display: block;
+  image-rendering: pixelated;
+  zoom: 2;
+}

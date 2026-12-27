@@ -8,18 +8,20 @@ from figuren import POSE, draw
 from futter import futter
 import hintergruende
 import kacheln
+import kuckuck
+import pfoten
 import startbildschirm as start
 
-DATEN = Path(__file__).resolve().parents[2] / "daten"
+DATEN = Path(__file__).resolve().parents[2] / "gemeinsam" / "daten"
 ZIEL = Path(__file__).resolve().parents[2] / "public" / "grafik"
-BREITE, HOEHE = 44, 36  # Bildgröße einer Pose, muss zu daten/figuren.json passen
+BREITE, HOEHE = 44, 36  # Bildgröße einer Pose, muss zu gemeinsam/daten/figuren.json passen
 
 
 def pruefe_posen():
-    """Die Reihenfolge der Bilder muss zu daten/figuren.json passen."""
+    """Die Reihenfolge der Bilder muss zu gemeinsam/daten/figuren.json passen."""
     daten = json.loads((DATEN / "figuren.json").read_text())
     if daten["posen"] != list(POSE) or daten["bild"] != {"breite": BREITE, "hoehe": HOEHE}:
-        raise SystemExit("daten/figuren.json passt nicht zu POSE in figuren.py")
+        raise SystemExit("gemeinsam/daten/figuren.json passt nicht zu POSE in figuren.py")
 
 
 def bogen(bilder, b, h):
@@ -55,6 +57,9 @@ def main():
     bogen([start.rstufe(k) for k in range(7)], 28, 36).save(ZIEL / "start-r.png")
     start.schild().save(ZIEL / "start-schild.png")
     bogen([start.bueschel(True), start.bueschel(False)], 28, 14).save(ZIEL / "heubueschel.png")
+    for name, im in kuckuck.bilder(bogen).items():
+        im.save(ZIEL / f"kuckuck-{name}.png")
+    pfoten.baue(ZIEL)
 
 
 if __name__ == "__main__":

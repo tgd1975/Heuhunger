@@ -1,0 +1,15 @@
+{
+  "hinweis": "Anordnung QWERTZ, deutsch und österreichisch. Breiten und Abstände in Tasten, Schritt und Kappe in Pixel. Auch werkzeuge/grafik/pfoten.py liest das.",
+  "schritt": [16, 14],
+  "kappe": [15, 13],
+  "rand": 4,
+  "zustaende": ["zu", "frei", "kennt", "gut", "hinweis", "falsch"],
+  "beschriftung": { "umschalt": "▲", "umschalt_rechts": "▲", "rueck": "◀" },
+  "reihen": [
+    { "x": 0, "tasten": ["^", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "ß", "´", ["rueck", 2]] },
+    { "x": 0, "tasten": [["tab", 1.5], "q", "w", "e", "r", "t", "z", "u", "i", "o", "p", "ü", "+", ["enter", 1.5]] },
+    { "x": 0, "tasten": [["fest", 1.75], "a", "s", "d", "f", "g", "h", "j", "k", "l", "ö", "ä", "#", ["enter_unten", 1.25]] },
+    { "x": 0, "tasten": [["umschalt", 1.25], "<", "y", "x", "c", "v", "b", "n", "m", ",", ".", "-", ["umschalt_rechts", 2.75]] },
+    { "x": 3.75, "tasten": [["leer", 6.25]] }
+  ]
+}

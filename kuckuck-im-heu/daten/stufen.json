@@ -1,0 +1,5 @@
+[
+  { "id": "mit", "tempo": 0.85, "buchstaben": "immer", "zuZweit": false },
+  { "id": "ohne", "tempo": 1, "buchstaben": "verschwinden", "zuZweit": false, "verschwindenAbMs": 5000, "verschwindenAlleMs": 3500 },
+  { "id": "zuzweit", "tempo": 0.95, "buchstaben": "immer", "zuZweit": true }
+]

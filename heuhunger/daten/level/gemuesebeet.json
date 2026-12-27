@@ -1,0 +1,33 @@
+{
+  "id": "gemuesebeet",
+  "welt": "garten",
+  "figuren": ["brownie", "muffin"],
+  "mut": 20,
+  "zeit": 85,
+  "gefahr": {"art": "vogel", "von": 15, "bis": 78, "ruhe": 7, "warnung": 2, "aktiv": 0.8},
+  "verbindungen": {"h": ["5"]},
+  "texte": [
+    {"wer": "muffin", "x": 7, "text": "HOCHBEETE. JEMAND HAT DAS ESSEN VOR UNS IN SICHERHEIT GEBRACHT."},
+    {"wer": "brownie", "x": 7, "text": "NACH OBEN. WIE NAIV."},
+    {"wer": "brownie", "x": 36, "text": "DA HÄNGT EIN KOHLRABI. ZUM DRAUFSTEIGEN. LEIDER."},
+    {"wer": "muffin", "x": 54, "text": "WER BAUT EINEN HEBEL IN EIN BEET? EGAL. ZIEH."}
+  ],
+  "hilfe": [
+    {"von": 2, "bis": 14, "text": "KUGELRUND? {wechseln}, DER ANDERE HAT NOCH PLATZ", "zuZweit": "KUGELRUND? DANN KURZ WARTEN"},
+    {"von": 30, "bis": 49, "text": "EIN GANZER KOHLRABI IST EINE STUFE, EIN HALBER NICHT"},
+    {"von": 56, "bis": 64, "wer": "brownie", "text": "{maennchen} UNTER DEM HEBEL: DER STEG KOMMT"}
+  ],
+  "karte": [
+    "#..............................................................................#",
+    "#..............................................................................#",
+    "#........................................lklklkl.......................lklXkll.#",
+    "#........................................=======.......................=======.#",
+    "#....................................lkllkXkkllkl.............h................#",
+    "#...............*k*lXk**lX*k*........============..................555.........#",
+    "#..............###############..........K..............kllkXkllkl..............#",
+    "#..............###############.........................##########..====........#",
+    "#..HB.M..*l*l*.nnlkllkXllkllnn*l*k*l*..*.....lkl..H....nnkllXklnn*lkXkkl*..H...#",
+    "################################################################################",
+    "################################################################################"
+  ]
+}

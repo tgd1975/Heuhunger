@@ -1,0 +1,47 @@
+{
+  "stufen": {
+    "mit": { "name": "MIT BUCHSTABEN", "text": "GEMÜTLICH ZUM REINKOMMEN" },
+    "ohne": { "name": "OHNE BUCHSTABEN", "text": "DIE FINGER WISSEN'S EH SCHON" },
+    "zuzweit": { "name": "ZU ZWEIT IM HEU", "text": "EINE HALTEN, EINE TIPPEN" }
+  },
+  "best": "BEST {n}",
+  "noch_nichts": "NOCH NIX",
+  "hinweis_tastatur": "PFEILE UND ENTER, ODER DIE MAUS",
+  "hinweis_touch": "MIT TASTATUR BRINGT'S MEHR",
+  "erklaerung": {
+    "mit": ["WER SCHAUT DA RAUS? DRÜCK DIE TASTE BEIM LOCH,", "DANN GIBT'S SALAT.", "BEIM SAUGROBOTER: FINGER WEG!"],
+    "ohne": ["DIE BUCHSTABEN VERSCHWINDEN NACH UND NACH.", "LIEGST DU DANEBEN, KOMMT DER RICHTIGE", "KURZ WIEDER. KEIN STRESS."],
+    "zuzweit": ["BROWNIE HAT EIN LANGES BLATT? TASTE HALTEN!", "KOMMT MUFFIN DAZU, TIPP SEINE TASTE,", "OHNE BROWNIE LOSZULASSEN."]
+  },
+  "linke_hand": "LINKE HAND, FINGER BLEIBEN LIEGEN:",
+  "finger": { "ring": "RINGFINGER", "mittel": "MITTELFINGER", "zeige": "ZEIGEFINGER" },
+  "ohne_tastatur": "OHNE TASTATUR: TIPP AUF DIE LÖCHER.",
+  "los": "LOS GEHT'S",
+  "bereit": "FINGER AUF A, S UND D",
+  "bereit_touch": "FINGER BEREIT",
+  "weiter_gehts": "WEITER GEHT'S",
+  "punkte": "PUNKTE {n}",
+  "serie": "SERIE {n}",
+  "halten": "HALTEN",
+  "finger_weg": "FINGER WEG",
+  "aufgegessen": "PUTZ WEG",
+  "aus": "AUS! ALLE SATT.",
+  "pause": "PAUSE",
+  "weiter": "WEITER",
+  "hilfe": "WIE GEHT DAS?",
+  "neu": "NOCH EINMAL VON VORN",
+  "aufhoeren": "AUFHÖREN",
+  "ergebnis": {
+    "punkte": "PUNKTE",
+    "neue_best": "NEUE BESTLEISTUNG",
+    "best": "BESTLEISTUNG {n}",
+    "quote": "TREFFER",
+    "reaktion": "REAKTION",
+    "serie": "SERIE",
+    "nochmal": "NOCHMAL",
+    "menue": "ANDERE STUFE",
+    "sekunden": "{n} S",
+    "prozent": "{n} %"
+  },
+  "noten": { "flott": "FLOTT", "gehtso": "GEHT SO", "ueben": "NOCH ÜBEN" }
+}

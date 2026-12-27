@@ -1,0 +1,149 @@
+{
+  "tastatur": {
+    "ArrowLeft": ["links"],
+    "KeyA": ["links"],
+    "ArrowRight": ["rechts"],
+    "KeyD": ["rechts"],
+    "ArrowUp": ["hoch"],
+    "KeyW": ["hoch"],
+    "ArrowDown": ["runter"],
+    "KeyS": ["runter"],
+    "Space": ["sprung", "ok"],
+    "KeyE": ["sinn"],
+    "KeyF": ["fressen"],
+    "KeyQ": ["wechsel"],
+    "KeyR": ["pfiff"],
+    "KeyP": ["pause"],
+    "Escape": ["pause", "zurueck"],
+    "Enter": ["ok"],
+    "NumpadEnter": ["ok"]
+  },
+  "tonTaste": "KeyM",
+  "gamepad": {
+    "tasten": {
+      "0": ["sprung", "ok"],
+      "1": ["sinn", "zurueck"],
+      "2": ["fressen"],
+      "3": ["wechsel"],
+      "4": ["pfiff"],
+      "5": ["sinn"],
+      "9": ["pause", "ok"],
+      "12": ["hoch"],
+      "13": ["runter"],
+      "14": ["links"],
+      "15": ["rechts"]
+    },
+    "stick": { "x-": ["links"], "x+": ["rechts"], "y-": ["hoch"], "y+": ["runter"] },
+    "schwelleX": 0.35,
+    "schwelleY": 0.6
+  },
+  "namen": {
+    "tastatur": {
+      "laufen": "PFEILE",
+      "springen": "LEERTASTE",
+      "kriechen": "PFEIL RUNTER",
+      "maennchen": "PFEIL HOCH",
+      "schauen": "E",
+      "riechen": "E",
+      "fressen": "F",
+      "wechseln": "Q",
+      "pfeifen": "R"
+    },
+    "gamepad": {
+      "laufen": "STICK",
+      "springen": "A",
+      "kriechen": "STICK RUNTER",
+      "maennchen": "STICK HOCH",
+      "schauen": "B",
+      "riechen": "B",
+      "fressen": "X",
+      "wechseln": "Y",
+      "pfeifen": "LB"
+    },
+    "touch": {
+      "laufen": "◀ ▶",
+      "springen": "SPRUNG",
+      "kriechen": "DUCKEN",
+      "maennchen": "MANDL",
+      "schauen": "SCHAU",
+      "riechen": "RIECH",
+      "fressen": "FRISS",
+      "wechseln": "KOPF",
+      "pfeifen": "KOMM"
+    }
+  },
+  "zuZweit": {
+    "tastenLinks": {
+      "KeyA": ["links"],
+      "KeyD": ["rechts"],
+      "KeyW": ["sprung"],
+      "KeyS": ["hoch", "runter"],
+      "KeyE": ["sinn"],
+      "KeyQ": ["fressen"],
+      "KeyR": ["pfiff"]
+    },
+    "tastenRechts": {
+      "ArrowLeft": ["links"],
+      "ArrowRight": ["rechts"],
+      "ArrowUp": ["sprung"],
+      "ArrowDown": ["hoch", "runter"],
+      "Period": ["sinn"],
+      "Slash": ["fressen"],
+      "ShiftRight": ["pfiff"]
+    },
+    "gamepad": {
+      "tasten": {
+        "0": ["sprung"],
+        "1": ["sinn"],
+        "2": ["fressen"],
+        "4": ["pfiff"],
+        "13": ["hoch", "runter"],
+        "14": ["links"],
+        "15": ["rechts"]
+      },
+      "stick": { "x-": ["links"], "x+": ["rechts"], "y+": ["hoch", "runter"] }
+    },
+    "namen": {
+      "tastenLinks": {
+        "laufen": "A D",
+        "springen": "W",
+        "kriechen": "S",
+        "maennchen": "S",
+        "schauen": "E",
+        "riechen": "E",
+        "fressen": "Q",
+        "pfeifen": "R"
+      },
+      "tastenRechts": {
+        "laufen": "◀ ▶",
+        "springen": "▲",
+        "kriechen": "▼",
+        "maennchen": "▼",
+        "schauen": "PUNKT",
+        "riechen": "PUNKT",
+        "fressen": "STRICH",
+        "pfeifen": "SHIFT RECHTS"
+      },
+      "gamepad": {
+        "laufen": "STICK",
+        "springen": "A",
+        "kriechen": "STICK RUNTER",
+        "maennchen": "STICK RUNTER",
+        "schauen": "B",
+        "riechen": "B",
+        "fressen": "X",
+        "pfeifen": "LB"
+      },
+      "touch": {
+        "laufen": "◀ ▶",
+        "springen": "SPRUNG",
+        "kriechen": "DUCKEN",
+        "maennchen": "MANDL",
+        "schauen": "SCHAU",
+        "riechen": "RIECH",
+        "fressen": "FRISS",
+        "pfeifen": "PFIFF"
+      }
+    }
+  }
+}
