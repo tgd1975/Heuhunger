@@ -17,7 +17,8 @@ export class Physik {
     const { karte, gatter, brocken } = this.welt;
     const liste: Rechteck[] = [
       ...karte.feste(bereich),
-      ...gatter.map((g) => this.welt.gatterRechteck(g)).filter((r) => r.h > 0),
+      // Auch ein offenes Gatter lässt kein Futter durch, nur der Spalt darunter. Sonst käme es auf die falsche Seite.
+      ...gatter.map((g) => this.welt.gatterRechteck(g, k instanceof Brocken ? 0 : g.offen)).filter((r) => r.h > 0),
       ...brocken.filter((b) => b !== k && !b.weg && !b.steckt && !b.haengt && !b.boot),
     ];
     return liste.filter((r) => trifft(r, bereich) && !(k && trifft(r, k)));

@@ -12,7 +12,7 @@ Was hier steht, lesen `src/welt/Karte.ts` (Gelände) und `src/welt/Welt.ts` (`ri
 | `#` | fest |
 | `n` | nur obere Hälfte fest: darunter ein Spalt, durch den nur Muffin kriecht |
 | `=` | Brett: von unten durchlässig, von oben fest |
-| `f` | hohler Boden: dünner und rissig gezeichnet, bricht beim Betreten, kommt nach 3,5 Sekunden wieder |
+| `f` | hohler Boden: dünner und rissig gezeichnet, bricht beim Betreten, kommt nach 3,5 Sekunden wieder, aber nicht über einer Figur |
 | `w` | Wasser: wer nass wird, landet beim letzten Häuschen |
 
 Links, rechts und unten ist die Welt zu, auch ohne `#`. Oben ist sie offen, außer die erste Zeile ist dort `#`.
@@ -70,7 +70,7 @@ Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen
 ## Weitere Felder
 
 - `verbindungen`: Schalterzeichen zu Ziffern, zum Beispiel `{"a": ["1"]}`. Hat eine Ziffer mehrere Schalter, müssen alle an sein.
-- `spalt`: Gatter, unter denen Muffin durchkriecht.
+- `spalt`: Gatter, unter denen Muffin durchkriecht. Futter kommt auch durch ein offenes Gatter nur, wenn es durch diesen Spalt passt.
 - `schwer`: Gewicht, das eine Platte braucht, sonst 1.
 - `mut`: so viele Kacheln geht Muffin ohne Deckung. In Gartenleveln gilt es nicht.
 - `treffen`: `true`, wenn die beiden getrennt beginnen und nur die erste Figur steuerbar ist.

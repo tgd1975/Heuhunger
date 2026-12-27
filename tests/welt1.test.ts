@@ -15,7 +15,7 @@ test('1-2 Über die Rampe', () => {
   const s = new Spieler('1-2');
   s.geh(13, { springt: true }).geh(22, { springt: true }).spring();
   s.geh(27).maennchen().geh(36.6).maennchen();
-  s.bis((w) => w.brocken[0].aufBoden).geh(41.4, { mit: [] }).geh(48);
+  s.bis((w) => w.brocken[0].aufBoden).bis(() => s.an('a'), ['rechts']).spring('rechts').geh(48);
   s.geh(55, { springt: true });
   s.spring();
   s.geh(58, { springt: true }).geh(62, { springt: true }).geh(67, { springt: true }).geh(70);

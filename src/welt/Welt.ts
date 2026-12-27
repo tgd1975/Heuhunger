@@ -163,7 +163,7 @@ export class Welt {
     this.zeit += DT;
     this.sondiert = Math.max(0, this.sondiert - DT);
     this.geschnuppert = Math.max(0, this.geschnuppert - DT);
-    this.karte.altere(DT);
+    this.karte.altere(DT, (spalte, zeile) => this.sitztUnter(spalte, zeile));
 
     if (e.neu.wechsel) this.wechsle();
     if (e.neu.pfiff) this.pfeife();
@@ -499,13 +499,12 @@ export class Welt {
     }
   }
 
-  /** Ein verlassenes Boot treibt langsam dorthin zurück, wo es ins Wasser kam. */
+  /** Ein verlassenes Boot treibt langsam an das Ufer, auf dessen Seite die gespielte Figur ist. */
   private treibe(b: Brocken): void {
-    b.ufer ??= b.x;
     b.leer = this.figuren.some((f) => f.traeger === b) ? 0 : b.leer + DT;
-    const weg = b.ufer - b.x;
-    const tempo = this.daten.bewegung.treibtempo * DT;
-    if (b.boot && b.leer > this.daten.bewegung.treibtNach) this.physik.bewegeX(b, Math.sign(weg) * Math.min(Math.abs(weg), tempo));
+    if (!b.boot || b.leer <= this.daten.bewegung.treibtNach) return;
+    const weg = mitteX(this.figur) - mitteX(b);
+    this.physik.bewegeX(b, Math.sign(weg) * Math.min(Math.abs(weg), this.daten.bewegung.treibtempo * DT));
   }
 
   /** Verlorenes Futter liegt kurz darauf wieder heil an seinem ersten Platz. */
@@ -577,6 +576,11 @@ export class Welt {
         this.melde('bricht', { x: spalte * KACHEL, y: zeile * KACHEL, b: KACHEL, h: KACHEL });
       }
     }
+  }
+
+  /** Ist eine Figur in der Grube unter diesem Boden? Der Umkreis deckt auch breitere Gruben ab. */
+  private sitztUnter(spalte: number, zeile: number): boolean {
+    return this.figuren.some((f) => Math.abs(mitteX(f) / KACHEL - spalte - 0.5) < 4 && unten(f) > zeile * KACHEL + 1);
   }
 
   private sammle(): void {

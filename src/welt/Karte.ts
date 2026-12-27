@@ -82,8 +82,11 @@ export class Karte {
     return kante;
   }
 
-  altere(dt: number): void {
+  /** Böden kommen wieder, aber nicht, solange `besetzt` jemanden dort oder darunter meldet. */
+  altere(dt: number, besetzt: (spalte: number, zeile: number) => boolean): void {
     for (const [ort, rest] of this.eingebrochen) {
+      const [spalte, zeile] = ort.split(',').map(Number);
+      if (rest <= dt && besetzt(spalte, zeile)) continue;
       if (rest <= dt) this.eingebrochen.delete(ort);
       else this.eingebrochen.set(ort, rest - dt);
     }
