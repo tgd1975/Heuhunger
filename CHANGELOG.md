@@ -4,6 +4,13 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.1.4 – 2026-12-27
+
+### Behoben
+
+- In 3-2 reicht Muffins Mut auch von rechts zurück zur Mitte. Er kann dort nicht mehr allein übrig bleiben.
+- Gatter schließen schneller. In 2-2 konnte man von der Platte durchs Gatter sprinten und das Rätsel auslassen.
+
 ## 0.1.3 – 2026-12-27
 
 ### Behoben

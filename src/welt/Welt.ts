@@ -9,6 +9,9 @@ import { RUHE, type Eingabe, type Haltung, type Leveldaten, type Rechteck, type 
 
 export const DT = 1 / 60;
 const SINN_DAUER = 0.5;
+/** Sekunden zum Öffnen und Schließen. Zu geht es schnell, damit niemand von der Platte durchs Gatter sprintet. */
+const GATTER_AUF = 0.35;
+const GATTER_ZU = 0.18;
 /** Pixel über der glatten Kachelhöhe, damit ein Sprung auf die Kante sicher gelingt. */
 const SPRUNG_ZUGABE = 7;
 const SCHALTERART: Record<string, Schalterart> = {
@@ -542,7 +545,7 @@ export class Welt {
       const auf = this.istAn(g.ziffer);
       const r = this.gatterRechteck(g, 0);
       if (!auf && g.offen > 0 && [...this.figuren, ...this.brocken.filter((b) => !b.weg)].some((k) => trifft(k, r))) continue;
-      const neu = Math.max(0, Math.min(1, g.offen + (auf ? DT : -DT) / 0.35));
+      const neu = Math.max(0, Math.min(1, g.offen + (auf ? DT / GATTER_AUF : -DT / GATTER_ZU)));
       if (neu > 0 && g.offen === 0) this.melde('gatter', r);
       g.offen = neu;
     }
