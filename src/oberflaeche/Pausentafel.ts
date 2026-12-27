@@ -1,20 +1,14 @@
 import type * as Phaser from 'phaser';
-import { sichere, stand } from '../spielstand';
-import { aktualisiereTon } from '../ton';
+import { stand } from '../spielstand';
 import { Auswahlliste, type Listenpunkt } from './Auswahlliste';
 import { Holztafel } from './Holztafel';
 import { t } from './texte';
+import { beiTonwechsel, schalteTon } from './ton';
 
 export interface Pausenwege {
   weiter: () => void;
   nochmal: () => void;
   karte: () => void;
-}
-
-export function schalteTon(): void {
-  stand.ton = !stand.ton;
-  sichere();
-  aktualisiereTon();
 }
 
 export class Pausentafel {
@@ -31,6 +25,7 @@ export class Pausentafel {
     this.tafel = new Holztafel(szene, 96, 26 + Auswahlliste.hoehe(punkte.length));
     this.tafel.schreibe(6, t('pause'));
     this.liste = new Auswahlliste(this.tafel, 20, punkte);
+    this.tafel.once('destroy', beiTonwechsel(() => this.liste.zeichne()));
   }
 
   aktualisiere(): void {

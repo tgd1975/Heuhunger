@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { BREITE, HOEHE, richteAnzeigeEin, vergroesserung } from './anzeige';
+import { richteTonknopfEin } from './oberflaeche/Tonknopf';
 import { Abspann } from './szenen/Abspann';
 import { Karte } from './szenen/Karte';
 import { Levelszene } from './szenen/Levelszene';
@@ -20,6 +21,7 @@ const spiel = new Phaser.Game({
 });
 
 richteAnzeigeEin(spiel);
+richteTonknopfEin();
 // Ton darf erst nach einer Eingabe beginnen, egal in welcher Szene sie kommt.
 for (const art of ['pointerdown', 'keydown']) window.addEventListener(art, weckeTon, { once: true });
 

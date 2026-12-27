@@ -51,7 +51,7 @@ Hängt, wenn direkt darüber `#`, `=` oder `n` ist und direkt darunter nichts Fe
 | `U` | altes Heu | Köder für den Saugroboter |
 | `u` | Heupfropf | verstopft einen Gang, drei Bisse |
 
-Was ins Wasser fällt, liegt nach 1,5 Sekunden wieder am alten Platz. Paprika schwimmt.
+Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen oder fällt es ins Wasser, liegt es nach 1,5 Sekunden wieder heil am alten Platz. Hing es dort, liegt es dann am Boden darunter, damit auch eine Figur allein herankommt. Paprika schwimmt.
 
 ## Schalter, Gatter, Gefahren
 

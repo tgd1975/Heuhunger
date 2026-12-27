@@ -22,6 +22,8 @@ export class Figurkoerper implements Rechteck {
   seitBoden = 1;
   sprungWunsch = 1;
   schiebt = false;
+  /** Sekunden, die die Figur schon vergeblich schiebt. */
+  druck = 0;
   deckung = false;
   blatt = false;
   /** Ursprünglicher Platz des getragenen Blatts. */

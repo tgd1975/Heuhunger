@@ -15,6 +15,8 @@ export class Brocken implements Rechteck {
   faelltDurch = false;
   /** Steckt als Trittstufe in der Wand. */
   steckt = false;
+  /** Restzeit, bis es sich von der Platte lösen lässt. */
+  rast = 0;
   schwimmt = false;
   /** Wo das Boot ins Wasser kam; dorthin treibt es leer zurück. */
   ufer?: number;

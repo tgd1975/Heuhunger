@@ -80,6 +80,7 @@ export class Effekte {
         return this.staub(x, y + 6, e.art === 'bricht' ? 6 : 3);
       case 'landet':
         return this.staub(x, y + 14, 1);
+      case 'nachschub':
       case 'leckerli':
       case 'treffen':
       case 'fertig':

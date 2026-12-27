@@ -1,6 +1,6 @@
 import knoepfe from '../../daten/knoepfe.json';
 import type { Wer } from '../welt/typen';
-import { maleKnopf } from './pixelbild';
+import { maleKnopf, maleKopfknopf } from './pixelbild';
 import type { Quelle, Taste } from './Quelle';
 
 export type Feld = 'spiel' | 'menue' | 'keins';
@@ -54,13 +54,18 @@ export class Beruehrung implements Quelle {
     [...this.finger.keys()].forEach((f) => this.hebe(f));
   }
 
-  /** Der Körper- und der Sinnknopf heißen je nach Figur anders. */
-  zeigeFigur(wer: Wer, zuZweit: boolean): void {
+  /**
+   * Passt die Knöpfe an die gespielte Figur an. Wechseln und Rufen gibt es nur, wenn beide da sind;
+   * `folgt` sagt, ob die andere gerade nachläuft.
+   */
+  zeigeFigur(wer: Wer, zuZweit: boolean, folgt: boolean): void {
     const feld = this.felder.get('spiel')!;
-    const { koerper, sinn } = knoepfe;
+    const { koerper, sinn, wechsel, ruf } = knoepfe;
     maleKnopf(feld.get('koerper')!.bild, koerper[wer].bild, koerper[wer].text);
     maleKnopf(feld.get('sinn')!.bild, sinn[wer].bild, sinn[wer].text);
-    for (const id of ['wechsel', 'pfiff']) feld.get(id)!.element.classList.toggle('blass', !zuZweit);
+    maleKopfknopf(feld.get('wechsel')!.bild, wechsel[wer].kopf, wechsel[wer].text);
+    maleKnopf(feld.get('pfiff')!.bild, 'note', folgt ? ruf.haelt : ruf.ruft);
+    for (const id of ['wechsel', 'pfiff']) feld.get(id)!.element.classList.toggle('weg', !zuZweit);
   }
 
   aktualisiere(): void {
