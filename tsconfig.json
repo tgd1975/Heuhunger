@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["gemeinsam", "start", "heuhunger", "kuckuck-im-heu", "zehn-pfoten"]
+  "include": ["gemeinsam", "start", "heuhunger", "kuckuck-im-heu", "zehn-pfoten", "hatschi"]
 }

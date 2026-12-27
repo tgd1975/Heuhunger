@@ -6,6 +6,7 @@ from atlas import als_json, packe
 from dinge import dinge
 from figuren import POSE, draw
 from futter import futter
+import hatschi
 import hintergruende
 import kacheln
 import kuckuck
@@ -60,6 +61,7 @@ def main():
     for name, im in kuckuck.bilder(bogen).items():
         im.save(ZIEL / f"kuckuck-{name}.png")
     pfoten.baue(ZIEL)
+    hatschi.baue(ZIEL)
 
 
 if __name__ == "__main__":

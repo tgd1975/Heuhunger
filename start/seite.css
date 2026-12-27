@@ -12,7 +12,14 @@ body {
   justify-content: center;
   gap: 20px;
   padding: 24px 16px;
-  max-width: 1000px;
+  /* Zwei nebeneinander, auf breiten Bildschirmen alle vier */
+  max-width: 600px;
+}
+
+@media (min-width: 1270px) {
+  #auswahl {
+    max-width: 1220px;
+  }
 }
 
 canvas {
