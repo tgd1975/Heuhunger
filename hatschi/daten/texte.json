@@ -1,0 +1,52 @@
+{
+  "vorspann": [
+    "BADETAG. DANACH FÄLLT DAS SHAMPOO UM.",
+    "SEITHER KOMMT BEI JEDEM NIESER EINE BLASE HERAUS.",
+    "UNTER DER KOMMODE IST DER LURCH AUFGEWACHT",
+    "UND HAT DAS GANZE GEMÜSE VERSCHLUCKT."
+  ],
+  "vorspann_weiter": "WEITER",
+  "figuren": { "muffin": "MUFFIN", "brownie": "BROWNIE" },
+  "menue": {
+    "muffin": { "titel": "MUFFIN ALLEIN", "text": "BLÄST WEIT UND KRIECHT UNTEN DURCH" },
+    "brownie": { "titel": "BROWNIE ALLEIN", "text": "GROSSE BLASEN, SPRINGT HÖHER" },
+    "zuzweit": { "titel": "ZU ZWEIT", "text": "TASTATUR, GAMEPADS ODER TABLET" },
+    "am_handy": "AM HANDY ZU ENG, AM TABLET GEHT ES",
+    "best": "BESTE {n}",
+    "level": "LEVEL {n}",
+    "weiter_ab": "WEITER AB LEVEL {n}",
+    "von_vorn": "VON VORN",
+    "zurueck": "ZURÜCK",
+    "los": "LOS",
+    "tauschen": "SEITEN TAUSCHEN",
+    "wer_wo": "WER SITZT WO?",
+    "links": "LINKS",
+    "rechts": "RECHTS",
+    "tasten_links": ["A D  W  S", "NIESEN: Q", "ODER GAMEPAD 1"],
+    "tasten_rechts": ["◀ ▶  ▲  ▼", "NIESEN: STRICH", "ODER GAMEPAD 2"],
+    "touch_links": ["KNÖPFE", "LINKS UNTEN"],
+    "touch_rechts": ["KNÖPFE", "RECHTS UNTEN"]
+  },
+  "spiel": {
+    "level": "LEVEL {n}",
+    "beeil": "BEEIL DICH!",
+    "beeil_zwei": "BEEILT EUCH!",
+    "roboter": "DER SAUGROBOTER HAT GENUG.",
+    "sauber": "ALLES SAUBER!",
+    "gescheitert": "PATSCHNASS. NOCH EINMAL!",
+    "doppelplatzer": "DOPPELPLATZER!",
+    "summe": "ZUSAMMEN {n}",
+    "wartet": "WARTET AUF EIN LECKERLI",
+    "kette": { "2": "ZWEI AUF EINEN STREICH", "3": "DREI AUF EINEN STREICH!", "4": "VIER AUF EINEN STREICH!", "5": "ALLE FÜNFE!" }
+  },
+  "pause": { "titel": "PAUSE", "weiter": "WEITER", "neu": "LEVEL NEU", "menue": "MENÜ" },
+  "schluss": {
+    "titel": "DIE PROBE IST AUS",
+    "punkte": "{n} PUNKTE",
+    "best": "BESTLEISTUNG: {n}",
+    "rekord": "NEUE BESTLEISTUNG!",
+    "rest": "17 LEVEL LIEGEN NOCH IM SCHAUM.",
+    "nochmal": "NOCH EINMAL",
+    "menue": "MENÜ"
+  }
+}

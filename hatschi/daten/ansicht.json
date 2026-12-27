@@ -1,0 +1,29 @@
+{
+  "hinweis": "Nur fürs Auge, ohne Einfluss auf die Regeln. Zeiten in Bildern (60 je Sekunde), wenn nicht anders gesagt.",
+  "feldOben": 4,
+  "kopfHoehe": 12,
+  "ebenen": { "kulisse": 0, "schatten": 2, "bretter": 4, "futter": 6, "gegner": 10, "figuren": 14, "blasen": 18, "roboter": 20, "fliegende": 22, "effekte": 26, "zahlen": 28, "kopf": 40, "tafel": 900, "vorhang": 1000 },
+  "streckung": {
+    "niesen": [1.28, 0.8],
+    "springen": [0.82, 1.2],
+    "landen": [1.18, 0.84],
+    "hupfen": [0.8, 1.22],
+    "rueckkehr": 0.8
+  },
+  "niesPose": 13,
+  "laufTakt": 5,
+  "blase": { "wachsen": 7, "schillerTakt": 9, "wackelnBeimHupfen": 0.24, "zappeln": 0.22 },
+  "haltemoment": { "ab": 3, "bilder": 3, "jeGlied": 1, "hoechstens": 6 },
+  "wackeln": { "ab": 3, "ms": 120, "staerke": 0.006 },
+  "tropfen": { "jeBlase": 9, "tempo": [0.6, 1.9], "schwerkraft": 0.07, "leben": [16, 34], "farben": ["0xffffff", "0xbfe8ff", "0x8cc8f0", "0xffc4dc", "0xfff0b0"] },
+  "niestropfen": 5,
+  "stroemung": { "anzahl": 26, "leben": 150, "farbe": "0x6fa8cc", "tempo": 1.6 },
+  "zahlSteigt": 0.35,
+  "zahlDauer": 52,
+  "banner": 80,
+  "bannerHoehe": 70,
+  "kettenwort": { "hoehe": 20, "dauer": 75 },
+  "vorhangMs": 300,
+  "blinkTakt": 4,
+  "schrittweite": { "bildMs": 16.667, "einrastenMs": 2.5, "hoechstens": 4 }
+}

@@ -1,0 +1,18 @@
+{
+  "erklaerung": "Je Level der Reihe nach. `bis`: dieses Ereignis beendet den Hinweis, `mal`: so oft. Nur beim ersten Mal zu sehen.",
+  "level": {
+    "nieser": [
+      { "text": "NIES DEN LURCH AN: {niesen}", "bis": "faengt" },
+      { "text": "JETZT SPRING HINEIN, BEVOR ER AUSKOMMT.", "bis": "beute" },
+      { "text": "EIN SAUBERER LURCH GIBT SEIN GEMÜSE HER.", "bis": "nimmt" }
+    ],
+    "wannenrand": [
+      { "text": "ZU HOCH ZUM SPRINGEN? NIES EINE BLASE AN DIE WAND.", "bis": "niest" },
+      { "text": "{springen} HALTEN: DANN HÜPFST DU AUF DEN BLASEN WEITER.", "bis": "hupft", "mal": 3 }
+    ],
+    "streich": [
+      { "text": "DIE STRÖMUNG TREIBT DIE BLASEN ZUSAMMEN. WARTEN LOHNT SICH.", "bis": "kette" }
+    ]
+  },
+  "wickelt": { "text": "EINGEWICKELT! STRAMPELN: IRGENDWAS DRÜCKEN.", "schritte": 240 }
+}

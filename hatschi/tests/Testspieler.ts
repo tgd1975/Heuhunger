@@ -1,0 +1,183 @@
+import type { Blase } from '../src/welt/Blase';
+import type { Spielfigur } from '../src/welt/Spielfigur';
+import { NICHTS, type Eingabe, type Wer } from '../src/welt/typen';
+import type { Welt } from '../src/welt/Welt';
+import { Wegweiser, type Flaeche, type Weg } from './Wegweiser';
+
+type Punkt = { x: number; y: number };
+
+/** So weit fliegt eine Blase, mit etwas Reserve. */
+const WEIT: Record<Wer, number> = { muffin: 62, brownie: 42 };
+const GREIFHOEHE: Record<Wer, number> = { muffin: 48, brownie: 56 };
+
+/** Spielt ein Level über dieselben Eingaben wie ein Mensch: hingehen, anniesen, hineinspringen. */
+export class Testspieler {
+  private readonly weg: Wegweiser;
+  private vorher: Eingabe = NICHTS;
+  /** Wohin der laufende Sprung geht */
+  private landung?: Flaeche;
+  private holtAus = false;
+
+  constructor(
+    private readonly welt: Welt,
+    private readonly wer: Wer,
+  ) {
+    this.weg = new Wegweiser(welt.karte, wer);
+  }
+
+  druecke(): Eingabe {
+    const e = { ...NICHTS, neu: { sprung: false, niesen: false } };
+    const f = this.welt.figur(this.wer)!;
+    if (f.zustand === 'huelle') e.sprung = !this.vorher.sprung;
+    else if (f.zustand === 'frei') this.entscheide(f, e);
+    e.neu.sprung = e.sprung && !this.vorher.sprung;
+    e.neu.niesen = e.niesen && !this.vorher.niesen;
+    this.vorher = e;
+    return e;
+  }
+
+  private entscheide(f: Spielfigur, e: Eingabe): void {
+    if (!f.amBoden) return this.fliege(f, e);
+    this.landung = undefined;
+    const hier = this.weg.unter(f.x, f.y);
+    const beute = this.volleBlase(f);
+    const gegner = this.naechster(f, this.welt.gegner.filter((g) => !g.gefangen));
+    // Wer herankommt, wird angeniest, egal was gerade der Plan war.
+    if (gegner && this.zieltAuf(f, gegner) && Math.abs(gegner.x - f.x) < WEIT[this.wer]) return this.niese(f, e, gegner);
+    if (hier && this.weicheAus(f, e, hier)) return;
+    if (beute && hier) return this.holeBlase(f, e, hier, beute);
+    if (gegner && hier) return this.jage(f, e, hier, gegner);
+    const futter = this.naechster(f, this.welt.beute.futter);
+    if (futter && hier) this.geheNach(f, e, hier, this.weg.unter(futter.x, futter.y), futter.x);
+  }
+
+  /** Was knapp über einem ist, kann einem gleich auf den Kopf fallen. */
+  private weicheAus(f: Spielfigur, e: Eingabe, hier: Flaeche): boolean {
+    const oben = this.welt.gegner.find((g) => !g.gefangen && Math.abs(g.x - f.x) < 20 && g.y <= f.y - 9 && g.y > f.y - 34);
+    if (!oben) return false;
+    let seite = Math.sign(f.x - oben.x) || 1;
+    if (f.x + seite * 16 < hier.von || f.x + seite * 16 > hier.bis) seite = -seite;
+    this.lauf(e, seite * 9);
+    return true;
+  }
+
+  // --- Ziele -------------------------------------------------------------------
+
+  private volleBlase(f: Spielfigur): Blase | undefined {
+    return this.naechster(f, this.welt.bad.blasen.filter((b) => b.inhalt.length && !b.fliegt));
+  }
+
+  private naechster<T extends Punkt>(f: Spielfigur, liste: T[]): T | undefined {
+    const weit = (p: Punkt): number => Math.abs(p.x - f.x) + 2.5 * Math.abs(p.y - f.y);
+    return [...liste].sort((a, b) => weit(a) - weit(b))[0];
+  }
+
+  private zieltAuf(f: Spielfigur, g: Punkt): boolean {
+    return Math.abs(g.y - f.y) < 9;
+  }
+
+  private niese(f: Spielfigur, e: Eingabe, g: Punkt): void {
+    const seite = Math.sign(g.x - f.x) || 1;
+    if (f.blick !== seite) e[seite > 0 ? 'rechts' : 'links'] = true;
+    else {
+      e.niesen = !this.vorher.niesen;
+      // Zu nah: beim Niesen zurückweichen geht nicht, also drüberspringen.
+      if (Math.abs(g.x - f.x) < 16 && f.niespause > 6) e.sprung = true;
+    }
+  }
+
+  private jage(f: Spielfigur, e: Eingabe, hier: Flaeche, g: Punkt): void {
+    const dort = this.weg.unter(g.x, g.y);
+    if (dort) this.geheNach(f, e, hier, dort, g.x);
+  }
+
+  private holeBlase(f: Spielfigur, e: Eingabe, hier: Flaeche, b: Blase): void {
+    const greif = GREIFHOEHE[this.wer];
+    const passt = (y: number): boolean => y - b.y < greif && y - b.y > -4;
+    if (passt(hier.y) && b.x > hier.von - 24 && b.x < hier.bis + 24) {
+      const dx = b.x - f.x;
+      if (Math.abs(dx) > 12) this.lauf(e, dx);
+      else {
+        this.lauf(e, dx || 1);
+        if (f.y - b.y > 20) e.sprung = !this.vorher.sprung && !this.gefahrOben(f);
+      }
+      return;
+    }
+    const gute = this.weg.flaechen.filter((a) => passt(a.y) && b.x > a.von - 24 && b.x < a.bis + 24);
+    const ziel = gute.sort((a, c) => a.y - c.y)[0];
+    if (ziel) this.geheNach(f, e, hier, ziel, b.x);
+  }
+
+  // --- Wege --------------------------------------------------------------------
+
+  private lauf(e: Eingabe, dx: number): void {
+    if (Math.abs(dx) > 1) e[dx > 0 ? 'rechts' : 'links'] = true;
+  }
+
+  private geheNach(f: Spielfigur, e: Eingabe, hier: Flaeche, dort: Flaeche | undefined, x: number): void {
+    if (!dort) return;
+    if (hier === dort) return this.lauf(e, Math.abs(x - f.x) > 3 ? x - f.x : 0);
+    const weg = this.weg.naechster(hier, dort);
+    if (weg?.art === 'springen') this.springe(f, e, hier, weg);
+    else if (weg?.art === 'fallen') this.lauf(e, weg.kante! * 9);
+    else if (weg?.art === 'reiten') this.reite(f, e, hier, weg);
+  }
+
+  private springe(f: Spielfigur, e: Eingabe, hier: Flaeche, { ziel }: Weg): void {
+    const von = Math.max(hier.von + 6, ziel.von + 10);
+    const bis = Math.min(hier.bis - 6, ziel.bis - 10);
+    const ab = von <= bis ? Math.min(bis, Math.max(von, f.x)) : ziel.von >= hier.bis - 12 ? hier.bis - 2 : hier.von + 2;
+    if (Math.abs(ab - f.x) > 4) return this.lauf(e, ab - f.x);
+    if (this.vorher.sprung || this.gefahrOben(f)) return;
+    e.sprung = true;
+    this.landung = ziel;
+  }
+
+  /** Niemandem von unten in den Bauch springen. */
+  private gefahrOben(f: Spielfigur): boolean {
+    return this.welt.gegner.some((g) => !g.gefangen && Math.abs(g.x - f.x) < 26 && g.y < f.y - 8 && g.y > f.y - 56);
+  }
+
+  /** An die Wand niesen, warten, bis die Blase steigt, und mit gehaltener Taste darüberhüpfen. */
+  private reite(f: Spielfigur, e: Eingabe, hier: Flaeche, { ziel }: Weg): void {
+    const seite = ziel.von + ziel.bis < hier.von + hier.bis ? -1 : 1;
+    const wand = seite < 0 ? hier.von : hier.bis;
+    const blase = this.welt.bad.blasen
+      .filter((b) => b.leer && !b.fliegt && Math.abs(b.x - wand) < 26 && b.y > f.y - 34)
+      .sort((a, b) => a.y - b.y)[0];
+    if (blase && f.y - blase.y > 18) {
+      if (this.vorher.sprung) return;
+      e.sprung = true;
+      this.landung = ziel;
+      this.lauf(e, seite);
+      return;
+    }
+    if (blase) return;
+    // Mit Blick zur Wand stehen bleiben heißt: von weiter innen herangehen.
+    const weg = Math.abs(wand - f.x);
+    if (weg < 20 || f.blick !== seite) this.holtAus = true;
+    if (weg > 44) this.holtAus = false;
+    if (this.holtAus) return this.lauf(e, -seite * 9);
+    if (weg > 36) return this.lauf(e, seite * 9);
+    e.niesen = !this.vorher.niesen;
+  }
+
+  private fliege(f: Spielfigur, e: Eingabe): void {
+    const nah = this.welt.gegner.find((g) => !g.gefangen && this.zieltAuf(f, g) && Math.abs(g.x - f.x) < WEIT[this.wer] && Math.sign(g.x - f.x) === f.blick);
+    if (nah) e.niesen = !this.vorher.niesen;
+    const l = this.landung;
+    if (!l) {
+      const b = this.volleBlase(f);
+      if (b && f.vy < 0) {
+        e.sprung = true;
+        this.lauf(e, b.x - f.x);
+      }
+      return;
+    }
+    e.sprung = true;
+    const drin = Math.min(l.bis - 8, Math.max(l.von + 8, f.x));
+    const blase = this.welt.bad.blasen.find((b) => b.leer && Math.abs(b.x - f.x) < 40 && b.y > f.y - 4 && b.y < f.y + 30);
+    if (f.y > l.y && f.vy > 0 && blase) this.lauf(e, blase.x - f.x);
+    else if (Math.abs(drin - f.x) > 2) this.lauf(e, drin - f.x);
+  }
+}

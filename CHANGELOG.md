@@ -4,6 +4,12 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.5.0 – 2026-12-27
+
+### Neu
+
+- Hatschi! als Probe mit drei Leveln: Muffin und Brownie niesen Seifenblasen, fangen den Lurch darin, hüpfen auf den Blasen und lassen sie in Ketten platzen. Allein mit einer Figur oder zu zweit an Tastatur, Gamepads oder Tablet.
+
 ## 0.4.0 – 2026-12-27
 
 ### Neu
