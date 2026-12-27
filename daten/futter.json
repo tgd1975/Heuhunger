@@ -1,0 +1,60 @@
+{
+  "kohlrabi": {
+    "zeichen": "K",
+    "stufen": [{ "b": 14, "h": 14, "gewicht": 2 }, { "b": 10, "h": 7, "gewicht": 1 }],
+    "schiebbar": true,
+    "bissSekunden": 0.4
+  },
+  "gurke": {
+    "zeichen": "G",
+    "stufen": [{ "b": 12, "h": 12, "gewicht": 1 }, { "b": 8, "h": 7, "gewicht": 1 }],
+    "schiebbar": true,
+    "rollt": true,
+    "bissSekunden": 0.3
+  },
+  "karotte": {
+    "zeichen": "C",
+    "stufen": [{ "b": 22, "h": 6, "gewicht": 1 }, { "b": 12, "h": 6, "gewicht": 1 }],
+    "schiebbar": true,
+    "steckt": true,
+    "bissSekunden": 0.4
+  },
+  "zucchini": {
+    "zeichen": "T",
+    "stufen": [{ "b": 66, "h": 8, "gewicht": 2 }, { "b": 30, "h": 8, "gewicht": 1 }],
+    "schiebbar": true,
+    "bissSekunden": 0.4
+  },
+  "paprika": {
+    "zeichen": "P",
+    "stufen": [{ "b": 16, "h": 14, "gewicht": 1 }, { "b": 34, "h": 8, "gewicht": 1 }],
+    "schiebbar": true,
+    "bootAb": 1,
+    "bissSekunden": 0.4
+  },
+  "suesskartoffel": {
+    "zeichen": "S",
+    "stufen": [{ "b": 30, "h": 16, "gewicht": 4 }, { "b": 18, "h": 9, "gewicht": 2 }],
+    "schiebbar": true,
+    "zuZweit": true,
+    "bissSekunden": 0.5
+  },
+  "fenchel": {
+    "zeichen": "F",
+    "stufen": [{ "b": 14, "h": 14, "gewicht": 1 }, { "b": 10, "h": 8, "gewicht": 1 }],
+    "duftet": 9,
+    "bissSekunden": 0.4
+  },
+  "altheu": {
+    "zeichen": "U",
+    "stufen": [{ "b": 14, "h": 12, "gewicht": 0 }, { "b": 12, "h": 7, "gewicht": 0 }],
+    "schiebbar": true,
+    "koeder": true,
+    "bissSekunden": 0.8
+  },
+  "heupfropf": {
+    "zeichen": "u",
+    "stufen": [{ "b": 16, "h": 16, "gewicht": 0 }, { "b": 16, "h": 15, "gewicht": 0 }, { "b": 16, "h": 10, "gewicht": 0 }],
+    "bissSekunden": 0.7
+  }
+}

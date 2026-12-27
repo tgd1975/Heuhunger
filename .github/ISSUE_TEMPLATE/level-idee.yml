@@ -1,0 +1,33 @@
+name: Level-Idee
+description: Ein Rätsel, ein Ort oder ein ganzes Level.
+title: "Level: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Worum geht es?
+      description: Was ist der eine Gedanke, den man in diesem Level hat?
+    validations:
+      required: true
+  - type: dropdown
+    id: welt
+    attributes:
+      label: Wo spielt es?
+      options:
+        - Gehege
+        - Auslauf
+        - Kinderzimmer
+        - Küche
+        - Garten
+        - woanders
+  - type: textarea
+    id: rollen
+    attributes:
+      label: Was macht Muffin, was macht Brownie?
+      description: Bei einem Level zu zweit braucht es beide.
+  - type: textarea
+    id: skizze
+    attributes:
+      label: Skizze
+      description: Zeichenkarte (Legende in docs/levelkarten.md), Foto einer Zeichnung oder Worte.

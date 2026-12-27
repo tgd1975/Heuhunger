@@ -7,13 +7,16 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "grafik": "python3 werkzeuge/grafik/bauen.py"
+    "grafik": "python3 werkzeuge/grafik/bauen.py",
+    "test": "vitest run"
   },
   "dependencies": {
     "phaser": "^4.3.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

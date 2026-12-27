@@ -1,0 +1,44 @@
+name: Fehler
+description: Etwas im Spiel geht nicht, wie es soll.
+title: "Fehler: "
+labels: [bug]
+body:
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Und was hättest du erwartet?
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: In welchem Level und wo?
+      placeholder: 2-3 Gurkenrennen, bei der zweiten Platte
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie lässt es sich nachstellen?
+  - type: dropdown
+    id: geraet
+    attributes:
+      label: Womit gespielt?
+      options:
+        - Computer mit Tastatur
+        - Computer mit Gamepad
+        - Tablet
+        - Handy
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Gerät und Browser
+      placeholder: Pixel 8, Chrome
+  - type: dropdown
+    id: fassung
+    attributes:
+      label: Welche Fassung?
+      options:
+        - Release
+        - Vorschau

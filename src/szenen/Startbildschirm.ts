@@ -1,17 +1,24 @@
 import * as Phaser from 'phaser';
 import d from '../../daten/startbildschirm.json';
-import texte from '../../daten/texte/de.json';
-import { BREITE, HOEHE } from '../anzeige';
+import { BREITE, HOEHE, stelleAnsichtEin } from '../anzeige';
+import { ladeGrundbilder } from '../darstellung/bilder';
+import { steuerung } from '../eingabe';
 import { Figur } from '../figuren/Figur';
+import { reihenfolge } from '../leveldaten';
 import { FARBE } from '../oberflaeche/farben';
 import { Meldung } from '../oberflaeche/Meldung';
+import { Pixeltext } from '../oberflaeche/Pixeltext';
 import { Rekordtafel } from '../oberflaeche/Rekordtafel';
-import { Schild } from '../oberflaeche/Schild';
-import { istFrei, sichere, stand } from '../spielstand';
-import { klick, knabbere, weckeTon } from '../ton';
+import { schalteTon } from '../oberflaeche/Pausentafel';
+import { istFrei, Schild } from '../oberflaeche/Schild';
+import { t } from '../oberflaeche/texte';
+import { stand } from '../spielstand';
+import { klick, knabbere, starteMusik, weckeTon } from '../ton';
+import { insLevel, zumGarten, zurKarte } from './wege';
 
-const t = texte as Record<string, string>;
 const LETZTER_BISS = 6;
+/** Wer aus dem Spiel zurückkommt, muss nicht noch einmal wecken. */
+let schonGeweckt = false;
 
 /**
  * Titel aus Heu, Muffin unter der Brücke, Brownie auf dem Häuschen.
@@ -32,8 +39,14 @@ export class Startbildschirm extends Phaser.Scene {
     super('start');
   }
 
+  init(): void {
+    this.wach = this.bereit = false;
+    this.schild = this.tafel = undefined;
+  }
+
   preload(): void {
     Figur.lade(this);
+    ladeGrundbilder(this);
     for (const bild of ['start-kulisse', 'start-vordergrund', 'start-schild']) {
       this.load.image(bild, `grafik/${bild}.png`);
     }
@@ -44,6 +57,9 @@ export class Startbildschirm extends Phaser.Scene {
   }
 
   create(): void {
+    stelleAnsichtEin('menue');
+    starteMusik('start');
+    steuerung.leere();
     this.add.image(0, 0, 'start-kulisse').setOrigin(0);
     const { x, y, abstand } = d.titel;
     for (let i = 0; i < 8; i++) this.add.sprite(x + i * abstand, y, 'start-titel', i).setOrigin(0);
@@ -52,18 +68,22 @@ export class Startbildschirm extends Phaser.Scene {
     this.brownie = new Figur(this, 'brownie', d.brownie.startX, d.brownie.bodenY).setDepth(10);
     this.muffin = new Figur(this, 'muffin', d.muffin.x, d.muffin.y).setDepth(11).pose('kriechen');
     this.add.image(0, 0, 'start-vordergrund').setOrigin(0).setDepth(20);
+    const version = new Pixeltext(this, 0, HOEHE - 9, __VERSION__, FARBE.gesperrt).setDepth(21);
+    version.setX(BREITE - version.breite - 9);
     this.machStreichelbar(this.muffin);
     this.machStreichelbar(this.brownie);
 
     this.meldung = new Meldung(this, 96);
-    this.meldung.zeige(this.sys.game.device.input.touch ? t.tippen : t.taste);
+    this.meldung.zeige(t(steuerung.letztes === 'touch' ? 'tippen' : 'taste'));
 
-    this.input.keyboard?.on('keydown', (e: KeyboardEvent) => this.beiTaste(e));
+    if (schonGeweckt) this.beiEingabe();
+    this.input.keyboard?.on('keydown', (e: KeyboardEvent) => !(e.ctrlKey || e.metaKey || e.altKey) && this.beiEingabe());
     this.input.on('pointerdown', () => this.beiEingabe());
     this.input.on('pointermove', () => (this.letzteEingabe = this.time.now));
   }
 
   update(): void {
+    this.fragSteuerung();
     if (this.bereit && !this.tafel && this.time.now - this.letzteEingabe > d.leerlaufMs) void this.nasche();
   }
 
@@ -73,28 +93,41 @@ export class Startbildschirm extends Phaser.Scene {
   private beiEingabe(): boolean {
     this.letzteEingabe = this.time.now;
     if (this.wach) return false;
-    this.wach = true;
+    this.wach = schonGeweckt = true;
     weckeTon();
     void this.begruesse();
     return true;
   }
 
-  private beiTaste(e: KeyboardEvent): void {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (['ArrowUp', 'ArrowDown', ' ', 'Enter'].includes(e.key)) e.preventDefault();
-    if (this.beiEingabe() || !this.schild) return;
-    if (this.tafel) return this.schliesseTafel();
-    if (e.key === 'ArrowUp') this.schild.bewege(-1, klick);
-    if (e.key === 'ArrowDown') this.schild.bewege(1, klick);
-    if (e.key === 'Enter' || e.key === ' ') this.waehle(this.schild.gewaehlt);
+  private fragSteuerung(): void {
+    const { schild } = this;
+    if (!this.wach || !schild || this.tafel) {
+      if (!steuerung.nimmIrgendeine() || this.beiEingabe()) return;
+      if (this.tafel) this.schliesseTafel();
+      return;
+    }
+    if (steuerung.nimm('hoch')) schild.bewege(-1, () => this.beiWechsel());
+    if (steuerung.nimm('runter')) schild.bewege(1, () => this.beiWechsel());
+    if (steuerung.nimm('ok')) this.waehle(schild.gewaehlt);
+    steuerung.nimmIrgendeine();
+  }
+
+  private beiWechsel(): void {
+    this.letzteEingabe = this.time.now;
+    klick();
   }
 
   private waehle(punkt: { id: string; gesperrt?: string }): void {
     if (this.tafel) return;
-    if (!istFrei(punkt.id) && punkt.gesperrt) return this.meldung.zeige(t[punkt.gesperrt], 2600);
+    if (!istFrei(punkt.id) && punkt.gesperrt) return this.meldung.zeige(t(punkt.gesperrt), 2600);
     switch (punkt.id) {
       case 'spielen':
-        this.meldung.zeige(t.spielen_baustelle, 2600);
+        // Wer noch nie gespielt hat, landet ohne Umweg im ersten Level.
+        if (stand.geschafft.length) zurKarte(this);
+        else insLevel(this, reihenfolge.geschichte[0]);
+        break;
+      case 'garten':
+        zumGarten(this);
         break;
       case 'rekorde':
         // Erst nach dem laufenden Klick öffnen, sonst schließt derselbe Klick sie wieder.
@@ -105,8 +138,7 @@ export class Startbildschirm extends Phaser.Scene {
         });
         break;
       case 'ton':
-        stand.ton = !stand.ton;
-        sichere();
+        schalteTon();
         this.schild?.zeichne();
         klick();
         break;
@@ -144,7 +176,7 @@ export class Startbildschirm extends Phaser.Scene {
     this.brownie.pfeif();
     this.pfiffStriche(BREITE - 10, 122, -1);
 
-    this.schild = new Schild(this, (p) => this.waehle(p), klick);
+    this.schild = new Schild(this, (p) => this.waehle(p), () => this.beiWechsel());
     this.schild.setDepth(5).setY(-100);
     this.tweens.add({ targets: this.schild, y: d.menue.y, duration: 450, ease: 'Bounce.easeOut' });
 

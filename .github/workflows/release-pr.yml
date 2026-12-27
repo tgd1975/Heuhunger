@@ -1,0 +1,38 @@
+# Zusätzliche Prüfungen für PRs auf release. Die Job-Namen sind Pflicht-Checks: nicht umbenennen.
+name: Release-PR
+on:
+  pull_request:
+    branches: [release]
+
+permissions:
+  contents: read
+
+jobs:
+  herkunft:
+    name: Herkunft aus main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Kommt der PR aus main?
+        env:
+          ZWEIG: ${{ github.event.pull_request.head.ref }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$ZWEIG" != main ] || [ "$REPO" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::Nach release kommen nur PRs aus main dieses Repos."
+            exit 1
+          fi
+
+  version:
+    name: Versionsprüfung
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node werkzeuge/release/version-pruefen.mjs

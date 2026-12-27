@@ -1,0 +1,52 @@
+# Heuhunger
+
+Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. Die Meerschweinchen Muffin und Brownie machen sich auf die Suche. Muffin ist vorsichtig und kriecht unter fast alles, Brownie ist neugierig und macht Männchen. Anfangs sind sie allein unterwegs, später kommen sie nur zu zweit weiter.
+
+- **Spielen:** https://tgd1975.github.io/Heuhunger/
+- **Vorschau** auf den Stand in Arbeit: https://tgd1975.github.io/Heuhunger/vorschau/
+
+## Steuerung
+
+| | Tastatur | Gamepad | Handy, Tablet |
+|---|---|---|---|
+| Laufen | Pfeile oder A, D | Stick oder Steuerkreuz | ◀ ▶ |
+| Springen | Leertaste | A | SPRUNG |
+| Kriechen (Muffin) | Pfeil runter oder S | Stick runter | DUCKEN |
+| Männchen (Brownie) | Pfeil hoch oder W | Stick hoch | MANDL |
+| Sinn, halten: Muffin schaut, Brownie schnuppert | E | B oder RB | SINN |
+| Fressen | F | X | FRISS |
+| Figur wechseln | Q | Y | TAUSCH |
+| Pfeifen: Folgen oder Warten | R | LB | PFIFF |
+| Pause | P oder Esc | Start | Pausezeichen |
+
+Die Belegung steht in `daten/belegung.json` und `daten/knoepfe.json`.
+
+## Entwicklung
+
+Braucht Node 22.12 oder neuer. Für die Grafik zusätzlich Python 3 mit Pillow.
+
+```sh
+npm ci
+npm run dev      # Entwicklungsserver, ?level=2-2 springt in ein Level, ?frei=1 öffnet alle
+npm test         # spielt jedes Level einmal durch
+npm run build    # Typprüfung und Build nach dist/
+npm run grafik   # erzeugt public/grafik neu
+```
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `src/welt` | Spielregeln und Physik, ohne Grafik |
+| `src/szenen`, `src/darstellung`, `src/oberflaeche` | Bildschirme, Welt, Tafeln |
+| `src/eingabe`, `src/ton` | Geräte, Musik und Geräusche |
+| `daten` | Level, Texte, Werte |
+| `tests` | Lösungstests und Datenprüfungen |
+| `werkzeuge` | Grafik-Erzeuger, Release-Skripte |
+
+## Mehr
+
+- [Levelkarten](docs/levelkarten.md): Zeichen und Felder
+- [Ablauf](docs/ablauf.md): vom Zweig bis zum Release
+- [Versionen](docs/versionierung.md): welche Zahl wann steigt
+- [Änderungen](CHANGELOG.md)

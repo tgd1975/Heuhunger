@@ -1,11 +1,25 @@
 """Erzeugt alle PNGs in public/grafik. Aufruf: npm run grafik (braucht Python 3 und Pillow)."""
+import json
 from pathlib import Path
 from PIL import Image
+from atlas import als_json, packe
+from dinge import dinge
 from figuren import POSE, draw
+from futter import futter
+import hintergruende
+import kacheln
 import startbildschirm as start
 
+DATEN = Path(__file__).resolve().parents[2] / "daten"
 ZIEL = Path(__file__).resolve().parents[2] / "public" / "grafik"
 BREITE, HOEHE = 44, 36  # Bildgröße einer Pose, muss zu daten/figuren.json passen
+
+
+def pruefe_posen():
+    """Die Reihenfolge der Bilder muss zu daten/figuren.json passen."""
+    daten = json.loads((DATEN / "figuren.json").read_text())
+    if daten["posen"] != list(POSE) or daten["bild"] != {"breite": BREITE, "hoehe": HOEHE}:
+        raise SystemExit("daten/figuren.json passt nicht zu POSE in figuren.py")
 
 
 def bogen(bilder, b, h):
@@ -16,10 +30,25 @@ def bogen(bilder, b, h):
     return im
 
 
+def symbol():
+    """Brownies Kopf vierfach vergrößert auf Wiesengrün, für Browser-Reiter und Startbildschirm am Handy."""
+    im = Image.new("RGBA", (24, 24), (168, 212, 96, 255))
+    im.alpha_composite(draw("brownie", "stehen").crop((18, -5, 40, 19)), (2, 0))
+    return im.resize((96, 96), Image.Resampling.NEAREST)
+
+
 def main():
     ZIEL.mkdir(parents=True, exist_ok=True)
+    pruefe_posen()
     for wer in ("muffin", "brownie"):
         bogen([draw(wer, p) for p in POSE], BREITE, HOEHE).save(ZIEL / f"{wer}.png")
+    symbol().save(ZIEL / "symbol.png")
+    for welt in kacheln.WELTEN:
+        bogen(kacheln.kacheln(welt), kacheln.K, kacheln.K).save(ZIEL / f"kacheln-{welt}.png")
+        hintergruende.WELTEN[welt]().save(ZIEL / f"hintergrund-{welt}.png")
+    bild, rahmen = packe({**futter(), **dinge()})
+    bild.save(ZIEL / "dinge.png")
+    (ZIEL / "dinge.json").write_text(als_json(rahmen))
     start.bg.save(ZIEL / "start-kulisse.png")
     start.fg.save(ZIEL / "start-vordergrund.png")
     bogen(start.L, 28, 36).save(ZIEL / "start-titel.png")

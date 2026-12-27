@@ -1,7 +1,6 @@
 {
   "start": [
     { "id": "spielen", "text": "spielen" },
-    { "id": "zuzweit", "text": "zuzweit", "gesperrt": "zuzweit_gesperrt" },
     { "id": "garten", "text": "garten", "gesperrt": "garten_gesperrt" },
     { "id": "rekorde", "text": "rekorde" },
     { "id": "ton", "text": "ton_an", "textAus": "ton_aus" }

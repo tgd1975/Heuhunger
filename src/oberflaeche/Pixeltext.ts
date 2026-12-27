@@ -1,18 +1,14 @@
 import * as Phaser from 'phaser';
-import schrift from '../../daten/schrift.json';
+import { muster, schriftform, textbreite } from './schrift';
 
-const zeichen = schrift.zeichen as Record<string, string[]>;
+export const ZEILENHOEHE = 9;
 
-function textbreite(text: string): number {
-  return Math.max(1, [...text].reduce((b, z) => b + (zeichen[z]?.[0].length ?? 2) + 1, -1));
-}
-
-/** Text in der eigenen Pixelschrift. Ursprung ist oben links. */
+/** Text in der eigenen Pixelschrift, auch mehrzeilig. Ursprung ist oben links. */
 export class Pixeltext extends Phaser.GameObjects.Graphics {
   private farbe: number;
-  private inhalt = '';
+  private zeilen: string[] = [];
 
-  constructor(szene: Phaser.Scene, x: number, y: number, text: string, farbe: number) {
+  constructor(szene: Phaser.Scene, x: number, y: number, text: string | string[], farbe: number) {
     super(szene, { x, y });
     this.farbe = farbe;
     szene.add.existing(this);
@@ -20,25 +16,37 @@ export class Pixeltext extends Phaser.GameObjects.Graphics {
   }
 
   get breite(): number {
-    return textbreite(this.inhalt);
+    return Math.max(1, ...this.zeilen.map(textbreite));
   }
 
-  setze(text: string, farbe = this.farbe): this {
-    this.inhalt = text;
+  /** Mehrere Zeilen stehen untereinander, auf Wunsch mittig zueinander. */
+  setze(text: string | string[], farbe = this.farbe, mittig = false): this {
+    const neu = (Array.isArray(text) ? text : [text]).map(schriftform);
+    if (farbe === this.farbe && neu.length === this.zeilen.length && neu.every((z, i) => z === this.zeilen[i])) return this;
+    this.zeilen = neu;
     this.farbe = farbe;
     this.clear().fillStyle(farbe);
-    let x = 0;
-    for (const z of text) {
-      const muster = zeichen[z] ?? zeichen[' '];
-      muster.forEach((zeile, y) => {
-        for (let i = 0; i < zeile.length; i++) if (zeile[i] === '#') this.fillRect(x + i, y, 1, 1);
-      });
-      x += muster[0].length + 1;
-    }
+    const breite = this.breite;
+    neu.forEach((zeile, i) => this.male(zeile, mittig ? Math.floor((breite - textbreite(zeile)) / 2) : 0, i * ZEILENHOEHE));
     return this;
   }
 
   zentriere(mitteX: number): this {
     return this.setX(Math.round(mitteX - this.breite / 2));
+  }
+
+  /** Bleibt am Bildschirm stehen, wenn die Kamera fährt. */
+  fest(): this {
+    return this.setScrollFactor(0);
+  }
+
+  private male(zeile: string, x: number, y: number): void {
+    for (const z of zeile) {
+      const bild = muster(z);
+      bild.forEach((reihe, dy) => {
+        for (const lauf of reihe.matchAll(/#+/g)) this.fillRect(x + lauf.index, y + dy, lauf[0].length, 1);
+      });
+      x += bild[0].length + 1;
+    }
   }
 }

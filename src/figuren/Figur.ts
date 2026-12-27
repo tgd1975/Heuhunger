@@ -1,11 +1,8 @@
 import * as Phaser from 'phaser';
 import daten from '../../daten/figuren.json';
 import { pfeife } from '../ton';
-
-export type Wer = 'muffin' | 'brownie';
-export type Pose = 'stehen' | 'laufen' | 'kriechen' | 'schnuppern' | 'maennchen' | 'popcornen';
-
-const BILD = Object.fromEntries(daten.posen.map((p, i) => [p, i])) as Record<Pose, number>;
+import type { Wer } from '../welt/typen';
+import { posenbild, type Pose } from './posen';
 
 /** Ein Meerschweinchen. Position ist die Mitte der Fußlinie. */
 export class Figur extends Phaser.GameObjects.Sprite {
@@ -21,12 +18,13 @@ export class Figur extends Phaser.GameObjects.Sprite {
   static lade(szene: Phaser.Scene): void {
     const { breite, hoehe } = daten.bild;
     for (const wer of ['muffin', 'brownie']) {
+      if (szene.textures.exists(wer)) continue;
       szene.load.spritesheet(wer, `grafik/${wer}.png`, { frameWidth: breite, frameHeight: hoehe });
     }
   }
 
   pose(p: Pose): this {
-    return this.setFrame(BILD[p]);
+    return this.setFrame(posenbild(p));
   }
 
   pfeif(): void {

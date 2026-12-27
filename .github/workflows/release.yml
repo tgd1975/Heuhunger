@@ -1,0 +1,106 @@
+# Jeder Push auf release veröffentlicht die Version aus package.json. Ablauf: docs/ablauf.md.
+name: Release
+on:
+  push:
+    branches: [release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  qualitaet:
+    name: Qualität
+    uses: ./.github/workflows/qualitaet.yml
+
+  version:
+    name: Version prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      # Voller Verlauf: Die Prüfungen brauchen alle Tags und origin/main.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Kommt der Stand von main?
+        run: node werkzeuge/release/herkunft-pruefen.mjs
+      - name: Ist die Version neu und beschrieben?
+        id: version
+        run: node werkzeuge/release/version-pruefen.mjs
+
+  veroeffentlichen:
+    name: Tag und GitHub-Release
+    needs: [qualitaet, version]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: spiel
+          path: spiel
+      - name: Spiel und Beschreibung packen
+        run: |
+          (cd spiel && zip -qr "../heuhunger-$VERSION.zip" .)
+          node werkzeuge/release/version-pruefen.mjs --auszug beschreibung.md
+      # Ein Tag aus einem abgebrochenen Versuch desselben Commits ist in Ordnung, jeder andere nicht.
+      - name: Tag setzen
+        run: |
+          da=$(git ls-remote origin "refs/tags/v$VERSION" | cut -f1)
+          if [ -z "$da" ]; then
+            git push origin "$GITHUB_SHA:refs/tags/v$VERSION"
+          elif [ "$da" != "$GITHUB_SHA" ]; then
+            echo "::error::Tag v$VERSION zeigt schon auf einen anderen Commit. Es wird nichts überschrieben."
+            exit 1
+          fi
+      - name: GitHub-Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "heuhunger-$VERSION.zip" --verify-tag \
+            --title "Heuhunger $VERSION" --notes-file beschreibung.md
+
+  ausliefern:
+    name: Spiel ausliefern
+    needs: [version, veroeffentlichen]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    # Gemeinsam mit vorschau.yml: Es schreibt immer nur einer, Wartende werden nicht verworfen.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+      queue: max
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: spiel
+          path: spiel
+      - name: Nach gh-pages übertragen
+        run: ./werkzeuge/release/ausliefern.sh spiel wurzel "Release $VERSION"
+      # Laut GitHub lösen Pushes mit dem GITHUB_TOKEN keinen Pages-Build aus, daher ausdrücklich anfordern.
+      - name: Pages-Build anfordern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

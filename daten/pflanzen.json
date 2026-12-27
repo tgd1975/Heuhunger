@@ -1,0 +1,6 @@
+{
+  "gaensebluemchen": { "zeichen": "*", "punkte": 1 },
+  "loewenzahn": { "zeichen": "l", "punkte": 3 },
+  "klee": { "zeichen": "k", "punkte": 5, "blaeht": true },
+  "lorbeer": { "zeichen": "X", "punkte": 0, "giftig": true }
+}

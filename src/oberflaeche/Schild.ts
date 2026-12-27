@@ -1,15 +1,18 @@
 import * as Phaser from 'phaser';
 import menue from '../../daten/menue.json';
-import texte from '../../daten/texte/de.json';
 import masse from '../../daten/startbildschirm.json';
-import { istFrei, stand } from '../spielstand';
+import { istGartenFrei, stand } from '../spielstand';
 import { FARBE } from './farben';
 import { Pixeltext } from './Pixeltext';
+import { t } from './texte';
 
 type Punkt = { id: string; text: string; textAus?: string; gesperrt?: string };
 const punkte = menue.start as Punkt[];
-const t = texte as Record<string, string>;
 const { zeileErste, zeilenhoehe } = masse.menue;
+
+export function istFrei(punkt: string): boolean {
+  return punkt !== 'garten' || istGartenFrei();
+}
 
 /** Das Holzschild mit dem Hauptmenü. */
 export class Schild extends Phaser.GameObjects.Container {
@@ -22,12 +25,12 @@ export class Schild extends Phaser.GameObjects.Container {
     this.add(szene.add.image(0, 0, 'start-schild').setOrigin(0));
     this.balken = szene.add.graphics();
     this.add(this.balken);
-    this.zeilen = punkte.map((p, i) => new Pixeltext(szene, 17, this.zeileY(i) - 2, t[p.text], FARBE.schrift));
+    this.zeilen = punkte.map((p, i) => new Pixeltext(szene, 17, this.zeileY(i) - 2, t(p.text), FARBE.schrift));
     this.add(this.zeilen);
     punkte.forEach((_, i) => {
-      const flaeche = szene.add.zone(1, this.zeileY(i) - 3, 65, zeilenhoehe).setOrigin(0).setInteractive({ cursor: 'pointer' });
+      const flaeche = szene.add.zone(1, this.zeileY(i) - 4, 65, zeilenhoehe).setOrigin(0).setInteractive({ cursor: 'pointer' });
       flaeche.on('pointerover', () => this.waehle(i, beiWechsel));
-      flaeche.on('pointerdown', () => {
+      flaeche.on('pointerup', () => {
         this.waehle(i, beiWechsel);
         beiWahl(punkte[i]);
       });
@@ -53,7 +56,7 @@ export class Schild extends Phaser.GameObjects.Container {
     punkte.forEach((p, i) => {
       const frei = istFrei(p.id);
       const text = p.id === 'ton' && !stand.ton && p.textAus ? p.textAus : p.text;
-      this.zeilen[i].setze(t[text], frei ? FARBE.schrift : FARBE.gesperrt);
+      this.zeilen[i].setze(t(text), frei ? FARBE.schrift : FARBE.gesperrt);
       if (!frei) this.schloss(55, this.zeileY(i));
     });
   }

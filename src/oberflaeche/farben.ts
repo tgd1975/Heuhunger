@@ -10,5 +10,11 @@ export const FARBE = {
   auswahl: 0xfae8b0,
   salatDunkel: 0x6ea842,
   salatHell: 0xa8d460,
+  gold: 0xf0a83c,
+  warnung: 0xc8503c,
+  blase: 0xfffadc,
+  blaseRand: 0x4a2e1c,
+  /** Leitfarben der Marken 1 bis 4. */
+  marken: [0xd8483c, 0xf0c83c, 0x4c88d8, 0xa05cc8],
   heu: [0x5c8c40, 0x7aaa4e, 0x96c060, 0xb6d078, 0x6c9a40],
 } as const;

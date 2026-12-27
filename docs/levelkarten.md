@@ -1,0 +1,81 @@
+# Levelkarten
+
+Jedes Level ist eine Datei `daten/level/<id>.json`, Form `Leveldaten` in `src/welt/typen.ts`. Die Karte ist eine Liste gleich langer Zeilen, ein Zeichen ist eine Kachel (16 x 16 Pixel). Üblich sind 11 Zeilen, davon unten zwei Zeilen `#`.
+
+Was hier steht, lesen `src/welt/Karte.ts` (Gelände) und `src/welt/Welt.ts` (`richteEin`, Dinge) sowie `daten/futter.json` und `daten/pflanzen.json`. Ändert sich dort etwas, diese Seite mitziehen.
+
+## Gelände
+
+| Zeichen | Bedeutung |
+|---|---|
+| `.` | leer |
+| `#` | fest |
+| `n` | nur obere Hälfte fest: darunter ein Spalt, durch den nur Muffin kriecht |
+| `=` | Brett: von unten durchlässig, von oben fest |
+| `f` | hohler Boden: bricht beim Betreten, kommt nach 3,5 Sekunden wieder |
+| `w` | Wasser: wer nass wird, landet beim letzten Häuschen |
+
+Links, rechts und unten ist die Welt zu, auch ohne `#`. Oben ist sie offen, außer die erste Zeile ist dort `#`.
+
+## Figuren und Orte
+
+| Zeichen | Bedeutung |
+|---|---|
+| `M` `B` | Muffin, Brownie (müssen zu `figuren` passen, die erste dort ist anfangs aktiv) |
+| `H` | Häuschen: Deckung und Rückkehrpunkt. Linke Spalte, 3 Kacheln breit |
+| `Z` | Ziel: erreicht, wenn alle Figuren zugleich dort sind |
+
+## Fundstücke und Pflanzen
+
+| Zeichen | Bedeutung |
+|---|---|
+| `o` | Salat |
+| `L` | Leckerli: genau 3 je Level der Geschichte. Gibt 5 Sekunden Popcorn-Sprung |
+| `O` | großes Salatblatt: Muffin trägt es als Deckung, beim Springen fällt es ab |
+| `d` | Duftmarke, nur beim Schnuppern zu sehen |
+| `*` `l` `k` `X` | Gänseblümchen, Löwenzahn, Klee, Lorbeer (giftig) |
+
+## Futter
+
+Hängt, wenn direkt darüber `#`, `=` oder `n` ist und direkt darunter nichts Festes. Hängendes holt nur Brownie herunter.
+
+| Zeichen | Futter | Wofür |
+|---|---|---|
+| `K` | Kohlrabi | Gewicht 2, angebissen 1; Trittstufe |
+| `G` | Gurke | rollt bis zum Hindernis, löst `t` aus |
+| `C` | Karotte | fällt sie an einem Loch `x` vorbei, steckt sie dort als Stufe |
+| `T` | Zucchini | lang und flach, Brücke |
+| `P` | Paprika | angebissen ein Boot |
+| `S` | Süßkartoffel | Gewicht 4, angebissen 2; ganz nur zu zweit zu schieben |
+| `F` | Fenchel | überdeckt Gerüche im Umkreis von 9 Kacheln |
+| `U` | altes Heu | Köder für den Saugroboter |
+| `u` | Heupfropf | verstopft einen Gang, drei Bisse |
+
+Was ins Wasser fällt, liegt nach 1,5 Sekunden wieder am alten Platz. Paprika schwimmt.
+
+## Schalter, Gatter, Gefahren
+
+| Zeichen | Bedeutung |
+|---|---|
+| `1` – `4` | Gatter. Gleiche Ziffer untereinander ergibt ein Gatter |
+| `5` – `9` | Steg, erscheint beim Schalten |
+| `a` `b` `c` | Platte: an, solange genug Gewicht darauf ist (eine Figur wiegt 1) |
+| `r` `s` | Riegel: bleibt an, sobald eine Figur ihn berührt |
+| `h` `i` | Hebel: Brownie zieht ihn im Männchen, bleibt an |
+| `t` | Glocke: bleibt an, sobald eine Gurke anrollt |
+| `D` | Ladestation: bleibt an und schaltet alle Saugroboter ab |
+| `x` | Loch in der Wand für die Karotte |
+| `R` | Saugroboter |
+
+## Weitere Felder
+
+- `verbindungen`: Schalterzeichen zu Ziffern, zum Beispiel `{"a": ["1"]}`. Hat eine Ziffer mehrere Schalter, müssen alle an sein.
+- `spalt`: Gatter, unter denen Muffin durchkriecht.
+- `schwer`: Gewicht, das eine Platte braucht, sonst 1.
+- `mut`: so viele Kacheln geht Muffin ohne Deckung. In Gartenleveln gilt es nicht.
+- `treffen`: `true`, wenn die beiden getrennt beginnen und nur die erste Figur steuerbar ist.
+- `gefahr`: Riesenfüße (`fuesse`) oder Raubvogel (`vogel`) zwischen zwei Spalten, mit Dauer von Ruhe, Warnung und Gefahr in Sekunden.
+- `zeit`: macht daraus ein Gartenlevel mit Punkten.
+- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{sinn}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`.
+
+Texte nur in Großbuchstaben und mit Zeichen aus `daten/schrift.json`. Name und Einleitung stehen in `daten/texte/level.json`, die Reihenfolge in `daten/level/reihenfolge.json`.

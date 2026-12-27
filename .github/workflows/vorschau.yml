@@ -1,0 +1,45 @@
+# Jeder Push auf main landet nach bestandener Qualität unter /vorschau/.
+name: Vorschau
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Der Reihe nach, damit nie ein älterer Stand einen neueren überschreibt.
+concurrency:
+  group: vorschau
+  cancel-in-progress: false
+
+jobs:
+  qualitaet:
+    name: Qualität
+    uses: ./.github/workflows/qualitaet.yml
+
+  ausliefern:
+    name: Vorschau ausliefern
+    needs: qualitaet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    # Gemeinsam mit release.yml: Es schreibt immer nur einer, Wartende werden nicht verworfen.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: spiel
+          path: spiel
+      - name: Nach gh-pages/vorschau übertragen
+        run: ./werkzeuge/release/ausliefern.sh spiel vorschau "Vorschau ${GITHUB_SHA::7}"
+      # Laut GitHub lösen Pushes mit dem GITHUB_TOKEN keinen Pages-Build aus, daher ausdrücklich anfordern.
+      - name: Pages-Build anfordern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1,0 +1,23 @@
+{
+  "abstandSekunden": 9,
+  "gleichesSekunden": 30,
+  "blase": { "breite": 126, "grundSekunden": 1.5, "sekundenJeZeichen": 0.058, "pauseSekunden": 0.25 },
+  "leerlaufSekunden": 14,
+  "mopsenJedes": 3,
+  "kuehlschrank": { "von": 35, "bis": 70, "danachSekunden": 2.2 },
+  "chance": {
+    "biss": 0.7,
+    "weggefressen": 0.3,
+    "rollt": 0.6,
+    "leckerli": 0.8,
+    "sondiert": 0.35,
+    "geschnuppert": 0.4,
+    "gatter": 0.3,
+    "folgt": 0.3,
+    "bleibt": 0.25,
+    "haus": 0.35,
+    "geholt": 0.4,
+    "fuesse_warnung": 0.45,
+    "vogel_warnung": 0.6
+  }
+}

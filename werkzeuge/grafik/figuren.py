@@ -40,7 +40,28 @@ POSE={
  'schnuppern':dict(sz=(42,22),sp=[(8,11,6.7),(15,10.5,7.8),(23,12,7),(30,14.5,5.6),(36.5,17.2,3.2)],ear=(26,8),eye=(32,13),nose=(39,18),feet=[(8,20),(12,20),(23,20),(27,20)],fl=True),
  'maennchen':dict(sz=(26,35),sp=[(9,26,7.2),(10,20,7.6),(11.5,13.5,6.5),(14.5,8,5.7),(20,7,3.2)],ear=(9,5),eye=(16,6),nose=(22,6),feet=[(9,33),(14,33)],paws=[(18,18),(19,14)],fl=True),
  'popcornen':dict(sz=(38,30),sp=[(8,15.5,6.4),(14,10,7.7),(21,8.6,7.4),(27,10.5,6.2),(32,14,3.4)],ear=(22,4),eye=(28,10),nose=(34,15),feet=[(3,22),(8,24),(20,18),(25,19)],fl=True),
+ # Gegenschritt zu laufen: Beine unter dem Bauch, Körper einen Pixel höher
+ 'laufen2':dict(sz=(38,23),sp=[(8.5,12,7),(15,10,8.6),(22,10,8),(28,10.7,6.7),(33.2,12.6,3.8)],ear=(24,5),eye=(29,9),nose=(36,12),feet=[(9,21),(13,20),(19,21),(24,20)],fl=True),
+ 'kriechen2':dict(sz=(42,12),sp=[(8,6.4,4.6),(16,5.8,5.3),(24,6,5.1),(31.5,6.4,4.6),(37,7.6,2.8)],ear=(27,3),eye=(33,5),nose=(39,7),feet=[(9,10),(15,10),(22,10),(27,10)],fl=True),
+ 'springen':dict(sz=(43,25),sp=[(9,15,6.4),(16,11.5,7.6),(24,9.5,7.2),(31,8.6,6.1),(37,9.2,3.5)],ear=(27,3),eye=(33,7),nose=(40,9),feet=[(1,21),(5,22),(29,17),(34,15)],fl=True),
+ 'fressen':dict(sz=(40,22),sp=[(8,11,7.2),(15,9.8,8.4),(22,11.4,7.6),(28.5,14,6.6),(33.5,16.6,4)],ear=(24,7),eye=(30,11),nose=(36,17),feet=[(8,20),(12,20),(22,20),(26,20)],backe=(28,16),fl=True),
+ 'schreck':dict(sz=(42,29),sp=[(10,17,7.4),(17,14.5,8.8),(24,14.2,8.4),(30,15,7),(35,16.6,4)],ear=(26,8),eye=(31,12),nose=(38,16),feet=[(8,27),(13,27),(24,27),(29,27)],gestraeubt=True,fl=True),
+ 'rund':dict(sz=(43,34),sp=[(13,18,11),(17,16.6,14.6),(22,16.6,15.2),(28.5,18.5,11),(35.4,21,5.4)],ear=(27,8),eye=(32,14),nose=(40,21),feet=[(11,32),(16,32),(23,32),(28,32)],backe=(31,21),fl=True),
 }
+def straeube(ins,sp,W,H):
+    """Gesträubtes Fell: spitze Büschel, die von Rücken und Hinterteil nach hinten oben stehen."""
+    def buschel(i,nx,ny):
+        sx,sy,r=sp[i]
+        for halb in range(8):
+            weit=halb/2;breit=4-int(weit)
+            bx,by=sx+nx*(r+weit-.6)-weit*.6,sy+ny*(r+weit-.6)
+            for k in range(breit):
+                k-=(breit-1)/2;q=(round(bx-ny*k),round(by+nx*k))
+                if 0<=q[0]<W and 0<=q[1]<H and q not in ins: ins[q]=(i/(len(sp)-1),-.5)
+    for i in range(6,int(len(sp)*.72),22):
+        a=sp[max(0,i-2)];c=sp[i+2];tx,ty=c[0]-a[0],c[1]-a[1];L=math.hypot(tx,ty)
+        buschel(i,ty/L,-tx/L)
+    for nx,ny in((-.72,-.69),(-.98,-.2),(-.95,.3)): buschel(0,nx,ny)
 def draw(who,pose):
     p=POSE[pose];W,H=p['sz'];im=Image.new('RGBA',(W,H));px=im.load();sp=spine(p['sp']);col=muffin if who=='muffin' else brownie
     foot=C['blk2'] if who=='muffin' else C['pinkd']
@@ -65,6 +86,7 @@ def draw(who,pose):
                 tx,ty=c[0]-a[0],c[1]-a[1];L=math.hypot(tx,ty) or 1
                 s=((x-sp[i][0])*(-ty)+(y-sp[i][1])*tx)/L/sp[i][2]
                 ins[x,y]=(i/(len(sp)-1),s)
+    if p.get('gestraeubt'): straeube(ins,sp,W,H)
     for (x,y),(u,s) in ins.items():
         c=C[col(u,s,x,y)]
         edge=[(x+a,y+b) in ins for a,b in((1,0),(-1,0),(0,1),(0,-1))]
@@ -80,7 +102,7 @@ def draw(who,pose):
         for dx in range(5): P(x+dx-2,y,foot);P(x+dx-2,y+1,foot)
         P(x+3,y+1,C['pink'] if who=='brownie' else C['blk'])
     ex,ey=p['ear'];ed=C['rust'] if who=='muffin' else C['pink'];eo=(96,50,34) if who=='muffin' else C['agu']
-    small=pose=='kriechen'
+    small=pose in('kriechen','kriechen2')
     shape=["oo..","oeeo","oeeo",".oo."] if small else [".oo..","oeeo.","oeeeo",".oeeo","..oo."]
     for r,row in enumerate(shape):
         for c,k in enumerate(row):
@@ -102,5 +124,15 @@ def draw(who,pose):
         for b in(0,1):P(x+a,y+b,C['eye'])
     if who=='muffin': P(x-1,y+2,C['blk2']);P(x+2,y,C['wht2'])
     P(x+1,y,C['shine'])
+    if p.get('gestraeubt'):  # weit aufgerissenes Auge
+        for a in range(-1,4):
+            for b in range(-1,4):
+                if (a in(-1,3))+(b in(-1,3))<2: P(x+a,y+b,C['wht'] if (a in(-1,3) or b in(-1,3)) else C['eye'])
+        P(x+2,y,C['shine'])
+    if 'backe' in p:  # volle Backe: helle Rundung mit Schatten darunter
+        bx,by=p['backe'];hell,tief=(C['wht'],C['wht2']) if who=='muffin' else (C['bei2'],C['beis'])
+        for dx in range(-2,3):
+            for dy in range(-2,3):
+                if abs(dx)+abs(dy)<4 and (bx+dx,by+dy) in ins: P(bx+dx,by+dy,tief if dy>1 or (dy>0 and dx>0) else hell)
     nx,ny=p['nose'];P(nx,ny,C['pinkd']);P(nx-1,ny,C['pink']);P(nx,ny-1,C['pink'])
     return im

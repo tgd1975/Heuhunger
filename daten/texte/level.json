@@ -1,0 +1,70 @@
+{
+  "1-1": {
+    "name": "UNTER DER BRÜCKE",
+    "einleitung": "PUTZTAG. DAS GEHEGE IST LEER, DAS HEU IST WEG, UND BROWNIE AUCH."
+  },
+  "1-2": {
+    "name": "ÜBER DIE RAMPE",
+    "einleitung": "BROWNIE WOLLTE NUR KURZ SCHAUEN. DAS WAR VOR EINER STUNDE."
+  },
+  "1-3": {
+    "name": "IM HEUTUNNEL",
+    "einleitung": "MUFFIN FOLGT EINER SPUR AUS HALMEN. SEHR LANGSAM."
+  },
+  "1-4": {
+    "name": "IMMER DER NASE NACH",
+    "einleitung": "EIN SACK MIT LOCH, EINE SPUR AUS HEU. BROWNIE IST DRAN."
+  },
+  "2-1": {
+    "name": "DAS WEISSE HÄUSCHEN",
+    "einleitung": "JEMAND SITZT IM HÄUSCHEN UND RÜHRT SICH NICHT."
+  },
+  "2-2": {
+    "name": "ZWEI PLATTEN, EIN KOHLRABI",
+    "einleitung": "EINE RECHENAUFGABE, DIE MAN NICHT FRESSEN DARF."
+  },
+  "2-3": {
+    "name": "GURKENRENNEN",
+    "einleitung": "WAS ROLLT, KOMMT WEITER ALS MAN SELBER."
+  },
+  "3-1": {
+    "name": "DAS GROSSE PARKETT",
+    "einleitung": "SO VIEL BODEN. SO WENIG DACH."
+  },
+  "3-2": {
+    "name": "DIE RUTSCHE",
+    "einleitung": "HINAUF GEHT ES NUR ZU ZWEIT. HINUNTER GEHT ES VON SELBST."
+  },
+  "3-3": {
+    "name": "DER SAUGROBOTER",
+    "einleitung": "ER FRISST HEU. SCHON DESHALB IST ER VERDÄCHTIG."
+  },
+  "4-1": {
+    "name": "DIE ÜBERSCHWEMMUNG",
+    "einleitung": "EIN UMGEKIPPTER NAPF IST FÜR MANCHE EIN MEER."
+  },
+  "4-2": {
+    "name": "DER KISTENTURM",
+    "einleitung": "DER DUFT KOMMT VON OBEN."
+  },
+  "4-3": {
+    "name": "DREI GÄNGE",
+    "einleitung": "EINER RIECHT DEN WEG. DER ANDERE PASST HINEIN."
+  },
+  "4-4": {
+    "name": "DER HEUSACK",
+    "einleitung": "ALLES, WAS SIE GELERNT HABEN, UND DANN HEU."
+  },
+  "wiese": {
+    "name": "DIE WIESE",
+    "einleitung": "GÄNSEBLÜMCHEN, SO WEIT DIE NASE REICHT."
+  },
+  "kleehang": {
+    "name": "DER KLEEHANG",
+    "einleitung": "KLEE IST HERRLICH. ZU VIEL KLEE IST EIN BALLON."
+  },
+  "lorbeerhecke": {
+    "name": "DIE LORBEERHECKE",
+    "einleitung": "DER BESTE KLEE WÄCHST NEBEN DEM GIFT."
+  }
+}

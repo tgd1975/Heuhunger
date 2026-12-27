@@ -1,0 +1,16 @@
+{
+  "feld": { "x": 2, "y": 3, "b": 77, "h": 106, "luecke": 3 },
+  "welten": [
+    { "nr": "1", "welt": "gehege", "text": "welt_1" },
+    { "nr": "2", "welt": "auslauf", "text": "welt_2" },
+    { "nr": "3", "welt": "kinderzimmer", "text": "welt_3" },
+    { "nr": "4", "welt": "kueche", "text": "welt_4" }
+  ],
+  "garten": { "welt": "garten", "text": "welt_garten", "plaetze": [[34, 72], [106, 52], [186, 70], [266, 48]] },
+  "plaetze": {
+    "3": [[14, 74], [40, 42], [64, 72]],
+    "4": [[11, 76], [28, 42], [48, 72], [65, 44]],
+    "5": [[11, 78], [22, 44], [38, 78], [51, 42], [67, 78]]
+  },
+  "tafel": { "y": 113, "h": 65, "texte": { "x": 34, "b": 160 }, "orden": [226, 256, 286] }
+}

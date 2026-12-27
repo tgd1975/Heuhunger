@@ -1,0 +1,57 @@
+# Quality Gates. Läuft bei jedem PR und wird von vorschau.yml und release.yml vor dem Ausliefern aufgerufen.
+# Die Job-Namen sind als Pflicht-Checks eingetragen (docs/ablauf.md): nicht umbenennen.
+name: Qualität
+on:
+  pull_request:
+    branches: [main, release]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  typen:
+    name: Typprüfung
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Genau dieser Build wird ausgeliefert.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: spiel
+          path: dist
+          if-no-files-found: error
+          retention-days: 14

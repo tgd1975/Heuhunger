@@ -1,6 +1,11 @@
 import * as Phaser from 'phaser';
-import { BREITE, HOEHE, passeGroesseAn, vergroesserung } from './anzeige';
+import { BREITE, HOEHE, richteAnzeigeEin, vergroesserung } from './anzeige';
+import { Abspann } from './szenen/Abspann';
+import { Karte } from './szenen/Karte';
+import { Levelszene } from './szenen/Levelszene';
+import { Rekord } from './szenen/Rekord';
 import { Startbildschirm } from './szenen/Startbildschirm';
+import { weckeTon } from './ton';
 
 const spiel = new Phaser.Game({
   type: Phaser.AUTO,
@@ -11,7 +16,11 @@ const spiel = new Phaser.Game({
   pixelArt: true,
   roundPixels: true,
   scale: { mode: Phaser.Scale.NONE, zoom: vergroesserung() },
-  scene: [Startbildschirm],
+  scene: [Startbildschirm, Karte, Levelszene, Rekord, Abspann],
 });
 
-passeGroesseAn(spiel);
+richteAnzeigeEin(spiel);
+// Ton darf erst nach einer Eingabe beginnen, egal in welcher Szene sie kommt.
+for (const art of ['pointerdown', 'keydown']) window.addEventListener(art, weckeTon, { once: true });
+
+if (import.meta.env.DEV) void import('./dev/pruefhilfen').then((m) => m.richtePruefungEin(spiel));
