@@ -4,6 +4,13 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Behoben
+
+- Muffins Schauen ist jetzt zu verstehen: Der Knopf heißt SCHAU statt SINN, ein Auge zeigt, wo es geht, und beim Schauen wird das Bild dunkel. Rot bricht ein, Grün hält, Leckerli funkeln, Linien verbinden Schalter und Gatter.
+- In 1-3 betritt Muffin den hohlen Boden erst, wenn er einmal geschaut hat.
+- Bei Brownie heißt derselbe Knopf RIECH, eine Nase zeigt es an.
+- Lange Hinweise verschwinden am Computer nicht mehr unter dem Menüknopf.
+
 ## 0.2.0 – 2026-12-27
 
 ### Neu

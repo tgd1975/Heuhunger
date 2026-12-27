@@ -11,7 +11,7 @@
     {"wer": "muffin", "x": 40, "text": "DER SCHATTEN HAT FLÜGEL. ICH HAB EINEN PLAN: WEG."}
   ],
   "hilfe": [
-    {"von": 2, "bis": 18, "text": "LORBEER IST GIFTIG: VORHER {sinn}"}
+    {"von": 2, "bis": 18, "text": "LORBEER IST GIFTIG: VORHER {riechen}"}
   ],
   "karte": [
     "#..........................................................................#",

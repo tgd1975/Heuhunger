@@ -9,6 +9,8 @@ test('1-3 Fällt Muffin mit dem Salatblatt ins Wasser, liegt es wieder am alten 
   const s = new Spieler('1-3');
   const platz = s.welt.funde.find((f) => f.art === 'blatt')!.x;
   s.duldet = 1;
+  // Schauen, dann trotzdem blind hineinlaufen.
+  s.geh(26).sinn();
   s.bis((w) => w.erwischt === 1, ['rechts']);
   s.bis((w) => w.figur.gefangen === 0);
   const blaetter = s.welt.funde.filter((f) => f.art === 'blatt' && !f.weg);
@@ -19,7 +21,7 @@ test('1-3 Fällt Muffin mit dem Salatblatt ins Wasser, liegt es wieder am alten 
 test('1-3 Auch ein unterwegs abgeworfenes Blatt kommt zurück', () => {
   const s = new Spieler('1-3');
   s.duldet = 1;
-  s.geh(26).spring();
+  s.geh(26).sinn().spring();
   s.bis((w) => w.erwischt === 1, ['rechts']);
   s.bis((w) => w.figur.gefangen === 0).geh(26);
 });
