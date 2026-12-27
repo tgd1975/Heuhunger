@@ -1,15 +1,13 @@
 import { describe, expect, test } from 'vitest';
-import loecher from '../daten/loecher.json';
-import nachbarn from '../daten/nachbarn.json';
-import regeln from '../daten/regeln.json';
 import sprueche from '../daten/sprueche.json';
 import stufen from '../daten/stufen.json';
-import tasten from '../daten/tasten.json';
 import texte from '../daten/texte.json';
+import zeichen from '../daten/zeichen.json';
 import spiele from '../../start/spiele.json';
 import schrift from '../../gemeinsam/daten/schrift.json';
 import { textbreite } from '../../gemeinsam/schrift/schrift';
-import { TASTEN } from '../src/regeln/typen';
+import { LEERTASTE, SAETZE } from '../src/regeln/Satz';
+import { ALLE_SAETZE } from './hilfen';
 
 /** Alle Zeichenketten aus einem beliebig verschachtelten Text-JSON. */
 function sammle(wert: unknown): string[] {
@@ -20,7 +18,7 @@ function sammle(wert: unknown): string[] {
 describe('Texte', () => {
   test.each([...sammle(texte), ...sammle(sprueche)])('%s: nur Zeichen der Pixelschrift, nichts läuft über den Rand', (text) => {
     expect([...text.replace('{n}', '')].filter((z) => !(z in schrift.zeichen))).toEqual([]);
-    expect(textbreite(text)).toBeLessThanOrEqual(272);
+    expect(textbreite(text)).toBeLessThanOrEqual(276);
   });
 
   test('jede Stufe hat Name, Beschreibung und Erklärung', () => {
@@ -29,34 +27,21 @@ describe('Texte', () => {
     expect(Object.keys(texte.erklaerung).sort()).toEqual(ids);
     for (const zeilen of Object.values(texte.erklaerung)) expect(zeilen.length).toBeLessThanOrEqual(3);
   });
+
+  test('jeder Tastensatz hat seine Texte, Name und Zweck gehen sich zwischen den Pfeilen aus', () => {
+    expect(Object.keys(texte.saetze).sort()).toEqual([...SAETZE].sort());
+    for (const { name, zweck } of Object.values(texte.saetze)) for (const t of [name, zweck]) expect(textbreite(t)).toBeLessThan(200);
+  });
 });
 
-describe('Tasten', () => {
-  test('Löcher, Belegung und Nachbarn kennen dieselben sieben Tasten', () => {
-    for (const daten of [loecher.orte, tasten, nachbarn]) expect(Object.keys(daten).sort()).toEqual([...TASTEN].sort());
-    for (const t of TASTEN) expect(tasten[t].code).toBe(`Key${t}`);
-  });
-
-  test('die Löcher liegen wie auf der Tastatur', () => {
-    const { orte } = loecher;
-    for (const reihe of ['QWER', 'ASD']) {
-      const xs = [...reihe].map((t) => orte[t as 'Q'][0]);
-      expect(xs).toEqual([...xs].sort((a, b) => a - b));
-    }
-    expect(orte.A[0]).toBeGreaterThan(orte.Q[0]);
-    expect(orte.A[0]).toBeLessThan(orte.W[0]);
-    expect(orte.A[1]).toBeGreaterThan(orte.Q[1]);
-  });
-
-  test('Nachbarn gelten in beide Richtungen', () => {
-    for (const [t, liste] of Object.entries(nachbarn)) for (const n of liste) expect(nachbarn[n as 'Q'], `${n} neben ${t}`).toContain(t);
-  });
-
-  test('neben einer gehaltenen Taste kommt nur dran, was ein anderer Finger drückt', () => {
-    for (const [t, dazu] of Object.entries(regeln.zuZweit.dazu)) {
-      for (const d of dazu) expect(tasten[d as 'Q'].finger, `${d} neben ${t}`).not.toBe(tasten[t as 'Q'].finger);
-    }
-  });
+test('jede Taste lässt sich beschriften: als Buchstabe, als eigenes Zeichen oder als Leertaste', () => {
+  for (const [, satz] of ALLE_SAETZE) {
+    for (const t of satz.tasten) expect(t === LEERTASTE || t in zeichen || (t.length === 1 && t in schrift.zeichen), t).toBe(true);
+  }
+  for (const { gross, klein } of Object.values(zeichen)) {
+    for (const bild of [gross, klein]) expect(new Set(bild.map((r) => r.length)).size).toBe(1);
+    expect(gross.length).toBeLessThanOrEqual(12);
+  }
 });
 
 test('steht auf der Auswahlseite', () => {

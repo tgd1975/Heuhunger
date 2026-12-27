@@ -80,6 +80,11 @@ export function istLevelFrei(id: string): boolean {
   return platz === 0 || stand.geschafft.includes(id) || stand.geschafft.includes(reihenfolge.geschichte[platz - 1]);
 }
 
+/** Zu zweit geht es erst, wenn die Geschichte allein durchgespielt ist. */
+export function istZuZweitFrei(): boolean {
+  return allesFrei || stand.geschafft.includes(reihenfolge.geschichte.at(-1)!);
+}
+
 export function istGartenFrei(): boolean {
   return garten.level.some((l) => istLevelFrei(l.id));
 }

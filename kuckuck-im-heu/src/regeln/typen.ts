@@ -1,5 +1,5 @@
-export const TASTEN = ['Q', 'W', 'E', 'R', 'A', 'S', 'D'] as const;
-export type Taste = (typeof TASTEN)[number];
+/** Kennung einer Taste in daten/tastensaetze, etwa „Q“ oder „HOCH“. */
+export type Taste = string;
 export type Gastart = 'muffin' | 'brownie' | 'roboter';
 /** Liefert Zahlen von 0 bis unter 1. Im Spiel Math.random, im Test ein wiederholbarer Würfel. */
 export type Zufall = () => number;
@@ -41,7 +41,7 @@ export interface Gast {
 export type Ereignis =
   | { art: 'auftauchen'; gast: Gast }
   | { art: 'treffer'; gast: Gast; punkte: number; serie: number; zuZweit: boolean }
-  | { art: 'daneben'; taste: Taste; richtig?: Taste }
+  | { art: 'daneben'; taste: Taste; richtig?: Taste; abzug: number }
   | { art: 'verpasst'; gast: Gast }
   | { art: 'gesaugt'; gast: Gast; abzug: number }
   | { art: 'haelt'; gast: Gast }

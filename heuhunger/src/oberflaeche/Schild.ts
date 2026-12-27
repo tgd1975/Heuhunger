@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import menue from '../../daten/menue.json';
 import masse from '../../daten/startbildschirm.json';
-import { istGartenFrei, stand } from '../spielstand';
+import { istGartenFrei, istZuZweitFrei, stand } from '../spielstand';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { t } from './texte';
@@ -11,6 +11,7 @@ const punkte = menue.start as Punkt[];
 const { zeileErste, zeilenhoehe } = masse.menue;
 
 export function istFrei(punkt: string): boolean {
+  if (punkt === 'zuzweit') return istZuZweitFrei();
   return punkt !== 'garten' || istGartenFrei();
 }
 

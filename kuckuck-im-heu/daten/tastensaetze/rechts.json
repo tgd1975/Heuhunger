@@ -1,0 +1,15 @@
+{
+  "id": "rechts",
+  "heu": "zwei",
+  "tasten": {
+    "PUNKT": {"code": "Period", "ort": [40, 54], "raster": [0, 0], "finger": "ring"},
+    "STRICH": {"code": "Slash", "ort": [94, 54], "raster": [1, 0], "finger": "mittel"},
+    "UMSCHALT": {"code": "ShiftRight", "ort": [148, 54], "raster": [2, 0], "finger": "zeige", "kappe": "breit", "einrasten": true},
+    "HOCH": {"code": "ArrowUp", "ort": [222, 54], "raster": [4.3, 0], "finger": "mittel"},
+    "LINKS": {"code": "ArrowLeft", "ort": [168, 109], "raster": [3.3, 1], "finger": "zeige"},
+    "RUNTER": {"code": "ArrowDown", "ort": [222, 109], "raster": [4.3, 1], "finger": "mittel"},
+    "RECHTS": {"code": "ArrowRight", "ort": [276, 109], "raster": [5.3, 1], "finger": "ring"}
+  },
+  "halten": {"LINKS": ["HOCH", "PUNKT", "STRICH", "UMSCHALT", "RUNTER"], "RECHTS": ["HOCH", "PUNKT", "STRICH", "UMSCHALT", "RUNTER"]},
+  "grundstellung": ["PUNKT", "STRICH", "UMSCHALT", "LINKS", "RUNTER", "RECHTS"]
+}

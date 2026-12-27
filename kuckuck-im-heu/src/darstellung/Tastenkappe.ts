@@ -1,26 +1,33 @@
 import * as Phaser from 'phaser';
 import ansicht from '../../daten/ansicht.json';
-import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
-import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
+import loecher from '../../daten/loecher.json';
+import type { Tastenangabe } from '../regeln/Satz';
+import type { Taste } from '../regeln/typen';
+import { Tastenzeichen } from './Tastenzeichen';
 
 const BILD = { ruhe: 0, gedrueckt: 1, richtig: 2, halten: 3 };
-/** Um so viel rutscht der Buchstabe mit der gedrückten Taste nach unten. */
-const TIEFER = 2;
+/** Die Vorderkante der Taste gehört nicht zur beschrifteten Fläche. */
+const KANTE = 1;
 
 /** Die Taste unter einem Loch. Der Buchstabe darauf kann verblassen. */
 export class Tastenkappe {
   private readonly bild: Phaser.GameObjects.Sprite;
-  private readonly buchstabe: Pixeltext;
+  readonly y: number;
+  private readonly buchstabe: Tastenzeichen;
+  private readonly tiefer: number;
   private readonly buchstabeY: number;
   private richtigBis = 0;
   private tippBis = 0;
   private zeit = 0;
 
-  constructor(szene: Phaser.Scene, mitteX: number, mitteY: number, text: string) {
-    this.bild = szene.add.sprite(mitteX, mitteY, 'kuckuck-tasten', 0).setDepth(ansicht.ebenen.tasten);
-    this.buchstabeY = mitteY - 8;
-    this.buchstabe = new Pixeltext(szene, 0, this.buchstabeY, text, FARBE.schrift).setScale(2).setDepth(ansicht.ebenen.tasten + 1);
-    this.buchstabe.setX(mitteX - this.buchstabe.breite);
+  constructor(szene: Phaser.Scene, taste: Taste, { ort: [x, y], kappe = 'schmal' }: Tastenangabe) {
+    const { hoehe, unterMitte } = loecher.kappen[kappe];
+    this.y = y + unterMitte;
+    // Wie weit der Buchstabe mit der gedrückten Taste nach unten rutscht.
+    this.tiefer = kappe === 'leer' ? 1 : 2;
+    this.bild = szene.add.sprite(x, y + unterMitte - hoehe / 2, `kuckuck-taste-${kappe}`, 0).setOrigin(0.5, 0).setDepth(ansicht.ebenen.tasten);
+    this.buchstabe = new Tastenzeichen(szene, x, this.y - KANTE, taste, true).setDepth(ansicht.ebenen.tasten + 1);
+    this.buchstabeY = this.buchstabe.y;
   }
 
   /** Leuchtet kurz grün. */
@@ -41,7 +48,7 @@ export class Tastenkappe {
     if (lage.gedrueckt) bild = BILD.gedrueckt;
     if (lage.gehalten || this.zeit < this.richtigBis) bild = BILD.richtig;
     this.bild.setFrame(bild);
-    this.buchstabe.setY(this.buchstabeY + (bild === BILD.gedrueckt || bild === BILD.richtig ? TIEFER : 0));
+    this.buchstabe.setY(this.buchstabeY + (bild === BILD.gedrueckt || bild === BILD.richtig ? this.tiefer : 0));
     const weit = ansicht.taste.buchstabeProMs * ms;
     this.buchstabe.setAlpha(Phaser.Math.Clamp(this.buchstabe.alpha + (lage.beschriftet ? weit * 3 : -weit / 3), 0, 1));
   }

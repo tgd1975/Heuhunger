@@ -1,14 +1,14 @@
 import regeln from '../../daten/regeln.json';
-import { TASTEN, type Stufe, type Taste, type Zufall } from './typen';
+import type { Stufe, Taste, Zufall } from './typen';
 
 /** Welche Tasten gerade beschriftet sind. In Stufe 2 verschwindet nach und nach ein Buchstabe nach dem anderen. */
 export class Buchstaben {
   private readonly wegAb = new Map<Taste, number>();
   private readonly zurueckBis = new Map<Taste, number>();
 
-  constructor(stufe: Stufe, zufall: Zufall) {
+  constructor(stufe: Stufe, tasten: Taste[], zufall: Zufall) {
     if (stufe.buchstaben === 'immer') return;
-    const rest: Taste[] = [...TASTEN];
+    const rest = [...tasten];
     for (let i = 0; rest.length; i++) {
       const [t] = rest.splice(Math.floor(zufall() * rest.length), 1);
       this.wegAb.set(t, (stufe.verschwindenAbMs ?? 0) + i * (stufe.verschwindenAlleMs ?? 0));

@@ -1,12 +1,11 @@
 import * as Phaser from 'phaser';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
-import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
-import { TASTEN, type Taste } from '../regeln/typen';
+import type { Kappe, Satz } from '../regeln/Satz';
+import type { Taste } from '../regeln/typen';
+import { Tastenzeichen } from './Tastenzeichen';
 
-export const RASTER = 20;
-const TASTE = 18;
-/** Die untere Reihe liegt auf jeder Tastatur etwas weiter rechts. */
-const VERSATZ = 5;
+const RASTER = 20;
+const MASS: Record<Kappe, { b: number; h: number }> = { schmal: { b: 18, h: 18 }, breit: { b: 24, h: 18 }, leer: { b: 62, h: 14 } };
 
 export interface Anstrich {
   farbe: number;
@@ -19,28 +18,35 @@ export function maleTaste(g: Phaser.GameObjects.Graphics, x: number, y: number, 
   g.fillStyle(FARBE.schrift).fillRect(x, y + 1, b, h - 2).fillRect(x + 1, y, b - 2, h);
   g.fillStyle(a.farbe).fillRect(x + 1, y + 1, b - 2, h - 4);
   const punkte = a.punkte ?? 0;
-  const links = x + Math.round((b - (punkte * 3 - 1)) / 2);
+  // Auf der breiten Leertaste stehen die Punkte neben dem Wort, sonst darunter.
+  const breit = b >= 2 * MASS.schmal.b;
+  const links = breit ? x + b - 4 - punkte * 3 : x + Math.round((b - (punkte * 3 - 1)) / 2);
   g.fillStyle(FARBE.schrift);
-  for (let i = 0; i < punkte; i++) g.fillRect(links + i * 3, y + h - 6, 2, 2);
+  for (let i = 0; i < punkte; i++) g.fillRect(links + i * 3, y + (breit ? h / 2 - 2 : h - 6), 2, 2);
 }
 
-/** Q W E R und darunter A S D, jede Taste in ihrer Farbe. Ursprung oben links. */
+/** Die Tasten eines Satzes, so wie sie am Tisch liegen, jede in ihrer Farbe. Ursprung oben links. */
 export class Tastaturbild extends Phaser.GameObjects.Container {
-  static readonly breite = 4 * RASTER - 2;
-  static readonly hoehe = 2 * RASTER - 2;
+  readonly breite: number;
 
-  constructor(szene: Phaser.Scene, x: number, y: number, anstrich: (t: Taste) => Anstrich) {
+  constructor(szene: Phaser.Scene, x: number, y: number, satz: Satz, anstrich: (t: Taste) => Anstrich) {
     super(szene, x, y);
     const g = szene.add.graphics();
     this.add(g);
-    TASTEN.forEach((t, i) => {
-      const oben = i < 4;
-      const tx = oben ? i * RASTER : VERSATZ + (i - 4) * RASTER;
-      const ty = oben ? 0 : RASTER;
+    let breite = 0;
+    for (const t of satz.tasten) {
+      const { raster, kappe = 'schmal' } = satz.angaben[t];
+      const { b, h } = MASS[kappe];
+      const [tx, ty] = raster.map((r) => Math.round(r * RASTER));
       const a = anstrich(t);
-      maleTaste(g, tx, ty, TASTE, TASTE, a);
-      this.add(new Pixeltext(szene, tx, ty + (a.punkte ? 3 : 5), t, FARBE.schrift).zentriere(tx + TASTE / 2));
-    });
+      maleTaste(g, tx, ty, b, h, a);
+      // Für die Punkte rückt das Zeichen hinauf, auf der Leertaste zur Seite.
+      const seite = a.punkte && kappe === 'leer' ? 7 : 0;
+      const hinauf = a.punkte && !seite ? 4 : 1;
+      this.add(new Tastenzeichen(szene, tx + b / 2 - seite, ty + h / 2 - hinauf, t, false));
+      breite = Math.max(breite, tx + b);
+    }
+    this.breite = breite;
     szene.add.existing(this);
   }
 }
