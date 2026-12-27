@@ -1,4 +1,8 @@
-# Heuhunger
+# Muffin und Brownie
+
+Browserspiele mit zwei Meerschweinchen. Teil 1 ist **Heuhunger**, dazu kommen **Kuckuck im Heu** (flinke Finger an den Spieltasten) und **Zehn Pfoten** (tippen lernen).
+
+## Heuhunger
 
 Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. Die Meerschweinchen Muffin und Brownie machen sich auf die Suche. Muffin ist vorsichtig und kriecht unter fast alles, Brownie ist neugierig und macht Männchen. Anfangs sind sie allein unterwegs, später kommen sie nur zu zweit weiter.
 
@@ -20,7 +24,7 @@ Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. D
 | Menü | P oder Esc | Start | Pausezeichen |
 | Ton aus und an | M | in der Pause | Lautsprecher |
 
-Die Belegung steht in `daten/belegung.json` und `daten/knoepfe.json`.
+Die Belegung steht in `heuhunger/daten/belegung.json` und `heuhunger/daten/knoepfe.json`.
 
 ## Entwicklung
 
@@ -38,11 +42,11 @@ npm run grafik   # erzeugt public/grafik neu
 
 | Ordner | Inhalt |
 |---|---|
-| `src/welt` | Spielregeln und Physik, ohne Grafik |
-| `src/szenen`, `src/darstellung`, `src/oberflaeche` | Bildschirme, Welt, Tafeln |
-| `src/eingabe`, `src/ton` | Geräte, Musik und Geräusche |
-| `daten` | Level, Texte, Werte |
-| `tests` | Lösungstests und Datenprüfungen |
+| `heuhunger/src/welt` | Spielregeln und Physik, ohne Grafik |
+| `heuhunger/src/szenen`, `heuhunger/src/darstellung`, `heuhunger/src/oberflaeche` | Bildschirme, Welt, Tafeln |
+| `heuhunger/src/eingabe`, `gemeinsam/ton` | Geräte, Musik und Geräusche |
+| `heuhunger/daten` | Level, Texte, Werte |
+| `heuhunger/tests` | Lösungstests und Datenprüfungen |
 | `werkzeuge` | Grafik-Erzeuger, Release-Skripte |
 
 ## Mehr

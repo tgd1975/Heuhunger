@@ -10,16 +10,16 @@ import hintergruende
 import kacheln
 import startbildschirm as start
 
-DATEN = Path(__file__).resolve().parents[2] / "daten"
+DATEN = Path(__file__).resolve().parents[2] / "gemeinsam" / "daten"
 ZIEL = Path(__file__).resolve().parents[2] / "public" / "grafik"
-BREITE, HOEHE = 44, 36  # Bildgröße einer Pose, muss zu daten/figuren.json passen
+BREITE, HOEHE = 44, 36  # Bildgröße einer Pose, muss zu gemeinsam/daten/figuren.json passen
 
 
 def pruefe_posen():
-    """Die Reihenfolge der Bilder muss zu daten/figuren.json passen."""
+    """Die Reihenfolge der Bilder muss zu gemeinsam/daten/figuren.json passen."""
     daten = json.loads((DATEN / "figuren.json").read_text())
     if daten["posen"] != list(POSE) or daten["bild"] != {"breite": BREITE, "hoehe": HOEHE}:
-        raise SystemExit("daten/figuren.json passt nicht zu POSE in figuren.py")
+        raise SystemExit("gemeinsam/daten/figuren.json passt nicht zu POSE in figuren.py")
 
 
 def bogen(bilder, b, h):

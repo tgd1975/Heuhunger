@@ -1,24 +1,24 @@
 ---
 name: neues-level
-description: Ein Level für Heuhunger bauen oder umbauen, von der Zeichenkarte bis zum Lösungstest. Nutzen, wenn eine Datei in daten/level/ entsteht oder geändert wird, wenn ein Rätsel entworfen wird oder ein Level unlösbar ist oder sich umgehen lässt.
+description: Ein Level für Heuhunger bauen oder umbauen, von der Zeichenkarte bis zum Lösungstest. Nutzen, wenn eine Datei in heuhunger/daten/level/ entsteht oder geändert wird, wenn ein Rätsel entworfen wird oder ein Level unlösbar ist oder sich umgehen lässt.
 ---
 
 # Neues Level
 
-Legende und Felder: [docs/levelkarten.md](../../../docs/levelkarten.md). Als Vorlage ein Level derselben Welt aus `daten/level/` samt Test lesen.
+Legende und Felder: [docs/levelkarten.md](../../../docs/levelkarten.md). Als Vorlage ein Level derselben Welt aus `heuhunger/daten/level/` samt Test lesen.
 
 ## 1. Rätsel
 
 - Ein Level hat einen Gedanken. Er lässt sich in einem Satz sagen („Der Kohlrabi muss liegen bleiben, also ein Biss, nicht zwei“).
 - Neues zuerst gefahrlos zeigen, dann verlangen, dann mit Bekanntem verbinden.
 - Sind beide dabei, braucht es beide: Muffin kriecht (`n`, `spalt`) und sondiert, Brownie springt höher, holt Hängendes, zieht Hebel, schnuppert.
-- Nichts darf endgültig kaputtgehen. Niemand darf feststecken, „Level neu“ ist keine Lösung. Aufgefressenes und versunkenes Futter kommt am alten Platz wieder, dieser Platz muss für die zurückgebliebene Figur allein erreichbar sein. Denk an getrennte Figuren: Jede Figur, die vorausgeht, muss zurückkönnen oder nicht mehr gebraucht werden. Verdächtige Fälle gehören in `tests/sackgassen.test.ts`.
+- Nichts darf endgültig kaputtgehen. Niemand darf feststecken, „Level neu“ ist keine Lösung. Aufgefressenes und versunkenes Futter kommt am alten Platz wieder, dieser Platz muss für die zurückgebliebene Figur allein erreichbar sein. Denk an getrennte Figuren: Jede Figur, die vorausgeht, muss zurückkönnen oder nicht mehr gebraucht werden. Verdächtige Fälle gehören in `heuhunger/tests/sackgassen.test.ts`.
 - Vor jeder Gefahr ein Häuschen `H`, es ist der Rückkehrpunkt.
 - Genau 3 Leckerli `L`, jedes ein kleiner Umweg. Ein Leckerli gibt 5 Sekunden lang einen höheren Sprung: Das darf Teil der Lösung sein, aber keine Abkürzung.
 
 ## 2. Maße
 
-Gemessen mit den Werten in `daten/bewegung.json` vom Dezember 2026. Wurde dort oder in `src/welt/` etwas geändert, neu messen (siehe unten).
+Gemessen mit den Werten in `heuhunger/daten/bewegung.json` vom Dezember 2026. Wurde dort oder in `heuhunger/src/welt/` etwas geändert, neu messen (siehe unten).
 
 | | Muffin | Brownie |
 |---|---|---|
@@ -37,7 +37,7 @@ Die Weiten sind das Äußerste bei bestem Absprung. Auf dem geplanten Weg eine K
 - Brownies Pfoten reichen im Männchen 2 Zeilen über die Standzeile, das gilt für Futter und Hebel.
 - Deckung für Muffin: `#` in einer der 2 Zeilen über ihm, `n` oder `=` in der Zeile direkt über ihm, ein Häuschen, ein Salatblatt oder Brownie im Umkreis von 4 Kacheln. Von dort zählt `mut`.
 - Schnuppern reicht 18 Kacheln, im Umkreis von 9 um Fenchel riecht man nichts.
-- Eine Figur wiegt 1. Gewichte vom Futter stehen in `daten/futter.json`.
+- Eine Figur wiegt 1. Gewichte vom Futter stehen in `heuhunger/daten/futter.json`.
 
 Nachmessen oder ausprobieren, ohne im Repo etwas zu ändern: [probe.vorlage.ts](probe.vorlage.ts), der Aufruf steht oben in der Datei.
 
@@ -52,11 +52,11 @@ Der Reihe nach versuchen, ob man das Rätsel auslassen kann:
 - mit einer Figur, die auf der Platte stehen bleibt: Das Ziel verlangt beide, aber eine kann nachgeholt werden
 - durch das Gatter, bevor es zufällt
 
-Was ausgeschlossen sein muss, bekommt einen eigenen Test, der scheitern soll (Vorbild: „Brownie kommt allein nicht hinauf“ in `tests/welt3.test.ts`).
+Was ausgeschlossen sein muss, bekommt einen eigenen Test, der scheitern soll (Vorbild: „Brownie kommt allein nicht hinauf“ in `heuhunger/tests/welt3.test.ts`).
 
 ## 4. Lösungstest
 
-In `tests/welt<n>.test.ts`, mit `Spieler` aus `tests/Spieler.ts`. Er drückt nur Tasten, die auch ein Mensch hat.
+In `heuhunger/tests/welt<n>.test.ts`, mit `Spieler` aus `heuhunger/tests/Spieler.ts`. Er drückt nur Tasten, die auch ein Mensch hat.
 
 ```ts
 test('1-1 Unter der Brücke', () => {
@@ -73,15 +73,15 @@ test('1-1 Unter der Brücke', () => {
 
 ## 5. Eintragen
 
-1. `daten/level/<id>.json`, Kennung gleich Dateiname, alle Zeilen gleich lang.
-2. `daten/level/reihenfolge.json`, unter `geschichte` oder `garten`.
-3. `daten/texte/level.json`: Name und Einleitung. Texte in Großbuchstaben, kurz und trocken, nur Zeichen aus `daten/schrift.json`.
-4. Gartenlevel zusätzlich in `daten/garten.json` (`nach`: das Level, das es freischaltet) und in der Liste in `tests/garten.test.ts`.
-5. Passt die Zahl der Level zu den Plätzen auf der Karte? Siehe `plaetze` in `daten/welten.json`. In jeder Welt zählt ihr Garten mit.
-6. Level der Geschichte brauchen eine Sollzeit in `daten/punkte.json`, etwa das Vierfache des Lösungstests.
+1. `heuhunger/daten/level/<id>.json`, Kennung gleich Dateiname, alle Zeilen gleich lang.
+2. `heuhunger/daten/level/reihenfolge.json`, unter `geschichte` oder `garten`.
+3. `heuhunger/daten/texte/level.json`: Name und Einleitung. Texte in Großbuchstaben, kurz und trocken, nur Zeichen aus `gemeinsam/daten/schrift.json`.
+4. Gartenlevel zusätzlich in `heuhunger/daten/garten.json` (`nach`: das Level, das es freischaltet) und in der Liste in `heuhunger/tests/garten.test.ts`.
+5. Passt die Zahl der Level zu den Plätzen auf der Karte? Siehe `plaetze` in `heuhunger/daten/welten.json`. In jeder Welt zählt ihr Garten mit.
+6. Level der Geschichte brauchen eine Sollzeit in `heuhunger/daten/punkte.json`, etwa das Vierfache des Lösungstests.
 
 Bestehende Kennungen nicht ändern: Fortschritt und Rekorde hängen daran.
 
 ## 6. Prüfen
 
-`npm test`. `tests/daten.test.ts` prüft Form, Texte und wildes Tastendrücken. Danach im Browser spielen (Skill `spieltest`) und den Agenten `level-pruefer` ansetzen.
+`npm test`. `heuhunger/tests/daten.test.ts` prüft Form, Texte und wildes Tastendrücken. Danach im Browser spielen (Skill `spieltest`) und den Agenten `level-pruefer` ansetzen.

@@ -11,8 +11,8 @@ Der Ablauf mit Fehlerfällen steht in [docs/ablauf.md](../../../docs/ablauf.md),
 
 1. `git fetch --tags && node werkzeuge/release/naechste-version.mjs`
 2. Den Vorschlag nicht einfach übernehmen, sondern den Unterschied zum letzten Tag ansehen:
-   - `git diff v<letzte>..main -- src/spielstand.ts`: Feld umbenannt oder andere Form? Bruch.
-   - `git diff v<letzte>..main -- daten/level daten/garten.json daten/pflanzen.json daten/bewegung.json`: Gartenlevel, Punkte, Zeiten oder Tempo geändert, sodass alte Rekorde nicht mehr vergleichbar sind? Bruch. Kennungen geändert? Bruch.
+   - `git diff v<letzte>..main -- heuhunger/src/spielstand.ts`: Feld umbenannt oder andere Form? Bruch.
+   - `git diff v<letzte>..main -- heuhunger/daten/level heuhunger/daten/garten.json heuhunger/daten/pflanzen.json heuhunger/daten/bewegung.json`: Gartenlevel, Punkte, Zeiten oder Tempo geändert, sodass alte Rekorde nicht mehr vergleichbar sind? Bruch. Kennungen geändert? Bruch.
    - neuer Inhalt? MINOR. Sonst FIX.
 3. Vor 1.0.0 hebt ein Bruch nur MINOR. 1.0.0 selbst nur auf Ansage des Besitzers.
 4. Die gewählte Stufe und den ausschlaggebenden Grund in einem Satz nennen. Im Zweifel fragen.

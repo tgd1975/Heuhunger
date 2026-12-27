@@ -4,6 +4,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Auswahl der Spiele: Heuhunger ist Teil 1 einer Reihe und liegt jetzt unter `heuhunger/`. Spielstände bleiben erhalten.
+
 ## 0.2.1 – 2026-12-27
 
 ### Behoben

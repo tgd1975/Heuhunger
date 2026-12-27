@@ -42,7 +42,7 @@ Solange kein Mensch das Spiel ganz durchgespielt hat, steht vorne eine 0. In die
 | Lauftempo oder Sprunghöhe geändert | MAJOR, wenn im Garten spürbar andere Punkte möglich werden, sonst FIX | Rekorde |
 | Kennung eines Levels geändert, etwa 2-3 zu 2-4 | MAJOR | Fortschritt und Rekorde hängen an der Kennung |
 | Level zwischen zwei bestehende gesetzt, Kennungen bleiben | MINOR | Alte Stände gelten weiter |
-| neues Feld im Spielstand mit Vorgabewert | wie der Inhalt dahinter | `src/spielstand.ts` übernimmt alte Stände |
+| neues Feld im Spielstand mit Vorgabewert | wie der Inhalt dahinter | `heuhunger/src/spielstand.ts` übernimmt alte Stände |
 | Feld im Spielstand umbenannt oder mit anderer Form | MAJOR | Der alte Wert wird verworfen |
 | dasselbe, aber alte Stände werden umgerechnet | FIX | Niemand verliert etwas |
 | Inhalt entfernt | MAJOR, wenn Fortschritt oder Rekorde daran hängen, sonst MINOR | |
