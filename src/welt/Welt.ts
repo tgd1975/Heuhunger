@@ -480,6 +480,7 @@ export class Welt {
         if (!vorher) this.melde('plumps', b);
         b.faelltDurch = false;
         if (!b.werte.rollt) b.vx = 0;
+        if (b.werte.steckt) this.physik.kippe(b);
       }
       if (b.werte.steckt && b.stufe === 0 && !b.aufBoden) {
         const loch = this.loecher.find((l) => trifft(l, b) && !this.brocken.some((c) => c.steckt && trifft(c, l)));
