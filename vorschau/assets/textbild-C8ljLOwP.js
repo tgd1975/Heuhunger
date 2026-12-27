@@ -1,0 +1,1 @@
+import{n,r,t}from"./schrift-wA5xFek_.js";function e(e,i,a){let o=(Array.isArray(i)?i:[i]).map(n);e.width=Math.max(1,...o.map(r)),e.height=o.length*9;let s=e.getContext(`2d`);s&&(s.fillStyle=a,o.forEach((n,r)=>{let e=0;for(let i of n){let n=t(i);n.forEach((n,t)=>[...n].forEach((n,i)=>n===`#`&&s.fillRect(e+i,r*9+t,1,1))),e+=n[0].length+1}}))}export{e as t};

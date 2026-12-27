@@ -1,0 +1,1 @@
+import{o as e}from"./schrift-wA5xFek_.js";var t={laufen2:`stehen`,kriechen2:`kriechen`,springen:`popcornen`,fressen:`schnuppern`,schreck:`maennchen`,rund:`stehen`};function n(n){let r=e.posen.indexOf(n);return r>=0?r:e.posen.indexOf(t[n]??`stehen`)}export{n as t};
