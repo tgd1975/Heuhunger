@@ -82,8 +82,18 @@ function bodenNummer(karte: Karte, x: number, y: number): number {
   }
   if (c !== '#') return LEER;
   const frei = y > 0 && karte.feld(x, y - 1) !== '#';
-  if (istGelaende(karte, x, y)) return frei ? NR.bodenOben : NR.bodenFuellung;
+  if (nebenHohlem(karte, x, y) || istGelaende(karte, x, y)) return frei ? NR.bodenOben : NR.bodenFuellung;
   return frei ? NR.blockOben : NR.block;
+}
+
+/** Feste Stücke zwischen hohlen Böden sehen aus wie Boden, damit nur die hohlen auffallen. */
+function nebenHohlem(karte: Karte, x: number, y: number): boolean {
+  for (const richtung of [-1, 1]) {
+    let a = x;
+    while (karte.feld(a, y) === '#' && a >= 0 && a < karte.breite) a += richtung;
+    if (karte.feld(a, y) === 'f') return true;
+  }
+  return false;
 }
 
 /** Gelände steht auf dem Grund, ist breit und reicht nicht durchgehend bis zur Decke. */

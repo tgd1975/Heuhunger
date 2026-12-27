@@ -12,7 +12,7 @@ Was hier steht, lesen `src/welt/Karte.ts` (Gelände) und `src/welt/Welt.ts` (`ri
 | `#` | fest |
 | `n` | nur obere Hälfte fest: darunter ein Spalt, durch den nur Muffin kriecht |
 | `=` | Brett: von unten durchlässig, von oben fest |
-| `f` | hohler Boden: bricht beim Betreten, kommt nach 3,5 Sekunden wieder |
+| `f` | hohler Boden: dünner und rissig gezeichnet, bricht beim Betreten, kommt nach 3,5 Sekunden wieder |
 | `w` | Wasser: wer nass wird, landet beim letzten Häuschen |
 
 Links, rechts und unten ist die Welt zu, auch ohne `#`. Oben ist sie offen, außer die erste Zeile ist dort `#`.

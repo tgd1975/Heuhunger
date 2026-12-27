@@ -4,6 +4,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Behoben
+
+- Hohle Böden sind jetzt mit freiem Auge zu erkennen: dünner, etwas eingesunken und rissig. Feste Stücke dazwischen sehen aus wie normaler Boden. Sondieren zeigt sie weiterhin deutlich.
+
 ## 0.1.1 – 2026-12-27
 
 ### Behoben
