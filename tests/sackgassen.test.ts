@@ -78,15 +78,15 @@ test('2-2 Ist eine Figur schon hinter dem letzten Gatter, kommt die andere allei
   for (const [drueben, allein] of [['brownie', 'muffin'], ['muffin', 'brownie']] as const) {
     const s = new Spieler('2-2');
     // Beide hinter Gatter 2, danach ist der ganze Kohlrabi verspielt.
-    s.welt.hole(drueben)!.x = 899;
+    s.welt.hole(drueben)!.x = 915;
     s.welt.hole(allein)!.x = 40 * 16;
     const k = s.welt.brocken.filter((b) => b.art === 'kohlrabi')[1];
     k.haengt = false;
-    k.x = 881;
+    k.x = 897;
     k.y = 130;
     s.als(drueben).dreh('links').friss(2).als(allein);
     s.bis(() => heil(s, 'kohlrabi').some((b) => b.x > 40 * 16 && b.aufBoden), [], 5);
-    s.links('kohlrabi', 1).bis(() => s.an('c'), ['rechts']).bis((w) => w.gatter[2].offen === 1).spring('rechts').geh(55.5);
+    s.links('kohlrabi', 1).bis(() => s.an('c'), ['rechts']).bis((w) => w.gatter[2].offen === 1).spring('rechts').geh(56.5);
   }
 });
 
@@ -179,4 +179,31 @@ test('4-4 Das Boot kommt auch ans rechte Ufer zu Brownie', () => {
   s.welt.hole('brownie')!.x = 79 * 16;
   s.als('brownie').bis(() => boot.x + boot.b > 78.5 * 16, [], 30);
   s.geh(55, { springt: true, hoechstens: 30 });
+});
+
+test('3-2 und 4-4 Muffin kann von rechts allein zurück und Brownie die Karotte schicken', () => {
+  for (const [id, start, vor] of [['3-2', 46, 32], ['4-4', 54, 47.5]] as const) {
+    const s = new Spieler(id);
+    s.welt.hole('muffin')!.x = start * 16;
+    s.als('muffin').geh(start).geh(vor, { springt: true }).dreh('links');
+    s.bis((w) => w.brocken.some((b) => b.steckt), ['links'], 8);
+  }
+});
+
+test('Niemand sprintet von der Platte durchs Gatter', () => {
+  for (const id of ['1-2', '2-2', '3-1', '4-4']) {
+    for (const wer of ['muffin', 'brownie'] as const) {
+      const muster = new Spieler(id);
+      for (const platte of muster.welt.schalter.filter((x) => x.art === 'platte')) {
+        const s = new Spieler(id);
+        const f = s.welt.hole(wer);
+        if (!f) continue;
+        const gatter = s.welt.gatter.find((g) => g.ziffer === s.welt.level.verbindungen![platte.zeichen][0])!;
+        for (const g of s.welt.figuren) g.x = platte.x - 80;
+        s.duldet = 99;
+        s.als(wer).halte(['rechts'], 3);
+        expect(mitteX(f), `${id} ${wer} Platte ${platte.zeichen}`).toBeLessThan(gatter.x);
+      }
+    }
+  }
 });

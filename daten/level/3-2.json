@@ -2,7 +2,7 @@
   "id": "3-2",
   "welt": "kinderzimmer",
   "figuren": ["muffin", "brownie"],
-  "mut": 18,
+  "mut": 24,
   "verbindungen": {"r": ["1"]},
   "spalt": ["1"],
   "texte": [
