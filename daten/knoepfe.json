@@ -23,8 +23,8 @@
     "brownie": { "bild": "maennchen", "text": "MANDL" }
   },
   "sinn": {
-    "muffin": { "bild": "auge", "text": "SINN" },
-    "brownie": { "bild": "nase", "text": "SINN" }
+    "muffin": { "bild": "auge", "text": "SCHAU" },
+    "brownie": { "bild": "nase", "text": "RIECH" }
   },
   "wechsel": {
     "muffin": { "kopf": "kopf_brownie", "text": "BROWNIE" },

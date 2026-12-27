@@ -8,7 +8,7 @@ export const HOEHE = 180;
 const LESBAR = 1.5;
 const SCHMALSTE = 200;
 
-/** Spielpixel, die Touch-Knöpfe an den Bildrändern verdecken. */
+/** Spielpixel, die Knöpfe an den Bildrändern verdecken. */
 export interface Raender {
   oben: { links: number; rechts: number };
   unten: { links: number; rechts: number };
@@ -78,12 +78,12 @@ export function stelleAnsichtEin(feld: Feld, schmal = false): void {
 
 export function raender(): Raender {
   const leer: Raender = { oben: { links: 0, rechts: 0 }, unten: { links: 0, rechts: 0 } };
-  if (!spiel || steuerung.letztes !== 'touch') return leer;
+  if (!spiel) return leer;
   const bild = spiel.canvas.getBoundingClientRect();
   const zoom = spiel.scale.zoom;
-  for (const g of document.querySelectorAll('#knoepfe .gruppe')) {
+  for (const g of document.querySelectorAll(steuerung.letztes === 'touch' ? '#knoepfe .gruppe' : '#menue, #ton')) {
     const r = g.getBoundingClientRect();
-    if (r.width === 0 || r.top >= bild.bottom - 2) continue;
+    if (r.width === 0 || r.top >= bild.bottom - 2 || r.left >= bild.right) continue;
     const hoehe = r.top - bild.top < bild.height / 2 ? leer.oben : leer.unten;
     if (r.left + r.width / 2 < bild.left + bild.width / 2) hoehe.links = Math.max(hoehe.links, Math.ceil((r.right - bild.left) / zoom));
     else hoehe.rechts = Math.max(hoehe.rechts, Math.ceil((bild.right - r.left) / zoom));

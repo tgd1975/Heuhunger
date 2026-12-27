@@ -75,7 +75,8 @@ Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen
 - `mut`: so viele Kacheln geht Muffin ohne Deckung. In Gartenleveln gilt es nicht.
 - `treffen`: `true`, wenn die beiden getrennt beginnen und nur die erste Figur steuerbar ist.
 - `gefahr`: Riesenfüße (`fuesse`) oder Raubvogel (`vogel`) zwischen zwei Spalten, mit Dauer von Ruhe, Warnung und Gefahr in Sekunden.
+- `erstSchauen`: Spalte, die Muffin erst überschreitet, wenn er in diesem Level einmal geschaut hat. Nur für das Einführungslevel, davor muss ein Dach sein.
 - `zeit`: macht daraus ein Gartenlevel mit Punkten.
-- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{sinn}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`.
+- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`.
 
 Texte nur in Großbuchstaben und mit Zeichen aus `daten/schrift.json`. Name und Einleitung stehen in `daten/texte/level.json`, die Reihenfolge in `daten/level/reihenfolge.json`.

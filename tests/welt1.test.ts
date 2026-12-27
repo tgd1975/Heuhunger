@@ -49,3 +49,14 @@ test('1-4 Immer der Nase nach', () => {
   s.dreh('links').friss(3).geh(52).geh(61).maennchen().geh(66);
   geschafft(s);
 });
+
+test('1-3 Muffin geht erst auf den hohlen Boden, wenn er geschaut hat', () => {
+  const s = new Spieler('1-3');
+  s.geh(26);
+  expect(() => s.geh(33, { springt: true })).toThrow(/nicht erreicht/);
+  expect(s.spalte('muffin')).toBeLessThan(30);
+  expect(s.gemeldet).toContain('erst_schauen:muffin');
+  // Zurück unters Brett, schauen, dann geht es.
+  s.geh(26).sinn().geh(31);
+  expect(s.welt.geschaut).toBe(true);
+});

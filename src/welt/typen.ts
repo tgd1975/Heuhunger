@@ -69,6 +69,8 @@ export interface Leveldaten {
   schwer?: Record<string, number>;
   /** Muffins Reichweite ohne Deckung in Kacheln. */
   mut: number;
+  /** Über diese Spalte geht Muffin erst, wenn er in diesem Level einmal geschaut hat. */
+  erstSchauen?: number;
   treffen?: boolean;
   gefahr?: Blickgefahr;
   /** Gartenlevel: Spielzeit in Sekunden. */

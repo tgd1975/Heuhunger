@@ -12,7 +12,7 @@
   ],
   "hilfe": [
     {"von": 5, "bis": 12, "text": "DER SAUGROBOTER FÄHRT AUF ALTES HEU AB"},
-    {"von": 5, "bis": 12, "text": "{sinn} IN DER DECKUNG ZEIGT SEINE ROUTE", "wer": "muffin"}
+    {"von": 5, "bis": 12, "text": "{schauen} UNTER EINEM DACH ZEIGT, WO ER FÄHRT", "wer": "muffin"}
   ],
   "karte": [
     "#...................###################................#.....................#",

@@ -51,6 +51,8 @@ export class Welt {
   erwischt = 0;
   /** Sekunden, für die Muffins Markierungen noch zu sehen sind. */
   sondiert = 0;
+  /** Hat Muffin in diesem Level schon einmal geschaut? */
+  geschaut = false;
   geschnuppert = 0;
   gerochen: { x: number; y: number; art: string }[] = [];
   ereignisse: Ereignis[] = [];
@@ -240,6 +242,7 @@ export class Welt {
 
     this.springe(f, e, w.sprung);
     this.zuegle(f);
+    this.zoegere(f);
     this.fahreBoot(f, richtung);
 
     f.schiebt = false;
@@ -305,6 +308,17 @@ export class Welt {
     f.mutlos = zuWeit || (f.mutlos && f.vx === 0);
   }
 
+  /** Im Einführungslevel: Muffin betritt den hohlen Boden nicht, bevor er geschaut hat. */
+  private zoegere(f: Figurkoerper): void {
+    const grenze = this.level.erstSchauen;
+    if (grenze === undefined || f.wer !== 'muffin') return;
+    const davor = mitteX(f) <= grenze * KACHEL;
+    const halt = !this.geschaut && davor && mitteX(f) + f.vx * DT > grenze * KACHEL;
+    if (halt && !f.zoegert) this.melde('erst_schauen', f, { wer: f.wer });
+    if (halt) f.vx = 0;
+    f.zoegert = halt;
+  }
+
   private fahreBoot(f: Figurkoerper, richtung: number): void {
     const boot = f.traeger;
     if (!(boot instanceof Brocken) || !boot.boot || richtung === 0 || !f.aufBoden) return;
@@ -344,6 +358,7 @@ export class Welt {
     if (vorher < SINN_DAUER && f.sinnZeit >= SINN_DAUER) {
       if (f.wer === 'muffin') {
         this.sondiert = this.daten.bewegung.sichtSekunden;
+        this.geschaut = true;
         this.melde('sondiert', f, { wer: f.wer });
       } else this.schnuppere(f);
     }

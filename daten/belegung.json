@@ -42,7 +42,8 @@
       "springen": "LEERTASTE",
       "kriechen": "PFEIL RUNTER",
       "maennchen": "PFEIL HOCH",
-      "sinn": "E",
+      "schauen": "E",
+      "riechen": "E",
       "fressen": "F",
       "wechseln": "Q",
       "pfeifen": "R"
@@ -52,7 +53,8 @@
       "springen": "A",
       "kriechen": "STICK RUNTER",
       "maennchen": "STICK HOCH",
-      "sinn": "B",
+      "schauen": "B",
+      "riechen": "B",
       "fressen": "X",
       "wechseln": "Y",
       "pfeifen": "LB"
@@ -62,7 +64,8 @@
       "springen": "SPRUNG",
       "kriechen": "DUCKEN",
       "maennchen": "MANDL",
-      "sinn": "SINN",
+      "schauen": "SCHAU",
+      "riechen": "RIECH",
       "fressen": "FRISS",
       "wechseln": "KOPF",
       "pfeifen": "KOMM"
