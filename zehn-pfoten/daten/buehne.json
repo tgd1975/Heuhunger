@@ -1,0 +1,23 @@
+{
+  "hinweis": "Lagen und Farben am Bildschirm, 320 x 180. Rechts unten liegen die Knöpfe SPIELE und TON.",
+  "tastatur": { "x": 36, "y": 96 },
+  "haende": { "links": 3, "rechts": 287, "y": 112 },
+  "figuren": { "boden": 92, "muffin": 38, "brownie": 282 },
+  "karte": { "x": 131, "y": 26 },
+  "wort": { "y": 42, "hoehe": 34 },
+  "papier": { "x": 8, "y": 17, "rand": 12, "zeile": 12 },
+  "tippbrief": { "zeile": 26, "rand": 12, "y": 24 },
+  "blatt": { "breiten": [64, 96, 136], "rand": 32, "bahnen": [68, 160, 252], "oben": -18, "unten": 132, "schaukeln": 5 },
+  "regen": { "boden": 172 },
+  "lektionswahl": { "spalten": 5, "x": 8, "y": 22, "breite": 58, "hoehe": 62, "luft": 3, "unten": 156 },
+  "rennen": { "von": 62, "bis": 268, "ich": 108, "rekord": 134 },
+  "farben": {
+    "tinte": "#4a2e1c",
+    "fertig": "#5a9440",
+    "folge": "#b06018",
+    "neu": "#ffd654",
+    "zeiger": "#d8661c",
+    "luecke": "#c4b184",
+    "aufZu": "#6e6068"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "laute": [
+    { "laut": "iiiik", "heisst": "MUFFIN HAT HUNGER" },
+    { "laut": "kiekkiek", "heisst": "DER KÜHLSCHRANK GEHT AUF" }
+  ],
+  "woerter": [
+    "Ei", "Eis", "Eile", "Esel", "Seil", "Seife", "Seele", "Seide", "Kleid", "leise", "Idee", "Fell", "Fels",
+    "edel", "Keks", "Kessel", "Sessel", "Klasse", "Falle", "Löffel", "Allee", "Kaffee", "dies", "jede", "Diele",
+    "Lied", "Kiesel", "Keil", "Eisdiele", "Filiale", "lies", "alle", "Kasse", "See", "Eid"
+  ]
+}

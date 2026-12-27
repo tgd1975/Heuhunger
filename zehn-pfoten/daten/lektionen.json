@@ -1,0 +1,72 @@
+[
+  {
+    "nr": 1,
+    "titel": "KLEINE HÖCKER",
+    "neu": ["f", "j", "d", "k"],
+    "tipp": "AUF F UND J SIND KLEINE HÖCKER. DA RASTEN DIE ZEIGEFINGER.",
+    "folgen": []
+  },
+  {
+    "nr": 2,
+    "titel": "DIE MITTLERE REIHE",
+    "neu": ["s", "l", "a", "ö"],
+    "tipp": "JETZT IST DIE MITTLERE REIHE FAST KOMPLETT.",
+    "folgen": []
+  },
+  {
+    "nr": 3,
+    "titel": "DAS GELBE VOM EI",
+    "neu": ["e", "i"],
+    "tipp": "E UND I LIEGEN SCHRÄG ÜBER D UND K.",
+    "folgen": []
+  },
+  {
+    "nr": 4,
+    "titel": "AB DURCH DEN AUSLAUF",
+    "neu": ["r", "u"],
+    "tipp": "R UND U: EIN KLEINER SCHRITT NACH OBEN.",
+    "folgen": []
+  },
+  {
+    "nr": 5,
+    "titel": "ENDLICH HEU",
+    "neu": ["g", "h"],
+    "tipp": "G UND H LIEGEN GENAU IN DER MITTE.",
+    "folgen": []
+  },
+  {
+    "nr": 6,
+    "titel": "TATZEN",
+    "neu": ["t", "z"],
+    "tipp": "T UND Z SIND NACHBARN. Z LIEGT OBEN, NICHT UNTEN.",
+    "folgen": []
+  },
+  {
+    "nr": 7,
+    "titel": "WO IST DAS O?",
+    "neu": ["w", "o"],
+    "tipp": "W IST LINKS OBEN, O IST RECHTS OBEN.",
+    "folgen": []
+  },
+  {
+    "nr": 8,
+    "titel": "EIN STOCK TIEFER",
+    "neu": ["c", ",", "v", "m"],
+    "tipp": "JETZT GEHT ES INS UNTERGESCHOSS.",
+    "folgen": ["sch", "ch", "er"]
+  },
+  {
+    "nr": 9,
+    "titel": "QUER DURCH",
+    "neu": ["b", "n", "p", "q"],
+    "tipp": "Q WOHNT GANZ LINKS OBEN UND BEKOMMT WENIG BESUCH.",
+    "folgen": ["en", "ein", "sch"]
+  },
+  {
+    "nr": 10,
+    "titel": "DER REST",
+    "neu": ["x", "y", "ä", "ü", "ß", ".", "umschalt"],
+    "tipp": "GROSS WIRD ES MIT DER UMSCHALTTASTE. HALTEN, DANN TIPPEN.",
+    "folgen": ["sch", "ein", "ch", "er", "en"]
+  }
+]
