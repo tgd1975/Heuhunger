@@ -300,5 +300,52 @@
     { "form": "rauschen", "laut": 0.7, "dauer": 0.03, "filter": { "art": "highpass", "hoehe": [3000, 5000] } },
     { "form": "sine", "laut": 0.9, "dauer": 0.09, "tonhoehe": [1036, 1480] },
     { "form": "puls25", "laut": 0.22, "dauer": 0.14, "start": 0.03, "tonhoehe": [1480] }
+  ] },
+
+  "schwall": { "laut": 0.5, "streuung": 0.06, "schichten": [
+    { "form": "rauschen", "laut": 0.8, "dauer": 0.9, "an": 0.08, "halten": 0.4, "filter": { "art": "bandpass", "hoehe": [700, 1500, 900, 500], "guete": 0.8 } },
+    { "form": "sine", "laut": 0.3, "dauer": 0.12, "tonhoehe": [380, 760], "mal": { "anzahl": 4, "abstand": 0.13 } }
+  ] },
+  "foehn": { "laut": 0.45, "schichten": [
+    { "form": "rauschen", "laut": 0.8, "dauer": 0.8, "an": 0.1, "halten": 0.6, "filter": { "art": "bandpass", "hoehe": [900, 2600, 2200], "guete": 1.4 } },
+    { "form": "sawtooth", "laut": 0.12, "dauer": 0.8, "an": 0.1, "halten": 0.6, "tonhoehe": [110, 190, 180] }
+  ] },
+  "buchstabe": { "laut": 0.4, "schichten": [
+    { "form": "puls25", "laut": 0.4, "dauer": 0.1, "tonhoehe": [784] },
+    { "form": "puls25", "laut": 0.4, "dauer": 0.1, "start": 0.09, "tonhoehe": [988] },
+    { "form": "puls25", "laut": 0.4, "dauer": 0.25, "start": 0.18, "tonhoehe": [1175] },
+    { "form": "triangle", "laut": 0.4, "dauer": 0.3, "start": 0.18, "tonhoehe": [1568] }
+  ] },
+  "warnt": { "laut": 0.32, "abstand": 0.25, "schichten": [
+    { "form": "triangle", "laut": 0.7, "dauer": 0.07, "tonhoehe": [520, 740], "mal": { "anzahl": 2, "abstand": 0.1 } }
+  ] },
+  "schnalzt": { "laut": 0.45, "streuung": 0.08, "schichten": [
+    { "form": "triangle", "laut": 0.8, "dauer": 0.14, "tonhoehe": [1200, 180], "zittern": { "tempo": 40, "tiefe": 300 } },
+    { "form": "rauschen", "laut": 0.5, "dauer": 0.04, "filter": { "art": "bandpass", "hoehe": [2400], "guete": 3 } }
+  ] },
+  "stampft": { "laut": 0.8, "schichten": [
+    { "form": "triangle", "laut": 0.9, "dauer": 0.32, "tonhoehe": [130, 44] },
+    { "form": "rauschen", "laut": 0.6, "dauer": 0.18, "filter": { "art": "lowpass", "hoehe": [800, 200] } }
+  ] },
+  "trifft": { "laut": 0.4, "streuung": 0.1, "abstand": 0.04, "schichten": [
+    { "form": "square", "laut": 0.3, "dauer": 0.08, "tonhoehe": [300, 180] },
+    { "form": "sine", "laut": 0.7, "dauer": 0.1, "tonhoehe": [520, 240] }
+  ] },
+  "besiegt": { "laut": 0.5, "schichten": [
+    { "form": "triangle", "laut": 0.8, "dauer": 0.9, "an": 0.02, "halten": 0.5, "tonhoehe": [420, 300, 180, 90], "zittern": { "tempo": 9, "tiefe": 160 } },
+    { "form": "rauschen", "laut": 0.5, "dauer": 0.5, "start": 0.5, "filter": { "art": "highpass", "hoehe": [1500, 4000] } },
+    { "form": "puls25", "laut": 0.3, "dauer": 0.12, "start": 0.9, "tonhoehe": [587] },
+    { "form": "puls25", "laut": 0.3, "dauer": 0.12, "start": 1.02, "tonhoehe": [740] },
+    { "form": "puls25", "laut": 0.3, "dauer": 0.5, "start": 1.14, "halten": 0.5, "tonhoehe": [1175] }
+  ] },
+  "blase_klebt": { "laut": 0.3, "streuung": 0.12, "schichten": [
+    { "form": "sine", "laut": 0.8, "dauer": 0.08, "tonhoehe": [640, 320] },
+    { "form": "triangle", "laut": 0.3, "dauer": 0.05, "start": 0.04, "tonhoehe": [260, 420] }
+  ] },
+  "ente": { "laut": 0.45, "schichten": [
+    { "form": "sawtooth", "laut": 0.4, "dauer": 0.13, "halten": 0.6, "tonhoehe": [700, 560], "filter": { "art": "bandpass", "hoehe": [1500, 1100], "guete": 3 }, "mal": { "anzahl": 2, "abstand": 0.17 } }
+  ] },
+  "schwupp": { "laut": 0.3, "streuung": 0.05, "abstand": 0.2, "schichten": [
+    { "form": "sine", "laut": 0.8, "dauer": 0.22, "tonhoehe": [700, 260, 900] }
   ] }
 }

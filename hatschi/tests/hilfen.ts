@@ -43,7 +43,7 @@ export function tipp(...tasten: Parameters<typeof druck>): Eingabe {
 export function neueWelt(level: Leveldaten, wer: Wer[] = ['muffin'], saat = 1): Welt {
   const welt = new Welt(level, wer, zufallAus(saat));
   // Ohne Lurch wäre das Level sofort geschafft. Wer nur Bewegung prüft, will das nicht.
-  if (!welt.gegner.length) welt.ablauf.schritt = () => {};
+  if (!welt.gegner.length && !level.bonus) welt.ablauf.schritt = () => {};
   return welt;
 }
 

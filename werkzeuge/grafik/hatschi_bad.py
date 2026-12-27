@@ -8,10 +8,12 @@ F = 8
 # Rand, Schatten, Grund, Licht, Glanz
 MAUERN = {
     "fliese": ((30, 70, 92), (44, 104, 128), (62, 134, 156), (94, 170, 188), (170, 220, 228)),
+    "holzwand": ((58, 34, 26), (92, 56, 40), (128, 82, 56), (164, 112, 76), (206, 158, 112)),
     "emaille": ((92, 112, 140), (190, 206, 222), (226, 236, 244), (246, 250, 254), (255, 255, 255)),
 }
 BRETTER = {
     "holz": ((92, 52, 32), (150, 92, 52), (202, 142, 84), (234, 184, 120)),
+    "nuss": ((52, 30, 26), (98, 58, 44), (142, 90, 62), (190, 134, 92)),
     "glas": ((40, 96, 120), (92, 172, 188), (156, 218, 224), (232, 252, 252)),
 }
 
@@ -29,6 +31,10 @@ def mauer(art):
             d.line((1, 1, 1, 6), fill=licht)
             if nr:
                 d.point([(2, 2), (3, 2), (2, 3)], fill=glanz)
+        elif art == "holzwand":
+            d.line((7, 0, 7, 7), fill=tief)
+            d.line((0, 0, 0, 7), fill=licht)
+            d.line((3, 1 + nr * 3, 3, 4 + nr * 3), fill=tief)
         elif nr:
             d.line((2, 5, 5, 5), fill=tief)
         bilder.append(im)
@@ -54,7 +60,7 @@ def brett(art):
         d.line((0, 1, 7, 1), fill=licht)
         d.line((0, 4, 7, 4), fill=tief)
         d.line((0, 5, 7, 5), fill=rand)
-        if art == "holz" and nr in (1, 2):
+        if art in ("holz", "nuss") and nr in (1, 2):
             d.line(((1, 3, 4, 3), (4, 2, 6, 2))[nr - 1], fill=tief)
         if art == "glas" and nr == 1:
             d.line((2, 3, 4, 2), fill=licht)
@@ -69,9 +75,18 @@ def brett(art):
     return [*bilder, schatten]
 
 
+def leine():
+    """Wäscheleine, hängt leicht durch."""
+    im = neu(F, F)
+    d = ImageDraw.Draw(im)
+    d.line((0, 1, 7, 1), fill=(236, 230, 214))
+    d.line((0, 2, 7, 2), fill=(120, 104, 96))
+    return [im]
+
+
 def kacheln():
     """Eine Reihe je Aussehen, sechs Bilder breit. Reihenfolge wie in hatschi/daten/bilder.json."""
-    reihen = [mauer("fliese"), mauer("emaille"), brett("holz"), brett("glas")]
+    reihen = [mauer("fliese"), mauer("emaille"), brett("holz"), brett("glas"), mauer("holzwand"), brett("nuss"), leine()]
     im = neu(6 * F, len(reihen) * F)
     for y, reihe in enumerate(reihen):
         for x, k in enumerate(reihe):

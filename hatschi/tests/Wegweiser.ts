@@ -17,6 +17,8 @@ export interface Weg {
   art: Art;
   /** Beim Fallen: an welcher Kante es hinausgeht */
   kante?: 1 | -1;
+  /** Beim Springen: von wo aus der Kopf frei ist */
+  absprung?: number[];
 }
 
 const KOSTEN: Record<Art, number> = { springen: 1, fallen: 1.2, reiten: 4 };
@@ -80,10 +82,33 @@ export class Wegweiser {
       const hoch = a.zeile - b.zeile;
       const luecke = Math.max(b.von - a.bis, a.von - b.bis, 0) / FELD;
       if (a === b || hoch < -6 || this.mauerDazwischen(a, b)) return [];
-      const weite = hoch > 4 ? 4 : hoch > 2 ? 5 : 6;
-      if (hoch <= hoechstens && luecke <= weite && (hoch > 0 || luecke > 0)) return [{ ziel: b, art: 'springen' }];
+      const weite = hoch > 4 ? 4 : hoch > 2 ? 5 : hoch >= 0 ? 6 : 8;
+      const absprung = this.absprungstellen(a, b, weite * FELD);
+      if (hoch <= hoechstens && luecke <= weite && (hoch > 0 || luecke > 0) && absprung.length) return [{ ziel: b, art: 'springen', absprung }];
       return hoch > hoechstens && hoch <= REITHOEHE && luecke <= 2 ? [{ ziel: b, art: 'reiten' }] : [];
     });
+  }
+
+  /** Ist über einem Fußpunkt bis zu einer Zeile hinauf keine Mauer im Weg? */
+  freiHinauf(x: number, vonY: number, bisY: number): boolean {
+    const [l, r] = [x - 6, x + 5.9].map((v) => Math.floor(v / FELD));
+    for (let z = Math.floor((vonY - 1) / FELD); z >= Math.max(1, Math.floor(bisY / FELD)); z--) for (let s = l; s <= r; s++) if (this.karte.fest(s, z)) return false;
+    return true;
+  }
+
+  /** Stellen auf a, von denen man b erreicht, ohne sich den Kopf anzustoßen. */
+  private absprungstellen(a: Flaeche, b: Flaeche, weit: number): number[] {
+    const stellen: number[] = [];
+    const [oben, tief] = [Math.min(a.y, b.y) - 14, Math.min(a.y, b.y) - 1];
+    for (let x = a.von + 2; x <= a.bis - 2; x += 4) {
+      const drin = Math.min(b.bis - 6, Math.max(b.von + 6, x));
+      if (Math.abs(drin - x) > weit + 12 || !this.freiHinauf(x, a.y, oben)) continue;
+      const [l, r] = [x, drin].sort((p, q) => p - q);
+      let frei = true;
+      for (let s = Math.floor(l / FELD); s <= Math.floor(r / FELD); s++) for (const y of [oben, tief]) if (this.karte.fest(s, Math.floor(y / FELD))) frei = false;
+      if (frei) stellen.push(x);
+    }
+    return stellen;
   }
 
   /** Steht zwischen zwei Flächen eine Mauer, die höher ist als beide? */

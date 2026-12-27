@@ -48,11 +48,49 @@
     "startPause": 70,
     "sprungHoechstens": 5,
     "lurch": { "tempo": 0.45, "ueberlegt": [80, 210], "springtHinauf": 0.55, "drehtSichZu": 0.4, "hupf": 0 },
-    "hupflurch": { "tempo": 0.62, "ueberlegt": [70, 160], "springtHinauf": 0.5, "drehtSichZu": 0.6, "hupf": 1.75 }
+    "hupflurch": { "tempo": 0.62, "ueberlegt": [70, 160], "springtHinauf": 0.5, "drehtSichZu": 0.6, "hupf": 1.75 },
+    "flankerl": { "breite": 10, "hoehe": 9, "tempo": [0.62, 0.46] },
+    "einzelsocke": { "tempo": 1.12, "warnzeit": 30, "sucht": 100, "gleicheHoehe": 9, "sichtweite": 220 },
+    "kluppe": { "breite": 9, "haengtTiefer": 6, "ruhe": 50, "warnzeit": 34, "lauertBreit": 13, "schnalzTempo": 3.4, "liegt": 34, "steigTempo": 0.7 }
   },
+  "grosse": {
+    "hinweis": "Gilt für alle Großen: Sockenkönig und später Oberlurch.",
+    "plaetze": { "anzahl": 13, "von": 200, "bis": -20 },
+    "steht": 0.55,
+    "schmaler": 5,
+    "klebeZeit": 460,
+    "schadenKlein": 2,
+    "schadenGross": 3,
+    "schadenBesuch": 8,
+    "schadenHilfe": 12,
+    "mehrJeGlied": 1,
+    "hoechstensMehr": 4,
+    "benommenAb": 6,
+    "benommenZeit": 70,
+    "zuckt": 12,
+    "siegpunkte": 3000,
+    "gemuese": 12,
+    "gemueseSorten": 5
+  },
+  "sockenkoenig": {
+    "breite": 34, "hoehe": 34, "leben": 96, "lebenZuZweit": 160,
+    "tempo": 0.32, "gehZeit": 170, "duckZeit": 46, "sprungTempo": 3.7, "schwerkraft": 0.12, "landeZeit": 40,
+    "holZeit": 48, "wurfZeit": 30, "wurf": 2, "wurfWuetend": 3, "wurfSeite": [0.7, 1.7], "wurfHoch": [1.8, 2.6],
+    "freutZeit": 170, "sockenHoechstens": 3, "wuetendFaktor": 1.3
+  },
+  "besucher": { "lebenszeit": 1500, "tempo": 0.8, "schaukelt": 3 },
+  "wasser": { "tempo": 1.9, "schwerkraft": 0.16, "fallTempo": 3, "zeit": 330, "laenge": 34, "greift": 12, "wendet": 3, "schiebt": 0.7 },
+  "wind": { "tempo": 3.6, "halbeHoehe": 9, "tiefe": 46, "schiebt": 0.8 },
+  "fundstuecke": {
+    "shampoo": { "zeit": 900, "radiusMehr": 3, "platzMehr": 1 },
+    "schwamm": { "zeit": 900, "schneller": 1.3 },
+    "ente": { "schonzeit": 120 }
+  },
+  "buchstaben": { "wort": "HEU", "ab": 420, "alle": 1300, "abKette": 3 },
+  "bonus": { "dauer": 1200, "regenAlle": 24, "regenBis": 900 },
   "flug": { "zeit": 46, "tempoSeite": [0.5, 1.7], "tempoHoch": 2.7, "schwerkraft": 0.11, "fallTempo": 2.4, "abprall": 0.4 },
   "futter": { "breite": 10, "hoehe": 8, "greifWeite": 11, "greifHoehe": 14, "lebenszeit": 660, "warnzeit": 150, "schwerkraft": 0.1, "fallTempo": 2, "reifeZeit": 10 },
-  "ablauf": { "sammelZeit": 360, "sammelRest": 60, "scheiternZeit": 130, "troedelZeit": 3600, "roboterNach": 240 },
+  "ablauf": { "sammelZeit": 360, "sammelRest": 60, "scheiternZeit": 130, "troedelZeit": 3600, "roboterNach": 240, "hilfeNach": 4200 },
   "roboter": { "tempo": 0.42, "schneller": 0.00025, "hoechstTempo": 0.8, "beruehrung": 12, "saugWeite": 30, "saugTempo": 1.4, "schluckWeite": 11 },
   "zuZweit": { "huelleZeit": 180, "huelleRadius": 12, "befreiungsDrucke": 5, "wickelSchutz": 45, "doppelZeit": 30, "doppelFaktor": 2, "leckerliNach": 300 }
 }

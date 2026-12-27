@@ -12,7 +12,40 @@
     ],
     "streich": [
       { "text": "DIE STRÖMUNG TREIBT DIE BLASEN ZUSAMMEN. WARTEN LOHNT SICH.", "bis": "kette" }
+    ],
+    "abfluss": [
+      { "text": "DER ABFLUSS IST OFFEN: UNTEN HINAUS HEISST OBEN HEREIN.", "bis": "umlauf" }
+    ],
+    "vorhang": [
+      { "text": "DER HUPFLURCH HÜPFT. ZIEL DORTHIN, WO ER LANDET.", "bis": "beute", "mal": 2 }
+    ],
+    "zugluft": [
+      { "text": "ES ZIEHT. DIE BLASEN FAHREN EINMAL RUNDHERUM.", "bis": "kette" }
+    ],
+    "schuhregal": [
+      { "text": "MUFFIN KRIECHT UNTEN DURCH, BROWNIE KOMMT HÖHER HINAUF.", "bis": "faengt" }
+    ],
+    "licht": [
+      { "text": "FLANKERL PRALLEN ÜBERALL AB. DAS LICHT ZIEHT DIE BLASEN AN.", "bis": "beute", "mal": 2 }
+    ],
+    "foehn": [
+      { "text": "UNTER DER KLUPPE NICHT STEHEN BLEIBEN.", "bis": "schnalzt" }
+    ],
+    "sockenkoenig": [
+      { "text": "ZU GROSS FÜR EINE BLASE. KLEB IHN VOLL...", "bis": "klebt", "mal": 4 },
+      { "text": "...UND SPRING HINEIN. JE MEHR AUF EINMAL, DESTO BESSER.", "bis": "trifft", "mal": 4 }
     ]
   },
-  "wickelt": { "text": "EINGEWICKELT! STRAMPELN: IRGENDWAS DRÜCKEN.", "schritte": 240 }
+  "anlass": {
+    "wickelt": "EINGEWICKELT! STRAMPELN: IRGENDWAS DRÜCKEN.",
+    "besuch:wasser": "WASSERBLASE: PLATZEN LASSEN, UND ES RINNT ALLES HINUNTER.",
+    "besuch:foehn": "FÖHNBLASE: BLÄST IN DIE RICHTUNG, IN DIE DU LÄUFST.",
+    "besuch:buchstabe": "H, E UND U SAMMELN. DANN GEHT ES INS HEU-ZIMMER.",
+    "besuch:hilfe": "DAS HERZ HILFT: ES PACKT ALLE AUF EINMAL EIN.",
+    "findet:shampoo": "SHAMPOO: EINE WEILE GRÖSSERE BLASEN.",
+    "findet:schwamm": "SCHWAMM: EINE WEILE SCHNELLER.",
+    "findet:ente": "DIE ENTE FÄHRT MIT UND HÄLT EINMAL DEN KOPF HIN.",
+    "warnt:einzelsocke": "DIE SOCKE IST WACH! AUF GLEICHER HÖHE RENNT SIE LOS."
+  },
+  "anlassSchritte": 260
 }

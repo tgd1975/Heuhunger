@@ -18,9 +18,10 @@ export function baueLevelbild(szene: Phaser.Scene, karte: Karte): void {
 
   for (let z = 0; z < zeilen; z++) {
     for (let s = 0; s < spalten; s++) {
+      if (karte.zeichen(s, z) === '~' || (karte.zeichen(s, z) === 'k' && karte.zeichen(s - 1, z) === '~')) kachel(s, z, kachelbild('leine', 0), EBENE.bretter);
       if (karte.fest(s, z)) {
         const rand = s === 0 || s === spalten - 1 || z === 0;
-        const aussehen = rand ? 'fliese' : mauer;
+        const aussehen = rand && mauer !== 'holzwand' ? 'fliese' : mauer;
         kachel(s, z, kachelbild(aussehen, (s * 7 + z * 3) % 5 ? 0 : 1), EBENE.bretter);
         KANTEN.forEach(([ds, dz], i) => {
           if (z + dz < zeilen && z + dz >= 0 && !karte.fest(s + ds, z + dz)) kachel(s, z, kachelbild(aussehen, 2 + i), EBENE.bretter);

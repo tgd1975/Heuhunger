@@ -4,6 +4,8 @@ export type Tastenbelegung = Record<string, string[]>;
 
 /** Die Tastatur oder eine Hälfte davon. Tasten nach ihrem Platz, nicht nach der Beschriftung. */
 export class Tastatur extends Quelle {
+  /** Beim Schreiben eines Namens steuern Zeichentasten nichts. */
+  static tippen = false;
   private readonly unten = new Set<string>();
 
   constructor(private readonly belegt: Tastenbelegung) {
@@ -21,6 +23,7 @@ export class Tastatur extends Quelle {
 
   private druecke(e: KeyboardEvent): void {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (Tastatur.tippen && e.key.length === 1) return;
     const tasten = this.belegt[e.code] as Taste[] | undefined;
     if (!tasten) return;
     e.preventDefault();

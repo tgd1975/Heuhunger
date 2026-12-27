@@ -7,10 +7,14 @@ export interface Ort {
 }
 
 const { spalten, zeilen } = WERTE.feld;
-const GEGNER: Record<string, Gegnerart> = { l: 'lurch', h: 'hupflurch' };
-const RICHTUNG: Record<string, Ort> = { '.': { x: 0, y: -1 }, '^': { x: 0, y: -1 }, v: { x: 0, y: 1 }, '<': { x: -1, y: -0.6 }, '>': { x: 1, y: -0.6 }, o: { x: 0, y: 0 } };
+const GEGNER: Record<string, Gegnerart> = { l: 'lurch', h: 'hupflurch', f: 'flankerl', s: 'einzelsocke', k: 'kluppe', K: 'sockenkoenig' };
+const RICHTUNG: Record<string, Ort> = { '.': { x: 0, y: -1 }, '^': { x: 0, y: -1 }, v: { x: 0, y: 1 }, '<': { x: -1, y: -0.6 }, '>': { x: 1, y: -0.6 }, o: { x: 0, y: 0 }, '{': { x: -2.2, y: -0.15 }, '}': { x: 2.2, y: -0.15 }, u: { x: 0, y: -2.2 } };
 
-/** Ein Level aus Zeichen: # fest, = Brett (von unten offen), M B Startplätze, l h Lurche, L Leckerli. */
+/**
+ * Ein Level aus Zeichen: # fest, = Brett (von unten offen), ~ Wäscheleine (nur Bild), M B Startplätze,
+ * l Lurch, h Hupflurch, f Flankerl, s Einzelsocke, k Kluppe, K Sockenkönig, L Leckerli, S Salat (Bonuszimmer).
+ * Strömung: . oder ^ hinauf, < > zur Seite, { } schnell zur Seite, u schnell hinauf, v hinunter, o steht.
+ */
 export class Karte {
   constructor(readonly daten: Leveldaten) {}
 
@@ -57,7 +61,7 @@ export class Karte {
   }
 
   gegner(): (Ort & { art: Gegnerart })[] {
-    return this.orte('lh').map((o) => ({ x: o.x, y: o.y, art: GEGNER[o.zeichen] }));
+    return this.orte(Object.keys(GEGNER).join('')).map((o) => ({ x: o.x, y: o.y, art: GEGNER[o.zeichen] }));
   }
 
   leckerli(): Ort[] {

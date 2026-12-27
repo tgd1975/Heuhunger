@@ -6,16 +6,17 @@ import type { Welt } from '../welt/Welt';
 
 /**
  * Nur in der Entwicklung. ?level=2 springt in ein Level, dazu &wer=brownie oder &zuzweit=1.
- * ?szene=menue, vorspann oder schluss (mit &punkte=1234). In der Konsole gibt hatschi.welt die laufende Welt.
+&bonus=1 geht dort ins Heu-Zimmer, &heu=HE gibt Buchstaben mit.
+ * ?szene=menue, vorspann, zimmerkarte, bestenliste oder ergebnis (mit &punkte=1234). In der Konsole gibt hatschi.welt die laufende Welt.
  */
 export function wunschAusAdresse(): { szene: string; daten: object } | undefined {
   const frage = new URLSearchParams(location.search);
   const durchgang = (frage.has('zuzweit') ? 'zuzweit' : (frage.get('wer') ?? 'muffin')) as Durchgang;
   const level = Number(frage.get('level'));
-  if (level >= 1 && level <= LEVEL.length) return { szene: 'spiel', daten: { durchgang, level: level - 1, punkte: {} } };
+  if (level >= 1 && level <= LEVEL.length) return { szene: 'spiel', daten: { durchgang, level: level - 1, punkte: {}, buchstaben: frage.get('heu') ?? '', ...(frage.has('bonus') ? { bonusNach: 0 } : {}) } };
   const szene = frage.get('szene');
   const punkte = Number(frage.get('punkte')) || 0;
-  return szene ? { szene, daten: { durchgang, punkte: { muffin: punkte, brownie: punkte }, rekord: true } } : undefined;
+  return szene ? { szene, daten: { durchgang, level: 3, punkte, davonHeu: 0, summe: punkte * 3, lauf: { punkte: {}, buchstaben: '' } } } : undefined;
 }
 
 export function richtePruefungEin(spiel: Phaser.Game): void {

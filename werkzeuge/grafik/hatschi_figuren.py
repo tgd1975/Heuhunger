@@ -140,6 +140,7 @@ STAUB = {
 
 def lurch(art, pose, b, hoch):
     """Zerzaustes Staubknäuel mit großen Augen. Der Hupflurch trägt ein Haargummi."""
+    pose = {"warnt": "sprung"}.get(pose, pose)
     farben = STAUB["gereizt" if pose.startswith("gereizt") else "sauber" if pose == "sauber" else art]
     zwei = pose.endswith("2")
     im = neu(b, hoch)
@@ -181,6 +182,10 @@ def lurch(art, pose, b, hoch):
 
 def augen(d, mx, my, pose, farben):
     weiss, schwarz = (255, 255, 255), (30, 26, 38)
+    if pose == "schlaeft":
+        for x in (mx - 3, mx + 2):
+            d.line((x, my, x + 2, my), fill=schwarz)
+        return
     for seite, x in ((-1, mx - 3), (1, mx + 1)):
         y = my - 3
         if pose == "sauber":

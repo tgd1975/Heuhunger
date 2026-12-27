@@ -1,6 +1,6 @@
 import type { Blase } from './Blase';
-import type { Spielfigur } from './Spielfigur';
-import { WERTE } from './werte';
+import type { Spielfigur } from '../Spielfigur';
+import { WERTE } from '../werte';
 
 const W = WERTE.blase;
 

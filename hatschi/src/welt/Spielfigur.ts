@@ -1,6 +1,6 @@
 import type { Karte, Ort } from './Karte';
 import { bewegeX, bewegeY, laufeUm, type Koerper } from './koerper';
-import type { Eingabe, Ereignis, Wer } from './typen';
+import type { Eingabe, Ereignis, Fundstueck, Wer } from './typen';
 import { WERTE } from './werte';
 
 const W = WERTE.figur;
@@ -27,6 +27,11 @@ export class Spielfigur implements Koerper {
   wickelschutz = 0;
   /** Drücke, um sich aus der Hülle zu befreien */
   gestrampelt = 0;
+  /** Schritte, die Shampoo und Schwamm noch wirken */
+  shampoo = 0;
+  schwamm = 0;
+  /** Die Badeente fährt mit und hält einmal den Kopf hin. */
+  ente = false;
   niespause = 0;
   niespuffer = 0;
   sprungpuffer = 0;
@@ -59,6 +64,11 @@ export class Spielfigur implements Koerper {
     return this.y - this.hoehe / 2;
   }
 
+  finde(was: Fundstueck): void {
+    if (was === 'ente') this.ente = true;
+    else this[was] = WERTE.fundstuecke[was].zeit;
+  }
+
   /** Hält die Sprungtaste oder hat sie gerade erst gedrückt: Dann wird gehüpft statt geplatzt. */
   willHupfen(e: Eingabe): boolean {
     return e.sprung || this.sprungpuffer > 0;
@@ -82,7 +92,7 @@ export class Spielfigur implements Koerper {
 
   zaehle(): void {
     this.uhr++;
-    for (const uhr of ['unverwundbar', 'wickelschutz', 'niespause', 'niespuffer', 'sprungpuffer'] as const) if (this[uhr] > 0) this[uhr]--;
+    for (const uhr of ['unverwundbar', 'wickelschutz', 'niespause', 'niespuffer', 'sprungpuffer', 'shampoo', 'schwamm'] as const) if (this[uhr] > 0) this[uhr]--;
   }
 
   steuere(e: Eingabe, karte: Karte, melde: (ereignis: Ereignis) => void): void {
@@ -99,13 +109,16 @@ export class Spielfigur implements Koerper {
     bewegeX(this, karte);
     const tempo = this.vy;
     bewegeY(this, karte);
-    if (laufeUm(this)) this.fussVorher = this.y - 1;
+    if (laufeUm(this)) {
+      this.fussVorher = this.y - 1;
+      melde({ art: 'umlauf', wer: this.wer, x: this.x });
+    }
     if (this.amBoden && !stand && tempo > 1) melde({ art: 'landet', wer: this.wer, x: this.x, y: this.y });
   }
 
   /** Von einer Blase abstoßen. */
   hupfe(oben: number, karte: Karte): void {
-    if (!karte.verbaut(this.x, oben, this.halb, this.hoehe)) this.y = Math.min(this.y, oben);
+    if (oben >= this.hoehe && !karte.verbaut(this.x, oben, this.halb, this.hoehe)) this.y = Math.min(this.y, oben);
     this.vy = -this.werte.hupfTempo;
     this.steigt = true;
     this.sprungpuffer = 0;
@@ -140,7 +153,7 @@ export class Spielfigur implements Koerper {
   private laufe(e: Eingabe): void {
     const richtung = Number(e.rechts) - Number(e.links);
     const griff = this.amBoden ? 1 : W.luftAnteil;
-    const ziel = richtung * (this.kriecht ? this.werte.kriechTempo : this.werte.tempo);
+    const ziel = richtung * (this.kriecht ? this.werte.kriechTempo : this.werte.tempo) * (this.schwamm > 0 ? WERTE.fundstuecke.schwamm.schneller : 1);
     const schub = (richtung ? W.beschleunigung : W.bremsen) * griff;
     this.vx += Math.min(schub, Math.max(-schub, ziel - this.vx));
     if (richtung) this.blick = richtung as 1 | -1;

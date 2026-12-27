@@ -1,36 +1,47 @@
 import { Ablauf } from './Ablauf';
 import { Beute } from './Beute';
-import { Blasenbad } from './Blasenbad';
+import { Blasenbad } from './blasen/Blasenbad';
+import { neuerGegner } from './gegner';
+import type { Gegner } from './gegner/Gegner';
 import { Karte } from './Karte';
-import { Lurch } from './Lurch';
+import { Nachschub } from './Nachschub';
 import { Spielfigur } from './Spielfigur';
 import { NICHTS, type Eingaben, type Ereignis, type Leveldaten, type Wer, type Zufall } from './typen';
 import { WERTE } from './werte';
+import { Wirkungen } from './wirkungen/Wirkungen';
 import { ZuZweit } from './ZuZweit';
 
 /** Ein Level in Bewegung. Reine Regeln: kein Bild, kein Ton, und Zufall nur von außen. */
 export class Welt {
   readonly karte: Karte;
   readonly figuren: Spielfigur[];
-  readonly gegner: Lurch[];
+  readonly gegner: Gegner[];
   readonly bad: Blasenbad;
   readonly beute: Beute;
   readonly zuZweit: ZuZweit;
   readonly ablauf: Ablauf;
+  readonly wirkungen: Wirkungen;
+  readonly nachschub: Nachschub;
+  /** Gesammelte Buchstaben von HEU */
+  readonly buchstaben: Set<string>;
   readonly punkte: Record<Wer, number>;
   /** Schritte seit Beginn */
   zeit = 0;
   private ereignisse: Ereignis[] = [];
+  private nummer = 100;
 
-  constructor(level: Leveldaten, wer: Wer[], readonly zufall: Zufall, punkte: Partial<Record<Wer, number>> = {}) {
+  constructor(level: Leveldaten, wer: Wer[], readonly zufall: Zufall, punkte: Partial<Record<Wer, number>> = {}, buchstaben: Iterable<string> = []) {
     this.karte = new Karte(level);
     this.punkte = { muffin: 0, brownie: 0, ...punkte };
     this.figuren = wer.map((w) => new Spielfigur(w, this.karte.start(w)));
-    this.gegner = this.karte.gegner().map((g, i) => new Lurch(i, g.art, g.x, g.y, zufall));
+    this.gegner = this.karte.gegner().map((g, i) => neuerGegner(i, g, zufall, wer.length > 1));
     this.bad = new Blasenbad(this);
     this.beute = new Beute(this);
     this.zuZweit = new ZuZweit(this);
     this.ablauf = new Ablauf(this);
+    this.wirkungen = new Wirkungen(this);
+    this.nachschub = new Nachschub(this);
+    this.buchstaben = new Set(buchstaben);
   }
 
   get summe(): number {
@@ -53,26 +64,42 @@ export class Welt {
     this.punkte[wer] += punkte;
   }
 
+  naechsteNummer(): number {
+    return ++this.nummer;
+  }
+
+  /** Etwas ist weitergegangen, die Hilfsblase kann warten. */
+  fortschritt(): void {
+    this.nachschub.ohneFortschritt = 0;
+  }
+
   /** Eine Sechzigstelsekunde. */
   schritt(eingaben: Eingaben): void {
     if (this.ablauf.phase === 'geschafft' || this.ablauf.phase === 'gescheitert') return;
     this.zeit++;
     for (const f of this.figuren) this.bewegeFigur(f, eingaben);
     this.bad.schritt();
-    for (const g of this.gegner) if (!g.gefangen) g.schritt(this.karte, this.naechste(g.x, g.y));
+    this.wirkungen.schritt();
+    for (const g of [...this.gegner]) if (!g.gefangen) g.schritt(this, this.naechste(g.x, g.y));
     this.beute.schritt();
     for (const f of this.figuren) {
       if (f.zustand === 'frei') this.beute.greife(f);
       if (f.verletzlich && this.istErwischt(f)) this.erwische(f);
     }
     this.zuZweit.schritt();
+    this.nachschub.schritt();
     this.ablauf.schritt();
+  }
+
+  /** Schiebt eine Figur zur Seite, aber nicht in eine Mauer. */
+  schiebe(f: Spielfigur, weit: number): void {
+    if (!this.karte.verbaut(f.x + weit, f.y, f.halb, f.hoehe)) f.x += weit;
   }
 
   /** Nach dem Auswickeln darf niemand in einer Mauer stecken: ans nächste freie Plätzchen, am liebsten nach oben. */
   loeseAusMauer(f: Spielfigur): void {
     for (let weit = 0; weit < 40; weit++) {
-      const frei = [[0, -weit], [-weit, 0], [weit, 0], [0, weit]].find(([dx, dy]) => !this.karte.verbaut(f.x + dx, f.y + dy, f.halb, f.hoehe));
+      const frei = [[0, -weit], [-weit, 0], [weit, 0], [0, weit]].find(([dx, dy]) => f.y + dy >= f.hoehe && !this.karte.verbaut(f.x + dx, f.y + dy, f.halb, f.hoehe));
       if (!frei) continue;
       f.x += frei[0];
       f.y += frei[1];
@@ -97,14 +124,20 @@ export class Welt {
   }
 
   private istErwischt(f: Spielfigur): boolean {
-    const { seite, hoehe } = WERTE.gegner.beruehrung;
     if (this.ablauf.roboter?.beruehrt(f)) return true;
-    return this.gegner.some((g) => !g.gefangen && Math.abs(g.x - f.x) < seite && Math.abs(g.y - g.hoehe / 2 - f.mitteY) < hoehe);
+    return this.gegner.some((g) => !g.gefangen && g.beruehrt(f));
   }
 
   private erwische(f: Spielfigur): void {
     if (this.ablauf.roboter?.beruehrt(f)) this.ablauf.schickRoboterWeg();
+    if (f.ente) {
+      f.ente = false;
+      f.unverwundbar = WERTE.fundstuecke.ente.schonzeit;
+      this.melde({ art: 'ente', wer: f.wer, x: f.x, y: f.y });
+      return;
+    }
     f.herzen--;
+    for (const g of this.gegner) g.freut();
     f.setze('purzelt');
     this.melde({ art: 'erwischt', wer: f.wer, x: f.x, y: f.y, herzen: f.herzen });
   }

@@ -7,13 +7,14 @@ import { Stroemungsbild } from '../darstellung/Stroemungsbild';
 import { Weltbild } from '../darstellung/Weltbild';
 import { beruehrung, plaetze, steuerung } from '../eingabe';
 import type { Steuerung } from '../eingabe/Steuerung';
-import { LEVEL } from '../leveldaten';
+import { BONUS, LEVEL } from '../leveldaten';
 import type { Auswahl } from '../oberflaeche/Auswahl';
 import { Hinweise } from '../oberflaeche/Hinweise';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
 import { zeigePause } from '../oberflaeche/Pausentafel';
 import { sitzordnung } from '../spielstand';
 import { mit, texte } from '../texte';
+import { musikFuer } from '../zimmer';
 import type { Eingaben, Wer } from '../welt/typen';
 import { Welt } from '../welt/Welt';
 import { WERTE } from '../welt/werte';
@@ -57,19 +58,20 @@ export class Spielszene extends Phaser.Scene {
   }
 
   create(): void {
-    const { durchgang, level, punkte } = this.daten;
+    const { durchgang, level, punkte, buchstaben, bonusNach } = this.daten;
+    const karte = bonusNach === undefined ? LEVEL[level] : BONUS;
     const zuZweit = durchgang === 'zuzweit';
     const wer: Wer[] = zuZweit ? sitzordnung() : [durchgang];
     this.sitze = wer.map((w, i) => [w, zuZweit ? plaetze[i] : steuerung]);
-    this.welt = new Welt(LEVEL[level], wer, zufallAus(Math.floor(Math.random() * 2 ** 31)), punkte);
+    this.welt = new Welt(karte, wer, zufallAus(Math.floor(Math.random() * 2 ** 31)), punkte, buchstaben);
     baueLevelbild(this, this.welt.karte);
     this.stroemung = new Stroemungsbild(this, this.welt.karte);
     this.effekte = new Effekte(this);
     this.weltbild = new Weltbild(this, this.welt);
     this.kopf = new Kopfzeile(this, this.welt, level, () => this.pausiere());
-    this.hinweise = new Hinweise(this, LEVEL[level].id, zuZweit);
+    this.hinweise = new Hinweise(this, karte.id, zuZweit);
     this.reaktionen = new Reaktionen(this, this.welt, this.weltbild, this.effekte, (bilder) => (this.halt = Math.max(this.halt, bilder)));
-    this.effekte.verkuende('banner', [mit(texte.spiel.level, level + 1), LEVEL[level].name]);
+    this.effekte.verkuende('banner', karte.bonus ? texte.spiel.bonus : [mit(texte.spiel.level, level + 1), karte.name]);
     this.zeichne();
     this.richteUmgebungEin(wer);
   }
@@ -106,7 +108,10 @@ export class Spielszene extends Phaser.Scene {
     const { phase } = this.welt.ablauf;
     if (phase !== 'geschafft' && phase !== 'gescheitert') return;
     this.vorbei++;
-    if (phase === 'geschafft' && this.vorbei === 1) geheWeiter(this, this.daten, this.welt.punkte);
+    if (phase === 'geschafft' && this.vorbei === 1) {
+      const { buchstaben } = this.welt;
+      geheWeiter(this, this.daten, this.welt.punkte, [...buchstaben].join(''), [...WERTE.buchstaben.wort].every((z) => buchstaben.has(z)));
+    }
     if (phase === 'gescheitert' && this.vorbei === WERTE.ablauf.scheiternZeit) this.beginneNeu();
   }
 
@@ -137,7 +142,7 @@ export class Spielszene extends Phaser.Scene {
     this.pause = zeigePause(this, this.sitze.length > 1, {
       weiter: () => this.spieleWeiter(),
       neu: () => this.beginneNeu(),
-      menue: () => this.verlasse(() => this.scene.start('menue', { durchgang: this.daten.durchgang })),
+      menue: () => this.verlasse(() => this.scene.start('zimmerkarte', { durchgang: this.daten.durchgang, level: this.daten.level })),
     });
   }
 
@@ -150,7 +155,7 @@ export class Spielszene extends Phaser.Scene {
   }
 
   private richteUmgebungEin(wer: Wer[]): void {
-    starteMusik('badetag');
+    starteMusik(musikFuer(this.welt.karte.daten.id));
     imSpiel(true);
     beruehrung.zeige(wer);
     for (const s of [steuerung, ...plaetze]) s.leere();

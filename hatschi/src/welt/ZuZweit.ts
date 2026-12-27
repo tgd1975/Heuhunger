@@ -1,6 +1,6 @@
-import type { Blase } from './Blase';
-import type { Kette } from './Kette';
-import { trifft } from './kontakt';
+import type { Blase } from './blasen/Blase';
+import type { Kette } from './blasen/Kette';
+import { trifft } from './blasen/kontakt';
 import type { Spielfigur } from './Spielfigur';
 import type { Eingabe } from './typen';
 import type { Welt } from './Welt';
@@ -80,7 +80,8 @@ export class ZuZweit {
     }
     if (++this.seitLeckerli < W.leckerliNach) return;
     this.seitLeckerli = 0;
-    const plaetze = welt.karte.gegner();
+    const plaetze = welt.karte.gegner().filter((o) => welt.karte.traegt(Math.floor(o.x / 8), Math.round(o.y / 8)));
+    if (!plaetze.length) plaetze.push({ ...welt.figuren[0].start, art: 'lurch' });
     welt.beute.lege(plaetze[Math.floor(welt.zufall() * plaetze.length)], false);
   }
 
