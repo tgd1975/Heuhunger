@@ -38,7 +38,7 @@ def teile(datei, b):
 def main():
     ziel = Path(sys.argv[1])
     ziel.mkdir(parents=True, exist_ok=True)
-    pose = json.loads((WURZEL / "daten" / "figuren.json").read_text())["bild"]["breite"]
+    pose = json.loads((WURZEL / "gemeinsam" / "daten" / "figuren.json").read_text())["bild"]["breite"]
     bogen([p for wer in ("muffin", "brownie") for p in teile(QUELLE / f"{wer}.png", pose)], 6 * (pose + 4) + 4, 4).save(ziel / "figuren.png")
     bogen([k for d in sorted(QUELLE.glob("kacheln-*.png")) for k in teile(d, 16)], 16 * 20 + 4, 4).save(ziel / "kacheln.png")
     atlas = Image.open(QUELLE / "dinge.png").convert("RGBA")

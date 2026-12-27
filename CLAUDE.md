@@ -20,7 +20,7 @@ Ein Ordner mit `index.html` ist ein eigenes Spiel und wird von selbst mitgebaut.
 - Jedes Level braucht einen Lösungstest in `heuhunger/tests/`, gespielt über dieselben Eingaben wie ein Mensch.
 - PNGs in `public/grafik/` nie von Hand ändern, sie kommen aus `werkzeuge/grafik/`.
 - Spielstände: Felder in `heuhunger/src/spielstand.ts` und Kennungen von Leveln nicht umbenennen, sonst verlieren Leute ihren Fortschritt (MAJOR).
-- Alles muss mit Tastatur, Gamepad und Berührung gehen.
+- Heuhunger muss ganz mit Tastatur, Gamepad und Berührung gehen. Die beiden Tastenspiele brauchen kein Gamepad.
 
 ## Aufbau von Heuhunger
 

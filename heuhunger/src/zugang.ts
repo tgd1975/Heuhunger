@@ -13,5 +13,6 @@ export const ersteZuZweit = reihenfolge.geschichte.find((id) => !istNurAllein(id
 /** Was allein geschafft ist, gilt auch zu zweit und umgekehrt. */
 export function istZugaenglich(id: string): boolean {
   if (!aktuelleRunde()) return istLevelFrei(id);
-  return !istNurAllein(id) && (id === ersteZuZweit || istLevelFrei(id));
+  // Zu zweit beginnt man in Welt 2, ihr Vorgängergarten soll deshalb nicht verschlossen sein.
+  return !istNurAllein(id) && (id === ersteZuZweit || id === reihenfolge.garten[0] || istLevelFrei(id));
 }
