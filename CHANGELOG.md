@@ -4,6 +4,23 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Vorspann vor 1-1: warum Muffin und Brownie ausbrechen und wohin sie wollen
+- Punkte in jedem Level: für Salat, Leckerli, unerwischtes Durchkommen und ein wenig fürs Tempo
+- Bestenlisten für alle Level zum Blättern, dazu eine Gesamtwertung
+- Jede Welt schaltet mit ihrem letzten Level einen eigenen Garten frei. Auf der Karte steht er am Ende der Welt. Wer in einem Garten schon einen Rekord hat, behält den Zugang.
+- Viertes Gartenlevel: Das Gemüsebeet, nach 4-4
+- Erklärung beim ersten Besuch im Garten
+- Tastenlegende im Startmenü und im Pausemenü, passend zum benutzten Gerät
+- Menüknopf für Maus und Tastatur, neben dem Lautsprecher
+
+### Geändert
+
+- Das frische Heu am Ziel und der Heusack in 4-4 sind neu gezeichnet: gelbgrün, stachelig, mit Blüten.
+- Sprechblasen, Hinweise und Levelschilder bleiben länger stehen.
+- Im Garten steht der Zeiger zuerst auf dem ersten Beet.
+
 ## 0.1.5 – 2026-12-27
 
 ### Behoben

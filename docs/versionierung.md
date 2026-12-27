@@ -35,7 +35,7 @@ Solange kein Mensch das Spiel ganz durchgespielt hat, steht vorne eine 0. In die
 
 | Änderung | Stufe | Warum |
 |---|---|---|
-| Umbau eines Levels der Geschichte | FIX | Dort gibt es keine Rekorde, geschafft bleibt geschafft |
+| Umbau eines Levels der Geschichte | FIX, solange ähnlich viele Punkte möglich sind, sonst MAJOR | Seit 0.2.0 gibt es auch dort Bestenlisten |
 | Leckerli in einem Level versetzt | FIX | Gefundene werden der Reihe nach gezählt, der Stand bleibt gültig |
 | Gartenlevel umgebaut, andere Zeit oder andere Punkte | MAJOR | Alte Rekorde sind nicht mehr vergleichbar |
 | dasselbe, aber als neues Level mit eigener Kennung | MINOR | Alte Rekorde bleiben für sich stehen |

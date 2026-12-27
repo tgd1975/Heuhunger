@@ -76,8 +76,9 @@ test('1-1 Unter der Brücke', () => {
 1. `daten/level/<id>.json`, Kennung gleich Dateiname, alle Zeilen gleich lang.
 2. `daten/level/reihenfolge.json`, unter `geschichte` oder `garten`.
 3. `daten/texte/level.json`: Name und Einleitung. Texte in Großbuchstaben, kurz und trocken, nur Zeichen aus `daten/schrift.json`.
-4. Gartenlevel zusätzlich in `daten/garten.json` (nötige Leckerli) und in der Liste in `tests/garten.test.ts`.
-5. Passt die Zahl der Level zu den Plätzen auf der Karte? Siehe `plaetze` in `daten/welten.json`. In der letzten Welt zählt das Gartentürl mit.
+4. Gartenlevel zusätzlich in `daten/garten.json` (`nach`: das Level, das es freischaltet) und in der Liste in `tests/garten.test.ts`.
+5. Passt die Zahl der Level zu den Plätzen auf der Karte? Siehe `plaetze` in `daten/welten.json`. In jeder Welt zählt ihr Garten mit.
+6. Level der Geschichte brauchen eine Sollzeit in `daten/punkte.json`, etwa das Vierfache des Lösungstests.
 
 Bestehende Kennungen nicht ändern: Fortschritt und Rekorde hängen daran.
 

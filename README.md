@@ -17,7 +17,7 @@ Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. D
 | Fressen | F | X | FRISS |
 | Figur wechseln | Q | Y | TAUSCH |
 | Pfeifen: Folgen oder Warten | R | LB | PFIFF |
-| Pause | P oder Esc | Start | Pausezeichen |
+| Menü | P oder Esc | Start | Pausezeichen |
 | Ton aus und an | M | in der Pause | Lautsprecher |
 
 Die Belegung steht in `daten/belegung.json` und `daten/knoepfe.json`.
