@@ -1,7 +1,8 @@
-"""Häuschen, Heuziele, Gefahren und die Köpfe für die Anzeige."""
+"""Häuschen, Gefahren und die Köpfe für die Anzeige."""
 from PIL import Image, ImageDraw
 from figuren import draw, h as rausch
-from stift import FARBEN as F, HEU_FRISCH, LEER, dunkler, heuhaufen, lade_muster, neu, rand, umrande
+from heu import heusack, ziel_heu
+from stift import FARBEN as F, LEER, dunkler, lade_muster, neu, rand, umrande
 
 WAND, WAND_TIEF, DACH, DACH_TIEF, STRICH = (240, 232, 216), (208, 196, 176), (252, 247, 236), (196, 182, 164), (122, 106, 100)
 
@@ -35,42 +36,6 @@ def haus(nur_vorne):
                 d.point((x, 40), fill=(214, 172, 116))
             if rausch(x, 2, 3) > 0.6:
                 d.point((x, 41), fill=(206, 164, 108))
-    return im
-
-
-def ziel_heu():
-    im = heuhaufen(48, 32, HEU_FRISCH, 12, 1.3, 0.75)
-    d = ImageDraw.Draw(im)
-    for x, y in ((14, 14), (31, 11), (23, 23), (38, 23)):  # Blüten im frischen Heu
-        d.point([(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)], fill=F["W"])
-        d.point((x, y), fill=F["Y"])
-    for x, y in ((22, 7), (9, 22), (30, 19)):
-        d.point((x, y), fill=(236, 250, 180))
-    return im
-
-
-def heusack():
-    im = neu(56, 64)
-    d = ImageDraw.Draw(im)
-    papier, hell, tief, strich = (198, 156, 108), (226, 188, 140), (164, 122, 82), (96, 64, 46)
-    d.polygon([(8, 6), (47, 6), (51, 30), (50, 62), (5, 62), (4, 30)], fill=papier, outline=strich)
-    d.polygon([(9, 7), (15, 7), (11, 30), (12, 61), (6, 61), (5, 30)], fill=hell)
-    d.polygon([(41, 7), (46, 7), (50, 30), (49, 61), (43, 61), (44, 30)], fill=tief)
-    d.polygon([(8, 6), (10, 1), (45, 1), (47, 6)], fill=hell, outline=strich)  # umgeschlagener Rand
-    d.line((9, 8, 46, 8), fill=tief)
-    for x in range(12, 45, 5):
-        d.line((x, 3, x + 2, 3), fill=strich)
-    d.line((17, 12, 15, 24), fill=tief)
-    d.line((37, 11, 39, 20), fill=hell)
-    d.rectangle((20, 13, 36, 21), fill=(150, 184, 96), outline=(86, 122, 60))  # Etikett: Grashalme
-    for x, y in ((24, 16), (28, 15), (32, 16)):
-        d.line((28, 19, x, y), fill=(232, 244, 190))
-    d.ellipse((13, 27, 43, 56), fill=strich)
-    d.ellipse((15, 29, 41, 56), fill=(58, 42, 40))
-    for x, y in ((13, 34), (17, 28), (28, 26), (38, 29), (43, 37)):  # gerissener Rand
-        d.polygon([(x - 2, y), (x + 2, y), (28 + (x - 28) * 0.72, y + 5)], fill=hell)
-    im.alpha_composite(heuhaufen(30, 25, HEU_FRISCH, 5, 1.4, 0.7), (13, 33))
-    im.alpha_composite(heuhaufen(48, 10, HEU_FRISCH, 7, 1.4, 0.8), (4, 54))
     return im
 
 
