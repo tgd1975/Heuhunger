@@ -1,0 +1,106 @@
+import type { Karte } from '../src/welt/Karte';
+import type { Wer } from '../src/welt/typen';
+import { FELD, WERTE } from '../src/welt/werte';
+
+/** Eine Fläche zum Stehen, Grenzen in Pixeln. */
+export interface Flaeche {
+  nr: number;
+  zeile: number;
+  y: number;
+  von: number;
+  bis: number;
+}
+
+export type Art = 'springen' | 'fallen' | 'reiten';
+export interface Weg {
+  ziel: Flaeche;
+  art: Art;
+  /** Beim Fallen: an welcher Kante es hinausgeht */
+  kante?: 1 | -1;
+}
+
+const KOSTEN: Record<Art, number> = { springen: 1, fallen: 1.2, reiten: 4 };
+const HOCH: Record<Wer, number> = { muffin: 5, brownie: 6 };
+const REITHOEHE = 9;
+const { spalten, zeilen } = WERTE.feld;
+
+/** Kennt alle Flächen eines Levels und den Weg von einer zur anderen. */
+export class Wegweiser {
+  readonly flaechen: Flaeche[] = [];
+  private readonly wege = new Map<number, Weg[]>();
+
+  constructor(
+    private readonly karte: Karte,
+    wer: Wer,
+  ) {
+    for (let z = 1; z < zeilen; z++) this.sammle(z);
+    for (const f of this.flaechen) this.wege.set(f.nr, [...this.spruenge(f, HOCH[wer]), ...this.faelle(f)]);
+  }
+
+  /** Die Fläche unter einem Fußpunkt. */
+  unter(x: number, y: number): Flaeche | undefined {
+    return this.flaechen
+      .filter((f) => f.y >= y - 2 && x > f.von - 6 && x < f.bis + 6)
+      .sort((a, b) => a.y - b.y)[0];
+  }
+
+  /** Der erste Schritt auf dem kürzesten Weg. */
+  naechster(von: Flaeche, nach: Flaeche): Weg | undefined {
+    const kosten = new Map([[von.nr, 0]]);
+    const erster = new Map<number, Weg | undefined>([[von.nr, undefined]]);
+    const offen = [von];
+    while (offen.length) {
+      offen.sort((a, b) => kosten.get(a.nr)! - kosten.get(b.nr)!);
+      const f = offen.shift()!;
+      if (f === nach) return erster.get(f.nr);
+      for (const w of this.wege.get(f.nr)!) {
+        const k = kosten.get(f.nr)! + KOSTEN[w.art];
+        if (k >= (kosten.get(w.ziel.nr) ?? Infinity)) continue;
+        kosten.set(w.ziel.nr, k);
+        erster.set(w.ziel.nr, f === von ? w : erster.get(f.nr));
+        offen.push(w.ziel);
+      }
+    }
+    return undefined;
+  }
+
+  private sammle(z: number): void {
+    let von = -1;
+    for (let s = 0; s <= spalten; s++) {
+      const da = s < spalten && this.karte.traegt(s, z) && !this.karte.fest(s, z - 1) && !this.karte.fest(s, z - 2);
+      if (da && von < 0) von = s;
+      if (da || von < 0) continue;
+      this.flaechen.push({ nr: this.flaechen.length, zeile: z, y: z * FELD, von: von * FELD, bis: s * FELD });
+      von = -1;
+    }
+  }
+
+  private spruenge(a: Flaeche, hoechstens: number): Weg[] {
+    return this.flaechen.flatMap((b): Weg[] => {
+      const hoch = a.zeile - b.zeile;
+      const luecke = Math.max(b.von - a.bis, a.von - b.bis, 0) / FELD;
+      if (a === b || hoch < -6 || this.mauerDazwischen(a, b)) return [];
+      const weite = hoch > 4 ? 4 : hoch > 2 ? 5 : 6;
+      if (hoch <= hoechstens && luecke <= weite && (hoch > 0 || luecke > 0)) return [{ ziel: b, art: 'springen' }];
+      return hoch > hoechstens && hoch <= REITHOEHE && luecke <= 2 ? [{ ziel: b, art: 'reiten' }] : [];
+    });
+  }
+
+  /** Steht zwischen zwei Flächen eine Mauer, die höher ist als beide? */
+  private mauerDazwischen(a: Flaeche, b: Flaeche): boolean {
+    const [l, r] = a.von < b.von ? [a, b] : [b, a];
+    if (r.von < l.bis) return false;
+    const oben = Math.min(a.zeile, b.zeile);
+    for (let s = l.bis / FELD; s < r.von / FELD; s++) if (this.karte.fest(s, oben - 2)) return true;
+    return false;
+  }
+
+  private faelle(a: Flaeche): Weg[] {
+    return ([-1, 1] as const).flatMap((kante): Weg[] => {
+      const x = kante < 0 ? a.von - 8 : a.bis + 8;
+      if ([a.zeile - 1, a.zeile - 2].some((z) => this.karte.fest(Math.floor((x - kante * 6) / FELD), z))) return [];
+      const ziel = this.unter(x, a.y + 3) ?? this.unter(x, 0);
+      return ziel && ziel !== a ? [{ ziel, art: 'fallen', kante }] : [];
+    });
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "figur": {
+    "breite": 32,
+    "hoehe": 26,
+    "posen": ["stehen", "laufen", "laufen2", "springen", "fallen", "niesen", "kriechen", "kriechen2", "reiten", "huelle", "jubel", "haube"]
+  },
+  "gegner": {
+    "breite": 20,
+    "hoehe": 20,
+    "posen": ["laufen", "laufen2", "sprung", "gefangen", "gefangen2", "gereizt", "gereizt2", "sauber"]
+  },
+  "roboter": { "breite": 28, "hoehe": 22 },
+  "badegast": { "breite": 48, "hoehe": 40 },
+  "schaum": 48,
+  "kacheln": { "groesse": 8, "spalten": 6, "reihen": ["fliese", "emaille", "holz", "glas"] }
+}
