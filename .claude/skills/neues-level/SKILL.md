@@ -12,7 +12,7 @@ Legende und Felder: [docs/levelkarten.md](../../../docs/levelkarten.md). Als Vor
 - Ein Level hat einen Gedanken. Er lässt sich in einem Satz sagen („Der Kohlrabi muss liegen bleiben, also ein Biss, nicht zwei“).
 - Neues zuerst gefahrlos zeigen, dann verlangen, dann mit Bekanntem verbinden.
 - Sind beide dabei, braucht es beide: Muffin kriecht (`n`, `spalt`) und sondiert, Brownie springt höher, holt Hängendes, zieht Hebel, schnuppert.
-- Nichts darf endgültig kaputtgehen. Futter lässt sich ganz auffressen: Entweder geht es dann auch anders weiter, oder es ist nicht nötig. Was ins Wasser fällt, kommt wieder.
+- Nichts darf endgültig kaputtgehen. Niemand darf feststecken, „Level neu“ ist keine Lösung. Aufgefressenes und versunkenes Futter kommt am alten Platz wieder, dieser Platz muss für die zurückgebliebene Figur allein erreichbar sein. Denk an getrennte Figuren: Jede Figur, die vorausgeht, muss zurückkönnen oder nicht mehr gebraucht werden. Verdächtige Fälle gehören in `tests/sackgassen.test.ts`.
 - Vor jeder Gefahr ein Häuschen `H`, es ist der Rückkehrpunkt.
 - Genau 3 Leckerli `L`, jedes ein kleiner Umweg. Ein Leckerli gibt 5 Sekunden lang einen höheren Sprung: Das darf Teil der Lösung sein, aber keine Abkürzung.
 

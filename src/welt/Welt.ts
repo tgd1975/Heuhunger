@@ -241,6 +241,7 @@ export class Welt {
 
     f.schiebt = false;
     this.physik.bewegeX(f, f.vx * DT);
+    if (!f.schiebt) f.druck = 0;
     f.vy = Math.min(320, f.vy + this.daten.bewegung.schwerkraft * DT);
     const vorher = f.aufBoden;
     this.physik.faelle(f, f.vy * DT);
@@ -376,6 +377,10 @@ export class Welt {
     if (!futter.weg) this.physik.rueckeFrei(futter, f);
     f.kauZeit = futter.werte.bissSekunden;
     this.melde(futter.weg ? 'weggefressen' : 'biss', futter, { wer: f.wer });
+    if (futter.weg && futter.werte.nachschub) {
+      this.bringeNach(futter);
+      this.melde('kommt_wieder', f, { wer: f.wer });
+    }
     if (futter.art === 'altheu' || (futter.art === 'heupfropf' && futter.stufe === 1)) this.melde('altes_heu', f, { wer: f.wer });
   }
 
@@ -488,7 +493,8 @@ export class Welt {
       v.in -= DT;
       if (v.in > 0) continue;
       this.versunken.splice(this.versunken.indexOf(v), 1);
-      this.legeHin(v.art, v.spalte, v.zeile);
+      // Nachschub hängt nie: So kommt auch heran, wer allein auf dieser Seite ist.
+      this.legeHin(v.art, v.spalte, v.zeile, false);
       this.melde('nachschub', this.brocken[this.brocken.length - 1]);
     }
   }
@@ -506,7 +512,7 @@ export class Welt {
   bringeNach(b: Brocken): void {
     b.weg = true;
     const ort = this.herkunft.get(b)!;
-    this.versunken.push({ b, art: b.art, spalte: ort.spalte, zeile: ort.zeile, in: 1.5 });
+    this.versunken.push({ b, art: b.art, spalte: ort.spalte, zeile: ort.zeile, in: this.daten.bewegung.nachschubSekunden });
   }
 
   private schalte(s: Schalter): void {
@@ -577,6 +583,7 @@ export class Welt {
     for (const p of this.pflanzen) p.nach = Math.max(0, p.nach - DT);
     for (const d of this.funde) {
       if (d.weg) continue;
+      this.holeHeim(d);
       const f = this.figuren.find((g) => g.gefangen === 0 && trifft(g, d));
       if (!f) continue;
       if (d.art === 'blatt') {
@@ -588,6 +595,17 @@ export class Welt {
       this.melde(d.art, d, { wer: f.wer });
       if (d.art === 'leckerli') for (const g of this.figuren) g.popcorn = this.daten.bewegung.popcornSekunden;
     }
+  }
+
+  /** Ein abgeworfenes Blatt, das Muffin zurücklässt, liegt nach kurzer Zeit wieder am ersten Platz. */
+  private holeHeim(d: Fundstueck): void {
+    if (!d.heim || d.x === d.heim.x) return;
+    const m = this.hole('muffin');
+    const nah = m !== undefined && Math.abs(mitteX(m) - mitteX(d)) < 3 * KACHEL;
+    d.verlassen = nah ? 0 : (d.verlassen ?? 0) + DT;
+    if (d.verlassen < this.daten.bewegung.blattHeimSekunden) return;
+    Object.assign(d, d.heim);
+    this.melde('nachschub', d);
   }
 
   private pruefeTreffen(): void {

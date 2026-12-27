@@ -250,12 +250,21 @@ def steg(f):
     return im
 
 
+DICKE = [10, 11, 9, 8, 10, 12, 11, 9, 8, 9, 11, 12, 10, 9, 11, 10]  # Unterkante des hohlen Bodens je Spalte
+
+
 def hohl(boden, f):
-    """Verrät sich nur durch einen Haarriss und einen etwas tieferen Schatten."""
-    im = boden.copy()
-    riss = f["umriss"]
-    for x, y in ((9, 1), (9, 2), (8, 3)):
-        im.putpixel((x, y), riss)
+    """Nur eine dünne Schicht: etwas eingesunken und blasser, unten ausgefranst, mit feinem Riss."""
+    im = neu(K, K)
+    for x in range(K):
+        for y in range(1, DICKE[x]):
+            farbe = boden.getpixel((x, y - 1))
+            im.putpixel((x, y), farbe if y == 1 else misch(farbe, f["oben_hell"], 0.22))
+        im.putpixel((x, DICKE[x]), f["umriss"])
+    for x, y in ((9, 1), (9, 2), (8, 3), (8, 4), (9, 5), (7, 5), (3, 1), (4, 2), (13, 1), (13, 2)):
+        im.putpixel((x, y), f["riss"])
+    for x, y in ((4, 13), (11, 14)):
+        im.putpixel((x, y), f["tief"])
     return im
 
 

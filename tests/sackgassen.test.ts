@@ -60,3 +60,100 @@ test('Eine an die Wand gerollte Gurke prallt zurück', () => {
   s.halte(['links'], 0.4).warte(3);
   expect(gurke.x).toBeGreaterThan(60);
 });
+
+/** Futter ist nie endgültig weg: Wer es auffrisst, bekommt neues. */
+
+const heil = (s: Spieler, art: string) => s.welt.brocken.filter((b) => b.art === art && !b.weg && b.stufe === 0);
+
+test('1-2 Aufgefressener Kohlrabi kommt am Boden wieder, ohne zu hängen', () => {
+  const s = new Spieler('1-2');
+  s.geh(13, { springt: true }).geh(27, { springt: true }).maennchen().geh(36.6).maennchen();
+  s.bis((w) => w.brocken[0].aufBoden).links('kohlrabi').friss(2);
+  expect(heil(s, 'kohlrabi')).toHaveLength(0);
+  s.bis(() => heil(s, 'kohlrabi').some((b) => b.aufBoden), [], 4);
+  s.links('kohlrabi').bis(() => s.an('a'), ['rechts']).spring('rechts').geh(48);
+});
+
+test('2-2 Ist eine Figur schon hinter dem letzten Gatter, kommt die andere allein nach', () => {
+  for (const [drueben, allein] of [['brownie', 'muffin'], ['muffin', 'brownie']] as const) {
+    const s = new Spieler('2-2');
+    // Beide hinter Gatter 2, danach ist der ganze Kohlrabi verspielt.
+    s.welt.hole(drueben)!.x = 899;
+    s.welt.hole(allein)!.x = 40 * 16;
+    const k = s.welt.brocken.filter((b) => b.art === 'kohlrabi')[1];
+    k.haengt = false;
+    k.x = 881;
+    k.y = 130;
+    s.als(drueben).dreh('links').friss(2).als(allein);
+    s.bis(() => heil(s, 'kohlrabi').some((b) => b.x > 40 * 16 && b.aufBoden), [], 5);
+    s.links('kohlrabi', 1).bis(() => s.an('c'), ['rechts']).bis((w) => w.gatter[2].offen === 1).spring('rechts').geh(55.5);
+  }
+});
+
+test('2-2 Der halbe Kohlrabi in der Ecke lässt sich ersetzen', () => {
+  const s = new Spieler('2-2');
+  s.als('brownie').geh(11.4).maennchen();
+  s.bis((w) => w.brocken[0].aufBoden).links('kohlrabi').friss(1).bis(() => s.an('a'), ['rechts']);
+  // Zu weit geschoben: Er liegt jetzt hinter dem Gatter, dort kommt nur Muffin hin.
+  s.halte(['rechts'], 6);
+  s.als('muffin').geh(20, { springt: true }).geh(s.welt.brocken[0].x / 16 - 1.6, { mit: ['runter'] }).halte(['runter', 'rechts'], 0.1);
+  s.tick(['runter', 'fressen'], ['fressen']);
+  s.bis(() => heil(s, 'kohlrabi').some((b) => b.x < 20 * 16 && b.aufBoden), [], 5);
+});
+
+test('3-2 und 4-4 Angebissene Süßkartoffel und Karotte kommen heil zurück', () => {
+  for (const id of ['3-2', '4-4']) {
+    const s = new Spieler(id);
+    for (const art of ['suesskartoffel', 'karotte']) {
+      const b = s.welt.brocken.find((x) => x.art === art)!;
+      const f = s.welt.hole('brownie')!;
+      f.x = b.x - f.b - 2;
+      f.y = b.y + b.h - f.h;
+      s.als('brownie').dreh('rechts').friss(2);
+      s.bis(() => heil(s, art).some((x) => x.aufBoden), [], 5);
+    }
+  }
+});
+
+test('4-4 Muffin kommt von hinten allein wieder auf den Felsen', () => {
+  const s = new Spieler('4-4');
+  s.welt.hole('muffin')!.x = 54 * 16;
+  s.als('muffin').geh(48, { springt: true });
+  expect(s.zeile('muffin')).toBeLessThanOrEqual(4);
+});
+
+test('4-2 Eine angebissene Zucchini wird ersetzt', () => {
+  const s = new Spieler('4-2');
+  const z = s.welt.brocken.find((b) => b.art === 'zucchini')!;
+  const f = s.welt.hole('brownie')!;
+  f.x = 226;
+  f.y = 17 * 16 - f.h;
+  s.als('brownie').dreh('rechts').friss(1).links('zucchini').friss(1);
+  s.bis(() => heil(s, 'zucchini').length === 1, [], 5);
+  expect(z.weg).toBe(true);
+});
+
+test('1-3 Ein liegen gelassenes Salatblatt kehrt heim', () => {
+  const s = new Spieler('1-3');
+  const heim = s.welt.funde.find((f) => f.art === 'blatt')!.x;
+  s.geh(20).spring().spring('links').geh(16).geh(11).warte(5);
+  expect(s.welt.funde.filter((f) => f.art === 'blatt' && !f.weg).map((f) => f.x).concat(s.welt.figur.blatt ? [heim] : [])).toEqual([heim]);
+  s.geh(9).geh(26);
+});
+
+test('Futter rastet auf der Platte ein, lässt sich aber mit Nachdruck weiterschieben', () => {
+  const karte = ['#....................#', '#..B..K...a..........#', '######################'];
+  const s = new Spieler({ id: 'probe', welt: 'auslauf', figuren: ['brownie'], mut: 20, karte } as Leveldaten);
+  s.bis(() => s.an('a'), ['rechts']).halte(['rechts'], 0.5);
+  expect(s.an('a')).toBe(true);
+  s.halte(['rechts'], 1.5);
+  expect(s.an('a')).toBe(false);
+});
+
+test('Klemmt Futter an der Wand, sagt das Spiel es', () => {
+  const karte = ['#..............#', '#..B..K........#', '################'];
+  const s = new Spieler({ id: 'probe', welt: 'auslauf', figuren: ['brownie'], mut: 20, karte } as Leveldaten);
+  s.halte(['rechts'], 6);
+  expect(s.gemeldet.filter((g) => g === 'klemmt:brownie')).toHaveLength(1);
+  s.friss(2).bis(() => heil(s, 'kohlrabi').length === 1, [], 4);
+});

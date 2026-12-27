@@ -1,5 +1,6 @@
 import schrift from '../../daten/schrift.json';
 import knoepfe from '../../daten/knoepfe.json';
+import atlas from '../../public/grafik/dinge.json';
 
 const ZEICHEN = schrift.zeichen as Record<string, string[]>;
 const BILDER = knoepfe.bilder as Record<string, string[]>;
@@ -16,10 +17,35 @@ export function maleKnopf(flaeche: HTMLCanvasElement, bild: string, text = ''): 
   const muster = BILDER[bild] ?? [];
   const oben = text ? 0 : Math.floor((HOEHE - muster.length) / 2);
   setze(stift, muster, Math.floor((BREITE - 12) / 2), oben);
-  const breite = [...text].reduce((b, z) => b + ZEICHEN[z][0].length + 1, -1);
-  let x = Math.floor((BREITE - breite) / 2);
+  schreibe(stift, text, BREITE, HOEHE);
+}
+
+const KOPF_BREITE = 34;
+const KOPF_HOEHE = 25;
+const bogen = new Image();
+
+/** Knopf zum Wechseln: Pfeil, Kopf und Name der Figur, die man damit übernimmt. */
+export function maleKopfknopf(flaeche: HTMLCanvasElement, kopf: string, name: string): void {
+  if (!bogen.src) bogen.src = 'grafik/dinge.png';
+  flaeche.width = KOPF_BREITE;
+  flaeche.height = KOPF_HOEHE;
+  const stift = flaeche.getContext('2d');
+  if (!stift) return;
+  stift.fillStyle = '#fffadc';
+  setze(stift, BILDER.zu, 2, 5);
+  schreibe(stift, name, KOPF_BREITE, KOPF_HOEHE);
+  const { x, y, w, h } = (atlas.frames as Record<string, { frame: { x: number; y: number; w: number; h: number } }>)[kopf].frame;
+  const male = (): void => stift.drawImage(bogen, x, y, w, h, 9, 0, w, h);
+  if (bogen.complete) male();
+  else bogen.addEventListener('load', male, { once: true });
+}
+
+/** Schreibt mittig an den unteren Rand. */
+function schreibe(stift: CanvasRenderingContext2D, text: string, breite: number, hoehe: number): void {
+  const b = [...text].reduce((summe, z) => summe + ZEICHEN[z][0].length + 1, -1);
+  let x = Math.floor((breite - b) / 2);
   for (const z of text) {
-    setze(stift, ZEICHEN[z], x, HOEHE - 7);
+    setze(stift, ZEICHEN[z], x, hoehe - 7);
     x += ZEICHEN[z][0].length + 1;
   }
 }

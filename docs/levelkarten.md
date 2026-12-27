@@ -12,7 +12,7 @@ Was hier steht, lesen `src/welt/Karte.ts` (Gelände) und `src/welt/Welt.ts` (`ri
 | `#` | fest |
 | `n` | nur obere Hälfte fest: darunter ein Spalt, durch den nur Muffin kriecht |
 | `=` | Brett: von unten durchlässig, von oben fest |
-| `f` | hohler Boden: bricht beim Betreten, kommt nach 3,5 Sekunden wieder |
+| `f` | hohler Boden: dünner und rissig gezeichnet, bricht beim Betreten, kommt nach 3,5 Sekunden wieder |
 | `w` | Wasser: wer nass wird, landet beim letzten Häuschen |
 
 Links, rechts und unten ist die Welt zu, auch ohne `#`. Oben ist sie offen, außer die erste Zeile ist dort `#`.
@@ -51,7 +51,7 @@ Hängt, wenn direkt darüber `#`, `=` oder `n` ist und direkt darunter nichts Fe
 | `U` | altes Heu | Köder für den Saugroboter |
 | `u` | Heupfropf | verstopft einen Gang, drei Bisse |
 
-Was ins Wasser fällt, liegt nach 1,5 Sekunden wieder am alten Platz. Paprika schwimmt.
+Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen oder fällt es ins Wasser, liegt es nach 1,5 Sekunden wieder heil am alten Platz. Hing es dort, liegt es dann am Boden darunter, damit auch eine Figur allein herankommt. Paprika schwimmt.
 
 ## Schalter, Gatter, Gefahren
 

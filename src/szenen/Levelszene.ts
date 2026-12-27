@@ -127,18 +127,20 @@ export class Levelszene extends Phaser.Scene {
     for (const e of liste) {
       if (e.art === 'pfiff' && (e.wer === 'muffin' || e.wer === 'brownie')) pfeife(figuren[e.wer].pfiff);
       else geraeusch(e.art);
-      if (e.art === 'wechsel') this.zeigeFigur();
+      if (['wechsel', 'folgt', 'bleibt'].includes(e.art)) this.zeigeFigur();
       if (e.art === 'treffen' && !stand.getroffen) {
         stand.getroffen = true;
         sichere();
       }
       this.bild.bei(e);
       this.gespraech.bei(e);
+      this.hilfe.bei(e.art);
     }
   }
 
   private zeigeFigur(): void {
-    beruehrung.zeigeFigur(this.welt.figur.wer, this.welt.figuren.length > 1 && !this.welt.getrennt);
+    const { figur, figuren, getrennt } = this.welt;
+    beruehrung.zeigeFigur(figur.wer, figuren.length > 1 && !getrennt, this.welt.andere(figur)?.folgt ?? false);
   }
 
   // --- Pause und Ende ------------------------------------------------------------

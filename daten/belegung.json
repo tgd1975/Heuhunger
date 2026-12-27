@@ -18,6 +18,7 @@
     "Enter": ["ok"],
     "NumpadEnter": ["ok"]
   },
+  "tonTaste": "KeyM",
   "gamepad": {
     "tasten": {
       "0": ["sprung", "ok"],
@@ -63,8 +64,8 @@
       "maennchen": "MANDL",
       "sinn": "SINN",
       "fressen": "FRISS",
-      "wechseln": "TAUSCH",
-      "pfeifen": "PFIFF"
+      "wechseln": "KOPF",
+      "pfeifen": "KOMM"
     }
   }
 }

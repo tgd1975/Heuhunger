@@ -9,7 +9,7 @@ import { FARBE } from '../oberflaeche/farben';
 import { Meldung } from '../oberflaeche/Meldung';
 import { Pixeltext } from '../oberflaeche/Pixeltext';
 import { Rekordtafel } from '../oberflaeche/Rekordtafel';
-import { schalteTon } from '../oberflaeche/Pausentafel';
+import { beiTonwechsel, schalteTon } from '../oberflaeche/ton';
 import { istFrei, Schild } from '../oberflaeche/Schild';
 import { t } from '../oberflaeche/texte';
 import { stand } from '../spielstand';
@@ -76,6 +76,7 @@ export class Startbildschirm extends Phaser.Scene {
     this.meldung = new Meldung(this, 96);
     this.meldung.zeige(t(steuerung.letztes === 'touch' ? 'tippen' : 'taste'));
 
+    this.events.once('shutdown', beiTonwechsel(() => this.schild?.zeichne()));
     if (schonGeweckt) this.beiEingabe();
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => !(e.ctrlKey || e.metaKey || e.altKey) && this.beiEingabe());
     this.input.on('pointerdown', () => this.beiEingabe());

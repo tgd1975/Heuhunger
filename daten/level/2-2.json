@@ -14,7 +14,7 @@
     {"wer": "muffin", "x": 56, "text": "JETZT DARFST DU IHN FRESSEN. OH. SCHON PASSIERT."}
   ],
   "hilfe": [
-    {"von": 9, "bis": 16, "text": "{fressen} EINMAL BEISSEN: HALBE GRÖSSE. ZWEIMAL: WEG."}
+    {"von": 9, "bis": 16, "text": "{fressen} EINMAL BEISSEN: HALBE GRÖSSE. ZWEIMAL: WEG, DANN KOMMT NEUER."}
   ],
   "karte": [
     "#.....................#.............#.................#................#",

@@ -29,6 +29,8 @@ export interface Fundstueck extends Rechteck {
   weg: boolean;
   /** Nur beim großen Salatblatt: wohin es zurückkehrt, wenn Muffin erwischt wird. */
   heim?: { x: number; y: number };
+  /** Sekunden, die es verlassen abseits seines Platzes liegt. */
+  verlassen?: number;
 }
 
 export interface Pflanze extends Rechteck {

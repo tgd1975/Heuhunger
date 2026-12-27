@@ -64,7 +64,7 @@ export class Auswahlliste {
     this.zeichne();
   }
 
-  private zeichne(): void {
+  zeichne(): void {
     const oben = this.y + this.auswahl * ZEILE;
     this.balken.clear().fillStyle(FARBE.auswahl).fillRect(6, oben, this.tafel.b - 12, ZEILE - 1);
     this.punkte.forEach((p, i) => this.zeilen[i].setze(p.text()).zentriere(this.tafel.b / 2));
