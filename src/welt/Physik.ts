@@ -6,6 +6,7 @@ import type { Welt } from './Welt';
 
 type Koerper = Figurkoerper | Brocken;
 const EPS = 0.01;
+const DRUCK_BIS_MELDUNG = 0.7;
 
 /** Zusammenstöße, Schieben und Tragen. Alle Körper sind achsenparallele Rechtecke. */
 export class Physik {
@@ -60,7 +61,10 @@ export class Physik {
   private schiebe(f: Figurkoerper, b: Brocken, dx: number): number {
     if (!b.werte.schiebbar || b.schwimmt) return dx;
     f.schiebt = true;
-    if (b.werte.zuZweit && b.stufe === 0 && !this.hilft(f, dx)) return dx;
+    if (b.werte.zuZweit && b.stufe === 0 && !this.hilft(f, dx)) {
+      this.druecke(f, b, 'zu_schwer');
+      return dx;
+    }
     if (b.werte.rollt) {
       if (b.vx === 0 && this.bewegeX(b, Math.sign(dx) * 0.05) !== 0) {
         if (b.aufBoden) this.welt.melde('rollt', b);
@@ -69,9 +73,32 @@ export class Physik {
       return dx;
     }
     const tempo = this.welt.daten.bewegung.schiebetempo / 60;
-    const schub = Math.sign(dx) * Math.min(Math.abs(dx), tempo);
-    this.bewegeX(b, schub);
+    const schub = this.bisRast(b, Math.sign(dx) * Math.min(Math.abs(dx), tempo));
+    if (schub === 0) return 0;
+    if (Math.abs(this.bewegeX(b, schub)) < EPS) this.druecke(f, b, 'klemmt');
+    else f.druck = 0;
     return schub;
+  }
+
+  /** Meldet einmal, wenn eine Figur eine Weile vergeblich schiebt. */
+  private druecke(f: Figurkoerper, b: Brocken, art: string): void {
+    const vorher = f.druck;
+    f.druck += 1 / 60;
+    if (vorher < DRUCK_BIS_MELDUNG && f.druck >= DRUCK_BIS_MELDUNG) this.welt.melde(art, b, { wer: f.wer });
+  }
+
+  /** Mitten auf einer Platte, die es allein hält, rastet Futter ein und braucht einen Moment Nachdruck. */
+  private bisRast(b: Brocken, schub: number): number {
+    const platte = this.welt.schalter.find((s) => s.art === 'platte' && trifft(s, b) && b.jetzt.gewicht >= s.noetig);
+    if (!platte) return schub;
+    const rest = mitteX(platte) - mitteX(b);
+    if (Math.abs(rest) < EPS) {
+      b.rast -= 1 / 60;
+      return b.rast > 0 ? 0 : schub;
+    }
+    if (Math.sign(rest) !== Math.sign(schub) || Math.abs(rest) > Math.abs(schub)) return schub;
+    b.rast = this.welt.daten.bewegung.rastSekunden;
+    return rest;
   }
 
   /** Steht die andere Figur dicht hinter oder neben der schiebenden? */

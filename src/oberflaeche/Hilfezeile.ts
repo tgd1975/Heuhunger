@@ -4,17 +4,21 @@ import { EBENE } from '../darstellung/ebenen';
 import { mitTasten } from '../eingabe';
 import { KACHEL, mitteX } from '../welt/geometrie';
 import type { Welt } from '../welt/Welt';
+import hinweise from '../../daten/texte/hinweise.json';
 import { FARBE } from './farben';
 import { Pixeltext, ZEILENHOEHE } from './Pixeltext';
 import { umbrich } from './schrift';
 
 const HOECHSTBREITE = 270;
+const HINWEIS_SEKUNDEN = 5;
 
 /** Kurze Bedienhinweise am unteren Rand, mit den Tasten des zuletzt benutzten Geräts. */
 export class Hilfezeile {
   private readonly grund: Phaser.GameObjects.Graphics;
   private readonly text: Pixeltext;
   private jetzt = '';
+  private hinweis = '';
+  private hinweisBis = 0;
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -29,11 +33,20 @@ export class Hilfezeile {
     this.jetzt = '\n';
   }
 
+  /** Zeigt für ein paar Sekunden den Hinweis zu einem Ereignis, falls es einen gibt. */
+  bei(ereignis: string): void {
+    const text = (hinweise as Record<string, string>)[ereignis];
+    if (!text) return;
+    this.hinweis = text;
+    this.hinweisBis = this.welt.zeit + HINWEIS_SEKUNDEN;
+  }
+
   zeichne(): void {
     const { figur, level } = this.welt;
     const spalte = mitteX(figur) / KACHEL;
     const treffer = (level.hilfe ?? []).filter((h) => spalte >= h.von && spalte <= h.bis + 1 && (!h.wer || h.wer === figur.wer));
-    const text = treffer.map((h) => mitTasten(h.text).replace(/ {2,}/g, ' - ')).join('\n');
+    const saetze = this.welt.zeit < this.hinweisBis ? [this.hinweis] : treffer.map((h) => h.text);
+    const text = saetze.map((h) => mitTasten(h).replace(/ {2,}/g, ' - ')).join('\n');
     if (text === this.jetzt) return;
     this.jetzt = text;
     this.grund.clear();

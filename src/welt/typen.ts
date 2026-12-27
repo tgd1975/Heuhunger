@@ -89,6 +89,11 @@ export interface Bewegungswerte {
   popcornSekunden: number;
   naeheKacheln: number;
   schiebetempo: number;
+  /** So lange muss man weiterschieben, um Futter von einer gedrückten Platte zu bringen. */
+  rastSekunden: number;
+  nachschubSekunden: number;
+  /** Nach so vielen Sekunden kehrt ein liegen gelassenes Salatblatt heim. */
+  blattHeimSekunden: number;
   boottempo: number;
   /** Tempo, mit dem ein leeres Boot zum Ufer zurücktreibt, und nach wie vielen Sekunden es beginnt. */
   treibtempo: number;
@@ -112,6 +117,8 @@ export interface Futterart {
   zeichen: string;
   stufen: Bissstufe[];
   schiebbar?: boolean;
+  /** Kommt am alten Platz wieder, wenn es aufgefressen ist. */
+  nachschub?: boolean;
   rollt?: boolean;
   steckt?: boolean;
   zuZweit?: boolean;

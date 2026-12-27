@@ -4,6 +4,17 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.1.2 – 2026-12-27
+
+### Behoben
+
+- Man kann nicht mehr feststecken, weil Futter weg ist: Aufgefressenes Werkzeugfutter liegt kurz darauf wieder am alten Platz. Klemmt etwas, frisst man es auf.
+- Futter rastet auf Druckplatten ein, man schiebt es nicht mehr aus Versehen darüber hinaus.
+- Das Spiel sagt, wenn etwas klemmt, zu schwer ist oder Muffin Deckung braucht.
+- Der Knopf zum Wechseln zeigt am Touchscreen Kopf und Namen der anderen Figur. Der Rufknopf heißt KOMM oder BLEIB. Allein unterwegs fallen beide weg.
+- Lautsprecher-Knopf zum Stummschalten, überall sichtbar, am Computer auch mit der Taste M
+- Hohle Böden sind jetzt mit freiem Auge zu erkennen: dünner, etwas eingesunken und rissig. Feste Stücke dazwischen sehen aus wie normaler Boden. Sondieren zeigt sie weiterhin deutlich.
+
 ## 0.1.1 – 2026-12-27
 
 ### Behoben

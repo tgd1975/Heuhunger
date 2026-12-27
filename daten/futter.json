@@ -1,12 +1,14 @@
 {
   "kohlrabi": {
     "zeichen": "K",
+    "nachschub": true,
     "stufen": [{ "b": 14, "h": 14, "gewicht": 2 }, { "b": 10, "h": 7, "gewicht": 1 }],
     "schiebbar": true,
     "bissSekunden": 0.4
   },
   "gurke": {
     "zeichen": "G",
+    "nachschub": true,
     "stufen": [{ "b": 12, "h": 12, "gewicht": 1 }, { "b": 8, "h": 7, "gewicht": 1 }],
     "schiebbar": true,
     "rollt": true,
@@ -14,6 +16,7 @@
   },
   "karotte": {
     "zeichen": "C",
+    "nachschub": true,
     "stufen": [{ "b": 22, "h": 6, "gewicht": 1 }, { "b": 12, "h": 6, "gewicht": 1 }],
     "schiebbar": true,
     "steckt": true,
@@ -21,12 +24,14 @@
   },
   "zucchini": {
     "zeichen": "T",
+    "nachschub": true,
     "stufen": [{ "b": 66, "h": 8, "gewicht": 2 }, { "b": 30, "h": 8, "gewicht": 1 }],
     "schiebbar": true,
     "bissSekunden": 0.4
   },
   "paprika": {
     "zeichen": "P",
+    "nachschub": true,
     "stufen": [{ "b": 16, "h": 14, "gewicht": 1 }, { "b": 34, "h": 8, "gewicht": 1 }],
     "schiebbar": true,
     "bootAb": 1,
@@ -34,6 +39,7 @@
   },
   "suesskartoffel": {
     "zeichen": "S",
+    "nachschub": true,
     "stufen": [{ "b": 30, "h": 16, "gewicht": 4 }, { "b": 18, "h": 9, "gewicht": 2 }],
     "schiebbar": true,
     "zuZweit": true,
@@ -47,6 +53,7 @@
   },
   "altheu": {
     "zeichen": "U",
+    "nachschub": true,
     "stufen": [{ "b": 14, "h": 12, "gewicht": 0 }, { "b": 12, "h": 7, "gewicht": 0 }],
     "schiebbar": true,
     "koeder": true,

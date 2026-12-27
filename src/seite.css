@@ -123,8 +123,51 @@ body {
   box-shadow: inset 0 4px 0 rgb(74 46 28 / 0.6);
 }
 
-.knopf.blass {
-  opacity: 0.35;
+.knopf.weg {
+  display: none;
+}
+
+/* Der Kopf der anderen Figur soll auffallen. */
+.knopf.wechsel {
+  background: rgb(148 104 62 / 0.9);
+}
+
+.knopf.wechsel canvas {
+  width: 94%;
+}
+
+/* Lautsprecher: am Computer in der Ecke, sonst neben oder unter dem Pauseknopf. */
+#ton {
+  --k: 44px;
+  position: fixed;
+  right: calc(10px + env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+#ton.aus {
+  background: rgb(74 66 80 / 0.8);
+}
+
+.touch #ton {
+  --k: clamp(48px, 12vh, 64px);
+  right: calc(8px + env(safe-area-inset-right));
+  top: calc(14px + var(--k) + env(safe-area-inset-top));
+  bottom: auto;
+}
+
+@media (orientation: portrait) {
+  .touch #ton {
+    --k: min(17vw, 88px);
+    right: calc(20px + var(--k) + env(safe-area-inset-right));
+    top: calc(var(--spiel-unten, 50%) + 14px);
+  }
+
+  .touch.menueszene #ton {
+    right: calc(14px + env(safe-area-inset-right));
+  }
 }
 
 @media (orientation: portrait) {
