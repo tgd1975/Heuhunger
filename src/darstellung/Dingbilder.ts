@@ -78,6 +78,8 @@ export class Dingbilder {
       y -= hoehe;
       n++;
     }
+    // Offen bleibt unten eine Schwelle stehen: Drüber geht es, Futter schiebt man aber nicht durch.
+    if (g.offen > 0 && laenge % 16 === 0) this.stempel.setze(`schwelle-${i}`, 'gatter_fuss', x, g.unten, { ebene: EBENE.schalter, abOben: 4 });
     const marke = this.marken.get(g.ziffer);
     if (kennt && marke) this.stempel.setze(`gattermarke-${i}`, `marke_${marke}`, x, g.oben + Math.min(20, laenge / 2 + 3), { ebene: EBENE.zeichen });
   }

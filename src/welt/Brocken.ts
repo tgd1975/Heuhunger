@@ -18,8 +18,6 @@ export class Brocken implements Rechteck {
   /** Restzeit, bis es sich von der Platte lösen lässt. */
   rast = 0;
   schwimmt = false;
-  /** Wo das Boot ins Wasser kam; dorthin treibt es leer zurück. */
-  ufer?: number;
   /** Sekunden, seit niemand mehr im Boot ist. */
   leer = 0;
   aufBoden = false;

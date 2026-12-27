@@ -95,7 +95,7 @@ export interface Bewegungswerte {
   /** Nach so vielen Sekunden kehrt ein liegen gelassenes Salatblatt heim. */
   blattHeimSekunden: number;
   boottempo: number;
-  /** Tempo, mit dem ein leeres Boot zum Ufer zurücktreibt, und nach wie vielen Sekunden es beginnt. */
+  /** Tempo, mit dem ein leeres Boot zur gespielten Figur treibt, und nach wie vielen Sekunden es beginnt. */
   treibtempo: number;
   treibtNach: number;
   robotertempo: number;

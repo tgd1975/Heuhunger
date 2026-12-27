@@ -157,3 +157,26 @@ test('Klemmt Futter an der Wand, sagt das Spiel es', () => {
   expect(s.gemeldet.filter((g) => g === 'klemmt:brownie')).toHaveLength(1);
   s.friss(2).bis(() => heil(s, 'kohlrabi').length === 1, [], 4);
 });
+
+test('1-3 Der hohle Boden schließt sich nicht über Muffin', () => {
+  const s = new Spieler('1-3');
+  s.welt.figur.x = 46 * 16;
+  s.geh(50, { springt: true }).geh(51.5).warte(8).spring('rechts').geh(56);
+});
+
+test('Futter kommt nicht durch ein offenes Gatter', () => {
+  const s = new Spieler('1-2');
+  s.geh(13, { springt: true }).geh(27, { springt: true }).maennchen().geh(36.6).maennchen();
+  s.bis((w) => w.brocken[0].aufBoden).halte(['rechts'], 8);
+  expect(mitteX(s.welt.brocken[0]) / 16).toBeLessThan(46);
+  s.friss(2).bis(() => heil(s, 'kohlrabi').some((b) => b.aufBoden), [], 4);
+});
+
+test('4-4 Das Boot kommt auch ans rechte Ufer zu Brownie', () => {
+  const s = new Spieler('4-4');
+  const boot = s.welt.brocken.find((b) => b.art === 'paprika')!;
+  Object.assign(boot, { haengt: false, stufe: 1, x: 62 * 16, y: 144 });
+  s.welt.hole('brownie')!.x = 79 * 16;
+  s.als('brownie').bis(() => boot.x + boot.b > 78.5 * 16, [], 30);
+  s.geh(55, { springt: true, hoechstens: 30 });
+});
