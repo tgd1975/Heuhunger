@@ -16,6 +16,10 @@ export class Brocken implements Rechteck {
   /** Steckt als Trittstufe in der Wand. */
   steckt = false;
   schwimmt = false;
+  /** Wo das Boot ins Wasser kam; dorthin treibt es leer zurück. */
+  ufer?: number;
+  /** Sekunden, seit niemand mehr im Boot ist. */
+  leer = 0;
   aufBoden = false;
 
   constructor(
