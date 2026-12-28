@@ -34,7 +34,7 @@ Vorgaben des Besitzers wörtlich weitergeben. Ihm vorab sagen, wie lange es etwa
 
 ## 3. Prüfen
 
-1. Den Agenten `code-pruefer` starten: Worktree, Zweig, Stufe, Konzeptdatei und der Bericht des Umsetzers. Bei neuen oder geänderten Leveln von Heuhunger gleichzeitig den `level-pruefer`.
+1. Den Agenten `code-pruefer` starten: Worktree, Zweig, Stufe, Konzeptdatei und der Bericht des Umsetzers. Bei neuen oder geänderten Leveln von Heuhunger gleichzeitig den `level-pruefer`, bei einem neuen Spiel oder vielen neuen Texten auch den `lektor`.
 2. Die Befunde gegenlesen und die Bilder selbst ansehen. Das Urteil bleibt bei der Regie.
 3. Befunde in **einer** Nachricht an denselben Umsetzer (`SendMessage` an seine Agent-ID), nummeriert, mit Fundstelle. Korrekturen kommen in denselben Zweig.
 4. Danach keine neue volle Runde: nur die Änderung seit dem letzten Stand lesen (`git diff <vorher>..<zweig>`). Reine Textfehler in Markdown und Kommentaren behebt die Regie selbst im Worktree.

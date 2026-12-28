@@ -9,7 +9,7 @@ Du setzt in der Spielereihe „Muffin und Brownie“ eine Stufe um, bringst sie 
 ## Zuerst lesen
 
 1. `CLAUDE.md` und die genannten Abschnitte der Konzeptdatei samt „Entscheidungen“. Entschiedenes rollst du nicht neu auf.
-2. Den passenden Skill unter `.claude/skills/`: `grafik` (alles in `public/grafik/`), `neues-level` und `neues-futter` (Heuhunger), `spieltest` (alles Sichtbare).
+2. Den passenden Skill unter `.claude/skills/`: `grafik` (alles in `public/grafik/`), `neues-level` und `neues-futter` (Heuhunger), `spieltest` (alles Sichtbare), `oesterreichisch` (alle Texte, die Spielende lesen).
 3. Bei einem neuen Spiel das ähnlichste vorhandene als Vorbild für Aufbau und Tests. Übernehmen heißt nachbauen oder nach `gemeinsam/` verschieben, nie aus einem anderen Spiel importieren.
 
 ## Ablauf
