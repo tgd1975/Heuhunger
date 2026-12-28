@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.8.0 – 2026-12-28
+
 ### Neu
 
 - Die Kacheln auf der Hauptseite zeigen jetzt eine Szene aus dem Spiel, die sich beim Aussuchen bewegt. Aussuchen geht auch mit den Pfeiltasten.
