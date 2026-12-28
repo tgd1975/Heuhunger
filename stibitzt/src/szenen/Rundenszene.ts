@@ -118,9 +118,10 @@ export class Rundenszene extends Phaser.Scene {
     for (const art of ['pointerup', 'pointerupoutside']) {
       input.on(art, (p: Phaser.Input.Pointer) => !p.wasTouch && p.button === 0 && this.zustand === 'laeuft' && this.runde.lasse({ x: p.x, y: p.y }));
     }
-    const radAus = hoereRad(this.game.canvas.parentElement ?? this.game.canvas, (n) => {
+    const beiRad = (n: number): void => {
       if (this.zustand === 'laeuft') this.runde.drehe(n);
-    });
+    };
+    const radAus = hoereRad(this.game.canvas.parentElement ?? this.game.canvas, beiRad, MAC);
     this.events.once('shutdown', radAus);
     input.keyboard?.on('keydown', (e: KeyboardEvent) => e.code === 'Escape' && this.pausiere());
     const beiWeg = (): void => this.pausiere();
