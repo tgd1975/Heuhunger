@@ -8,7 +8,7 @@ Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, krie
 | `kuckuck-im-heu/` | Tastentrainer für Q W E R A S D |
 | `zehn-pfoten/` | Tippen lernen |
 | `hatschi/` | Seifenblasen gegen den Lurch, ein Bild je Level, Feld 8 Pixel. 20 Level in vier Zimmern. Zeichenlegende in `hatschi/src/welt/Karte.ts` |
-| `stibitzt/` | Maustrainer in Runden zu 60 Sekunden, bisher drei Griffe. `src/regeln/` ohne Phaser, je Griff eine Klasse; `tests/Testhand.ts` spielt sie mit menschlichem Tempo |
+| `stibitzt/` | Maustrainer in Runden zu 60 Sekunden, sechs Spielarten und der große Coup (alle gemischt). `src/regeln/` ohne Phaser, je Spielart eine Klasse; `tests/Testhand.ts` spielt sie mit menschlichem Tempo |
 | `saustall/` | Aufräumspiel: fangen und in der richtigen Reihenfolge einräumen. Probe mit drei Tagen, allein, miteinander und gegeneinander. `src/welt/` ohne Phaser, Regen aus fester Saat; `tests/Testspieler.ts` löst jeden Tag |
 | `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
 | `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json`, Kachelbilder aus `werkzeuge/grafik/auswahl.py`. Muffin und Brownie klettern dort herum: `start/besuch/`, Werte in `start/besuch.json` |
