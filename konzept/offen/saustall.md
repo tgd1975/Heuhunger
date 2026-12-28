@@ -1,6 +1,6 @@
 # Konzept: Saustall!
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 3 von 4)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4a)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
 
 Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
 
@@ -103,7 +103,7 @@ Alle Zahlen sind Startwerte für die Probe.
 
 ## Die drei Spielarten
 
-Alle drei verwenden dieselben zehn Level und sind von Anfang an offen. Bestenlisten gibt es je Level für Muffin allein, Brownie allein und miteinander.
+Alle drei verwenden dieselben zehn Level und sind von Anfang an offen. Bestenlisten gibt es je Level für Muffin allein, Brownie allein und miteinander, dazu eine über alle Tage. Sie funktionieren wie in Hatschi!.
 
 ### Allein
 
@@ -162,7 +162,14 @@ Werktags ein Level, ab Freitag zwei. Jedes bringt genau eine Neuigkeit.
 | 9 | Sonntag, Früh | Die Oma hat angerufen | Möbel gehen zwischendurch zu |
 | 10 | Sonntag, Mittag | Die Oma steht vor der Tür | Alles auf einmal |
 
-Im Abspann schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt noch ein Zuckerlpapier dazu.
+- **Auswahl:** Alle zehn Tage stehen auf einem Bildschirm, wie auf einem Wochenplan. Wer den Donnerstag schon geschafft hat, behält ihn, auch wenn der Mittwoch davor neu dazukommt.
+- **Zwei werfen gleichzeitig:** Oben stehen zwei Kinder, und immer wieder fallen zwei Dinge zur selben Zeit. Beide zu fangen ist nicht immer möglich, dann liegt eben etwas.
+- **Nacht:** Das Zimmer ist finster bis auf das Licht aus den Fenstern. Was fällt, was im Korb liegt, die Möbel und jede Warnung bleiben gut zu erkennen. Schwer macht es der Polster, nicht das Suchen.
+- **Luftballon:** Gehört zum Spielzeug und sinkt so langsam, dass man ihn einplanen muss.
+- **Möbel gehen zu:** Immer nur eines auf einmal, ein paar Sekunden lang und mit Vorwarnung. Das Bett bleibt offen.
+- **Sonntag, Mittag:** Alles kommt noch einmal, aber nacheinander und nie zwei Störenfriede zugleich.
+
+Nach dem letzten Tag kommt ab NA GUT der Abspann, allein und miteinander. Darin schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt noch ein Zuckerlpapier dazu.
 
 ## Wer stört
 
@@ -173,6 +180,13 @@ Im Abspann schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt n
 | **Einzelsocke** | Zählt als Wäsche. Liegt sie zu lange im Korb, hupft sie heraus und läuft davon. |
 
 Kippt der Korb um, liegt alles rundherum am Boden. Herzen gibt es keine, verloren geht nur Zeit.
+
+- **Ankündigung:** Jeder Störenfried ist vorher zu sehen und zu hören: der Saugroboter am Rand, der Polster an der Bettkante, die Einzelsocke zappelt im Korb.
+- **Nach dem Umkippen** ist die Figur kurz erschrocken und danach einen Moment lang geschützt. Wer gerade ein Leckerli gefressen hat, den wirft nichts um.
+- **Saugroboter:** Kommt ein paarmal am Tag, fährt einmal quer durch und verschwindet. Was er schluckt, zählt beim Urteil als weg. Leckerli schluckt er auch.
+- **Polster:** Lässt sich nicht fangen und nicht aufräumen, er zählt nirgends mit.
+- **Einzelsocke:** Hupft auch aus der Mitte des Stapels, der Rest rutscht nach. Am Boden läuft sie vor den Figuren davon, aufheben kann man sie trotzdem. Sie bleibt im Zimmer und zählt am Ende wie jedes andere Ding.
+- **Gegeneinander** bekommt jede Seite ihren eigenen Störenfried, gleichzeitig und gespiegelt. Miteinander gibt es einen für beide.
 
 ## Was schon da ist und was fehlt
 
@@ -201,7 +215,11 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 | Stufe 1 (Probe) | Montag, Dienstag und Donnerstag allein, dazu Donnerstag gegeneinander | Tests lösen die Level mit beiden Figuren, und es macht beim Spielen Spaß |
 | Stufe 2 (Nachstellen) | Korbgröße, Punkte, Platz im Duell, Klang. Leichter wird es nicht (E-5) | Der volle Korb fühlt sich riskant an, aber nicht lästig |
 | Stufe 3 (Zu zweit) | Miteinander und gegeneinander fertig, mit Wochensieg | Tests spielen beide Arten durch |
-| Stufe 4 (Die ganze Woche) | Alle zehn Level, Störenfriede, Bestenlisten, Abspann | Jedes Level hat einen Lösungstest |
+| Stufe 4a (Mittwoch bis Freitag) | Umkippen, Saugroboter, zwei Werfer, Polster, Nacht, Auswahl für zehn Tage | Mittwoch und beide Freitage haben Lösungstests in allen Spielarten |
+| Stufe 4b (Wochenende) | Luftballon, Einzelsocke, Möbel gehen zu, das Finale | Alle zehn Level haben Lösungstests in allen Spielarten |
+| Stufe 4c (Bestenlisten und Abspann) | Bestenlisten mit Namen, Abspann mit der Oma, Musik für den Endspurt | Wer den Sonntag schafft, sieht den Abspann und steht in der Liste |
+
+**Stufe 2 (Nachstellen)** ist erledigt: Nach dem Probespielen, auch zu zweit, passt es so (2026-12-28).
 
 **Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander und Wochensieg sind seit Stufe 3 dabei. Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
 
