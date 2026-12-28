@@ -40,6 +40,12 @@ Ein Ordner mit `index.html` ist ein eigenes Spiel (außer `impressum/`) und wird
 - `npm run build` Typen prüfen und bauen
 - `npm run grafik` PNGs erzeugen (Python 3 mit Pillow)
 
+## Konzepte und Umsetzung
+
+- Größeres (neues Spiel, neue Spielart, neue Welt) beginnt mit einem Konzept in `konzept/offen/`, Skill `konzept`. Offene Fragen: Skill `entscheidungsrunde`. Bis „umsetzen“ ändert sich nur die Konzeptdatei.
+- Nach „umsetzen“ führt der Haupt-Chat Regie, Skill `regie`: Agent `umsetzer` baut je Stufe einen Zweig, Agent `code-pruefer` prüft ihn. Vor der Entscheidungsrunde liest Agent `konzept-pruefer` gegen.
+- Mehrere Chats arbeiten gleichzeitig: jeder in einem eigenen Worktree unter `../_temp_worktrees/mub-<kurzname>`.
+
 ## Zweige und Versionen
 
 - Arbeitszweig, dann PR auf `main`. Auf `release` kommen nur Merge-Commits aus `main`, jeder Push dort veröffentlicht. `gh-pages` schreiben nur die Workflows. Näheres: [docs/ablauf.md](docs/ablauf.md).
