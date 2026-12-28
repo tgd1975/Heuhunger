@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Wer } from '../src/welt/typen';
-import type { Welt } from '../src/welt/Welt';
-import { druecke, erkunde, hoehe, neueWelt, spalte, wuerfel } from './Erkunder';
-import { loese, ort, PLAENE } from './Loeser';
+import { erkunde, hoehe, neueWelt, spalte } from './Erkunder';
+import { druecktWild, loese, ort, PLAENE } from './Loeser';
 import { Paar, Person, type Weg } from './Paar';
 import { ladeZuZweit } from './zuzweit-level';
 
@@ -37,34 +36,14 @@ describe.each(LEVEL)('%s', { timeout: 120_000 }, (id) => {
     expect(lagen.length).toBeGreaterThan(20);
   });
 
-  test('nach wildem Tastendrücken geht es immer noch weiter', () => {
+  // Eine Stichprobe. Viele Lagen und das große z1-4 prüft `npm run sackgassen`.
+  test.skipIf(id === 'z1-4')('nach wildem Tastendrücken geht es immer noch weiter', () => {
     PLAENE[id].forEach((_, abschnitt) => {
       const w = druecktWild(loese(neueWelt(ladeZuZweit(id)), abschnitt), 40, abschnitt + 3);
       if (!w.fertig) loese(w);
     });
   });
 });
-
-/** Beide drücken so lange irgendetwas. */
-function druecktWild(w: Welt, sekunden: number, saat: number): Welt {
-  const zufall = wuerfel(saat * 7919);
-  const griffe = [['rechts'], ['links'], ['rechts', 'sprung'], ['links', 'sprung'], ['rechts', 'runter'], ['fressen'], ['hoch'], ['sinn'], []] as const;
-  const haelt = { muffin: { griff: griffe[0] as readonly string[], noch: 0 }, brownie: { griff: griffe[0] as readonly string[], noch: 0 } };
-  const eingabe = (wer: Wer) => {
-    const frisch = haelt[wer].noch-- <= 0;
-    if (frisch) haelt[wer] = { griff: griffe[Math.floor(zufall() * griffe.length)], noch: 3 + Math.floor(zufall() * 40) };
-    return druecke([...haelt[wer].griff] as Parameters<typeof druecke>[0], frisch);
-  };
-  for (let i = 0; i < sekunden * 60 && !w.fertig; i++) {
-    w.schritt({ muffin: eingabe('muffin'), brownie: eingabe('brownie') });
-    w.ereignisse = [];
-    for (const k of [...w.figuren, ...w.brocken.filter((b) => !b.weg)]) {
-      const drin = k.x > 8 && k.x + k.b < w.karte.breite * 16 - 8 && k.y > -80 && k.y + k.h <= w.karte.hoehe * 16;
-      if (!drin) throw new Error(`etwas verlässt das Level: ${ort(w)}`);
-    }
-  }
-  return w;
-}
 
 // --- Gezielte Bosheiten ------------------------------------------------------------
 
