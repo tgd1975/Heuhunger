@@ -169,6 +169,40 @@ describe('die Lade', () => {
   });
 });
 
+describe('gleich nach dem Aufgehen', () => {
+  function geoeffnet(art: Behaelterart): { runde: Runde; z: Behaelter; ort: Ort } {
+    const { runde, z, ort } = mit(art);
+    if (art === 'dose') {
+      runde.druecke(ort);
+      runde.druecke(ort);
+    } else runde.drueckeRechts(ort);
+    runde.nimmEreignisse();
+    return { runde, z, ort };
+  }
+
+  test.each(['dose', 'lade'] as const)('%s: Klicks an ihrem Ort tun kurz nichts, mit beiden Tasten', (art) => {
+    const { runde, ort } = geoeffnet(art);
+    for (let t = 10; t < knacken.nachklickMs; t += 10) {
+      runde.druecke(ort);
+      runde.drueckeRechts(ort);
+      runde.schritt(10);
+    }
+    expect(runde).toMatchObject({ stuecke: 1, geklirrt: 0, laerm: 0 });
+    expect(arten(runde).filter((a) => a !== 'neu')).toEqual([]);
+  });
+
+  test.each(['dose', 'lade'] as const)('%s: daneben klirrt es sofort, am Ort erst wieder danach', (art) => {
+    const { runde, z, ort } = geoeffnet(art);
+    runde.druecke({ x: z.x + z.b, y: z.y + z.h });
+    expect(arten(runde)).toEqual(['klirr']);
+    warte(runde, knacken.nachklickMs);
+    runde.nimmEreignisse();
+    // Inzwischen steht schon der nächste da, aber weg vom Zeiger.
+    runde.drueckeRechts(ort);
+    expect(arten(runde)).toEqual(['klirr']);
+  });
+});
+
 describe('am Tisch', () => {
   test('klirrt es, solange nichts dasteht', () => {
     const runde = new Runde('knacken', wuerfel(1));

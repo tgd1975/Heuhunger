@@ -37,6 +37,9 @@ export class Knacken implements Griff {
   private nr = 0;
   private weg?: Handweg;
   private readonly letzte: Behaelterart[] = [];
+  /** Der gerade geöffnete Behälter, noch kurz an seinem Ort */
+  private offen?: Behaelter;
+  private seitAuf = 0;
 
   constructor(private readonly umfeld: Umfeld) {}
 
@@ -67,6 +70,7 @@ export class Knacken implements Griff {
   lasse(): void {}
 
   schritt(ms: number): void {
+    if (this.offen && (this.seitAuf += ms) >= K.nachklickMs) this.offen = undefined;
     const z = this.behaelter;
     if (!z) {
       this.pause -= ms;
@@ -89,18 +93,23 @@ export class Knacken implements Griff {
 
   unterbrich(): void {
     this.behaelter = undefined;
+    this.offen = undefined;
     this.seitKlick = undefined;
     this.pause = K.ersterMs;
   }
 
   /** Falsche Taste oder daneben. Ein begonnener Doppelklick ist damit auch dahin. */
   private daneben(ort: Ort): void {
+    // Wer im Schwung noch einmal auf das gerade Geöffnete klickt, macht nichts falsch.
+    if (this.offen && trifft(this.offen, ort)) return;
     this.seitKlick = undefined;
     this.umfeld.klirre(ort);
   }
 
   private oeffne(z: Behaelter, ort: Ort): void {
     this.raeumeWeg();
+    this.offen = z;
+    this.seitAuf = 0;
     this.umfeld.gelungen(z, z.alter, this.weg?.ruhe(ort) ?? 1);
   }
 

@@ -1,6 +1,7 @@
 {
   "ersterMs": 300,
   "pauseMs": 350,
+  "nachklickMs": 400,
   "raum": { "links": 40, "rechts": 280, "oben": 64, "unten": 144 },
   "abstandMin": 70,
   "rand": 2,
