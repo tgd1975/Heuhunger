@@ -26,10 +26,12 @@ Du setzt in der Spielereihe „Muffin und Brownie“ eine Stufe um, bringst sie 
 3. Jedes Level bekommt einen Lösungstest über dieselben Eingaben wie ein Mensch. Ein Test, der nicht besteht, wird nie abgeschwächt: Entweder stimmt das Level nicht oder die Lösung.
 4. PNGs nur über `npm run grafik`. Danach mit `git status` prüfen, dass sich nur die gemeinten geändert haben.
 5. `npm test` und `npm run build`, beide ganz und grün. Während der Arbeit reichen einzelne Dateien: `npx vitest run <Datei>`.
-   Rechnen mehrere Chats gleichzeitig, scheitern lange Tests an der Zeitgrenze („Test timed out in 5000ms“), meist in `hatschi/tests/level.test.ts`. Das ist kein Fehler im Spiel, aber auch kein Grün: diese Datei in Teilen gleichzeitig wiederholen, mit mehr Zeit nur auf der Befehlszeile, nie in den Tests:
+   Rechnen mehrere Chats gleichzeitig, scheitern lange Tests an der Zeitgrenze („Test timed out in …“). Das ist kein Fehler im Spiel, aber auch kein Grün: die roten Dateien mit mehr Zeit wiederholen, nur auf der Befehlszeile, nie in den Tests: `npx vitest run <Datei> --testTimeout=60000`. Die längste, `hatschi/tests/level.test.ts`, in Teilen gleichzeitig, der letzte nimmt die Tests außerhalb der Level mit:
 
    ```sh
-   for n in 1 2 3 4; do npx vitest run hatschi/tests/level.test.ts -t "Level ($(seq -s'|' $n 4 20)) " --maxWorkers=1 --testTimeout=60000 & done; wait
+   D=hatschi/tests/level.test.ts; O="--maxWorkers=1 --testTimeout=60000"
+   for n in 1 2 3 4; do npx vitest run $D -t "Level ($(seq -s'|' $n 4 20)) " $O & done
+   npx vitest run $D -t '^(?!Level \d+ )' $O & wait
    ```
 6. Sichtbares ansehen, nach Skill `spieltest`: in den dort genannten Größen, jedes Bild mit Read. `foto.py` wartet auf `window.heuhunger` und geht deshalb nur für Heuhunger. Für ein anderes Spiel ein kleines Playwright-Skript im Scratchpad. Den eigenen Entwicklungsserver beenden, fremde nicht.
 7. Committen auf Deutsch mit Präfix nach `docs/versionierung.md` und der Zuschreibungszeile aus deiner Umgebung. Dateien einzeln nennen, nie `git add -A`: Der Verweis `node_modules` wird von `.gitignore` nicht erfasst. Was man im Spiel merkt, kommt ins `CHANGELOG.md` unter „Unveröffentlicht“. Abweichungen vom Plan ins Konzept.
