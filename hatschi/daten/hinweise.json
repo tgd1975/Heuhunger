@@ -39,10 +39,10 @@
       { "text": "FINSTER. JEDER NIESER MACHT EIN BISSERL LICHT.", "bis": "niest", "mal": 3 }
     ],
     "einzelsocken": [
-      { "text": "SOCKEN AUFWECKEN, WEGHÜPFEN, AUFLAUFEN LASSEN.", "bis": "beute", "mal": 2 }
+      { "text": "SOCKEN ANNIESEN, BEVOR SIE LOSRENNEN. SONST: DRÜBERSPRINGEN.", "bis": "beute", "mal": 2 }
     ],
     "vase": [
-      { "text": "DIE VASE TROPFT. EINE WASSERBLASE PUTZT DIE GANZE STIEGE.", "bis": "weggetragen" }
+      { "text": "DIE VASE TROPFT. EINE WASSERBLASE PUTZT BIS GANZ HINUNTER.", "bis": "weggetragen" }
     ],
     "broesel": [
       { "text": "KEKSBRETTER ZERBRÖSELN UNTER DIR. SIE WACHSEN WIEDER NACH.", "bis": "broeselt", "mal": 3 }
@@ -70,7 +70,7 @@
   "anlass": {
     "warnt:oberlurch": "BLÄST ER SICH AUF, ROLLT ER GLEICH LOS. HINAUF AUF EIN BRETT!",
     "heimweh": "DEN KLEINEN ZIEHT ES HEIM. FANG IHN, SONST WÄCHST DER GROSSE!",
-    "wickelt": "EINGEWICKELT! STRAMPELN: {springen} MEHRMALS DRÜCKEN.",
+    "wickelt": "EINGEWICKELT! STRAMPELN! GANZ WILD {springen} DRÜCKEN.",
     "besuch:wasser": "WASSERBLASE: PLATZEN LASSEN, UND ES RINNT ALLES HINUNTER.",
     "besuch:foehn": "FÖHNBLASE: PLATZEN LASSEN. SIE BLÄST DORTHIN, WO DU HINLÄUFST.",
     "besuch:buchstabe": "H, E UND U SAMMELN, NACH DEM LEVEL GEHT ES INS HEU-ZIMMER.",

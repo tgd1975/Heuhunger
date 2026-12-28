@@ -33,7 +33,7 @@
     },
     {
       "titel": "Zu zweit",
-      "text": ["An einer Tastatur, mit zwei Gamepads oder am Tablet. Am Handy ist es dafür zu eng."],
+      "text": ["An einer Tastatur, mit zwei Gamepads oder am Tablet. Am Handy ist es dafür zu eng.", "Wer keine Herzen mehr hat, wartet. Holt die andere Figur ein Leckerli, geht es zu zweit weiter.", "Lasst ihr fast gleichzeitig Blasen mit Lurch platzen, zählt beides doppelt."],
       "spalten": ["", "Links", "Rechts"],
       "tasten": [
         ["Laufen", "A und D", "← und →"],
