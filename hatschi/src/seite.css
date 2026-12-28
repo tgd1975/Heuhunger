@@ -3,6 +3,7 @@
 }
 
 /* Während gespielt wird, verdeckt nichts das Bild. In der Pause sind die Knöpfe wieder da. */
+.imspiel #zurueck,
 .imspiel #ecke {
   display: none;
 }

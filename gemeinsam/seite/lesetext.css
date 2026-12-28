@@ -1,0 +1,69 @@
+/* Längere Texte: Hilfe und Impressum. Normale Schrift, weil sich Pixelschrift nur in kleinen Portionen gut liest. */
+.lesetext {
+  color-scheme: light;
+  color: #3a2416;
+  background: #fbeecb;
+  font: 1.0625rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.lesetext h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.lesetext h2 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.lesetext p,
+.lesetext ul {
+  margin: 0 0 0.6rem;
+}
+
+.lesetext ul {
+  padding-left: 1.3rem;
+}
+
+.lesetext a {
+  color: #8a2c14;
+}
+
+.lesetext a:focus-visible,
+.lesetext button:focus-visible {
+  outline: 3px solid #4a2e1c;
+  outline-offset: 2px;
+}
+
+.lesetext table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lesetext th,
+.lesetext td {
+  padding: 0.3rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lesetext th {
+  font-weight: normal;
+}
+
+.lesetext tr > :first-child {
+  width: 38%;
+}
+
+.lesetext thead th,
+.lesetext td {
+  font-weight: 600;
+}
+
+.lesetext tbody tr:nth-child(odd) {
+  background: #f1dba6;
+}

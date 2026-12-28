@@ -4,6 +4,13 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Die Kacheln auf der Hauptseite zeigen jetzt eine Szene aus dem Spiel, die sich beim Aussuchen bewegt. Aussuchen geht auch mit den Pfeiltasten.
+- Hin und zurück ist überall gleich: SPIELE links am Rand oder Esc im Hauptmenü führt zur Hauptseite, und dort ist gleich die Kachel des Spiels ausgesucht, aus dem man kommt.
+- Hilfe mit ? oder F1: auf der Hauptseite allgemein, in jedem Spiel mit eigenen Tipps und allen Tasten. Eine laufende Runde macht solange Pause.
+- Seite „Impressum und Datenschutz“, verlinkt auf der Hauptseite und in jeder Hilfe.
+
 ## 0.7.1 – 2026-12-28
 
 ### Behoben

@@ -1,3 +1,4 @@
+import hilfe from '../daten/hilfe.json';
 import { richteEckeEin } from '../../gemeinsam/rahmen/ecke';
 import { baueSpiel } from '../../gemeinsam/rahmen/spiel';
 import { TOUCH } from './eingabe';
@@ -19,5 +20,5 @@ document.documentElement.classList.toggle('touch', TOUCH);
 const spiel = baueSpiel([Laden, Vorspann, Menue, Zimmerkarte, Spielszene, Ergebnis, Abspann, Bestenliste, Vorhang]);
 spiel.registry.set('wunsch', pruefung?.wunschAusAdresse());
 pruefung?.richtePruefungEin(spiel);
-richteEckeEin();
+richteEckeEin(spiel, hilfe);
 richteKnopfgroesseEin();

@@ -13,6 +13,7 @@ import { Endtafel } from '../oberflaeche/Endtafel';
 import { Hilfezeile } from '../oberflaeche/Hilfezeile';
 import { Levelschild } from '../oberflaeche/Levelschild';
 import { Tastentafel } from '../oberflaeche/Tastentafel';
+import { zeigeHilfe } from '../oberflaeche/Hilfeknopf';
 import { Pausentafel } from '../oberflaeche/Pausentafel';
 import { t } from '../oberflaeche/texte';
 import { levelpunkte } from '../punkte';
@@ -201,6 +202,7 @@ export class Levelszene extends Phaser.Scene {
       karte: () => zurKarte(this, this.id),
       // Erst nach dem laufenden Klick öffnen, sonst schließt derselbe Klick sie wieder.
       tasten: () => this.time.delayedCall(0, () => (this.tasten = new Tastentafel(this, () => this.schliesseTasten(), this.runde))),
+      hilfe: zeigeHilfe,
       allein: this.runde && (() => this.spieleAllein()),
     });
   }

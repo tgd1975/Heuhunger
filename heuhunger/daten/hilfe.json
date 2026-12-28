@@ -1,0 +1,67 @@
+{
+  "titel": "Heuhunger",
+  "einleitung": "Putztag: Das Gehege ist leer, das Heu ist weg. Bring Muffin und Brownie durch jedes Level bis zum Heu.",
+  "abschnitte": [
+    {
+      "titel": "So kommst du weiter",
+      "punkte": [
+        "Muffin kriecht unter Brettern durch und schaut unter einem Dach voraus. Brownie macht Männchen und schnuppert.",
+        "Sind beide dabei, wechselst du zwischen ihnen. Pfeifen heißt: komm mit oder bleib da.",
+        "Futter kann man fressen, schieben und als Stufe verwenden. Klemmt etwas, friss es ganz auf. Neues liegt dann am alten Platz.",
+        "Geht gar nichts mehr, fängst du im Menü das Level neu an."
+      ]
+    },
+    {
+      "titel": "Tastatur",
+      "tasten": [
+        ["Laufen", "Pfeile oder A und D"],
+        ["Springen", "Leertaste"],
+        ["Kriechen (Muffin)", "Pfeil runter oder S"],
+        ["Männchen (Brownie)", "Pfeil hoch oder W"],
+        ["Schauen, schnuppern", "E halten"],
+        ["Fressen", "F"],
+        ["Figur wechseln", "Q"],
+        ["Pfeifen", "R"],
+        ["Menü", "Esc oder P"],
+        ["Ton aus und an", "M"]
+      ]
+    },
+    {
+      "titel": "Gamepad",
+      "tasten": [
+        ["Laufen", "Stick oder Steuerkreuz"],
+        ["Springen", "A"],
+        ["Kriechen, Männchen", "Stick runter, Stick hoch"],
+        ["Schauen, schnuppern", "B oder RB halten"],
+        ["Fressen", "X"],
+        ["Figur wechseln", "Y"],
+        ["Pfeifen", "LB"],
+        ["Menü", "Start"]
+      ]
+    },
+    {
+      "titel": "Handy und Tablet",
+      "text": ["Die Knöpfe erscheinen, sobald du den Bildschirm antippst. Auf jedem steht, was er tut."]
+    },
+    {
+      "titel": "Zu zweit",
+      "text": ["Geht, sobald du allein bis zum Heusack in 4-4 gekommen bist. Dann hat jede Person ihren eigenen Platz, an der Tastatur, am Gamepad oder am Tablet."],
+      "spalten": ["", "Linke Tasten", "Rechte Tasten"],
+      "tasten": [
+        ["Laufen", "A und D", "← und →"],
+        ["Springen", "W", "↑"],
+        ["Ducken, Männchen", "S", "↓"],
+        ["Schauen, schnuppern", "E", "Punkt"],
+        ["Fressen", "Q", "Strich"],
+        ["Pfeifen", "R", "rechte Umschalttaste"]
+      ]
+    },
+    {
+      "titel": "Für den Ehrgeiz",
+      "punkte": [
+        "In jedem Level gibt es drei Auszeichnungen: alle Leckerli gefunden, den ganzen Salat gefressen, nie erwischt worden.",
+        "Nach 1-4 öffnet sich der erste Garten: keine Rätsel, nur fressen, bis die Zeit um ist."
+      ]
+    }
+  ]
+}
