@@ -11,6 +11,8 @@
 
 ## Von der Idee nach main
 
+Größeres beginnt mit einem Konzept in `konzept/offen/` (Skill `konzept`), gebaut wird es in Stufen (Skill `regie`). Jede Stufe geht diesen Weg:
+
 1. Zweig von `main`: `neu/level-2-4`, `fix/gurke-klemmt`.
 2. Arbeiten, Commits mit [Präfix](versionierung.md#commit-präfixe). Merkt man im Spiel etwas davon, kommt eine Zeile unter „Unveröffentlicht“ ins `CHANGELOG.md`.
 3. Vorher lokal: `npm test && npm run build`.
