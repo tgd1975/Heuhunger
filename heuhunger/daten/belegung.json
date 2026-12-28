@@ -122,7 +122,7 @@
         "schauen": "PUNKT",
         "riechen": "PUNKT",
         "fressen": "STRICH",
-        "pfeifen": "SHIFT RECHTS"
+        "pfeifen": "UMSCHALT RE."
       },
       "gamepad": {
         "laufen": "STICK",

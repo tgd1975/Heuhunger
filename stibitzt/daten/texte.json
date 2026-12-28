@@ -11,7 +11,7 @@
     "tragen": ["ZIEH DAS GEMÜSE MIT GEDRÜCKTER TASTE IN", "DIE SCHÜSSEL. WER WAS WILL, SAGT DIE BLASE.", "WER ZU LANGE WARTET, FIEPT. AUCH DAS IST LÄRM."],
     "leuchten": ["MUFFIN HAT HUNGER, ABER ES IST FINSTER.", "BLEIB MIT DEM LICHT AUF IHM, DANN KRIECHT ER WEITER.", "SITZT ER ZU LANGE IM FINSTERN, FIEPT ER."]
   },
-  "laerm": ["DANEBEN KLIRRT ES. BEIM DRITTEN MAL", "GEHT DAS LICHT AN UND ALLES STEHT STILL."],
+  "laerm": ["DANEBEN KLIRRT ES. BEIM DRITTEN MAL", "GEHT DAS LICHT AN. DIE UHR LÄUFT WEITER."],
   "laerm_bei": {
     "leuchten": ["SEIN FIEPEN IST LÄRM. BEIM DRITTEN MAL", "GEHT DAS LICHT AN. DIE UHR LÄUFT WEITER."]
   },
@@ -42,13 +42,13 @@
     "geklirrt": "GEKLIRRT",
     "gefiept": "GEFIEPT",
     "serie": "SERIE",
-    "nochmal": "NOCHMAL",
+    "nochmal": "NOCH EINMAL",
     "menue": "WAS ANDERES",
     "sekunden": "{n} S",
     "prozent": "{n} %"
   },
   "noten": { "flott": "FLOTT", "gehtso": "GEHT SO", "ueben": "NOCH ÜBEN" },
-  "keine_maus": ["HIER BRAUCHT MAN EINE MAUS.", "", "STECK EINE AN UND BEWEG SIE.", "EIN TOUCHPAD GEHT AUCH.", "", "MUFFIN UND BROWNIE WARTEN SO LANGE."],
+  "keine_maus": ["HIER BRAUCHT MAN EINE MAUS.", "", "STECK EINE AN UND BEWEG SIE.", "EIN TOUCHPAD GEHT AUCH.", "", "MUFFIN UND BROWNIE WARTEN SOLANGE."],
   "vorspann_weiter": "KLICK: WEITER",
   "vorspann": [
     { "text": ["NEBEN DER TASTATUR LIEGT NOCH WAS.", "GRAU, RUND, HINTEN EIN KABEL."], "muffin": "schnuppern", "brownie": "maennchen" },

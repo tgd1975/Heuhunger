@@ -19,7 +19,7 @@
     },
     "rechts": {
       "name": "PFEILE, PUNKT, STRICH, UMSCHALT",
-      "zweck": "HEUHUNGER ZU ZWEIT, RECHTS",
+      "zweck": "WIE IN HEUHUNGER, ZU ZWEIT RECHTS",
       "hand": "LINKE HAND AUF PUNKT, STRICH, UMSCHALT, RECHTE AUF DIE PFEILE:",
       "bereit": "FINGER AUF DIE TASTEN"
     }
@@ -48,7 +48,7 @@
   "halten": "HALTEN",
   "finger_weg": "FINGER WEG",
   "aufgegessen": "PUTZ WEG",
-  "aus": "AUS! ALLE SATT.",
+  "aus": "AUS! ALLE WEG.",
   "pause": "PAUSE",
   "weiter": "WEITER",
   "hilfe": "WIE GEHT DAS?",
@@ -61,7 +61,7 @@
     "quote": "TREFFER",
     "reaktion": "REAKTION",
     "serie": "SERIE",
-    "nochmal": "NOCHMAL",
+    "nochmal": "NOCH EINMAL",
     "menue": "ANDERE STUFE",
     "sekunden": "{n} S",
     "prozent": "{n} %"

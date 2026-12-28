@@ -70,7 +70,7 @@ Es bleibt: Kühlschrank, Süßkartoffel, Leckerli. Fehlt ein Wort in der Liste, 
 
 Ein Ding heißt in allen Spielen gleich, Synonyme nur als Witz in einem Spruch.
 
-- Tiere **fressen**, sie essen nicht. **Leckerli**, **Saugroboter**, **Lurch**.
+- Tiere **fressen**, sie essen nicht. **Leckerli**, auch in der Mehrzahl ohne s, **Saugroboter**, **Lurch**.
 - **Level** (Heuhunger, Hatschi!), **Lektion** (Zehn Pfoten), **Runde** (Kuckuck im Heu, Stibitzt!), **Tag** (Saustall!).
 - **Taste** am Computer, **Knopf** am Bildschirm und am Gamepad. **Halten**, **tippen**, **loslassen**.
 - **Leertaste**, **Umschalttaste**, **Feststelltaste**, **Rücktaste**, **Enter**, **Esc**, **Strich** (die Taste neben der rechten Umschalttaste).

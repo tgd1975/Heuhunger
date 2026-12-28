@@ -32,8 +32,8 @@
       { "text": "UNTER DER KLUPPE NICHT STEHEN BLEIBEN.", "bis": "schnalzt" }
     ],
     "sockenkoenig": [
-      { "text": "ZU GROSS FÜR EINE BLASE. KLEB IHN VOLL...", "bis": "klebt", "mal": 4 },
-      { "text": "...UND SPRING HINEIN. JE MEHR AUF EINMAL, DESTO BESSER.", "bis": "trifft", "mal": 4 }
+      { "text": "ZU GROSS FÜR EINE BLASE. KLEB IHN VOLL ...", "bis": "klebt", "mal": 4 },
+      { "text": "... UND SPRING HINEIN. JE MEHR AUF EINMAL, DESTO BESSER.", "bis": "trifft", "mal": 4 }
     ],
     "finster": [
       { "text": "FINSTER. JEDER NIESER MACHT EIN BISSERL LICHT.", "bis": "niest", "mal": 3 }
@@ -51,7 +51,7 @@
       { "text": "ROTE TELLER SIND FEDERN. DRAUFSTEIGEN GENÜGT.", "bis": "federt" }
     ],
     "kellerstiege": [
-      { "text": "IM KELLER WOHNEN ALLE. OBEN IN DER MITTE SAMMELT ES SICH.", "bis": "beute", "mal": 2 }
+      { "text": "IM KELLER WOHNEN ALLE. DIE BLASEN SAMMELN SICH OBEN IN DER MITTE.", "bis": "beute", "mal": 2 }
     ],
     "waescheleine": [
       { "text": "EINE KLUPPE AM BODEN IST LEICHTE BEUTE.", "bis": "schnalzt", "mal": 2 }
@@ -68,12 +68,12 @@
     ]
   },
   "anlass": {
-    "warnt:oberlurch": "WIRD ER ROT, ROLLT ER GLEICH LOS. HINAUF AUF EIN BRETT!",
+    "warnt:oberlurch": "BLÄST ER SICH AUF, ROLLT ER GLEICH LOS. HINAUF AUF EIN BRETT!",
     "heimweh": "DEN KLEINEN ZIEHT ES HEIM. FANG IHN, SONST WÄCHST DER GROSSE!",
-    "wickelt": "EINGEWICKELT! STRAMPELN: IRGENDWAS DRÜCKEN.",
+    "wickelt": "EINGEWICKELT! STRAMPELN: {springen} MEHRMALS DRÜCKEN.",
     "besuch:wasser": "WASSERBLASE: PLATZEN LASSEN, UND ES RINNT ALLES HINUNTER.",
-    "besuch:foehn": "FÖHNBLASE: BLÄST IN DIE RICHTUNG, IN DIE DU LÄUFST.",
-    "besuch:buchstabe": "H, E UND U SAMMELN. DANN GEHT ES INS HEU-ZIMMER.",
+    "besuch:foehn": "FÖHNBLASE: PLATZEN LASSEN. SIE BLÄST DORTHIN, WO DU HINLÄUFST.",
+    "besuch:buchstabe": "H, E UND U SAMMELN, NACH DEM LEVEL GEHT ES INS HEU-ZIMMER.",
     "besuch:hilfe": "DAS HERZ HILFT: ES PACKT ALLE AUF EINMAL EIN.",
     "findet:shampoo": "SHAMPOO: EINE WEILE GRÖSSERE BLASEN.",
     "findet:schwamm": "SCHWAMM: EINE WEILE SCHNELLER.",

@@ -21,7 +21,7 @@
       { "text": "PUTZTAG. DAS GEHEGE IST AUSGERÄUMT, DIE HEURAUFE LEER." },
       { "wer": "brownie", "text": "IN DER KÜCHE STEHT EIN GANZER SACK FRISCHES HEU! WIR GEHEN GEMEINSAM!" },
       { "wer": "muffin", "text": "GEMEINSAM. ALSO ICH UNTEN DURCH." },
-      { "wer": "brownie", "text": "UND ICH OBEN DRÜBER! WIR RUFEN UNS EINFACH ZU!", "ab": "brownie" },
+      { "wer": "brownie", "text": "UND ICH OBEN DRÜBER! WIR RUFEN UNS EINFACH WAS ZU!", "ab": "brownie" },
       { "wer": "muffin", "text": "SIE RUFT IMMER. OB MAN DA IST ODER NICHT.", "ab": "muffin" },
       { "text": "REDET MITEINANDER: WAS EINER VON EUCH TUT, HILFT OFT NUR DEM ANDEREN." }
     ]
@@ -31,10 +31,10 @@
     "musik": "garten",
     "zeilen": [
       { "text": "IM GARTEN GIBT ES KEINE RÄTSEL. NUR FUTTER." },
-      { "wer": "brownie", "text": "FRISS SO VIEL DU KANNST, BIS DIE ZEIT UM IST. DAFÜR BIN ICH GEBOREN." },
+      { "wer": "brownie", "text": "FRISS, SO VIEL DU KANNST, BIS DIE ZEIT UM IST. DAFÜR BIN ICH GEBOREN." },
       { "wer": "muffin", "text": "DIE ZEIT LÄUFT OBEN AB. {fressen} HALTEN, DANN FRISST MAN DURCH." },
       { "wer": "muffin", "text": "KLEE BRINGT AM MEISTEN. ABER DREI HINTEREINANDER MACHEN KUGELRUND." },
-      { "wer": "brownie", "text": "UND LORBEER IST GIFTIG. IM ZWEIFEL VORHER {riechen}." },
+      { "wer": "brownie", "text": "UND LORBEER IST GIFTIG. IM ZWEIFEL VORHER {riechen} HALTEN." },
       { "text": "DIE BESTEN ERNTEN KOMMEN IN DIE REKORDE." }
     ]
   }
