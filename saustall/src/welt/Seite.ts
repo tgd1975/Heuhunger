@@ -2,38 +2,48 @@ import { Ding } from './Ding';
 import { moebelBei, stelleAuf, type Moebel } from './Moebel';
 import { plane, type Tropfen } from './Regen';
 import { Spielfigur } from './Spielfigur';
-import { NICHTS, type Eingabe, type Ereignis, type Leveldaten, type Moebelart, type Spielart, type Wer } from './typen';
+import { NICHTS, type Eingaben, type Ereignis, type Leveldaten, type Moebelart, type Spielart, type Wer } from './typen';
 import { DINGE, sorteVon, WERTE } from './werte';
 
 const { punkte: P, zimmer, korb } = WERTE;
 
-/** Was eine Person zu tun hat: ihr Teil des Zimmers, ihre Möbel, ihre Dinge, ihre Punkte. Allein ist das alles. */
+/**
+ * Ein Teil des Zimmers mit allem, was zusammengehört: Möbel, Dinge, Punkte und wer darin aufräumt.
+ * Allein und miteinander ist das das ganze Zimmer, gegeneinander hat jede Figur ihre Hälfte.
+ */
 export class Seite {
-  readonly figur: Spielfigur;
+  /** Eine Figur, miteinander zwei: erst die links sitzt, dann die rechts. */
+  readonly figuren: Spielfigur[];
   readonly moebel: Moebel[];
   readonly dinge: Ding[] = [];
   punkte = 0;
   /** Alles, was hier heruntergekommen ist */
   gefallen = 0;
-  /** Für die Abrechnung am Ende */
-  readonly bilanz = { eingeraeumt: 0, gefressen: 0, unterm: 0, stapel: 0 };
+  /** Für die Abrechnung am Ende. `doppelt` sind die zugeworfenen unter den eingeräumten Dingen. */
+  readonly bilanz = { eingeraeumt: 0, doppelt: 0, gefressen: 0, unterm: 0, stapel: 0 };
   private readonly regen: Tropfen[];
   private readonly von: number;
   private readonly bis: number;
+  private readonly wurfart: 'wurf' | 'zuwurf';
 
   constructor(
     level: Leveldaten,
     art: Spielart,
-    readonly wer: Wer,
+    wer: Wer[],
     readonly rechts: boolean,
     private readonly melde: (e: Ereignis) => void,
   ) {
     const { breite, rand } = zimmer;
+    this.wurfart = art === 'miteinander' ? 'zuwurf' : 'wurf';
     this.von = rechts ? breite / 2 + rand : rand;
     this.bis = art === 'gegeneinander' && !rechts ? breite / 2 - rand : breite - rand;
     this.moebel = stelleAuf(level, art, rechts);
-    this.figur = new Spielfigur(wer, (this.von + this.bis) / 2, rechts ? -1 : 1, this.von, this.bis);
-    this.regen = plane(level, this.bis - this.von);
+    // Gleichmäßig verteilt, die Äußeren schauen zur Mitte.
+    this.figuren = wer.map((w, i) => {
+      const x = this.von + ((this.bis - this.von) * (i + 1)) / (wer.length + 1);
+      return new Spielfigur(w, x, rechts || i ? -1 : 1, this.von, this.bis);
+    });
+    this.regen = plane(level, this.bis - this.von, art === 'miteinander' ? WERTE.miteinander.mehr : 1);
   }
 
   /** Kommt noch etwas herunter? */
@@ -46,9 +56,9 @@ export class Seite {
     return this.regen.at(-1)?.ab ?? 0;
   }
 
-  /** Was noch nicht aufgeräumt ist, auch im Korb und in der Luft. */
+  /** Was noch nicht aufgeräumt ist, auch in den Körben und in der Luft. */
   get rest(): number {
-    return this.dinge.length + this.figur.korb.length;
+    return this.figuren.reduce((n, f) => n + f.korb.length, this.dinge.length);
   }
 
   /** Gegeneinander: Mist von drüben. Die Stücke fallen weit auseinander, damit man laufen muss. */
@@ -61,18 +71,21 @@ export class Seite {
     this.regen.sort((a, b) => a.ab - b.ab);
   }
 
-  schritt(zeit: number, e: Eingabe = NICHTS): void {
+  schritt(zeit: number, eingaben: Eingaben): void {
     while (this.regen.length && this.regen[0].ab <= zeit) this.lasseFallen(this.regen.shift()!);
-    const { figur } = this;
-    const was = figur.schritt(e);
-    if (was) this.melde({ art: was, wer: this.wer, x: figur.x, y: figur.y });
+    for (const f of this.figuren) {
+      const was = f.schritt(eingaben[f.wer] ?? NICHTS);
+      if (was) this.melde({ art: was, wer: f.wer, x: f.x, y: f.y });
+    }
     for (const d of [...this.dinge]) {
       if (d.schritt()) this.melde({ art: 'liegt', was: d.was, x: d.x, y: d.y });
-      if (d.sorte === 'leckerli') this.friss(d);
-      else if (figur.faengt(d)) this.fange(d);
+      const f = this.faenger(d);
+      if (!f) continue;
+      if (d.sorte === 'leckerli') this.friss(f, d);
+      else this.fange(f, d);
     }
-    if (figur.tief && !figur.bueckt) this.hebeAuf();
-    if (e.neu.tun) this.tu();
+    for (const f of this.figuren) if (f.tief && !f.bueckt) this.hebeAuf(f);
+    for (const f of this.figuren) if (eingaben[f.wer]?.neu.tun) this.tu(f);
   }
 
   /** Das Zimmer zählt bei der Kontrolle, wie es dann ist. */
@@ -96,79 +109,92 @@ export class Seite {
     this.dinge.splice(this.dinge.indexOf(d), 1);
   }
 
-  private friss(d: Ding): void {
-    if (!this.figur.beruehrt(d)) return;
-    this.nimmWeg(d);
-    this.figur.flott = WERTE.leckerli.zeit;
-    this.bilanz.gefressen++;
-    this.gib(P.leckerli);
-    this.melde({ art: 'frisst', wer: this.wer, punkte: P.leckerli, x: d.x, y: d.y });
+  /**
+   * Wer das Ding in diesem Schritt bekommt. Mit zwei Körben zählt, welcher es zuerst erreicht, also der höhere,
+   * bei Gleichstand, wer näher dran ist. Leckerlis bekommt, wer näher dran ist.
+   */
+  private faenger(d: Ding): Spielfigur | undefined {
+    const lecker = d.sorte === 'leckerli';
+    const dran = this.figuren.filter((f) => (lecker ? f.beruehrt(d) : f.faengt(d)));
+    const weg = (f: Spielfigur): number => Math.abs(d.x - f.x);
+    return dran.sort((a, b) => (lecker ? 0 : a.fangY - b.fangY) || weg(a) - weg(b))[0];
   }
 
-  private fange(d: Ding): void {
-    const { figur } = this;
+  private friss(figur: Spielfigur, d: Ding): void {
+    this.nimmWeg(d);
+    figur.flott = WERTE.leckerli.zeit;
+    this.bilanz.gefressen++;
+    this.gib(P.leckerli);
+    this.melde({ art: 'frisst', wer: figur.wer, punkte: P.leckerli, x: d.x, y: d.y });
+  }
+
+  private fange(figur: Spielfigur, d: Ding): void {
     if (figur.voll) {
       d.wirf(d.x, figur.fangY, d.x < figur.x ? -1 : 1, 'abprall');
       this.melde({ art: 'prallt', x: d.x, y: d.y });
       return;
     }
     this.nimmWeg(d);
-    figur.korb.push(d.was);
-    this.melde({ art: 'faengt', wer: this.wer, was: d.was, x: d.x, y: d.y, voll: figur.voll });
+    const zugeworfen = !d.doppelt && !!d.werfer && d.werfer !== figur.wer;
+    figur.korb.push({ was: d.was, doppelt: d.doppelt || zugeworfen });
+    this.melde({ art: 'faengt', wer: figur.wer, was: d.was, x: d.x, y: d.y, voll: figur.voll });
+    if (zugeworfen) this.melde({ art: 'doppelt', wer: figur.wer, x: d.x, y: d.y });
   }
 
-  private hebeAuf(): void {
-    const { figur } = this;
+  private hebeAuf(figur: Spielfigur): void {
     if (figur.voll) return;
     const weg = (d: Ding): number => Math.abs(d.x - figur.x);
     const [d] = this.dinge.filter((k) => k.lage === 'liegt' && k.sorte !== 'leckerli' && weg(k) <= WERTE.aufheben.weite).sort((a, b) => weg(a) - weg(b));
     if (!d) return;
     this.nimmWeg(d);
-    figur.korb.push(d.was);
-    figur.bueckt = WERTE.figur[this.wer].aufhebenAlle;
-    this.melde({ art: 'hebtAuf', wer: this.wer, was: d.was, x: d.x, y: d.y, voll: figur.voll });
+    figur.korb.push({ was: d.was, doppelt: d.doppelt });
+    figur.bueckt = WERTE.figur[figur.wer].aufhebenAlle;
+    this.melde({ art: 'hebtAuf', wer: figur.wer, was: d.was, x: d.x, y: d.y, voll: figur.voll });
   }
 
   /** Der eine Knopf: weg mit dem obersten Ding. Wohin, hängt davon ab, wo man steht. */
-  private tu(): void {
-    const { figur } = this;
-    if (!figur.korb.length) return;
+  private tu(figur: Spielfigur): void {
+    const oben = figur.korb.at(-1);
+    if (!oben) return;
     const m = moebelBei(this.moebel, figur.x);
-    if (!m) this.wirf();
-    else if (m.nimmt === null) this.stopfe();
-    else if (m.nimmt === sorteVon(figur.korb.at(-1)!)) this.raeumeEin(m.art);
+    if (!m) this.wirf(figur);
+    else if (m.nimmt === null) this.stopfe(figur);
+    else if (m.nimmt === sorteVon(oben.was)) this.raeumeEin(figur, m.art);
     else this.melde({ art: 'klappert', moebel: m.art, x: m.x + m.b / 2 });
   }
 
-  private raeumeEin(moebel: Moebelart): void {
-    const { korb: stapel, x } = this.figur;
-    const sorte = sorteVon(stapel.at(-1)!);
+  private raeumeEin(figur: Spielfigur, moebel: Moebelart): void {
+    const { korb: stapel, x, wer } = figur;
+    const sorte = sorteVon(stapel.at(-1)!.was);
     let [nr, summe] = [0, 0];
-    while (stapel.length && sorteVon(stapel.at(-1)!) === sorte) {
-      const y = this.figur.fangY;
-      const was = stapel.pop()!;
-      const punkte = P.stapel[Math.min(nr++, P.stapel.length - 1)];
+    while (stapel.length && sorteVon(stapel.at(-1)!.was) === sorte) {
+      const y = figur.fangY;
+      const { was, doppelt } = stapel.pop()!;
+      const punkte = P.stapel[Math.min(nr++, P.stapel.length - 1)] * (doppelt ? 2 : 1);
       summe += punkte;
-      this.melde({ art: 'raeumtEin', wer: this.wer, moebel, was, nr, punkte, x, y });
+      if (doppelt) this.bilanz.doppelt++;
+      this.melde({ art: 'raeumtEin', wer, moebel, was, nr, punkte, x, y, ...(doppelt && { doppelt }) });
     }
     this.gib(summe);
     this.bilanz.eingeraeumt += nr;
     this.bilanz.stapel = Math.max(this.bilanz.stapel, nr);
-    this.melde({ art: 'stapel', wer: this.wer, anzahl: nr, punkte: summe, x, y: this.figur.y - korb.hoehe });
+    this.melde({ art: 'stapel', wer, anzahl: nr, punkte: summe, x, y: figur.y - korb.hoehe });
   }
 
-  private stopfe(): void {
-    const was = this.figur.korb.pop()!;
+  private stopfe(figur: Spielfigur): void {
+    const { was } = figur.korb.pop()!;
     this.bilanz.unterm++;
     this.gib(-P.bett);
-    this.melde({ art: 'stopft', wer: this.wer, was, punkte: -P.bett, x: this.figur.x, y: this.figur.y });
+    this.melde({ art: 'stopft', wer: figur.wer, was, punkte: -P.bett, x: figur.x, y: figur.y });
   }
 
-  private wirf(): void {
-    const { figur } = this;
-    const d = new Ding(figur.korb.pop()!, figur.x, figur.blick, this.von - 4, this.bis + 4);
-    d.wirf(figur.x, figur.fangY, figur.blick, 'wurf');
+  private wirf(figur: Spielfigur): void {
+    const { was, doppelt } = figur.korb.pop()!;
+    const d = new Ding(was, figur.x, figur.blick, this.von - 4, this.bis + 4);
+    d.wirf(figur.x, figur.fangY, figur.blick, this.wurfart);
+    d.werfer = figur.wer;
+    d.doppelt = doppelt;
     this.dinge.push(d);
-    this.melde({ art: 'wirft', wer: this.wer, x: d.x, y: d.y });
+    this.melde({ art: 'wirft', wer: figur.wer, x: d.x, y: d.y });
   }
 }

@@ -50,6 +50,10 @@ export class Reaktionen {
       case 'hebtAuf':
         this.figur(e.wer).strecke('fangen');
         return geraeusch('korb');
+      case 'doppelt':
+        effekte.schreibe(e.x, e.y - 24, texte.spiel.zugeworfen, GOLD);
+        effekte.spritze(e.x, e.y - 4, 8, FUNKEN);
+        return geraeusch('blase_4');
       case 'frisst':
         this.figur(e.wer).friss();
         effekte.spritze(e.x, e.y - 4, 7, BROESEL);
@@ -64,8 +68,9 @@ export class Reaktionen {
         this.spaeter.push({
           in: 1 + (e.nr - 1) * ANSICHT.raeumtAbstand,
           tue: () => {
-            effekte.schreibe(e.x, e.y - 4, `+${e.punkte}`, e.nr > 2 ? GOLD : ZAHLFARBE[e.wer]);
-            effekte.spritze(e.x, e.y, 3 + e.nr, FUNKEN);
+            const zahl = e.doppelt ? mit(texte.spiel.doppelt, e.punkte) : `+${e.punkte}`;
+            effekte.schreibe(e.x, e.y - 4, zahl, e.nr > 2 || e.doppelt ? GOLD : ZAHLFARBE[e.wer]);
+            effekte.spritze(e.x, e.y, (e.doppelt ? 8 : 3) + e.nr, FUNKEN);
             geraeusch(`blase_${e.nr}`);
           },
         });

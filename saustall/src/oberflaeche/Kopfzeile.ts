@@ -10,7 +10,9 @@ import { WERTE } from '../welt/werte';
 
 const Y = 2;
 
-/** Eine Person: Name und Punkte. Rechts gespiegelt. */
+const NAMENSFARBE = { muffin: 0xf0a070, brownie: 0xf2d09e, beide: 0xffd860 };
+
+/** Name und Punkte: eine Person, miteinander beide. Rechts gespiegelt. */
 class Platz {
   private readonly name: Pixeltext;
   private readonly punkte: Pixeltext;
@@ -21,8 +23,9 @@ class Platz {
     szene: Phaser.Scene,
     private readonly seite: Seite,
   ) {
-    const { wer, rechts } = seite;
-    this.name = new Pixeltext(szene, 0, Y, texte.figuren[wer], wer === 'muffin' ? 0xf0a070 : 0xf2d09e).setDepth(EBENE.kopf);
+    const { figuren, rechts } = seite;
+    const [name, farbe] = figuren.length > 1 ? [texte.kopf.beide, NAMENSFARBE.beide] : [texte.figuren[figuren[0].wer], NAMENSFARBE[figuren[0].wer]];
+    this.name = new Pixeltext(szene, 0, Y, name, farbe).setDepth(EBENE.kopf);
     this.name.setX(rechts ? BREITE - 8 - this.name.breite : 8);
     this.punkte = new Pixeltext(szene, 0, Y, '0', FARBE.hell).setDepth(EBENE.kopf);
   }

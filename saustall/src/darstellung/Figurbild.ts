@@ -1,6 +1,8 @@
 import type * as Phaser from 'phaser';
+import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { posenbild, type Pose } from '../../../gemeinsam/figuren/posen';
 import { ANSICHT, EBENE } from '../ansicht';
+import { Doppelrand } from './Doppelt';
 import { dingbild } from '../grafik';
 import type { Spielfigur } from '../welt/Spielfigur';
 import { WERTE } from '../welt/werte';
@@ -8,12 +10,21 @@ import { WERTE } from '../welt/werte';
 const { korb: A } = ANSICHT;
 const { korb: K, maennchen } = WERTE;
 
+/** Was neben einem Ding im Korb steht, das doppelt zählt: Rand, Funkeln und „2X“. */
+interface Marke {
+  rand: Doppelrand;
+  schild: Phaser.GameObjects.Graphics;
+  wort: Pixeltext;
+}
+
 /** Eine Figur mit Korb am Rücken und allem, was darin steckt. */
 export class Figurbild {
   private readonly bild: Phaser.GameObjects.Sprite;
   private readonly hinten: Phaser.GameObjects.Image;
   private readonly vorne: Phaser.GameObjects.Image;
   private readonly stapel: Phaser.GameObjects.Image[];
+  private readonly marken: Marke[];
+  private readonly tiefe: number;
   private breit = 1;
   private hoch = 1;
   private weg = 0;
@@ -24,12 +35,19 @@ export class Figurbild {
   constructor(
     szene: Phaser.Scene,
     readonly figur: Spielfigur,
+    /** Teilen sich zwei ein Zimmer, steht die zweite samt Korb vor der ersten. */
+    platz = 0,
   ) {
-    const e = EBENE.figuren;
+    const e = (this.tiefe = EBENE.figuren + platz * 2.9);
     this.hinten = szene.add.image(0, 0, 'saustall-korb', 0).setOrigin(0.5, 1).setDepth(e);
     this.bild = szene.add.sprite(0, 0, figur.wer).setOrigin(0.5, 1).setDepth(e + 1);
     this.stapel = Array.from({ length: K.platz }, (_, i) => szene.add.image(0, 0, 'saustall-dinge', 0).setOrigin(0.5, 1).setDepth(e + 2 + i * 0.1));
     this.vorne = szene.add.image(0, 0, 'saustall-korb', 1).setOrigin(0.5, 1).setDepth(e + 3);
+    this.marken = Array.from({ length: K.platz }, () => {
+      const schild = szene.add.graphics().setDepth(e + 3.1);
+      schild.fillStyle(0x4a2e1c).fillRect(-1, -1, 13, 9);
+      return { rand: new Doppelrand(szene), schild, wort: new Pixeltext(szene, 0, 0, '2X', 0xffd860).setDepth(e + 3.2) };
+    });
   }
 
   strecke(anlass: 'springen' | 'landen' | 'fangen'): void {
@@ -60,10 +78,23 @@ export class Figurbild {
     this.hinten.setPosition(x, rand);
     this.vorne.setPosition(x, rand);
     this.stapel.forEach((d, i) => {
-      const was = f.korb[i];
-      d.setVisible(!!was);
-      if (was) d.setFrame(dingbild(was)).setPosition(Math.round(x + this.neigung * i), y - A.erstes - i * K.jeDing + oben + wippt);
+      const drin = f.korb[i];
+      const [dx, dy] = [Math.round(x + this.neigung * i), y - A.erstes - i * K.jeDing + oben + wippt];
+      d.setVisible(!!drin);
+      if (drin) d.setFrame(dingbild(drin.was)).setPosition(dx, dy);
+      this.markiere(this.marken[i], drin?.doppelt ? drin.was : undefined, dx, dy, this.tiefe + 2 + i * 0.1, zeit);
     });
+  }
+
+  private markiere({ rand, schild, wort }: Marke, was: string | undefined, x: number, y: number, tiefe: number, zeit: number): void {
+    schild.setVisible(!!was);
+    wort.setVisible(!!was);
+    if (!was) return rand.zeige(false);
+    rand.zeichne(was, x, y, tiefe, zeit);
+    // Auf der Seite, von der die Figur wegschaut.
+    const links = this.figur.blick > 0 ? x - 21 : x + 10;
+    schild.setPosition(links, y - 11);
+    wort.setPosition(links, y - 11);
   }
 
   private pose(): Pose {

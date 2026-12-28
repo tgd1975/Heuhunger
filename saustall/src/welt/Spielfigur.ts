@@ -1,5 +1,5 @@
 import type { Ding } from './Ding';
-import type { Eingabe, Wer } from './typen';
+import type { Eingabe, Korbding, Wer } from './typen';
 import { WERTE } from './werte';
 
 const { figur: F, korb: K, maennchen, zimmer } = WERTE;
@@ -17,7 +17,7 @@ export class Spielfigur {
   /** So lange wirkt das letzte Leckerli noch. */
   flott = 0;
   /** Was im Korb liegt, das Oberste zuletzt */
-  readonly korb: string[] = [];
+  readonly korb: Korbding[] = [];
   /** Schritte, bis sie wieder etwas aufheben kann */
   bueckt = 0;
   private gedrueckt = 0;

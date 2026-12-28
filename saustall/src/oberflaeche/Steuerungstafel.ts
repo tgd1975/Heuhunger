@@ -8,7 +8,7 @@ import { ANSICHT } from '../ansicht';
 import knoepfe from '../../daten/knoepfe.json';
 import { steuerungszeilen, type Zeile } from '../steuerungstext';
 import { texte } from '../texte';
-import type { Wer } from '../welt/typen';
+import type { Spielart, Wer } from '../welt/typen';
 
 const { breite: B, zeile: H, bildX, textX, spalten } = ANSICHT.steuerungstafel;
 /** Dieselben Zeichen wie auf den Knöpfen am Bildschirm */
@@ -20,11 +20,12 @@ const BILDER: Record<Zeile['tat'], string[][]> = {
 };
 
 /** Vor dem ersten Tag: welche Taste was macht und wozu. */
-export function zeigeSteuerung(szene: Phaser.Scene, wer: Wer[], geraet: Geraet, los: () => void): Auswahl {
-  const zeilen = steuerungszeilen(wer, geraet);
+export function zeigeSteuerung(szene: Phaser.Scene, wer: Wer[], art: Spielart, geraet: Geraet, los: () => void): Auswahl {
+  const zeilen = steuerungszeilen(wer, geraet, art);
   const zweiSpalten = zeilen[0].tasten.length > 1;
   const ab = zweiSpalten ? 30 : 20;
-  const knopfY = ab + zeilen.length * H + 1;
+  const merke = art === 'miteinander' ? texte.steuerung.miteinander.merke : undefined;
+  const knopfY = ab + zeilen.length * H + (merke ? 12 : 1);
   const tafel = new Holztafel(szene, B, knopfY + 18);
   const schreibe = (x: number, y: number, text: string, farbe: number): void => void tafel.add(new Pixeltext(szene, x, y, text, farbe));
   tafel.schreibe(6, texte.steuerung.titel, FARBE.tafel);
@@ -41,6 +42,7 @@ export function zeigeSteuerung(szene: Phaser.Scene, wer: Wer[], geraet: Geraet, 
     z.tasten.forEach((t, n) => schreibe(spalten[n], y, t, FARBE.schrift));
     schreibe(textX, y + 10, z.wozu, FARBE.tafel);
   });
+  if (merke) tafel.schreibe(ab + zeilen.length * H + 1, merke, FARBE.schrift);
   const weg = (): void => {
     tafel.destroy();
     los();

@@ -1,6 +1,7 @@
 import { Ding } from '../src/welt/Ding';
 import type { Seite } from '../src/welt/Seite';
-import { NICHTS, type Eingabe, type Ereignis, type Leveldaten, type Wer } from '../src/welt/typen';
+import type { Spielfigur } from '../src/welt/Spielfigur';
+import { NICHTS, type Eingabe, type Eingaben, type Ereignis, type Leveldaten, type Spielart, type Wer } from '../src/welt/typen';
 import { Welt } from '../src/welt/Welt';
 import { Testspieler } from './Testspieler';
 
@@ -29,17 +30,29 @@ export function tipp(...tasten: Taste[]): Eingabe {
 export const halte = (...tasten: Taste[]): Eingabe => ({ ...tipp(...tasten), neu: NICHTS.neu });
 
 export function laufe(welt: Welt, schritte: number, e: Eingabe = NICHTS, wer: Wer = welt.wer[0]): Ereignis[] {
+  return beide(welt, schritte, { [wer]: e });
+}
+
+/** Wie `laufe`, aber für jede Figur ihre eigene Eingabe. */
+export function beide(welt: Welt, schritte: number, eingaben: Eingaben): Ereignis[] {
   const liste: Ereignis[] = [];
   for (let i = 0; i < schritte; i++) {
-    welt.schritt({ [wer]: e });
+    welt.schritt(eingaben);
     liste.push(...welt.nimmEreignisse());
   }
   return liste;
 }
 
+/** Legt Dinge in den Korb, das Letzte obenauf. */
+export function packe(figur: Spielfigur, ...was: string[]): void {
+  figur.korb.push(...was.map((w) => ({ was: w, doppelt: false })));
+}
+
+export const inhalt = (figur: Spielfigur): string[] => figur.korb.map((k) => k.was);
+
 /** Eine Seite, auf der von selbst nichts mehr fällt. */
-export function stille(wer: Wer[] = ['muffin']): Welt {
-  const welt = new Welt(LEER, wer);
+export function stille(wer: Wer[] = ['muffin'], art?: Spielart): Welt {
+  const welt = new Welt(LEER, wer, art);
   // Die eine Socke kommt nie dran, sonst ginge gleich die Tür auf.
   for (const s of welt.seiten) Object.assign(s, { regen: [{ was: 'socke', ab: 1e9, ort: 0.5, seite: 1 }] });
   return welt;
@@ -59,9 +72,9 @@ export function mitte(seite: Seite, art: string): number {
 }
 
 /** Spielt einen Tag bis zur Kontrolle. */
-export function spiele(level: Leveldaten, wer: Wer[], traege: number[] = [1, 1]): Welt {
-  const welt = new Welt(level, wer);
-  const spieler = welt.seiten.map((s, i) => new Testspieler(s, traege[i]));
+export function spiele(level: Leveldaten, wer: Wer[], traege: number[] = [1, 1], art?: Spielart): Welt {
+  const welt = new Welt(level, wer, art);
+  const spieler = welt.seiten.flatMap((s) => s.figuren.map((f) => [s, f] as const)).map(([s, f], i) => new Testspieler(s, traege[i], f));
   while (welt.phase !== 'tuer' && welt.zeit < 20000) welt.schritt(Object.fromEntries(spieler.map((s, i) => [wer[i], s.eingabe()])));
   return welt;
 }

@@ -4,7 +4,11 @@
     "spruch": ["WER HAT HIER SAUSTALL GESAGT?", "UNTERM BETT IST AUCH AUFGERÄUMT."],
     "muffin": { "titel": "MUFFIN ALLEIN", "text": "KRIECHT UND HEBT DABEI AUF" },
     "brownie": { "titel": "BROWNIE ALLEIN", "text": "MACHT MÄNNCHEN, FÄNGT FRÜHER" },
+    "miteinander": { "titel": "MITEINANDER", "text": "ZU ZWEIT IN EINEM ZIMMER" },
     "duell": { "titel": "GEGENEINANDER", "text": "ZU ZWEIT, MIT KLEBEBAND" },
+    "wie_lang": "WIE LANG?",
+    "woche": { "titel": "GANZE WOCHE", "text": "{n} TAGE, UM DEN WOCHENSIEG" },
+    "einzeln": { "titel": "EIN TAG", "text": "MIT REVANCHE" },
     "am_handy": "AM HANDY ZU ENG, AM TABLET GEHT ES",
     "welcher_tag": "WELCHER TAG?",
     "gesperrt": "ZUERST {n} AUFRÄUMEN",
@@ -30,28 +34,42 @@
       "heben": "WAS LIEGT, KOMMT WIEDER IN DEN KORB"
     },
     "muffin": { "heben": "MUFFIN HEBT AUCH IM KRIECHEN AUF" },
-    "brownie": { "springen": "BROWNIE SPRINGT HÖHER ALS MUFFIN", "heben": "BROWNIE MUSS DAFÜR STEHEN BLEIBEN" }
+    "brownie": { "springen": "BROWNIE SPRINGT HÖHER ALS MUFFIN", "heben": "BROWNIE MUSS DAFÜR STEHEN BLEIBEN" },
+    "miteinander": { "tun": "VOR DEM MÖBEL EINRÄUMEN, SONST ZUWERFEN", "merke": "ZUGEWORFEN UND GEFANGEN ZÄHLT DOPPELT!" }
   },
   "spiel": {
     "endspurt": "OBEN IST LEER. SCHNELL NOCH!",
     "schickt": "{n}X MIST HINÜBER!",
+    "zugeworfen": "2X!",
+    "doppelt": "2X! +{n}",
     "stapel": { "3": "DREI AUF EINMAL!", "4": "VIER AUF EINMAL!", "5": "DER GANZE KORB!" }
   },
   "urteil": { "saustall": "SAUSTALL!", "nagut": "NA GUT.", "blitzblank": "BLITZBLANK!" },
   "kommentar": {
     "saustall": "NOCH EINMAL, BITTE. MIT BODEN.",
     "nagut": "MAN KANN WIEDER GEHEN.",
-    "blitzblank": "WER SEID IHR, UND WO IST DER BODEN HER?",
+    "blitzblank": "WER WAR DAS, UND WO IST DER BODEN HER?",
     "gestopft": "UNTERS BETT SCHAUT ZUM GLÜCK NIEMAND."
   },
   "duell": { "sieg": "{n} GEWINNT!", "gleich": "UNENTSCHIEDEN", "gleich_text": "BEIDE HABEN ANGEFANGEN." },
+  "kopf": { "beide": "BEIDE" },
+  "woche": {
+    "sieg": "{n} HOLT DIE WOCHE!",
+    "punkte_entscheiden": "GLEICH VIELE TAGE, MEHR PUNKTE.",
+    "tage": "TAGE GEWONNEN",
+    "weiter": "NÄCHSTER TAG",
+    "ende": "WOCHENSIEG",
+    "aufgeben": "WOCHE AUFGEBEN",
+    "neu": "NEUE WOCHE"
+  },
   "ergebnis": {
     "eingeraeumt": "EINGERÄUMT",
+    "doppelt": "DAVON DOPPELT",
     "gefressen": "GEFRESSEN",
     "unterm": "UNTERM BETT",
     "rest": "LIEGT NOCH DA",
     "punkte": "PUNKTE",
-    "best": "BISHER {n}",
+    "best": "BISHER HÖCHSTENS {n}",
     "rekord": "SO VIEL WAR ES NOCH NIE",
     "weiter": "NÄCHSTER TAG",
     "nochmal": "NOCH EINMAL",

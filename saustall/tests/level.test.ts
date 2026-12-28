@@ -3,7 +3,7 @@ import moebel from '../daten/moebel.json';
 import { zufallAus } from '../../gemeinsam/zufall';
 import { LEVEL } from '../src/leveldaten';
 import { plane } from '../src/welt/Regen';
-import type { Eingaben, Moebelart, Wer } from '../src/welt/typen';
+import type { Eingaben, Moebelart, Spielart, Wer } from '../src/welt/typen';
 import { Welt } from '../src/welt/Welt';
 import { DINGE, sorteVon, WERTE } from '../src/welt/werte';
 import { spiele, tipp } from './hilfen';
@@ -39,9 +39,21 @@ describe.each(LEVEL.map((l) => [l.tag, l] as const))('%s', (_, level) => {
   });
 
   test('wer nichts tut, lebt im Saustall', () => {
-    const welt = new Welt(level, ['muffin']);
-    while (welt.phase !== 'tuer') welt.schritt({});
-    expect(welt.urteil(welt.seiten[0])).toBe('saustall');
+    for (const welt of [new Welt(level, ['muffin']), new Welt(level, ['muffin', 'brownie'], 'miteinander')]) {
+      while (welt.phase !== 'tuer') welt.schritt({});
+      expect(welt.urteil(welt.seiten[0])).toBe('saustall');
+    }
+  });
+
+  test.each([['muffin', 'brownie'], ['brownie', 'muffin']] as Wer[][])('miteinander zu schaffen, %s links und %s rechts, auch gemütlich', (...wer: Wer[]) => {
+    for (const traege of [FLINK, GEMUETLICH]) {
+      const welt = spiele(level, wer, [traege, traege], 'miteinander');
+      const [s] = welt.seiten;
+      expect(welt.phase).toBe('tuer');
+      expect(s.gefallen).toBe(Math.round(level.anzahl * WERTE.miteinander.mehr));
+      expect(welt.urteil(s), `Rest ${s.rest}`).not.toBe('saustall');
+      expect(s.punkte).toBeGreaterThan(1500);
+    }
   });
 
   test('gegeneinander gewinnt, wer flinker ist, egal auf welcher Seite', () => {
@@ -51,24 +63,29 @@ describe.each(LEVEL.map((l) => [l.tag, l] as const))('%s', (_, level) => {
     }
   });
 
-  test('bei wildem Drücken bleibt alles im Bild, und nichts geht verloren', () => {
-    for (const wer of [['muffin'], ['muffin', 'brownie']] as Wer[][]) {
-      const welt = new Welt(level, wer);
-      const z = zufallAus(77);
-      let e: Eingaben = {};
-      let mist = 0;
-      while (welt.phase !== 'tuer') {
-        if (welt.zeit % 7 === 0) e = Object.fromEntries(wer.map((w) => [w, tipp(...(['links', 'rechts', 'runter', 'sprung', 'tun'] as const).filter(() => z() < 0.35))]));
-        welt.schritt(e);
-        for (const s of welt.seiten) {
-          for (const d of s.dinge) expect(d.x >= 0 && d.x <= 320 && d.y > 0 && d.y <= WERTE.zimmer.boden, `${d.was} ${d.x} ${d.y}`).toBe(true);
-          expect(s.figur.korb.length).toBeLessThanOrEqual(WERTE.korb.platz);
-          expect(s.punkte).toBeGreaterThanOrEqual(0);
-        }
-        for (const k of welt.nimmEreignisse()) if (k.art === 'schickt') mist += k.anzahl;
+  test.each([
+    ['allein', ['muffin']],
+    ['gegeneinander', ['muffin', 'brownie']],
+    ['miteinander', ['muffin', 'brownie']],
+    ['miteinander', ['brownie', 'muffin']],
+  ] as [Spielart, Wer[]][])('%s mit %s: bei wildem Drücken bleibt alles im Bild, und nichts geht verloren', (art, wer) => {
+    const welt = new Welt(level, wer, art);
+    const z = zufallAus(77);
+    let e: Eingaben = {};
+    let mist = 0;
+    while (welt.phase !== 'tuer') {
+      if (welt.zeit % 7 === 0) e = Object.fromEntries(wer.map((w) => [w, tipp(...(['links', 'rechts', 'runter', 'sprung', 'tun'] as const).filter(() => z() < 0.35))]));
+      welt.schritt(e);
+      for (const s of welt.seiten) {
+        for (const d of s.dinge) expect(d.x >= 0 && d.x <= 320 && d.y > 0 && d.y <= WERTE.zimmer.boden, `${d.was} ${d.x} ${d.y}`).toBe(true);
+        for (const f of s.figuren) expect(f.korb.length).toBeLessThanOrEqual(WERTE.korb.platz);
+        expect(s.punkte).toBeGreaterThanOrEqual(0);
+        expect(s.bilanz.doppelt).toBeLessThanOrEqual(s.bilanz.eingeraeumt);
       }
-      const alles = welt.seiten.reduce((n, s) => n + s.bilanz.eingeraeumt + s.bilanz.gefressen + s.bilanz.unterm + s.rest, 0);
-      expect(alles).toBe(level.anzahl * wer.length + mist);
+      for (const k of welt.nimmEreignisse()) if (k.art === 'schickt') mist += k.anzahl;
     }
+    const alles = welt.seiten.reduce((n, s) => n + s.bilanz.eingeraeumt + s.bilanz.gefressen + s.bilanz.unterm + s.rest, 0);
+    const geregnet = art === 'miteinander' ? Math.round(level.anzahl * WERTE.miteinander.mehr) : level.anzahl * wer.length;
+    expect(alles).toBe(geregnet + mist);
   });
 });

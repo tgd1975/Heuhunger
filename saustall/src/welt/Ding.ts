@@ -1,7 +1,7 @@
-import type { Sorte } from './typen';
+import type { Sorte, Wer } from './typen';
 import { DINGE, WERTE } from './werte';
 
-const { fall: F, wurf, abprall, zimmer } = WERTE;
+const { fall: F, wurf, abprall, miteinander, zimmer } = WERTE;
 let nummer = 0;
 
 export type Lage = 'wackelt' | 'faellt' | 'fliegt' | 'liegt';
@@ -18,6 +18,10 @@ export class Ding {
   zeit = 0;
   /** So lange fängt es niemand, etwa gleich nach dem Werfen. */
   sperre = 0;
+  /** Wer es geworfen hat, solange es seither nirgends angestoßen ist */
+  werfer?: Wer;
+  /** Wurde schon einmal zugeworfen und gefangen */
+  doppelt = false;
   private mitte: number;
   private gehopst = false;
 
@@ -36,10 +40,14 @@ export class Ding {
     return this.lage === 'faellt' || this.lage === 'fliegt';
   }
 
-  /** Von einem Punkt aus in hohem Bogen. */
-  wirf(x: number, y: number, seite: number, art: 'wurf' | 'abprall'): void {
-    const w = art === 'wurf' ? wurf : abprall;
-    Object.assign(this, { x, y, vx: seite * w.seite, vy: -w.hoch, sperre: w.sperre, lage: 'fliegt', zeit: 0 });
+  /** Von einem Punkt aus in hohem Bogen. Der Zuwurf miteinander geht viel weiter. */
+  wirf(x: number, y: number, seite: number, art: 'wurf' | 'zuwurf' | 'abprall'): void {
+    const w = { wurf, zuwurf: miteinander.wurf, abprall }[art];
+    if (art === 'abprall') this.werfer = undefined;
+    // Zugeworfen bleibt der Bogen unter dem oberen Bett, auch mit vollem Korb oder aus dem Sprung.
+    const platz = Math.max(0, y - miteinander.wurf.gipfel);
+    const hoch = art === 'zuwurf' ? Math.min(w.hoch, Math.sqrt(2 * F.schwerkraft * platz)) : w.hoch;
+    Object.assign(this, { x, y, vx: seite * w.seite, vy: -hoch, sperre: w.sperre, lage: 'fliegt', zeit: 0 });
   }
 
   /** Liefert true, wenn es gerade liegen geblieben ist. */
@@ -56,6 +64,7 @@ export class Ding {
     this.x = Math.max(this.von, Math.min(this.bis, this.x));
     if (this.y < zimmer.boden) return false;
     this.y = zimmer.boden;
+    this.werfer = undefined;
     if (DINGE[this.was].fall === 'springt' && !this.gehopst) {
       this.gehopst = true;
       this.wechsle('fliegt');

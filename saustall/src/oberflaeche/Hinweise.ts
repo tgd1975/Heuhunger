@@ -6,7 +6,7 @@ import daten from '../../daten/hinweise.json';
 import { EBENE } from '../ansicht';
 import { mitTasten } from '../eingabe';
 import { hinweisErledigt, merkeHinweis } from '../spielstand';
-import type { Ereignis } from '../welt/typen';
+import type { Ereignis, Spielart } from '../welt/typen';
 
 interface Hinweis {
   text: string;
@@ -23,24 +23,27 @@ export class Hinweise {
   private readonly grund: Phaser.GameObjects.Graphics;
   private readonly text: Pixeltext;
   private readonly kennung: string;
+  private readonly zuZweit: boolean;
+  /** Anlässe, die in dieser Spielart nichts zu sagen haben */
+  private readonly ohne: string[];
   private gezaehlt = 0;
   /** Ein Einwurf, der sich kurz vordrängt */
   private einwurf = 0;
 
-  constructor(
-    szene: Phaser.Scene,
-    tag: string,
-    private readonly zuZweit: boolean,
-  ) {
-    this.kennung = zuZweit ? 'duell' : tag;
-    this.liste = hinweisErledigt(this.kennung) ? [] : [...(zuZweit ? daten.duell : (TAGE[tag] ?? []))];
+  constructor(szene: Phaser.Scene, tag: string, art: Spielart) {
+    this.zuZweit = art !== 'allein';
+    this.ohne = (daten.ohne as Record<string, string[]>)[art] ?? [];
+    // Allein hat jeder Tag seine Hinweise, zu zweit jede Spielart.
+    const zuZweit = art === 'miteinander' ? { kennung: 'miteinander', liste: daten.miteinander } : { kennung: 'duell', liste: daten.duell };
+    this.kennung = this.zuZweit ? zuZweit.kennung : tag;
+    this.liste = hinweisErledigt(this.kennung) ? [] : [...(this.zuZweit ? zuZweit.liste : (TAGE[tag] ?? []))];
     this.grund = szene.add.graphics().setDepth(EBENE.kopf);
     this.text = new Pixeltext(szene, 0, HOEHE - 9, ' ', FARBE.hell).setDepth(EBENE.kopf);
     this.zeige();
   }
 
   hoere(e: Ereignis): void {
-    if (e.art in ANLASS && !this.einwurf && !hinweisErledigt(e.art)) {
+    if (e.art in ANLASS && !this.ohne.includes(e.art) && !this.einwurf && !hinweisErledigt(e.art)) {
       merkeHinweis(e.art);
       this.einwurf = daten.anlassSchritte;
       this.zeige(ANLASS[e.art]);

@@ -1,8 +1,12 @@
 import type * as Phaser from 'phaser';
+import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
+import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { ANSICHT, EBENE } from '../ansicht';
 import { dingbild, moebelhoch, werferbild, type Plan } from '../grafik';
 import type { Moebel } from '../welt/Moebel';
 import type { Seite } from '../welt/Seite';
+import { texte } from '../texte';
+import type { Welt } from '../welt/Welt';
 import { sorteVon, WERTE } from '../welt/werte';
 
 const PFEIL = 0xf0a83c;
@@ -15,6 +19,8 @@ interface Stueck {
   /** Unterkante des Pfeils */
   oben: number;
   klappert: number;
+  /** Miteinander: über dem Pfeil, für wen er gilt */
+  fuer?: Pixeltext;
 }
 
 /** Kulisse, Möbel mit Schildern, und oben das Kind, das alles herunterwirft. */
@@ -27,13 +33,13 @@ export class Zimmerbild {
 
   constructor(
     private readonly szene: Phaser.Scene,
-    seiten: Seite[],
+    welt: Welt,
   ) {
-    const plan: Plan = seiten.length > 1 ? 'halb' : 'allein';
+    const plan: Plan = welt.art === 'gegeneinander' ? 'halb' : 'allein';
     szene.add.image(0, 0, `saustall-zimmer-${plan}`).setOrigin(0).setDepth(EBENE.kulisse);
     this.pfeile = szene.add.graphics().setDepth(EBENE.effekte);
     this.werfer = szene.add.sprite(160, ANSICHT.bettKante, 'saustall-werfer', 0).setOrigin(0.5, 1).setDepth(EBENE.werfer);
-    for (const seite of seiten) for (const moebel of seite.moebel) this.stelle(seite, moebel, plan);
+    for (const seite of welt.seiten) for (const moebel of seite.moebel) this.stelle(seite, moebel, plan);
   }
 
   /** Oben schaut jemand über den Rand. */
@@ -54,11 +60,18 @@ export class Zimmerbild {
     if (this.wirft > 0) this.wirft--;
     this.werfer.setFrame(werferbild(!this.bleibt ? 'weg' : this.wirft > 0 && this.wirft < ANSICHT.werfer.wirftAb ? 'wirft' : 'schaut'));
     for (const s of this.stuecke) {
-      const oben = s.seite.figur.korb.at(-1);
-      const passt = !!oben && s.moebel.nimmt === sorteVon(oben);
+      const passen = s.seite.figuren.filter((f) => {
+        const oben = f.korb.at(-1);
+        return !!oben && s.moebel.nimmt === sorteVon(oben.was);
+      });
+      const passt = passen.length > 0;
       if (s.klappert > 0) s.klappert--;
       s.bild?.setFrame(passt ? 1 : 0).setX(s.moebel.x + (s.klappert ? (s.klappert % 4 < 2 ? 1 : -1) : 0));
-      if (passt) this.pfeil(s.moebel.x + s.moebel.b / 2, s.oben - 2 - Math.round(Math.abs(Math.sin(zeit * 0.1)) * 3));
+      s.fuer?.setVisible(passt);
+      if (!passt) continue;
+      const [mitte, unten] = [s.moebel.x + s.moebel.b / 2, s.oben - 2 - Math.round(Math.abs(Math.sin(zeit * 0.1)) * 3)];
+      this.pfeil(mitte, unten);
+      if (s.fuer) this.anfangsbuchstaben(s.fuer, passen.map((f) => texte.figuren[f.wer][0]).join(' '), mitte, unten - 22);
     }
   }
 
@@ -72,7 +85,8 @@ export class Zimmerbild {
       this.schild(x + b / 2, oben - 2, ANSICHT.schilder[art as keyof typeof ANSICHT.schilder]);
       oben -= 19;
     }
-    this.stuecke.push({ seite, moebel, bild, oben, klappert: 0 });
+    const fuer = seite.figuren.length > 1 ? new Pixeltext(this.szene, 0, 0, ' ', FARBE.hell).setDepth(EBENE.effekte + 0.1).setVisible(false) : undefined;
+    this.stuecke.push({ seite, moebel, bild, oben, klappert: 0, fuer });
   }
 
   /** Ein Zettel über dem Möbel: Das kommt hier hinein. */
@@ -83,6 +97,12 @@ export class Zimmerbild {
     g.fillStyle(0xfffaec).fillRect(links + 1, unten - 15, 17, 15);
     g.fillStyle(0xc8503c).fillRect(links + 8, unten - 17, 3, 2);
     this.szene.add.image(Math.round(x), unten - 1, 'saustall-dinge', dingbild(was)).setOrigin(0.5, 1).setDepth(EBENE.zeichen);
+  }
+
+  /** Wer zwei Körbe hat, muss wissen, wessen Pfeil es ist. */
+  private anfangsbuchstaben(wort: Pixeltext, text: string, mitte: number, y: number): void {
+    wort.setze(text).zentriere(mitte).setY(y);
+    this.pfeile.fillStyle(PFEILRAND).fillRect(wort.x - 2, y - 1, wort.breite + 4, 9);
   }
 
   private pfeil(x: number, unten: number): void {
