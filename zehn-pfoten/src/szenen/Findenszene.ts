@@ -17,7 +17,7 @@ import { t } from '../oberflaeche/texte';
 import { Finden } from '../uebung/Finden';
 import { zaehltGross } from '../uebung/lektionen';
 import { schliesseAb } from '../uebung/stand';
-import { istGross, klein } from '../uebung/zeichen';
+import { istGross } from '../uebung/zeichen';
 import { hinweisZuFehler, tastenZu } from './hinweise';
 import { zumErgebnis, zurLektion, type Lektionsdaten } from './wege';
 
@@ -67,7 +67,7 @@ export class Findenszene extends Phaser.Scene {
     const { finden } = this;
     const hinweis = finden.zeigtHinweis(performance.now());
     this.tastatur.zeigeHinweis(hinweis ? tastenZu(finden.soll, zaehltGross(this.nr)) : []);
-    this.haende?.zeige(finden.fertig ? undefined : klein(finden.soll));
+    this.haende?.zeige(finden.fertig ? undefined : finden.soll, zaehltGross(this.nr));
     const gross = zaehltGross(this.nr) && istGross(finden.soll);
     this.kopf.schreibe(t(finden.soll === ' ' ? 'finden_leer' : gross ? 'finden_gross' : hinweis ? 'finden_neu' : 'finden_such'));
   }

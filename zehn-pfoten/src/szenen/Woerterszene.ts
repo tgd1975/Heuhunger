@@ -16,7 +16,7 @@ import { schliesseAb } from '../uebung/stand';
 import { Woerter } from '../uebung/Woerter';
 import { tempo, type Wortergebnis } from '../uebung/Wortfolge';
 import { fortschritte, wortzeit } from '../uebung/wortzeiten';
-import { gross, klein } from '../uebung/zeichen';
+import { gross } from '../uebung/zeichen';
 import { hinweisZuFehler, tastenZu } from './hinweise';
 import { zumErgebnis, zurLektion, type Lektionsdaten } from './wege';
 
@@ -67,7 +67,7 @@ export class Woerterszene extends Phaser.Scene {
     const wartet = performance.now() - this.letzterTreffer > werte.woerter.hinweisMs || this.danebenSeither >= werte.woerter.fehlerBisHinweis;
     const zeigt = wartet && soll !== undefined;
     this.tastatur.zeigeHinweis(zeigt ? tastenZu(soll, this.woerter.genau) : []);
-    this.haende?.zeige(zeigt ? klein(soll) : undefined);
+    this.haende?.zeige(zeigt ? soll : undefined, this.woerter.genau);
   }
 
   private tippe(z: string, feststell: boolean): void {

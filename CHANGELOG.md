@@ -14,7 +14,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 - Neues Spiel „Stibitzt!“ als Probe: mit der Maus Gemüse vom Küchentisch holen, in Runden zu einer Minute. Schnappen (zielen und klicken), Schleichen (genau fahren) und Tragen (ziehen und ablegen). Wer danebenklickt oder anstößt, macht Lärm, beim dritten Mal geht das Licht an.
 - Neues Spiel „Saustall!“ als Probe: Vom Stockbett regnet es Wäsche, Bastelzeug, Spielzeug und Mist. Auffangen, stapeln und ins richtige Möbel räumen, bevor jemand zur Kontrolle kommt. Montag, Dienstag und Donnerstag, mit Muffin oder Brownie allein oder zu zweit gegeneinander.
 - Zehn Pfoten: Salatsturm, ab Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
-- Zehn Pfoten: Beim Finden zeigen die Hände immer, welcher Finger dran ist, nicht erst, wenn man hängt.
+- Zehn Pfoten: Beim Finden und beim Abtippen des Briefs zeigen die Hände immer, welcher Finger dran ist. Bei Großbuchstaben auch den für die Umschalttaste.
 
 ### Behoben
 
