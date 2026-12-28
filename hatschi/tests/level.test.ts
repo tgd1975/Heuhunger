@@ -113,3 +113,8 @@ test('im dritten Level sammeln sich Blasen von überall an einer Stelle', () => 
   for (const b of welt.bad.blasen) for (let i = 0; i < WERTE.gefangen.zeit * 0.75; i++) b.bewege(welt.karte);
   for (const b of welt.bad.blasen) expect(Math.abs(b.x - BREIT / 2), `Blase ${b.nr}`).toBeLessThan(30);
 });
+
+test('Level mit einem Loch im Boden, dort stehen die Hinweise oben', () => {
+  const offen = LEVEL.flatMap((l, i) => (new Karte(l).bodenOffen ? [i + 1] : []));
+  expect(offen).toEqual([2, 3, 4, 6, 12, 14, 19]);
+});

@@ -4,6 +4,16 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Bruch
+
+- Zehn Pfoten: Im Salatregen gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Alte Bestwerte bleiben stehen, sind aber leichter zu schlagen.
+
+### Behoben
+
+- Hatschi!: Hinweise verdecken kein Loch im Boden mehr. In Leveln mit offenem Boden stehen sie oben unter der Kopfzeile.
+
+## 0.8.0 – 2026-12-28
+
 ### Neu
 
 - Die Kacheln auf der Hauptseite zeigen jetzt eine Szene aus dem Spiel, die sich beim Aussuchen bewegt. Aussuchen geht auch mit den Pfeiltasten.
