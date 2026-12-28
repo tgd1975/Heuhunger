@@ -10,7 +10,7 @@ export function lobart(e: Ergebnis, rekord: boolean): Lob {
   if (e.geklirrt > e.stuecke) return 'laut';
   if (rekord) return 'rekord';
   if (e.entwischt > e.stuecke) return 'entwischt';
-  if (e.quote >= 0.9 && !e.geklirrt) return 'top';
+  if (e.quote >= 0.9 && !e.geklirrt && !e.gefiept) return 'top';
   return e.quote >= 0.7 ? 'gut' : 'gemuetlich';
 }
 

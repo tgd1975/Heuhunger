@@ -6,7 +6,7 @@ import type { Pose } from '../../../gemeinsam/figuren/posen';
 import type { Wer } from '../../../gemeinsam/figuren/wer';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
-import type { Tragen } from '../regeln/Tragen';
+import type { Schuessel, Tragen } from '../regeln/Tragen';
 import type { Ereignis } from '../regeln/typen';
 import { Geschirr } from './Geschirr';
 import type { Griffbild } from './Griffbild';
@@ -15,6 +15,8 @@ const E = ansicht.ebenen;
 const BLASE = { b: 36, h: 28, y: 117 };
 const SITZT = { neben: 46, y: 170 };
 const POSE_MS = 700;
+/** So schnell zappelt, wem es bald zu lange dauert */
+const ZAPPELT_MS = 180;
 
 interface Platz {
   figur: Figur;
@@ -22,6 +24,7 @@ interface Platz {
   wunsch: string;
   bild?: Phaser.GameObjects.Image;
   poseMs: number;
+  zappeltMs: number;
 }
 
 /** Gemüse, Gläser und die zwei an ihren Schüsseln. Was sie wollen, steht in der Blase. */
@@ -44,7 +47,7 @@ export class Tragbild implements Griffbild {
       const figur = new Figur(szene, s.wer as Wer, x, SITZT.y).setFlipX(seite > 0).setDepth(E.gaeste);
       const blaseX = i === 0 ? 4 + BLASE.b / 2 : regeln.feld.rechts + 12 - BLASE.b / 2;
       maleBlase(g, blaseX);
-      return { figur, blaseX, wunsch: '', poseMs: 0 };
+      return { figur, blaseX, wunsch: '', poseMs: 0, zappeltMs: 0 };
     });
   }
 
@@ -63,24 +66,29 @@ export class Tragbild implements Griffbild {
       const dabei = griff.getragen === s;
       bild.setDepth(dabei ? E.getragen : E.beute).setPosition(dabei ? x : s.x, dabei ? y : s.y);
     }
-    this.plaetze.forEach((p, i) => this.zeigeWunsch(p, griff.schuesseln[i].wunsch, ms));
+    this.plaetze.forEach((p, i) => this.zeigeWunsch(p, griff.schuesseln[i], ms));
   }
 
   reagiere(e: Ereignis): void {
     if (e.art === 'klirr') this.geschirr.wackle({ x: Math.round(e.ort.x), y: Math.round(e.ort.y) });
     if (e.art === 'gelungen') this.posiere(e.ort.x, 'fressen');
     if (e.art === 'mag_nicht') this.posiere(e.ort.x, 'schreck');
+    if (e.art === 'fiept') this.posiere(e.ort.x, 'maennchen').pfeif(1);
   }
 
-  private posiere(x: number, pose: Pose): void {
+  private posiere(x: number, pose: Pose): Figur {
     const platz = this.plaetze[this.griff.schuesseln.findIndex((s) => s.x === x)];
-    platz.figur.pose(pose);
     platz.poseMs = POSE_MS;
+    return platz.figur.pose(pose);
   }
 
-  private zeigeWunsch(p: Platz, wunsch: string, ms: number): void {
+  private zeigeWunsch(p: Platz, schuessel: Schuessel, ms: number): void {
+    const { wunsch } = schuessel;
     p.poseMs -= ms;
-    if (p.poseMs <= 0) p.figur.pose('stehen');
+    p.zappeltMs = this.griff.unruhig(schuessel) ? p.zappeltMs + ms : 0;
+    const hoch = Math.floor(p.zappeltMs / ZAPPELT_MS) % 2 === 1;
+    if (p.poseMs <= 0) p.figur.pose(hoch ? 'maennchen' : 'stehen');
+    p.bild?.setY(BLASE.y - (hoch ? 2 : 0));
     if (p.wunsch === wunsch) return;
     p.wunsch = wunsch;
     p.bild?.destroy();

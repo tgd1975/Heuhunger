@@ -3,12 +3,13 @@ import type { Ergebnis } from '../src/regeln/auswertung';
 import { lobart } from '../src/regeln/spruch';
 
 const RUNDE: Ergebnis = {
-  griff: 'tragen', punkte: 500, stuecke: 20, geklirrt: 0, entwischt: 0, laengsteSerie: 20, quote: 1, note: 'flott', koennen: 0.5,
+  griff: 'tragen', punkte: 500, stuecke: 20, geklirrt: 0, gefiept: 0, entwischt: 0, laengsteSerie: 20, quote: 1, note: 'flott', koennen: 0.5,
 };
 
 test('der Spruch passt zur Runde: Kein Mucks heißt auch wirklich keiner', () => {
   expect(lobart(RUNDE, false)).toBe('top');
   expect(lobart({ ...RUNDE, geklirrt: 2, quote: 0.91 }, false)).toBe('gut');
+  expect(lobart({ ...RUNDE, gefiept: 1 }, false)).toBe('gut');
   expect(lobart(RUNDE, true)).toBe('rekord');
   expect(lobart({ ...RUNDE, stuecke: 0, quote: 0 }, false)).toBe('nichts');
   expect(lobart({ ...RUNDE, geklirrt: 21, quote: 0.48 }, true)).toBe('laut');

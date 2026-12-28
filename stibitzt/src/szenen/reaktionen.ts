@@ -40,6 +40,9 @@ export function reagiere(e: Ereignis, griff: Griffart, effekte: Effekte): void {
     case 'mag_nicht':
       effekte.schreibe(e.ort, texte.mag_nicht, 0xf0946c);
       break;
+    case 'fiept':
+      effekte.schreibe(e.ort, texte.fiep, 0xf0946c, ansicht.hinweisMs);
+      break;
     case 'licht_an':
     case 'licht_aus':
       geraeusch('schaltet');

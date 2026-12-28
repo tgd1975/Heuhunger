@@ -19,6 +19,7 @@ export type Ereignis =
   | { art: 'gelungen'; ort: Ort; punkte: number; serie: number }
   | { art: 'verpasst'; ort: Ort }
   | { art: 'klirr'; ort: Ort; laerm: number }
+  | { art: 'fiept'; ort: Ort; wer: string; laerm: number }
   | { art: 'los'; ort: Ort }
   | { art: 'genommen'; ort: Ort }
   | { art: 'nur_getippt'; ort: Ort }
@@ -37,6 +38,8 @@ export interface Umfeld {
   gelungen(ort: Ort, ms: number, ruhe: number): void;
   verpasst(ort: Ort): void;
   klirre(ort: Ort): void;
+  /** Wem es zu lange dauert, der macht auch Lärm */
+  fiepe(ort: Ort, wer: string): void;
   melde(e: Ereignis): void;
 }
 

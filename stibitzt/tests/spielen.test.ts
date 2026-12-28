@@ -28,6 +28,12 @@ describe.each(griffe as Griffart[])('%s', (art) => {
     expect(hand.runde.schwierigkeit).toBeLessThan(0.5);
   });
 
+  test('wer der Reihe nach bringt, was gewünscht ist, hört kaum ein Fiepen', () => {
+    for (const kann of [GEUEBT, ANFAENGER]) {
+      for (const saat of SAATEN) expect(new Testhand(art, kann, saat).spiele().runde.gefiept).toBeLessThanOrEqual(1);
+    }
+  });
+
   test('Können macht mehr Punkte, wildes Klicken nicht', () => {
     const summe = (kann: typeof GEUEBT): number => SAATEN.reduce((s, saat) => s + new Testhand(art, kann, saat).spiele().runde.punkte, 0);
     expect(summe(GEUEBT)).toBeGreaterThan(summe(ANFAENGER));
