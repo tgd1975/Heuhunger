@@ -70,10 +70,10 @@ Das Gemüse ist eingesperrt. Am Tisch taucht immer genau ein Behälter auf:
 
 Von der Seite: ein hohes Küchenregal bei Nacht. Oben sitzt Brownie an der Kurbel, am Seil hängt ein Korb. Das Mausrad lässt ihn hinunter und zieht ihn herauf.
 
-- **Ziel:** Auf einem Brett liegt Gemüse, daneben leuchtet ein Streifen. Der Korb muss im Streifen 450 ms stillhalten, dann rollt das Gemüse hinein: ein Stück. Das nächste Ziel liegt mindestens 7 Rasten weiter oben oder unten.
-- **Zu weit:** Kurz hinter dem Streifen steht ein Glas. Stößt der Korb an, klirrt es, und er schwingt dorthin zurück, wo er losgefahren ist.
-- **Kniffliger:** Der Streifen reicht 10 → 5 Pixel nach oben und unten, das Glas steht 14 → 6 Pixel dahinter.
-- **Rad:** Eine Raste sind 4 Pixel. Rad zu sich drehen heißt hinunter. Ein Touchpad liefert Bruchteile einer Raste, die zählen genauso. Ein einzelnes Ereignis bewegt höchstens drei Rasten. Die Seite selbst darf dabei nicht rollen oder zoomen.
+- **Ziel:** Auf einem Brett liegt Gemüse, daneben leuchtet ein Streifen. Der Korb muss im Streifen 450 ms stillhalten (1 Pixel Wackeln ist verziehen), dann rollt das Gemüse hinein: ein Stück. Das nächste Ziel kommt nach 500 ms und liegt mindestens 7 Rasten weiter oben oder unten.
+- **Zu weit:** Kurz hinter dem Streifen steht ein Glas. Stößt der Korb an, klirrt es, und er schwingt dorthin zurück, wo er beim Auftauchen des Ziels gehangen ist.
+- **Kniffliger:** Der Streifen reicht 10 → 5 Pixel nach oben und unten, die Korbmitte darf 14 → 6 Pixel darüber hinaus, dann stößt der Korb an. Im Bild steht das Glas deshalb 20 → 12 Pixel dahinter.
+- **Rad:** Eine Raste sind 4 Pixel. Rad zu sich drehen heißt hinunter. Ein Touchpad liefert Bruchteile einer Raste, die zählen genauso. Ein einzelnes Ereignis bewegt höchstens drei Rasten. Am Mac meldet ein gerastetes Rad langsam gedreht fast nichts, dort zählt eine einzelne Bewegung mindestens als ganze Raste. Die Seite selbst darf dabei nicht rollen oder zoomen.
 - **Ruhige Hand:** wie wenig man hin und her korrigiert.
 - **Klicken** macht keinen Lärm, sondern gibt den Hinweis „AM MAUSRAD DREHEN!“. Wo der Zeiger steht, ist egal.
 

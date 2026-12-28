@@ -1,4 +1,6 @@
 import { Knacken } from '../src/regeln/Knacken';
+import kurbeln from '../daten/arten/kurbeln.json';
+import { Kurbeln } from '../src/regeln/Kurbeln';
 import { Leuchten } from '../src/regeln/Leuchten';
 import { abstand } from '../src/regeln/rechnen';
 import { Runde } from '../src/regeln/Runde';
@@ -8,6 +10,7 @@ import { Tragen } from '../src/regeln/Tragen';
 import type { Ereignis, Griffart, Ort } from '../src/regeln/typen';
 
 export const SCHRITT = 1000 / 60;
+const { raste } = kurbeln;
 
 /** Kleiner, wiederholbarer Zufall. */
 export function wuerfel(saat: number): () => number {
@@ -36,6 +39,15 @@ export const GEUEBT: Koennen = { tempo: 420, schleichtempo: 95, reaktionMs: 230,
 export const ANFAENGER: Koennen = { tempo: 190, schleichtempo: 45, reaktionMs: 450, zittern: 5 };
 export const FAHRIG: Koennen = { tempo: 500, schleichtempo: 170, reaktionMs: 150, zittern: 22 };
 
+/**
+ * Wie jemand am Mausrad dreht: Zeit je Raste, wie oft es beim Losdrehen zu viel wird und um wie viele Rasten höchstens.
+ */
+const AM_RAD = new Map<Koennen, { rasteMs: number; zuViel: number; bisZu: number }>([
+  [GEUEBT, { rasteMs: 80, zuViel: 0.15, bisZu: 1 }],
+  [ANFAENGER, { rasteMs: 170, zuViel: 0.35, bisZu: 5 }],
+  [FAHRIG, { rasteMs: 35, zuViel: 0.8, bisZu: 7 }],
+]);
+
 /** Spielt über dieselben Eingaben wie ein Mensch: fahren, drücken, loslassen. */
 export class Testhand {
   readonly runde: Runde;
@@ -44,6 +56,8 @@ export class Testhand {
   private wartet = 0;
   private fehler: Ort = { x: 0, y: 0 };
   private vorhaben = '';
+  /** So viele Rasten will sie am Rad noch drehen, mit Vorzeichen */
+  private rasten = 0;
   /** Wo Muffin gerade erst war: Die Hand sieht ihn mit Verspätung */
   private readonly gesehen: Ort[] = [];
   /** Der zweite Klick eines Doppelklicks, der noch kommt */
@@ -76,6 +90,31 @@ export class Testhand {
     else if (griff instanceof Tragen) this.trage(griff);
     else if (griff instanceof Leuchten) this.leuchte(griff);
     else if (griff instanceof Knacken) this.knacke(griff);
+    else if (griff instanceof Kurbeln) this.kurble(griff);
+  }
+
+  /**
+   * Am Rad: nach einer Schrecksekunde Raste für Raste so weit, wie es bis zum Streifen aussieht, ab und zu
+   * auch zu weit. Dann noch einmal hinschauen und, wenn nötig, nachbessern.
+   */
+  private kurble(g: Kurbeln): void {
+    const { ziel } = g;
+    if (!ziel || g.schwingtMs > 0) return void (this.vorhaben = '');
+    const rad = AM_RAD.get(this.kann)!;
+    const vorhaben = `${ziel.nr}/${this.runde.geklirrt}`;
+    const neu = vorhaben !== this.vorhaben;
+    if (neu || (!this.rasten && Math.abs(g.korb - ziel.y) > ziel.halb)) {
+      this.vorhaben = vorhaben;
+      this.wartet = this.kann.reaktionMs;
+      this.rasten = Math.round((ziel.y - g.korb) / raste) || Math.sign(ziel.y - g.korb);
+      if (this.zufall() < rad.zuViel) this.rasten += Math.sign(this.rasten) * Math.ceil(this.zufall() * rad.bisZu);
+    }
+    if (!this.rasten) return;
+    this.wartet -= SCHRITT;
+    if (this.wartet > 0) return;
+    this.wartet += rad.rasteMs;
+    this.runde.drehe(Math.sign(this.rasten));
+    this.rasten -= Math.sign(this.rasten);
   }
 
   /** Mit der Lampe hinterher: eine halbe Schrecksekunde zu spät und nie ganz ruhig. */

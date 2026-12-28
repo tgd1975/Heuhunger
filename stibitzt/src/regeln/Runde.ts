@@ -1,5 +1,6 @@
 import regeln from '../../daten/regeln.json';
 import { Knacken } from './Knacken';
+import { Kurbeln } from './Kurbeln';
 import { Leuchten } from './Leuchten';
 import { stueckpunkte } from './punkte';
 import { klemme } from './rechnen';
@@ -15,6 +16,7 @@ const GRIFFE: Record<Griffart, new (umfeld: Umfeld) => Griff> = {
   tragen: Tragen,
   leuchten: Leuchten,
   knacken: Knacken,
+  kurbeln: Kurbeln,
 };
 const { laerm: L, schwierigkeit: S } = regeln;
 

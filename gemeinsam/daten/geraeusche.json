@@ -393,6 +393,10 @@
     { "form": "rauschen", "laut": 0.7, "dauer": 0.22, "an": 0.03, "filter": { "art": "lowpass", "hoehe": [1500, 300] } },
     { "form": "triangle", "laut": 0.5, "dauer": 0.2, "tonhoehe": [240, 90] }
   ] },
+  "ratsche": { "laut": 0.18, "streuung": 0.06, "abstand": 0.05, "schichten": [
+    { "form": "rauschen", "laut": 0.8, "dauer": 0.02, "filter": { "art": "bandpass", "hoehe": [1700], "guete": 5 } },
+    { "form": "triangle", "laut": 0.5, "dauer": 0.02, "tonhoehe": [520, 430] }
+  ] },
   "tuer": { "laut": 0.4, "schichten": [
     { "form": "sawtooth", "laut": 0.14, "dauer": 0.5, "an": 0.08, "halten": 0.6, "tonhoehe": [210, 260, 230, 320], "zittern": { "tempo": 30, "tiefe": 90 } },
     { "form": "rauschen", "laut": 0.6, "dauer": 0.08, "start": 0.5, "filter": { "art": "lowpass", "hoehe": [700, 200] } }

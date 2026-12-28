@@ -3,18 +3,19 @@
   "einleitung": "Du bist die Maus und holst Gemüse vom Küchentisch. Eine Runde dauert eine Minute. Leise ist besser als schnell.",
   "abschnitte": [
     {
-      "titel": "Vier Arten zu stibitzen",
+      "titel": "So wird stibitzt",
       "punkte": [
         "Schnappen: hinfahren und klicken, bevor das Gemüse wegrollt. Wer flott ist, bekommt mehr Punkte.",
         "Schleichen: vom leuchtenden Kreis durch die Gasse bis zum Gemüse, ohne ein Glas anzustoßen. Klicken musst du nicht.",
         "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum. Wer zu lange warten muss, wird zappelig und fiept dann einmal.",
         "Leuchten: Es ist finster, und die Maus hat eine Taschenlampe. Muffin kriecht nur im Licht zum Gemüse, also bleib an ihm dran. Verlierst du ihn, such seine Augen. Sitzt er zu lange im Finstern, fiept er. Klicken musst du nicht.",
-        "Knacken: Das Gemüse ist eingesperrt. Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Die falsche Taste klirrt. Dose und Lade bleiben nicht ewig stehen."
+        "Knacken: Das Gemüse ist eingesperrt. Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Die falsche Taste klirrt. Dose und Lade bleiben nicht ewig stehen.",
+        "Kurbeln: Brownie steht an der Kurbel, du drehst am Mausrad. Bring den Korb zum leuchtenden Streifen und halt ihn dort kurz still, bis das Gemüse drin ist. Fährst du zu weit, stößt er ans Glas und schwingt zurück. Klicken musst du nicht. Für die ruhige Hand zählt, wie wenig du hin und her drehst."
       ]
     },
     {
       "titel": "Lärm",
-      "text": ["Danebenklicken, Anstoßen, Fallenlassen und die falsche Schüssel machen Lärm, das Fiepen auch. Beim Leuchten drückt es außerdem die Treffer. Beim dritten Mal geht das Licht an, und du musst kurz warten. Die Uhr läuft weiter, die Punkte bleiben dir.", "Läuft es gut, wird es kniffliger, sonst wieder leichter."]
+      "text": ["Danebenklicken, die falsche Taste, Anstoßen, Fallenlassen und die falsche Schüssel machen Lärm, das Fiepen auch. Beim Leuchten drückt es außerdem die Treffer. Beim dritten Mal geht das Licht an, und du musst kurz warten. Die Uhr läuft weiter, die Punkte bleiben dir.", "Läuft es gut, wird es kniffliger, sonst wieder leichter."]
     },
     {
       "titel": "Was am Schluss dasteht",
@@ -30,13 +31,14 @@
         ["Zielen", "Die Nase der Maus ist die Spitze"],
         ["Klicken und tragen", "Linke Maustaste"],
         ["Lade aufmachen", "Rechte Maustaste, am Mac auch Ctrl und Klick"],
+        ["Korb fahren", "Mausrad, zu dir heißt hinunter"],
         ["Pause in der Runde", "Esc oder ein Klick auf die Uhr"],
         ["Zurück zu den Spielen", "Esc im Hauptmenü"]
       ]
     },
     {
       "titel": "Ohne Maus",
-      "text": ["Am Handy oder Tablet geht es erst, wenn eine Maus dranhängt. Ein Touchpad am Laptop geht auch, ist aber schwieriger. Die rechte Taste geht dort meistens, wenn du mit zwei Fingern tippst."]
+      "text": ["Am Handy oder Tablet geht es erst, wenn eine Maus dranhängt. Ein Touchpad am Laptop geht auch, ist aber schwieriger. Die rechte Taste geht dort meistens, wenn du mit zwei Fingern tippst.", "Das Rad geht am Touchpad mit zwei Fingern."]
     }
   ]
 }

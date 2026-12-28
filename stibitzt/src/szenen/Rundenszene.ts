@@ -4,6 +4,7 @@ import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import { Effekte } from '../darstellung/Effekte';
 import type { Griffbild } from '../darstellung/Griffbild';
 import { Knackbild } from '../darstellung/Knackbild';
+import { Kurbelbild } from '../darstellung/Kurbelbild';
 import { Leiste, LEISTE_UNTEN } from '../darstellung/Leiste';
 import { Schleichbild } from '../darstellung/Schleichbild';
 import { Schnappbild } from '../darstellung/Schnappbild';
@@ -17,6 +18,7 @@ import { zeigeErklaerung } from '../oberflaeche/Erklaertafel';
 import { schreibeGross } from '../oberflaeche/grossschrift';
 import { zeigePause } from '../oberflaeche/Pausentafel';
 import { werteAus } from '../regeln/auswertung';
+import type { Kurbeln } from '../regeln/Kurbeln';
 import { eines } from '../regeln/rechnen';
 import type { Knacken } from '../regeln/Knacken';
 import type { Leuchten } from '../regeln/Leuchten';
@@ -42,6 +44,7 @@ const BILDER: Record<Griffart, (szene: Phaser.Scene, griff: Griff) => Griffbild>
   tragen: (szene, griff) => new Tragbild(szene, griff as Tragen),
   leuchten: (szene, griff) => new Leuchtbild(szene, griff as Leuchten),
   knacken: (szene, griff) => new Knackbild(szene, griff as Knacken),
+  kurbeln: (szene, griff) => new Kurbelbild(szene, griff as Kurbeln),
 };
 
 /** Eine Runde am Bildschirm: Erklärung, Anzählen, sechzig Sekunden, Schluss. */
@@ -118,9 +121,10 @@ export class Rundenszene extends Phaser.Scene {
     for (const art of ['pointerup', 'pointerupoutside']) {
       input.on(art, (p: Phaser.Input.Pointer) => !p.wasTouch && p.button === 0 && this.zustand === 'laeuft' && this.runde.lasse({ x: p.x, y: p.y }));
     }
-    const radAus = hoereRad(this.game.canvas.parentElement ?? this.game.canvas, (n) => {
+    const beiRad = (n: number): void => {
       if (this.zustand === 'laeuft') this.runde.drehe(n);
-    });
+    };
+    const radAus = hoereRad(this.game.canvas.parentElement ?? this.game.canvas, beiRad, MAC);
     this.events.once('shutdown', radAus);
     input.keyboard?.on('keydown', (e: KeyboardEvent) => e.code === 'Escape' && this.pausiere());
     const beiWeg = (): void => this.pausiere();

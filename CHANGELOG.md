@@ -8,6 +8,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 - Stibitzt!: vierte Spielart „Leuchten“. Es ist finster, die Maus hat eine Taschenlampe, und Muffin kriecht nur im Licht zu seinem Gemüse. Sitzt er zu lange im Finstern, fiept er, und das ist Lärm. Das Menü steht jetzt in zwei Spalten.
 - Stibitzt!: neue Spielart „Knacken“. Das Gemüse ist eingesperrt: Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Wer die falsche Taste nimmt, macht Lärm.
+- Stibitzt!: neue Spielart „Kurbeln“. Mit dem Mausrad fährt man einen Korb am Küchenregal auf und ab und hält ihn beim leuchtenden Streifen still, dann rollt das Gemüse hinein. Wer zu weit dreht, stößt ans Glas.
 
 ## 0.9.0 – 2026-12-28
 
