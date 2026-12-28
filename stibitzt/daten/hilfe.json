@@ -3,16 +3,16 @@
   "einleitung": "Du bist die Maus und holst Gemüse vom Küchentisch. Eine Runde dauert eine Minute. Leise ist besser als schnell.",
   "abschnitte": [
     {
-      "titel": "Die drei Griffe",
+      "titel": "Drei Arten zu stibitzen",
       "punkte": [
         "Schnappen: hinfahren und klicken, bevor das Gemüse wegrollt. Kleine Stücke zählen mehr.",
         "Schleichen: vom leuchtenden Kreis durch die Gasse bis zum Gemüse, ohne ein Glas anzustoßen. Klicken musst du nicht.",
-        "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum."
+        "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum. Wer zu lange warten muss, wird zappelig und fiept dann einmal."
       ]
     },
     {
       "titel": "Lärm",
-      "text": ["Danebenklicken, Anstoßen und Fallenlassen klirrt. Beim dritten Mal geht das Licht an, und alles steht kurz still. Danach geht es weiter, die Punkte bleiben dir."]
+      "text": ["Danebenklicken, Anstoßen und Fallenlassen klirrt. Auch das Fiepen beim Tragen ist Lärm. Beim dritten Mal geht das Licht an, und alles steht kurz still. Danach geht es weiter, die Punkte bleiben dir."]
     },
     {
       "titel": "Was am Schluss dasteht",

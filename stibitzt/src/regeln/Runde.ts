@@ -17,8 +17,9 @@ export class Runde implements Umfeld {
   laengsteSerie = 0;
   stuecke = 0;
   geklirrt = 0;
+  gefiept = 0;
   entwischt = 0;
-  /** Klirrt es zu oft, geht das Licht an */
+  /** Wird es zu laut, geht das Licht an */
   laerm = 0;
   /** So lange ist es noch hell */
   licht = 0;
@@ -101,17 +102,29 @@ export class Runde implements Umfeld {
   klirre(ort: Ort): void {
     this.geklirrt++;
     this.serie = 0;
-    this.laerm++;
     this.passeAn(S.klirr);
-    this.melde({ art: 'klirr', ort: { x: ort.x, y: ort.y }, laerm: this.laerm });
-    if (this.laerm < L.grenze) return;
-    this.licht = L.lichtMs;
-    this.griff.unterbrich();
-    this.melde({ art: 'licht_an' });
+    this.melde({ art: 'klirr', ort: { x: ort.x, y: ort.y }, laerm: ++this.laerm });
+    this.horche();
+  }
+
+  /** Lärm, aber kein Fehlgriff: Die Serie bleibt, und als Versuch zählt es nicht. */
+  fiepe(ort: Ort, wer: string): void {
+    this.gefiept++;
+    this.passeAn(S.fiep);
+    this.melde({ art: 'fiept', ort: { x: ort.x, y: ort.y }, wer, laerm: ++this.laerm });
+    this.horche();
   }
 
   melde(e: Ereignis): void {
     this.ereignisse.push(e);
+  }
+
+  /** War es zu laut, geht das Licht an. */
+  private horche(): void {
+    if (this.laerm < L.grenze) return;
+    this.licht = L.lichtMs;
+    this.griff.unterbrich();
+    this.melde({ art: 'licht_an' });
   }
 
   private get wach(): boolean {

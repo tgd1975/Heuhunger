@@ -12,6 +12,8 @@ export interface Ergebnis {
   punkte: number;
   stuecke: number;
   geklirrt: number;
+  /** Nur beim Tragen: wie oft es wem zu lange gedauert hat */
+  gefiept: number;
   entwischt: number;
   laengsteSerie: number;
   /** Anteil der gelungenen Versuche, 0 bis 1 */
@@ -38,12 +40,12 @@ function benote(wert: number, flott: number, ueben: number): Note {
 }
 
 export function werteAus(runde: Runde): Ergebnis {
-  const { art: griff, punkte, stuecke, geklirrt, entwischt, laengsteSerie, schwierigkeit: koennen } = runde;
+  const { art: griff, punkte, stuecke, geklirrt, gefiept, entwischt, laengsteSerie, schwierigkeit: koennen } = runde;
   const alles = stuecke + geklirrt + entwischt;
   const quote = alles ? stuecke / alles : 0;
   const mittelMs = mittel(runde.zeiten);
   const ruhe = mittel(runde.ruhe);
-  const ergebnis = { griff, punkte, stuecke, geklirrt, entwischt, laengsteSerie, quote, mittelMs, ruhe, koennen };
+  const ergebnis = { griff, punkte, stuecke, geklirrt, gefiept, entwischt, laengsteSerie, quote, mittelMs, ruhe, koennen };
   if (mittelMs === undefined || ruhe === undefined) return { ...ergebnis, note: 'ueben' };
   const zeit = N.tempoMs[griff];
   const noten = {

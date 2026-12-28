@@ -139,6 +139,52 @@ describe('Tragen', () => {
     expect(griff.getragen).toBeUndefined();
   });
 
+  describe('wer zu lange wartet', () => {
+    const [geduldig, ungeduldig] = regeln.tragen.geduldMs;
+    const warte = (runde: Runde, ms: number): void => {
+      for (let t = 0; t < ms; t += 10) runde.schritt(10);
+    };
+
+    test('wird zuerst zappelig und fiept dann genau einmal, das ist Lärm, aber kein Fehlgriff', () => {
+      const { runde, griff } = neu();
+      runde.serie = 4;
+      warte(runde, geduldig - regeln.tragen.unruhigMs - 10);
+      expect(griff.schuesseln.some((s) => griff.unruhig(s))).toBe(false);
+      warte(runde, 10);
+      expect(griff.schuesseln.every((s) => griff.unruhig(s))).toBe(true);
+      expect(arten(runde)).toEqual([]);
+      warte(runde, regeln.tragen.unruhigMs + 20);
+      expect(arten(runde)).toEqual(['fiept', 'fiept']);
+      expect(griff.schuesseln.some((s) => griff.unruhig(s))).toBe(false);
+      expect(runde).toMatchObject({ laerm: 2, gefiept: 2, geklirrt: 0, serie: 4 });
+      warte(runde, geduldig);
+      expect(arten(runde)).toEqual([]);
+    });
+
+    test('ein neuer Wunsch fängt von vorn an, je kniffliger, desto kürzer', () => {
+      const { runde, griff } = neu();
+      warte(runde, geduldig - 100);
+      runde.schwierigkeit = 1;
+      const { x, y } = gewuenscht(griff, 0);
+      runde.druecke({ x, y });
+      griff.lasse(griff.schuesseln[0]);
+      expect(griff.schuesseln[0]).toMatchObject({ wartetMs: 0, geduldMs: ungeduldig, gefiept: false });
+      expect(griff.schuesseln[1].wartetMs).toBeGreaterThan(0);
+    });
+
+    test('als dritter Lärm macht es das Licht an, der andere fiept erst danach', () => {
+      const { runde } = neu();
+      runde.klirre({ x: 160, y: 5 });
+      runde.klirre({ x: 160, y: 5 });
+      runde.nimmEreignisse();
+      warte(runde, Math.ceil(geduldig / 10) * 10 + 500);
+      expect(arten(runde)).toEqual(['fiept', 'licht_an']);
+      warte(runde, regeln.laerm.lichtMs);
+      expect(arten(runde)).toEqual(['licht_aus', 'fiept']);
+      expect(runde.laerm).toBe(1);
+    });
+  });
+
   test('Gläser stehen nie so, dass es keinen Weg gibt', () => {
     for (const saat of SAATEN) {
       const runde = new Runde('tragen', wuerfel(saat), 1);

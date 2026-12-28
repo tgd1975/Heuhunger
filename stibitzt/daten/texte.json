@@ -7,7 +7,7 @@
   "erklaerung": {
     "schnappen": ["AM TISCH TAUCHT GEMÜSE AUF.", "FAHR HIN UND KLICK, BEVOR ES WEGROLLT.", "DIE NASE DER MAUS IST DIE SPITZE."],
     "schleichen": ["FAHR ZUM LEUCHTENDEN KREIS, DANN DURCH", "DIE GASSE BIS ZUM GEMÜSE. KLICKEN MUSST DU NICHT.", "KLIRRT ES, GEHT ES BEIM KREIS WEITER."],
-    "tragen": ["NIMM EIN GEMÜSE, HALT DIE TASTE GEDRÜCKT", "UND LASS ES ÜBER DER SCHÜSSEL LOS.", "WAS WER WILL, STEHT IN DER BLASE."]
+    "tragen": ["ZIEH DAS GEMÜSE MIT GEDRÜCKTER TASTE IN", "DIE SCHÜSSEL. WER WAS WILL, SAGT DIE BLASE.", "WER ZU LANGE WARTET, FIEPT. AUCH DAS IST LÄRM."]
   },
   "laerm": ["DANEBEN KLIRRT ES. BEIM DRITTEN MAL", "GEHT DAS LICHT AN UND ALLES STEHT STILL."],
   "los": "LOS GEHT'S",
@@ -20,6 +20,7 @@
   "laut": "LÄRM",
   "halten": "TASTE GEDRÜCKT HALTEN!",
   "mag_nicht": "DAS NICHT!",
+  "fiep": "FIEP!",
   "licht": ["HALLO? IST DA WER?", "WAR DA WAS?", "ICH HÖR DOCH WAS.", "WER IST DA IN DER KÜCHE?"],
   "aus": "AUS! AB INS LOCH.",
   "pause": "PAUSE",
@@ -34,9 +35,10 @@
     "tempo": "TEMPO",
     "ruhe": "RUHIGE HAND",
     "geklirrt": "GEKLIRRT",
+    "gefiept": "GEFIEPT",
     "serie": "SERIE",
     "nochmal": "NOCHMAL",
-    "menue": "ANDERER GRIFF",
+    "menue": "WAS ANDERES",
     "sekunden": "{n} S",
     "prozent": "{n} %"
   },

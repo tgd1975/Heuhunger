@@ -15,6 +15,10 @@ export interface Schuessel extends Ort {
   wer: string;
   /** Bild des Gemüses, das hier hineingehört */
   wunsch: string;
+  /** So lange wartet er oder sie schon auf diesen Wunsch */
+  wartetMs: number;
+  geduldMs: number;
+  gefiept: boolean;
 }
 
 /** Ziehen und ablegen: Gemüse in die richtige Schüssel, um die Gläser herum. */
@@ -31,8 +35,8 @@ export class Tragen implements Griff {
 
   constructor(private readonly umfeld: Umfeld) {
     while (this.stuecke.length < T.stuecke) this.legeNach();
-    this.schuesseln = T.schuesseln.map((s) => ({ ...s, wunsch: '' }));
-    for (const s of this.schuesseln) s.wunsch = this.neuerWunsch();
+    this.schuesseln = T.schuesseln.map((s) => ({ ...s, wunsch: '', wartetMs: 0, geduldMs: 0, gefiept: false }));
+    for (const s of this.schuesseln) this.wuensche(s);
     this.stelleGlaeser();
   }
 
@@ -74,23 +78,37 @@ export class Tragen implements Griff {
     this.umfeld.gelungen(s, this.ms, this.weg?.ruhe(ort) ?? 1);
     this.ms = 0;
     this.legeNach();
-    s.wunsch = this.neuerWunsch();
+    this.wuensche(s);
     this.stelleGlaeser();
     this.umfeld.melde({ art: 'neu' });
   }
 
   schritt(ms: number): void {
     this.ms += ms;
+    for (const s of this.schuesseln) s.wartetMs += ms;
+    // Nur einer auf einmal: Geht dabei das Licht an, fiept der andere erst danach.
+    const s = this.schuesseln.find((k) => !k.gefiept && k.wartetMs >= k.geduldMs);
+    if (!s) return;
+    s.gefiept = true;
+    this.umfeld.fiepe(s, s.wer);
+  }
+
+  /** Gleich wird gefiept. */
+  unruhig(s: Schuessel): boolean {
+    return !s.gefiept && s.wartetMs >= s.geduldMs - T.unruhigMs;
   }
 
   unterbrich(): void {
     this.getragen = undefined;
   }
 
-  /** Etwas, das am Tisch liegt und das sich gerade niemand wünscht. */
-  private neuerWunsch(): string {
-    const vergeben = this.schuesseln.map((s) => s.wunsch);
-    return eines(this.stuecke.map((s) => s.beute.bild).filter((b) => !vergeben.includes(b)), this.umfeld.zufall);
+  /** Etwas, das am Tisch liegt und das sich gerade niemand wünscht. Je kniffliger, desto kürzer die Geduld. */
+  private wuensche(s: Schuessel): void {
+    const vergeben = this.schuesseln.map((k) => k.wunsch);
+    s.wunsch = eines(this.stuecke.map((k) => k.beute.bild).filter((b) => !vergeben.includes(b)), this.umfeld.zufall);
+    s.wartetMs = 0;
+    s.geduldMs = mische(T.geduldMs, this.umfeld.schwierigkeit);
+    s.gefiept = false;
   }
 
   private legeNach(): void {
