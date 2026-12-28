@@ -250,8 +250,9 @@ export class Seite {
     for (const i of hupfen) {
       const y = figur.y - korb.hoehe - i * korb.jeDing;
       const [{ was, doppelt }] = figur.korb.splice(i, 1);
-      // Dorthin, wo mehr Platz ist.
-      const seite = figur.x < (this.von + this.bis) / 2 ? 1 : -1;
+      // Dorthin, wo mehr Platz ist. Genau in der Mitte ist das auf beiden Seiten gespiegelt.
+      const zurMitte = (this.von + this.bis) / 2 - figur.x;
+      const seite = zurMitte > 0 || (zurMitte === 0 && !this.rechts) ? 1 : -1;
       const d = new Ding(was, figur.x, seite, this.von - 4, this.bis + 4);
       d.doppelt = doppelt;
       d.hupf(figur.x, y, seite);

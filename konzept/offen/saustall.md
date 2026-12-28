@@ -1,6 +1,6 @@
 # Konzept: Saustall!
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4b)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4c)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
 
 Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
 

@@ -76,6 +76,13 @@ describe('Luftballon', () => {
     }
   });
 
+  test.each(mitBallon)('%s: unter den letzten Dingen ist keiner', (_, level) => {
+    for (const [breite, mehr] of [[288, 1], [288, WERTE.miteinander.mehr], [128, 1]]) {
+      expect(plane(level, breite, mehr).slice(-WERTE.regen.ohneSchwebendAmSchluss).map((t) => t.was)).not.toContain('ballon');
+    }
+    expect(WERTE.regen.ohneSchwebendAmSchluss).toBe(4);
+  });
+
   test.each(mitBallon)('%s: was kurz hintereinander unten ankommt, liegt nah genug, um beides zu holen', (_, level) => {
     const ankunft = (t: Tropfen): number => t.ab + fall.wackelt + (zimmer.boden - korb.hoehe - zimmer.kante) / fall[DINGE[t.was].fall].tempo;
     for (const [breite, mehr] of [[288, 1], [288, WERTE.miteinander.mehr], [128, 1]]) {
@@ -136,6 +143,35 @@ describe('Die Einzelsocke', () => {
     laufe(welt, 120);
     expect(inhalt(f)).toEqual(['socke', 'stift']);
     expect(s.dinge[0].lage).toBe('liegt');
+  });
+
+  test.each([[60, 1], [260, -1]])('bei x = %s hupft sie dorthin, wo mehr Platz ist', (x, seite) => {
+    const welt = stille();
+    const [f] = welt.figuren;
+    f.x = x;
+    f.korb.push(socke(1));
+    laufe(welt, 60);
+    expect(Math.sign(welt.seiten[0].dinge[0].x - x)).toBe(seite);
+  });
+
+  test('gegeneinander hupft sie auch genau in der Mitte gespiegelt', () => {
+    const welt = stille(BEIDE);
+    for (const f of welt.figuren) {
+      f.x = (f.von + f.bis) / 2;
+      f.korb.push(socke(1));
+    }
+    laufe(welt, 30);
+    const [a, b] = welt.seiten.map((s) => s.dinge[0].x);
+    expect(zimmer.breite - b).toBeCloseTo(a);
+  });
+
+  test('wer ihr gleich nachläuft, hat sie nicht im selben Augenblick wieder', () => {
+    const welt = stille();
+    const [f] = welt.figuren;
+    f.x = 60;
+    f.korb.push(socke(20));
+    const e = laufe(welt, 20 + S.sperre - 1, halte('rechts'));
+    expect([nur(e, 'hupft').length, nur(e, 'faengt').length]).toEqual([1, 0]);
   });
 
   test('wer im letzten Moment einräumt, erwischt sie noch', () => {
