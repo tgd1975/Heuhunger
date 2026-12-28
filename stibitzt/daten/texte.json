@@ -2,14 +2,19 @@
   "griffe": {
     "schnappen": { "name": "SCHNAPPEN", "text": "ZIELEN UND KLICKEN", "stueck": "ERWISCHT" },
     "schleichen": { "name": "SCHLEICHEN", "text": "GENAU FAHREN, NIX UMWERFEN", "stueck": "GEHOLT" },
-    "tragen": { "name": "TRAGEN", "text": "ZIEHEN UND ABLEGEN", "stueck": "GELIEFERT" }
+    "tragen": { "name": "TRAGEN", "text": "ZIEHEN UND ABLEGEN", "stueck": "GELIEFERT" },
+    "leuchten": { "name": "LEUCHTEN", "text": "AN MUFFIN DRANBLEIBEN", "stueck": "GEFRESSEN" }
   },
   "erklaerung": {
     "schnappen": ["AM TISCH TAUCHT GEMÜSE AUF.", "FAHR HIN UND KLICK, BEVOR ES WEGROLLT.", "DIE NASE DER MAUS IST DIE SPITZE."],
     "schleichen": ["FAHR ZUM LEUCHTENDEN KREIS, DANN DURCH", "DIE GASSE BIS ZUM GEMÜSE. KLICKEN MUSST DU NICHT.", "KLIRRT ES, GEHT ES BEIM KREIS WEITER."],
-    "tragen": ["ZIEH DAS GEMÜSE MIT GEDRÜCKTER TASTE IN", "DIE SCHÜSSEL. WER WAS WILL, SAGT DIE BLASE.", "WER ZU LANGE WARTET, FIEPT. AUCH DAS IST LÄRM."]
+    "tragen": ["ZIEH DAS GEMÜSE MIT GEDRÜCKTER TASTE IN", "DIE SCHÜSSEL. WER WAS WILL, SAGT DIE BLASE.", "WER ZU LANGE WARTET, FIEPT. AUCH DAS IST LÄRM."],
+    "leuchten": ["MUFFIN HAT HUNGER, ABER ES IST FINSTER.", "BLEIB MIT DEM LICHT AUF IHM, DANN KRIECHT ER WEITER.", "SITZT ER ZU LANGE IM FINSTERN, FIEPT ER."]
   },
   "laerm": ["DANEBEN KLIRRT ES. BEIM DRITTEN MAL", "GEHT DAS LICHT AN UND ALLES STEHT STILL."],
+  "laerm_bei": {
+    "leuchten": ["SEIN FIEPEN IST LÄRM. BEIM DRITTEN MAL", "GEHT DAS LICHT AN. DIE UHR LÄUFT WEITER."]
+  },
   "los": "LOS GEHT'S",
   "bereit": "HAND AN DIE MAUS",
   "weiter_gehts": "WEITER GEHT'S",

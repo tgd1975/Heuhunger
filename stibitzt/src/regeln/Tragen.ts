@@ -1,10 +1,10 @@
 import beute from '../../daten/beute.json';
-import regeln from '../../daten/regeln.json';
+import tragen from '../../daten/arten/tragen.json';
 import { Handweg } from './Handweg';
 import { abstand, eines, inEllipse, mische, schritte, zwischen } from './rechnen';
 import type { Beute, Griff, Ort, Umfeld } from './typen';
 
-const T = regeln.tragen;
+const T = tragen;
 
 export interface Stueck extends Ort {
   nr: number;

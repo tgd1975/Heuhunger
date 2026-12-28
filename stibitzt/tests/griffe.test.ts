@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import regeln from '../daten/regeln.json';
+import tragen from '../daten/arten/tragen.json';
+import schleichen from '../daten/arten/schleichen.json';
+import schnappen from '../daten/arten/schnappen.json';
 import { abstand } from '../src/regeln/rechnen';
 import { Runde } from '../src/regeln/Runde';
 import type { Schleichen } from '../src/regeln/Schleichen';
@@ -21,7 +24,7 @@ describe('Schnappen', () => {
         runde.schritt(SCHRITT);
         const z = griff.ziel;
         if (!z) continue;
-        if (z.nr !== nr) expect(abstand(z, runde.zeiger)).toBeGreaterThanOrEqual(regeln.schnappen.abstandMin - 1);
+        if (z.nr !== nr) expect(abstand(z, runde.zeiger)).toBeGreaterThanOrEqual(schnappen.abstandMin - 1);
         nr = z.nr;
         expect(z.x > 14 && z.x < 306 && z.y > 30 && z.y < 168).toBe(true);
       }
@@ -37,7 +40,7 @@ describe('Schleichen', () => {
       const strecke = new Strecke(99, saat % 2 === 0, schwierigkeit, wuerfel(saat));
       for (const glas of strecke.glaeser) {
         const nah = Math.min(...strecke.punkte.map((p) => abstand(p, glas)));
-        expect(nah).toBeGreaterThanOrEqual(strecke.halb + regeln.schleichen.glas - 0.51);
+        expect(nah).toBeGreaterThanOrEqual(strecke.halb + schleichen.glas - 0.51);
         expect(glas.y > 24 && glas.y < 174).toBe(true);
       }
       expect(strecke.glaeser.length).toBeGreaterThan(28);
@@ -140,7 +143,7 @@ describe('Tragen', () => {
   });
 
   describe('wer zu lange wartet', () => {
-    const [geduldig, ungeduldig] = regeln.tragen.geduldMs;
+    const [geduldig, ungeduldig] = tragen.geduldMs;
     const warte = (runde: Runde, ms: number): void => {
       for (let t = 0; t < ms; t += 10) runde.schritt(10);
     };
@@ -148,12 +151,12 @@ describe('Tragen', () => {
     test('wird zuerst zappelig und fiept dann genau einmal, das ist Lärm, aber kein Fehlgriff', () => {
       const { runde, griff } = neu();
       runde.serie = 4;
-      warte(runde, geduldig - regeln.tragen.unruhigMs - 10);
+      warte(runde, geduldig - tragen.unruhigMs - 10);
       expect(griff.schuesseln.some((s) => griff.unruhig(s))).toBe(false);
       warte(runde, 10);
       expect(griff.schuesseln.every((s) => griff.unruhig(s))).toBe(true);
       expect(arten(runde)).toEqual([]);
-      warte(runde, regeln.tragen.unruhigMs + 20);
+      warte(runde, tragen.unruhigMs + 20);
       expect(arten(runde)).toEqual(['fiept', 'fiept']);
       expect(griff.schuesseln.some((s) => griff.unruhig(s))).toBe(false);
       expect(runde).toMatchObject({ laerm: 2, gefiept: 2, geklirrt: 0, serie: 4 });
@@ -190,7 +193,7 @@ describe('Tragen', () => {
       const runde = new Runde('tragen', wuerfel(saat), 1);
       runde.schwierigkeit = 1;
       const { glaeser } = runde.griff as Tragen;
-      const frei = Array.from({ length: 260 }, (_, i) => 30 + i).filter((x) => glaeser.every((g) => Math.abs(g.x - x) > regeln.tragen.glas + 4));
+      const frei = Array.from({ length: 260 }, (_, i) => 30 + i).filter((x) => glaeser.every((g) => Math.abs(g.x - x) > tragen.glas + 4));
       expect(frei.length).toBeGreaterThan(40);
     }
   });

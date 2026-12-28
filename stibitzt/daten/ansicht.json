@@ -1,5 +1,5 @@
 {
-  "ebenen": { "tisch": 0, "gasse": 5, "geschirr": 10, "beute": 20, "gaeste": 25, "getragen": 40, "schwanz": 45, "leiste": 50, "zahlen": 60 },
+  "ebenen": { "tisch": 0, "gasse": 5, "geschirr": 10, "beute": 20, "gaeste": 25, "finster": 30, "getragen": 40, "schwanz": 45, "leiste": 50, "zahlen": 60 },
   "schwanz": { "glieder": 9, "lang": 3 },
   "gassenfarbe": "0x6a6684",
   "lichtFarbe": "0xffe9a8",
@@ -9,5 +9,17 @@
   "zahlMs": 750,
   "wackeltMs": 60,
   "hinweisMs": 1800,
-  "serieFeierAlle": 5
+  "serieFeierAlle": 5,
+  "leuchten": {
+    "finsterFarbe": "0x080a18",
+    "finsterDeckt": 0.88,
+    "schimmer": 0.18,
+    "augenFarbe": "0xe8f4a0",
+    "augen": { "vorn": 9, "sitztHoch": 7, "kriechtHoch": 2, "auseinander": 2 },
+    "umriss": { "halbBreit": 19, "oben": 10, "unten": 5 },
+    "blinzelnAlleMs": 2600,
+    "blinzelnMs": 130,
+    "fuesseTiefer": 5,
+    "schrittPixel": 4
+  }
 }

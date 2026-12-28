@@ -12,6 +12,7 @@ import { ladeBilder } from '../grafik';
 import { Auswahl } from '../oberflaeche/Auswahl';
 import type { Ergebnis, Note, Wertart } from '../regeln/auswertung';
 import { lobart, waehleSpruch } from '../regeln/spruch';
+import { WERTE as ARTEN } from '../regeln/werte';
 import { bestleistung } from '../spielstand';
 import { mit, texte } from '../texte';
 
@@ -56,7 +57,9 @@ export class Ergebnistafel extends Phaser.Scene {
     this.tafel = new Holztafel(this, B, H).setY(TAFEL_Y);
     this.schreibePunkte(e, rekord);
     this.schreibeWerte(e);
-    this.tafel.schreibe(97, waehleSpruch(sprueche, lobart(e, rekord), Math.random));
+    const { nurBei, ...alle } = sprueche;
+    const eigene = (nurBei as Partial<Record<string, Partial<typeof alle>>>)[e.griff];
+    this.tafel.schreibe(97, waehleSpruch({ ...alle, ...eigene }, lobart(e, rekord), Math.random));
     if (rekord) geraeusch('treffen');
     // Wer noch beim Klicken ist, soll nicht gleich wegklicken.
     this.time.delayedCall(ansicht.sperreMs, () => this.zeigeKnoepfe());
@@ -71,8 +74,12 @@ export class Ergebnistafel extends Phaser.Scene {
     const { stueck } = texte.griffe[e.griff];
     tafel.add(new Pixeltext(this, 12, 11, String(e.punkte), FARBE.schrift).setScale(3));
     tafel.add(new Pixeltext(this, 12, 38, rekord ? T.neue_best : mit(T.best, bestleistung(e.griff)), rekord ? FARBE.warnung : FARBE.tafel));
-    const zeilen: [string, number][] = [[stueck, e.stuecke], [T.geklirrt, e.geklirrt], [T.serie, e.laengsteSerie]];
-    if (e.griff === 'tragen') zeilen.splice(2, 0, [T.gefiept, e.gefiept]);
+    const moeglich: Record<string, [string, number]> = {
+      geklirrt: [T.geklirrt, e.geklirrt],
+      gefiept: [T.gefiept, e.gefiept],
+      serie: [T.serie, e.laengsteSerie],
+    };
+    const zeilen: [string, number][] = [[stueck, e.stuecke], ...ARTEN[e.griff].zeilen.map((z) => moeglich[z])];
     zeilen.forEach(([name, wert], i) => {
       const y = 53 + i * (zeilen.length > 3 ? 10 : 11);
       tafel.add([new Pixeltext(this, 12, y, name, FARBE.tafel), new Pixeltext(this, 74, y, String(wert), FARBE.schrift)]);

@@ -3,23 +3,24 @@
   "einleitung": "Du bist die Maus und holst Gemüse vom Küchentisch. Eine Runde dauert eine Minute. Leise ist besser als schnell.",
   "abschnitte": [
     {
-      "titel": "Drei Arten zu stibitzen",
+      "titel": "Vier Arten zu stibitzen",
       "punkte": [
         "Schnappen: hinfahren und klicken, bevor das Gemüse wegrollt. Kleine Stücke zählen mehr.",
         "Schleichen: vom leuchtenden Kreis durch die Gasse bis zum Gemüse, ohne ein Glas anzustoßen. Klicken musst du nicht.",
-        "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum. Wer zu lange warten muss, wird zappelig und fiept dann einmal."
+        "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum. Wer zu lange warten muss, wird zappelig und fiept dann einmal.",
+        "Leuchten: Es ist finster, und die Maus hat eine Taschenlampe. Muffin kriecht nur im Licht zum Gemüse, also bleib an ihm dran. Sitzt er zu lange im Finstern, fiept er. Klicken musst du nicht."
       ]
     },
     {
       "titel": "Lärm",
-      "text": ["Danebenklicken, Anstoßen und Fallenlassen klirrt. Auch das Fiepen beim Tragen ist Lärm. Beim dritten Mal geht das Licht an, und alles steht kurz still. Danach geht es weiter, die Punkte bleiben dir."]
+      "text": ["Danebenklicken, Anstoßen und Fallenlassen klirrt. Auch das Fiepen beim Tragen und beim Leuchten ist Lärm, beim Leuchten zählt es außerdem als Fehlversuch. Beim dritten Mal geht das Licht an, und alles steht kurz still. Danach geht es weiter, die Punkte bleiben dir."]
     },
     {
       "titel": "Was am Schluss dasteht",
       "punkte": [
         "Treffer: wie viele Versuche geklappt haben.",
         "Tempo: wie lange du für ein Stück brauchst.",
-        "Ruhige Hand: wie gerade du fährst, beim Schleichen, wie gut du in der Mitte bleibst.",
+        "Ruhige Hand: wie gerade du fährst, beim Schleichen, wie gut du in der Mitte bleibst, beim Leuchten, wie nah du an Muffin bleibst.",
         "Läuft es gut, wird es kniffliger. Klirrt es, wird es wieder leichter."
       ]
     },

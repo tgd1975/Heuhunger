@@ -1,8 +1,8 @@
-import regeln from '../../daten/regeln.json';
+import schleichen from '../../daten/arten/schleichen.json';
 import { abstand, klemme, mische, zwischen } from './rechnen';
 import type { Ort, Zufall } from './typen';
 
-const S = regeln.schleichen;
+const S = schleichen;
 /** So viele Stützpunkte liegen zwischen zwei Bögen */
 const FEIN = 20;
 

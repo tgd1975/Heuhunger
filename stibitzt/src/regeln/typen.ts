@@ -3,7 +3,7 @@ export interface Ort {
   y: number;
 }
 /** Eine Kennung aus daten/griffe.json */
-export type Griffart = 'schnappen' | 'schleichen' | 'tragen';
+export type Griffart = 'schnappen' | 'schleichen' | 'tragen' | 'leuchten';
 /** Liefert Zahlen von 0 bis unter 1. Im Spiel Math.random, im Test ein wiederholbarer Würfel. */
 export type Zufall = () => number;
 
@@ -38,16 +38,22 @@ export interface Umfeld {
   gelungen(ort: Ort, ms: number, ruhe: number): void;
   verpasst(ort: Ort): void;
   klirre(ort: Ort): void;
-  /** Wem es zu lange dauert, der macht auch Lärm */
+  /** Wem es zu lange dauert, der macht auch Lärm. Ob es auch als Fehlversuch zählt, steht bei der Spielart */
   fiepe(ort: Ort, wer: string): void;
   melde(e: Ereignis): void;
 }
 
-/** Eine Art, mit der Maus umzugehen. Bekommt nur Zeigerbewegung, Taste und Zeit. */
+/**
+ * Eine Art, mit der Maus umzugehen. Bekommt nur Zeigerbewegung, Tasten, Rad und Zeit.
+ * `druecke` und `lasse` sind die linke Taste. Was eine Spielart nicht braucht, lässt sie weg: Dann passiert nichts.
+ */
 export interface Griff {
   bewege(von: Ort, nach: Ort): void;
   druecke(ort: Ort): void;
   lasse(ort: Ort): void;
+  drueckeRechts?(ort: Ort): void;
+  /** Rad in Rasten, auch Bruchteile. Größer als 0 heißt zu sich, also hinunter */
+  drehe?(rasten: number): void;
   schritt(ms: number): void;
   /** Licht an oder Pause: Was gerade läuft, wird abgebrochen und kostet nichts. */
   unterbrich(): void;

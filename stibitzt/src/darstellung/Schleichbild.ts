@@ -1,6 +1,6 @@
 import type * as Phaser from 'phaser';
 import ansicht from '../../daten/ansicht.json';
-import regeln from '../../daten/regeln.json';
+import schleichen from '../../daten/arten/schleichen.json';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import type { Schleichen } from '../regeln/Schleichen';
 import type { Ereignis } from '../regeln/typen';
@@ -40,8 +40,8 @@ export class Schleichbild implements Griffbild {
     }
     if (aktiv) return;
     const puls = Math.sin(this.zeit / 160);
-    this.spur.fillStyle(LICHT, 0.35 + puls * 0.12).fillCircle(marke.x, marke.y, regeln.schleichen.einstieg);
-    this.spur.lineStyle(1, LICHT).strokeCircle(marke.x, marke.y, regeln.schleichen.einstieg + 1 + puls);
+    this.spur.fillStyle(LICHT, 0.35 + puls * 0.12).fillCircle(marke.x, marke.y, schleichen.einstieg);
+    this.spur.lineStyle(1, LICHT).strokeCircle(marke.x, marke.y, schleichen.einstieg + 1 + puls);
   }
 
   reagiere(e: Ereignis): void {
