@@ -75,7 +75,7 @@ test('1-1 Unter der Brücke', () => {
 
 1. `heuhunger/daten/level/<id>.json`, Kennung gleich Dateiname, alle Zeilen gleich lang.
 2. `heuhunger/daten/level/reihenfolge.json`, unter `geschichte` oder `garten`.
-3. `heuhunger/daten/texte/level.json`: Name und Einleitung. Texte in Großbuchstaben, kurz und trocken, nur Zeichen aus `gemeinsam/daten/schrift.json`.
+3. `heuhunger/daten/texte/level.json`: Name und Einleitung. Texte in Großbuchstaben, nach Skill `oesterreichisch`.
 4. Gartenlevel zusätzlich in `heuhunger/daten/garten.json` (`nach`: das Level, das es freischaltet) und in der Liste in `heuhunger/tests/garten.test.ts`.
 5. Passt die Zahl der Level zu den Plätzen auf der Karte? Siehe `plaetze` in `heuhunger/daten/welten.json`. In jeder Welt zählt ihr Garten mit.
 6. Level der Geschichte brauchen eine Sollzeit in `heuhunger/daten/punkte.json`, etwa das Vierfache des Lösungstests.
