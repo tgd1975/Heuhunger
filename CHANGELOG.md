@@ -4,6 +4,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Behoben
+
+- In 2-2 und 4-4 konnte man sich aussperren: Waren beide durch ein Gatter, ging es wieder zu, wenn eine Figur umkehrte und das Futter von der Platte fraß. Ein Gatter bleibt jetzt offen, sobald alle hindurch sind.
+
 ## 0.7.0 – 2026-12-28
 
 ### Neu

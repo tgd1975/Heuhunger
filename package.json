@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "grafik": "python3 werkzeuge/grafik/bauen.py",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sackgassen": "vitest run --config heuhunger/suche/vitest.config.ts"
   },
   "dependencies": {
     "phaser": "^4.3.0"
