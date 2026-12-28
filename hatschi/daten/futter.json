@@ -7,5 +7,7 @@
     { "art": "paprika", "bild": "paprika_0", "punkte": 400 },
     { "art": "kohlrabi", "bild": "kohlrabi_0", "punkte": 800 }
   ],
-  "leckerli": { "art": "leckerli", "bild": "leckerli", "punkte": 300 }
+  "leckerli": { "art": "leckerli", "bild": "leckerli", "punkte": 300 },
+  "salatImHeu": { "art": "salat", "bild": "salat", "punkte": 20 },
+  "fundstueck": { "punkte": 100 }
 }

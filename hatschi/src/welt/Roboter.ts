@@ -1,4 +1,4 @@
-import type { Blase } from './Blase';
+import type { Blase } from './blasen/Blase';
 import type { Spielfigur } from './Spielfigur';
 import { BREIT, WERTE } from './werte';
 
@@ -23,7 +23,7 @@ export class Roboter {
     }
     for (const b of blasen) {
       const weit = this.weitZu(b.x, b.y);
-      if (!b.leer || weit > W.saugWeite) continue;
+      if (!b.leer || b.istBesuch || b.haftet || weit > W.saugWeite) continue;
       b.x += ((this.x - b.x) / Math.max(1, weit)) * W.saugTempo;
       b.y += ((this.y - b.y) / Math.max(1, weit)) * W.saugTempo;
       if (weit < W.schluckWeite) verschluckt(b);

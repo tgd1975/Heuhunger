@@ -6,8 +6,9 @@ import { BREITE } from '../../../gemeinsam/rahmen/spiel';
 import { ANSICHT, EBENE } from '../ansicht';
 import { mit, texte } from '../texte';
 import type { Spielfigur } from '../welt/Spielfigur';
-import type { Welt } from '../welt/Welt';
 import { WERTE } from '../welt/werte';
+import { zimmerVon } from '../zimmer';
+import type { Welt } from '../welt/Welt';
 
 const Y = 3;
 const HERZ = 9;
@@ -52,6 +53,8 @@ class Platz {
 export class Kopfzeile {
   private readonly plaetze: { wer: Spielfigur['wer']; platz: Platz }[];
   private readonly mitte: Pixeltext;
+  /** H, E und U, blass, bis man sie hat */
+  private readonly buchstaben: { z: string; bild: Pixeltext }[];
   private zeit = 0;
 
   constructor(
@@ -61,10 +64,14 @@ export class Kopfzeile {
     pausiere: () => void,
   ) {
     const g = szene.add.graphics().setDepth(EBENE.kopf);
-    g.fillStyle(0x1e465c).fillRect(0, 0, BREITE, ANSICHT.kopfHoehe);
-    g.fillStyle(0x5eaabc).fillRect(0, ANSICHT.kopfHoehe - 1, BREITE, 1);
+    const { leiste, linie, leisentext } = zimmerVon(welt.karte.daten.id);
+    g.fillStyle(Number(leiste)).fillRect(0, 0, BREITE, ANSICHT.kopfHoehe);
+    g.fillStyle(Number(linie)).fillRect(0, ANSICHT.kopfHoehe - 1, BREITE, 1);
     this.plaetze = welt.figuren.map((f, i) => ({ wer: f.wer, platz: new Platz(szene, f, i === 1, welt.punkte[f.wer]) }));
-    this.mitte = new Pixeltext(szene, 0, Y - 1, ' ', 0xaad8e4).setDepth(EBENE.kopf);
+    this.mitte = new Pixeltext(szene, 0, Y - 1, ' ', Number(leisentext)).setDepth(EBENE.kopf);
+    // Allein rechts im Eck, zu zweit neben der Summe
+    const ab = welt.figuren.length > 1 ? 194 : 292;
+    this.buchstaben = [...(welt.karte.daten.buchstaben ? WERTE.buchstaben.wort : '')].map((z, i) => ({ z, bild: new Pixeltext(szene, ab + i * 6, Y - 1, z, FARBE.gold).setDepth(EBENE.kopf) }));
     szene.add.zone(110, 0, 100, ANSICHT.kopfHoehe + 4).setOrigin(0).setInteractive({ cursor: 'pointer' }).on('pointerup', pausiere);
     this.zeichne();
   }
@@ -72,7 +79,9 @@ export class Kopfzeile {
   zeichne(): void {
     this.zeit++;
     for (const { wer, platz } of this.plaetze) platz.zeichne(this.welt.punkte[wer], this.zeit);
-    const text = this.plaetze.length > 1 ? mit(texte.spiel.summe, this.welt.summe) : mit(texte.spiel.level, this.level + 1);
-    this.mitte.setze(text).zentriere(BREITE / 2);
+    for (const { z, bild } of this.buchstaben) bild.setAlpha(this.welt.buchstaben.has(z) ? 1 : 0.3);
+    const { bonus } = this.welt.karte.daten;
+    const text = bonus ? mit(texte.spiel.noch, Math.ceil(this.welt.ablauf.rest / 60)) : this.plaetze.length > 1 ? mit(texte.spiel.summe, this.welt.summe) : mit(texte.spiel.level, this.level + 1);
+    this.mitte.setze(text).zentriere(BREITE / 2 - (this.buchstaben.length && this.plaetze.length > 1 ? 8 : 0));
   }
 }

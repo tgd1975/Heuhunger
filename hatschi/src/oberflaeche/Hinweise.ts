@@ -15,7 +15,14 @@ interface Hinweis {
 }
 
 const LEVEL = daten.level as Record<string, Hinweis[]>;
-const WICKELN = 'wickelt';
+const ANLASS = daten.anlass as Record<string, string>;
+
+/** Woran ein Ereignis in `anlass` zu erkennen ist */
+function anlassVon(e: Ereignis): string {
+  if (e.art === 'besuch') return `besuch:${e.sorte}`;
+  if (e.art === 'findet') return `findet:${e.was}`;
+  return e.art === 'warnt' ? `warnt:${e.wen}` : e.art;
+}
 
 /** Kurze Sätze in der Bodenreihe, jeder nur, bis man es einmal getan hat. */
 export class Hinweise {
@@ -38,10 +45,11 @@ export class Hinweise {
   }
 
   hoere(e: Ereignis): void {
-    if (e.art === WICKELN && !hinweisErledigt(WICKELN)) {
-      merkeHinweis(WICKELN);
-      this.einwurf = daten.wickelt.schritte;
-      this.zeige(daten.wickelt.text);
+    const anlass = anlassVon(e);
+    if (anlass in ANLASS && !this.einwurf && !hinweisErledigt(anlass)) {
+      merkeHinweis(anlass);
+      this.einwurf = daten.anlassSchritte;
+      this.zeige(ANLASS[anlass]);
     }
     const jetzt = this.liste[0];
     const art = e.art === 'platzt' && e.gegner ? 'beute' : e.art;
@@ -61,7 +69,7 @@ export class Hinweise {
     this.text.setVisible(!!text);
     if (!text) return;
     this.text.setze(mitTasten(text, this.zuZweit)).zentriere(BREITE / 2);
-    this.grund.fillStyle(0x1e465c).fillRect(this.text.x - 6, HOEHE - 10, this.text.breite + 12, 10);
-    this.grund.fillStyle(0x5eaabc).fillRect(this.text.x - 6, HOEHE - 10, this.text.breite + 12, 1);
+    this.grund.fillStyle(0x2e2832).fillRect(this.text.x - 6, HOEHE - 10, this.text.breite + 12, 10);
+    this.grund.fillStyle(0xd09a5c).fillRect(this.text.x - 6, HOEHE - 10, this.text.breite + 12, 1);
   }
 }

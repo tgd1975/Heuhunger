@@ -17,12 +17,29 @@
   "wackeln": { "ab": 3, "ms": 120, "staerke": 0.006 },
   "tropfen": { "jeBlase": 9, "tempo": [0.6, 1.9], "schwerkraft": 0.07, "leben": [16, 34], "farben": ["0xffffff", "0xbfe8ff", "0x8cc8f0", "0xffc4dc", "0xfff0b0"] },
   "niestropfen": 5,
+  "wirkung": {
+    "wasserfarben": ["0x4a96de", "0xc4e8fc", "0xffffff"],
+    "windfarbe": "0xffffff",
+    "kordel": "0x786860",
+    "warnfarbe": "0xd04840",
+    "leben": { "breite": 90, "farbe": "0xf0a83c", "wuetend": "0xe05040" }
+  },
+  "trommel": { "x": 160, "y": 104, "anzeigeX": 112, "anzeigeY": 29 },
+  "finster": {
+    "farbe": "rgb(18 12 34 / 0.86)",
+    "figur": 34,
+    "blase": 12,
+    "futter": 11,
+    "stufen": [[1, 0.35], [0.78, 0.5], [0.55, 0.9]],
+    "kante": "0x9a88c8",
+    "kanteStaerke": 0.42
+  },
   "stroemung": { "anzahl": 26, "leben": 150, "farbe": "0x6fa8cc", "tempo": 1.6 },
   "zahlSteigt": 0.35,
   "zahlDauer": 52,
   "banner": 80,
   "bannerHoehe": 70,
-  "kettenwort": { "hoehe": 20, "dauer": 75 },
+  "kettenwort": { "hoehe": 20, "dauer": 80, "allein": 62 },
   "vorhangMs": 300,
   "blinkTakt": 4,
   "schrittweite": { "bildMs": 16.667, "einrastenMs": 2.5, "hoechstens": 4 }
