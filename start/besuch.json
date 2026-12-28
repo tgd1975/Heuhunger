@@ -1,0 +1,19 @@
+{
+  "vergroesserung": 2,
+  "tempo": { "laufen": 75, "kriechen": 32, "klettern": 48, "fallen": 420 },
+  "schrittlaenge": 14,
+  "rand": 26,
+  "sprung": { "hoch": 120, "weit": 130, "tief": 420, "bogen": 26, "dauer": 380 },
+  "wand": { "greifen": 190, "halbeLaenge": 38, "abstand": 72, "platz": 34 },
+  "pause": {
+    "stehen": [700, 2600],
+    "schnuppern": [900, 2200],
+    "maennchen": [900, 2000],
+    "rasten": [3000, 7000]
+  },
+  "huepfer": { "anzahl": [1, 3], "hoehe": 22, "dauer": 300 },
+  "vorliebe": {
+    "muffin": { "laufen": 3, "kriechen": 4, "schnuppern": 3, "maennchen": 0.4, "huepfen": 0.6, "stehen": 2, "rasten": 1.5, "fort": 4 },
+    "brownie": { "laufen": 5, "kriechen": 0.5, "schnuppern": 2, "maennchen": 2.5, "huepfen": 2.5, "stehen": 1, "rasten": 0.5, "fort": 6 }
+  }
+}
