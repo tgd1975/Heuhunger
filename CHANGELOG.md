@@ -14,6 +14,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 - Neues Spiel „Saustall!“ als Probe: Vom Stockbett regnet es Wäsche, Bastelzeug, Spielzeug und Mist. Auffangen, stapeln und ins richtige Möbel räumen, bevor jemand zur Kontrolle kommt. Montag, Dienstag und Donnerstag, mit Muffin oder Brownie allein oder zu zweit gegeneinander.
 - Zehn Pfoten: Salatsturm, ab Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
 - Zehn Pfoten: Beim Finden und beim Abtippen des Briefs zeigen die Hände immer, welcher Finger dran ist. Bei Großbuchstaben auch den für die Umschalttaste.
+- Hatschi!: Vor dem Sockenkönig und dem Oberlurch gibt es einen kurzen Auftritt. Die eigene Figur macht vor, wie man sie besiegt und wie man ausweicht. Mit jeder Taste geht es weiter, Esc überspringt.
 
 ### Behoben
 

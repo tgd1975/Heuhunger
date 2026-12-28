@@ -1,0 +1,22 @@
+{
+  "hinweis": "Vorführung vor einem Bosslevel, nach Kennung des Levels. `zeigt`: was in darstellung/Vorfuehrung.ts gespielt wird, dazu höchstens zwei Zeilen Text. Der letzte Schritt läuft, bis jemand drückt.",
+  "weiter": "WEITER",
+  "los": "LOS GEHT ES",
+  "ueberspringen": "ÜBERSPRINGEN",
+  "orte": { "boss": 160, "figur": [84, 236], "boden": 168 },
+  "dauer": { "kommt": 260, "klebt": 330, "platzt": 300, "zerfaellt": 420, "duckt": 280, "rollt": 260 },
+  "level": {
+    "sockenkoenig": [
+      { "zeigt": "kommt", "text": ["ER SAMMELT EINZELNE SOCKEN.", "WO DIE ZWEITEN SIND, SAGT ER NICHT."] },
+      { "zeigt": "klebt", "text": ["ZU GROSS FÜR EINE BLASE.", "ABER DIE BLASEN BLEIBEN AN IHM KLEBEN."] },
+      { "zeigt": "platzt", "text": ["KLEB IHN VOLL, DANN SPRING HINEIN.", "JE MEHR AUF EINMAL PLATZT, DESTO BESSER."] },
+      { "zeigt": "duckt", "text": ["DUCKT ER SICH, SPRINGT ER GLEICH AUF DICH ZU.", "DER ROTE STRICH ZEIGT, WO ER LANDET. NIX WIE WEG!"] }
+    ],
+    "oberlurch": [
+      { "zeigt": "kommt", "text": ["DER HAT DAS GANZE GEMÜSE VERSCHLUCKT.", "MAN SIEHT ES IHM AN."] },
+      { "zeigt": "klebt", "text": ["ES GEHT WIE BEIM KÖNIG:", "VOLLKLEBEN, DANN HINEINSPRINGEN."] },
+      { "zeigt": "zerfaellt", "text": ["TRIFFST DU IHN, FALLEN KLEINE HERAUS.", "FANG SIE BALD, SONST WÄCHST ER WIEDER."] },
+      { "zeigt": "rollt", "text": ["WIRD ER ROT, ROLLT ER GLEICH LOS.", "DANN HINAUF AUF EIN BRETT!"] }
+    ]
+  }
+}
