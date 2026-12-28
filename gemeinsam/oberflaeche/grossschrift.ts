@@ -1,6 +1,6 @@
 import type * as Phaser from 'phaser';
-import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
-import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
+import { FARBE } from './farben';
+import { Pixeltext } from '../schrift/Pixeltext';
 
 const RAND = 0x223a5c;
 

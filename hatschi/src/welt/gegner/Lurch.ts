@@ -4,7 +4,7 @@ import type { Spielfigur } from '../Spielfigur';
 import type { Zufall } from '../typen';
 import type { Welt } from '../Welt';
 import { FELD, WERTE } from '../werte';
-import { zwischen } from '../zufall';
+import { zwischen } from '../../../../gemeinsam/zufall';
 import { Gegner } from './Gegner';
 
 const W = WERTE.gegner;

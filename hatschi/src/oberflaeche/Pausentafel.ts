@@ -5,7 +5,7 @@ import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import belegung from '../../daten/belegung.json';
 import { TOUCH } from '../eingabe';
 import { texte } from '../texte';
-import { Auswahl } from './Auswahl';
+import { Auswahl } from '../../../gemeinsam/oberflaeche/Auswahl';
 
 const B = 196;
 const ZEILE = 14;

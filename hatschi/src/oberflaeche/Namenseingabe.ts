@@ -4,7 +4,7 @@ import type { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { klick } from '../../../gemeinsam/ton';
 import type { Steuerung } from '../eingabe/Steuerung';
-import { Tastatur } from '../eingabe/Tastatur';
+import { Tastatur } from '../../../gemeinsam/eingabe/Tastatur';
 import { texte } from '../texte';
 
 const LAENGE = 8;

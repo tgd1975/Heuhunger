@@ -1,7 +1,7 @@
 import type * as Phaser from 'phaser';
-import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
-import type { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
-import { klick } from '../../../gemeinsam/ton';
+import { FARBE } from './farben';
+import type { Holztafel } from './Holztafel';
+import { klick } from '../ton';
 import type { Steuerung } from '../eingabe/Steuerung';
 
 export interface Punkt {

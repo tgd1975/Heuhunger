@@ -4,7 +4,7 @@ import { LEVEL } from '../src/leveldaten';
 import { Karte } from '../src/welt/Karte';
 import type { Ereignis, Eingaben, Leveldaten, Wer } from '../src/welt/typen';
 import { BREIT, FELD, HOCH, WERTE } from '../src/welt/werte';
-import { zufallAus } from '../src/welt/zufall';
+import { zufallAus } from '../../gemeinsam/zufall';
 import { druck, neueWelt, tipp } from './hilfen';
 import { Testspieler } from './Testspieler';
 

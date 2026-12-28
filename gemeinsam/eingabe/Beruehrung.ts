@@ -1,5 +1,4 @@
-import type { Wer } from '../../../gemeinsam/figuren/wer';
-import knoepfe from '../../daten/knoepfe.json';
+import './knoepfe.css';
 import { maleKnopf } from './pixelbild';
 import { Quelle, type Taste } from './Quelle';
 
@@ -8,11 +7,20 @@ export const SEITEN: Seite[] = ['links', 'rechts'];
 /** Finger dürfen ein Stück neben den Knopf rutschen (CSS-Pixel). */
 const SPIEL = 12;
 
-interface Knopfdaten {
+export interface Knopfdaten {
   id: string;
   taste: string;
   bild: string;
   text?: string;
+  gruppe?: string;
+}
+
+/** Inhalt von daten/knoepfe.json */
+export interface Knopfplan {
+  allein: Knopfdaten[];
+  zuzweit: Knopfdaten[];
+  pause: Knopfdaten;
+  bilder: Record<string, string[]>;
 }
 
 interface Knopf {
@@ -41,24 +49,27 @@ export class Beruehrung {
   private readonly knoepfe: Knopf[] = [];
   private readonly finger = new Map<number, Knopf | undefined>();
 
-  constructor() {
+  constructor(private readonly plan: Knopfplan) {
     this.huelle.id = 'knoepfe';
     document.body.append(this.huelle);
     const allein = this.feld('allein');
-    for (const g of ['laufen', 'tun']) this.gruppe(allein, g, knoepfe.allein.filter((k) => k.gruppe === g), this.allein);
+    for (const g of ['laufen', 'tun']) this.gruppe(allein, g, plan.allein.filter((k) => k.gruppe === g), this.allein);
     const paar = this.feld('zuzweit');
-    for (const seite of SEITEN) this.gruppe(paar, `paar ${seite}`, knoepfe.zuzweit, this.haelften[seite]);
-    this.gruppe(this.huelle, 'pause', [knoepfe.pause], this.allein);
+    for (const seite of SEITEN) this.gruppe(paar, `paar ${seite}`, plan.zuzweit, this.haelften[seite]);
+    this.gruppe(this.huelle, 'pause', [plan.pause], this.allein);
     this.lausche();
   }
 
-  /** Was zu sehen ist: Wer allein spielt, wer links und rechts sitzt, oder nichts. */
-  zeige(wer: Wer[]): void {
-    this.huelle.dataset.feld = ['keins', 'allein', 'zuzweit'][wer.length];
-    // Ducken kann nur Muffin.
-    this.huelle.querySelector('.tun .ducken')!.classList.toggle('weg', wer[0] !== 'muffin');
-    SEITEN.forEach((s, i) => this.huelle.querySelector(`.paar.${s} .ducken`)!.classList.toggle('weg', wer[i] !== 'muffin'));
+  /** Knöpfe für so viele Personen, 0 blendet alles aus. */
+  zeigeFuer(anzahl: number): void {
+    this.huelle.dataset.feld = ['keins', 'allein', 'zuzweit'][anzahl];
     [...this.finger.keys()].forEach((f) => this.hebe(f));
+  }
+
+  /** Nimmt einen Knopf weg, den eine Figur nicht braucht. Platz 0 sitzt allein oder links, Platz 1 rechts. */
+  blendeAus(id: string, platz: number, weg: boolean): void {
+    const felder = platz ? ['.paar.rechts'] : ['.allein', '.paar.links'];
+    for (const f of felder) this.huelle.querySelector(`${f} .${id}`)?.classList.toggle('weg', weg);
   }
 
   private feld(name: string): HTMLElement {
@@ -76,10 +87,10 @@ export class Beruehrung {
       const element = document.createElement('div');
       element.className = `knopf ${d.id}`;
       const bild = document.createElement('canvas');
-      maleKnopf(bild, d.bild, d.text);
+      maleKnopf(bild, this.plan.bilder[d.bild], d.text);
       element.append(bild);
       gruppe.append(element);
-      this.knoepfe.push({ taste: d.taste as Taste, element, quelle });
+      this.knoepfe.push({ taste: d.taste, element, quelle });
     }
   }
 

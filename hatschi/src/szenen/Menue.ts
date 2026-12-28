@@ -7,7 +7,7 @@ import { zurAuswahl } from '../../../gemeinsam/rahmen/wege';
 import { starteMusik } from '../../../gemeinsam/ton';
 import { Badegast } from '../darstellung/Badegast';
 import { beruehrung, HANDY, steuerung, TOUCH } from '../eingabe';
-import { Auswahl, type Punkt } from '../oberflaeche/Auswahl';
+import { Auswahl, type Punkt } from '../../../gemeinsam/oberflaeche/Auswahl';
 import { geschafftBis, offenBis, sitzordnung, tauscheSeiten, type Durchgang } from '../spielstand';
 import { mit, texte } from '../texte';
 import { imSpiel } from './rahmen';

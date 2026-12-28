@@ -2,7 +2,7 @@ import type { Spielfigur } from '../Spielfigur';
 import type { Zufall } from '../typen';
 import type { Welt } from '../Welt';
 import { BREIT, FELD, WERTE } from '../werte';
-import { zwischen } from '../zufall';
+import { zwischen } from '../../../../gemeinsam/zufall';
 import { Einzelsocke } from './Einzelsocke';
 import { Grosser } from './Grosser';
 

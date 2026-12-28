@@ -1,4 +1,5 @@
-import type { Zufall } from './typen';
+/** Liefert Zahlen von 0 bis knapp unter 1. */
+export type Zufall = () => number;
 
 /** Wiederholbarer Zufall: Dieselbe Saat gibt dieselbe Folge. */
 export function zufallAus(saat: number): Zufall {

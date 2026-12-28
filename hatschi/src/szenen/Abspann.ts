@@ -6,7 +6,7 @@ import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import futter from '../../daten/futter.json';
 import { beruehrung, steuerung } from '../eingabe';
 import { figurbild, gegnerbild } from '../grafik';
-import { schreibeGross } from '../oberflaeche/grossschrift';
+import { schreibeGross } from '../../../gemeinsam/oberflaeche/grossschrift';
 import { bestleistung, type Durchgang } from '../spielstand';
 import { mit, texte } from '../texte';
 import type { Gegnerart } from '../welt/typen';

@@ -2,7 +2,7 @@ import type * as Phaser from 'phaser';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { ANSICHT, EBENE, OBEN } from '../ansicht';
 import { blasenbild } from '../grafik';
-import { schreibeGross } from '../oberflaeche/grossschrift';
+import { schreibeGross } from '../../../gemeinsam/oberflaeche/grossschrift';
 
 const { tropfen: T } = ANSICHT;
 const FARBEN = T.farben.map(Number);

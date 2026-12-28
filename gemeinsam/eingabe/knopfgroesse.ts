@@ -1,5 +1,4 @@
-import { BREITE } from '../../../gemeinsam/rahmen/spiel';
-import { WERTE } from '../welt/werte';
+import { BREITE } from '../rahmen/spiel';
 
 const ABSTAND = 6;
 const HOECHSTENS = 88;
@@ -9,8 +8,11 @@ const FELDHOEHE = 2 * HOECHSTENS + 90;
 
 const klemme = (wert: number): number => Math.max(MINDESTENS, Math.min(HOECHSTENS, wert));
 
-/** Hochkant und am Tablet liegen die Knöpfe unter dem Bild, quer am Handy links und rechts davon. */
-export function richteKnopfgroesseEin(): void {
+/**
+ * Hochkant und am Tablet liegen die Knöpfe unter dem Bild, quer am Handy links und rechts davon.
+ * `ueberragt`: So viele Spielpixel dürfen sie dort über das Bild ragen.
+ */
+export function richteKnopfgroesseEin(ueberragt: number): void {
   const passe = (): void => {
     const bild = document.querySelector('#spiel canvas')?.getBoundingClientRect();
     if (!bild) return;
@@ -18,8 +20,7 @@ export function richteKnopfgroesseEin(): void {
     const seite = (breit - bild.width) / 2;
     const frei = hoch - bild.height;
     const drunter = frei > 150;
-    // Quer dürfen die Knöpfe über die Seitenmauer ragen, dort ist nie jemand.
-    const wand = (bild.width / BREITE) * WERTE.feld.groesse;
+    const wand = (bild.width / BREITE) * ueberragt;
     const quer = drunter ? klemme(Math.min((frei - 3 * ABSTAND) / 2, breit / 4 - 2 * ABSTAND)) : klemme((seite + wand - 2 * ABSTAND) / 2);
     const oben = drunter ? Math.max(0, (frei - FELDHOEHE) / 2) : 0;
     const werte = {

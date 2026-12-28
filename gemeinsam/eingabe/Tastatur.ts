@@ -1,6 +1,6 @@
 import { Quelle, type Taste } from './Quelle';
 
-export type Tastenbelegung = Record<string, string[]>;
+export type Tastenbelegung = Partial<Record<string, Taste[]>>;
 
 /** Die Tastatur oder eine Hälfte davon. Tasten nach ihrem Platz, nicht nach der Beschriftung. */
 export class Tastatur extends Quelle {
@@ -24,7 +24,7 @@ export class Tastatur extends Quelle {
   private druecke(e: KeyboardEvent): void {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (Tastatur.tippen && e.key.length === 1) return;
-    const tasten = this.belegt[e.code] as Taste[] | undefined;
+    const tasten = this.belegt[e.code];
     if (!tasten) return;
     e.preventDefault();
     if (e.repeat || this.unten.has(e.code)) return;
@@ -35,6 +35,6 @@ export class Tastatur extends Quelle {
 
   private rechneNeu(): void {
     this.gehalten.clear();
-    for (const code of this.unten) for (const t of this.belegt[code]) this.gehalten.add(t as Taste);
+    for (const code of this.unten) for (const t of this.belegt[code] ?? []) this.gehalten.add(t);
   }
 }

@@ -5,7 +5,7 @@ import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { Badegast } from '../darstellung/Badegast';
 import { beruehrung, steuerung } from '../eingabe';
 import { LEVEL } from '../leveldaten';
-import { Auswahl } from '../oberflaeche/Auswahl';
+import { Auswahl } from '../../../gemeinsam/oberflaeche/Auswahl';
 import { schreibeListe } from '../oberflaeche/listenspalte';
 import { Namenseingabe } from '../oberflaeche/Namenseingabe';
 import { benenneUm, letzterName, liste, merkeEintrag, merkeName, platz } from '../spielstand';
