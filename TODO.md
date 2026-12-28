@@ -19,11 +19,11 @@ Stufen aus [konzept/offen/saustall.md](konzept/offen/saustall.md).
 
 Stufen aus [konzept/offen/stibitzt.md](konzept/offen/stibitzt.md).
 
-- [ ] TD-10 - **Stufe 2 (Knacken):** Dosen mit Doppelklick, Laden mit der rechten Taste. *(Stibitzt)*
 - [ ] TD-12 - **Stufe 4 (Der große Coup):** alles durcheinander in einer Runde. *(Stibitzt)*
 
 ## Erledigt
 
+- [x] TD-10 - **Stibitzt! Stufe 2 (Knacken):** Dosen mit Doppelklick, Laden mit der rechten Taste. *(Stibitzt)* [2026-12-28]
 - [x] TD-11 - **Stibitzt! Stufe 3 (Kurbeln):** einen Korb mit dem Mausrad genau stoppen. *(Stibitzt)* [2026-12-28]
 - [x] TD-9 - **Stibitzt! Stufe 1 (Menü und Leuchten):** Menü in zwei Spalten, mit dem Licht bei Muffin bleiben. *(Stibitzt)* [2026-12-28]
 - [x] TD-2 - **Stibitzt! nach der Probe:** Leuchten, Knacken, Kurbeln und die gemischte Runde kommen alle. *(Stibitzt)* [2026-12-28]

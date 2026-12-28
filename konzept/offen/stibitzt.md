@@ -1,6 +1,6 @@
 # Konzept: Stibitzt!, die übrigen Spielarten
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 2 und 3 von 4)** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4)** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
 
 ## Ziel
 
@@ -54,13 +54,13 @@ Das Gemüse ist eingesperrt. Am Tisch taucht immer genau ein Behälter auf:
 | **Lade** (ein kleines Kasterl mit einer Lade) | Klick mit der rechten Taste |
 
 - **Falsche Taste oder daneben:** klirrt.
-- **Doppelklick:** Der zweite Klick muss binnen 520 → 340 ms kommen. Zu langsam ist kein Lärm: Es erscheint „SCHNELLER: KLICK-KLICK!“, und der verspätete Klick zählt schon wieder als erster.
+- **Doppelklick:** Der zweite Klick muss binnen 520 → 340 ms kommen. Zu langsam ist kein Lärm: Ist die Zeit um, erscheint „SCHNELLER: KLICK-KLICK!“, auch nach einem einzelnen Klick. Der verspätete Klick zählt schon wieder als erster. Wer noch mitten im Doppelklick ist, darf ihn fertig machen.
 - **Am Mac** zählt Klick mit gedrückter Ctrl-Taste als rechte Taste.
 - **Zeit:** Der Behälter bleibt 6 → 2,6 Sekunden, dann ist er weg und zählt als entwischt.
 - **Kniffliger:** kleiner (Dose und Lade in je zwei Größen), kürzer da, engerer Takt.
 - **Abwechslung:** nie öfter als dreimal hintereinander dasselbe.
 - **Hilfe im Bild:** Bis zur Schwierigkeit 0,35 schwebt darüber eine kleine Maus, auf der die richtige Taste leuchtet, bei der Dose blinkt sie doppelt.
-- **Geht auf:** Deckel oder Lade springt auf, das Gemüse hüpft heraus.
+- **Geht auf:** Deckel oder Lade springt auf, das Gemüse hüpft heraus. Ein Klick zu viel auf den gerade geöffneten Behälter tut 400 ms lang nichts.
 
 > KNACKEN · DOSE: DOPPELKLICK, LADE: RECHTS
 > DAS GEMÜSE IST EINGESPERRT. / DIE DOSE GEHT MIT EINEM DOPPELKLICK AUF, DIE LADE / MIT DER RECHTEN MAUSTASTE. DIE FALSCHE TASTE KLIRRT.
