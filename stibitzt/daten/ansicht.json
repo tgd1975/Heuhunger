@@ -21,5 +21,19 @@
     "blinzelnMs": 130,
     "fuesseTiefer": 5,
     "schrittPixel": 4
+  },
+  "kurbeln": {
+    "nachfahrenMs": 25,
+    "brownie": { "x": 58, "y": 56 },
+    "kurbel": { "x": 70, "y": 37, "arm": 5, "trommel": 4, "jeRaste": 0.7854 },
+    "rolle": { "x": 155, "y": 27, "r": 5 },
+    "brett": { "von": 176, "unterStreifen": -6, "gemueseX": 195 },
+    "glasbrett": { "bis": 154 },
+    "streifen": { "von": 130, "bis": 178, "farbe": "0xfcd448", "kante": "0xfff6b0", "deckt": [0.22, 0.38], "pulsMs": 1100 },
+    "balken": { "x": 186, "breite": 30, "hoehe": 5 },
+    "seilfarbe": "0xc8a878",
+    "schwung": 9,
+    "rolltMs": 260,
+    "wackeltMs": 280
   }
 }

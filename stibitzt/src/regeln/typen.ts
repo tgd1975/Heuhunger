@@ -5,7 +5,7 @@ export interface Ort {
   y: number;
 }
 /** Eine Kennung aus daten/griffe.json */
-export type Griffart = 'schnappen' | 'schleichen' | 'tragen' | 'leuchten';
+export type Griffart = 'schnappen' | 'schleichen' | 'tragen' | 'leuchten' | 'kurbeln';
 /** Liefert Zahlen von 0 bis unter 1. Im Spiel Math.random, im Test ein wiederholbarer Würfel. */
 export type Zufall = () => number;
 

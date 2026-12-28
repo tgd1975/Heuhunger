@@ -1,5 +1,8 @@
 {
   "maus": { "breite": 15, "hoehe": 15, "bilder": ["frei", "gedrueckt"], "nase": { "x": 0, "y": 0 }, "schwanz": { "x": 12, "y": 12 } },
   "geschirr": { "breite": 15, "hoehe": 15, "bilder": ["glas", "milch", "kakao"] },
-  "schuessel": { "breite": 48, "hoehe": 30 }
+  "schuessel": { "breite": 48, "hoehe": 30 },
+  "korb": { "breite": 26, "hoehe": 20, "bilder": ["hinten", "vorn"], "mitte": 14 },
+  "glas": { "breite": 11, "hoehe": 13 },
+  "brett": { "breite": 48, "hoehe": 8 }
 }
