@@ -1,0 +1,12 @@
+{
+  "id": "samstagabend",
+  "tag": "SAMSTAGABEND",
+  "name": "GEBURTSTAGSFEST",
+  "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
+  "saat": 111,
+  "anzahl": 34,
+  "abstand": [166, 126],
+  "gleiches": 0.45,
+  "zwei": 0.25,
+  "dinge": { "einzelsocke": 1.6, "socke": 1, "leiberl": 1.2, "ballon": 2.5, "auto": 1.2, "klotz": 1, "stift": 1.3, "papier": 1.2, "taschentuch": 1.4, "apfelputz": 1.2, "salatblatt": 1.5 }
+}

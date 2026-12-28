@@ -4,6 +4,7 @@ import { posenbild, type Pose } from '../../../gemeinsam/figuren/posen';
 import { ANSICHT, EBENE } from '../ansicht';
 import { Doppelrand } from './Doppelt';
 import { dingbild } from '../grafik';
+import { zappeltSchon } from '../welt/Einzelsocke';
 import type { Spielfigur } from '../welt/Spielfigur';
 import { WERTE } from '../welt/werte';
 
@@ -81,7 +82,10 @@ export class Figurbild {
     this.vorne.setPosition(x, rand);
     this.stapel.forEach((d, i) => {
       const drin = f.korb[i];
-      const [dx, dy] = [Math.round(x + this.neigung * i), y - A.erstes - i * K.jeDing + oben + wippt];
+      // Gleich hupft sie: Die Einzelsocke strampelt, auch mitten im Stapel.
+      const { weite, takt } = ANSICHT.zappelt;
+      const strampelt = drin && zappeltSchon(drin) ? (zeit % takt < takt / 2 ? weite : -weite) : 0;
+      const [dx, dy] = [Math.round(x + this.neigung * i) + strampelt, y - A.erstes - i * K.jeDing + oben + wippt - (strampelt > 0 ? 1 : 0)];
       d.setVisible(!!drin);
       if (drin) d.setFrame(dingbild(drin.was)).setPosition(dx, dy);
       this.markiere(this.marken[i], drin?.doppelt ? drin.was : undefined, dx, dy, this.tiefe + 2 + i * 0.1, zeit);

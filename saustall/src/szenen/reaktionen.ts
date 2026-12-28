@@ -97,6 +97,18 @@ export class Reaktionen {
       case 'drueber':
         effekte.spritze(e.x, e.y, 6, FUNKEN);
         return geraeusch('blase_hupf');
+      case 'telefon':
+        return geraeusch('telefon');
+      case 'setzt':
+        return geraeusch('plumps');
+      case 'besetzt':
+        this.zimmer.klappere(e.x);
+        return geraeusch('klappert');
+      case 'zappelt':
+        return geraeusch('geschnuppert');
+      case 'hupft':
+        effekte.spritze(e.x, e.y - 4, 5, FUNKEN);
+        return geraeusch('federt');
       case 'federn':
         effekte.spritze(e.x, e.y - 8, ANSICHT.stoerer.federn, FEDERN);
         return geraeusch('stopft');

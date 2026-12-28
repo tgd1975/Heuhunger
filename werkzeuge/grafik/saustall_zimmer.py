@@ -286,7 +286,8 @@ def menue():
         male, h = MOEBEL[art]
         im.alpha_composite(male(b, h, art == "kasten"), (x, 154 - h))
     r = random.Random(12)
-    namen = [n for n in DINGE if n not in ("salatblatt", "gurkenschale", "karottenstueck")]
+    # Was erst am Wochenende fliegt, liegt hier nicht herum.
+    namen = [n for n in DINGE if n not in ("salatblatt", "gurkenschale", "karottenstueck", "ballon", "einzelsocke")]
     for i in range(34):
         bild = DINGE[namen[i % len(namen)]]
         links = i % 2

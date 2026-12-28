@@ -1,7 +1,9 @@
 import type * as Phaser from 'phaser';
 import { ANSICHT, EBENE } from '../ansicht';
+import { moebelhoch } from '../grafik';
 import { Polster } from '../welt/stoerer/Polster';
 import { Sauger } from '../welt/stoerer/Sauger';
+import { Sperre } from '../welt/stoerer/Sperre';
 import type { Stoerer } from '../welt/stoerer/Stoerer';
 import type { Welt } from '../welt/Welt';
 import { WERTE } from '../welt/werte';
@@ -12,7 +14,7 @@ const RAND = 0x4a2e1c;
 const GELB = 0xffd860;
 const HELL = 0xfffadc;
 
-/** Saugroboter und Pölster samt ihrer Vorwarnung: ein Zeichen am Rand, ein Schatten am Boden. */
+/** Saugroboter und Pölster samt ihrer Vorwarnung: ein Zeichen am Rand, ein Schatten am Boden. Das Kind am Möbel zeichnet das Zimmer. */
 export class Stoererbilder {
   private readonly bilder = new Map<number, Phaser.GameObjects.Image>();
   private readonly warnungen: Phaser.GameObjects.Graphics;
@@ -41,6 +43,7 @@ export class Stoererbilder {
     for (const s of alle) {
       if (s instanceof Sauger) this.sauger(s);
       else if (s instanceof Polster) this.polster(s);
+      else if (s instanceof Sperre && !s.unterwegs) this.achtung(s.x, ANSICHT.moebelBoden - moebelhoch(s.moebel) - ANSICHT.stoerer.zeichenMoebel);
     }
   }
 

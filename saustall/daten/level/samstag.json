@@ -1,0 +1,16 @@
+{
+  "id": "samstag",
+  "tag": "SAMSTAG",
+  "name": "DAS FEST WIRD VORBEREITET",
+  "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
+  "saat": 10,
+  "anzahl": 32,
+  "abstand": [144, 108],
+  "gleiches": 0.45,
+  "dinge": { "ballon": 3.5, "ball": 1, "klotz": 1, "leiberl": 1.2, "haube": 1.2, "kleber": 1.2, "papier": 1.5, "sackerl": 1.5, "taschentuch": 1, "gurkenschale": 1.4 },
+  "stoerer": [
+    { "art": "sauger", "ab": 760, "von": "links" },
+    { "art": "sauger", "ab": 1900, "von": "rechts" },
+    { "art": "sauger", "ab": 3000, "von": "links" }
+  ]
+}
