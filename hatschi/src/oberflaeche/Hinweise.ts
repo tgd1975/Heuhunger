@@ -3,9 +3,10 @@ import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { BREITE, HOEHE } from '../../../gemeinsam/rahmen/spiel';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import daten from '../../daten/hinweise.json';
-import { EBENE } from '../ansicht';
+import { ANSICHT, EBENE } from '../ansicht';
 import { mitTasten } from '../eingabe';
 import { hinweisErledigt, merkeHinweis } from '../spielstand';
+import type { Karte } from '../welt/Karte';
 import type { Ereignis } from '../welt/typen';
 
 interface Hinweis {
@@ -14,6 +15,7 @@ interface Hinweis {
   mal?: number;
 }
 
+const HOCH = 10;
 const LEVEL = daten.level as Record<string, Hinweis[]>;
 const ANLASS = daten.anlass as Record<string, string>;
 
@@ -24,23 +26,30 @@ function anlassVon(e: Ereignis): string {
   return e.art === 'warnt' ? `warnt:${e.wen}` : e.art;
 }
 
-/** Kurze Sätze in der Bodenreihe, jeder nur, bis man es einmal getan hat. */
+/**
+ * Kurze Sätze in der Bodenreihe, jeder nur, bis man es einmal getan hat.
+ * Hat der Boden ein Loch, stehen sie unter der Kopfzeile, sonst sähe man das Loch nicht.
+ */
 export class Hinweise {
   private readonly liste: Hinweis[];
   private readonly grund: Phaser.GameObjects.Graphics;
   private readonly text: Pixeltext;
+  private readonly level: string;
+  private readonly oben: boolean;
   private gezaehlt = 0;
   /** Ein Einwurf, der sich kurz vordrängt */
   private einwurf = 0;
 
   constructor(
     szene: Phaser.Scene,
-    private readonly level: string,
+    karte: Karte,
     private readonly zuZweit: boolean,
   ) {
-    this.liste = hinweisErledigt(level) ? [] : [...(LEVEL[level] ?? [])];
+    this.level = karte.daten.id;
+    this.oben = karte.bodenOffen;
+    this.liste = hinweisErledigt(this.level) ? [] : [...(LEVEL[this.level] ?? [])];
     this.grund = szene.add.graphics().setDepth(EBENE.kopf);
-    this.text = new Pixeltext(szene, 0, HOEHE - 9, ' ', FARBE.hell).setDepth(EBENE.kopf);
+    this.text = new Pixeltext(szene, 0, this.y + 1, ' ', FARBE.hell).setDepth(EBENE.kopf);
     this.zeige();
   }
 
@@ -64,12 +73,19 @@ export class Hinweise {
     if (this.einwurf > 0 && --this.einwurf === 0) this.zeige();
   }
 
+  /** Oberkante des Streifens */
+  private get y(): number {
+    return this.oben ? ANSICHT.kopfHoehe : HOEHE - HOCH;
+  }
+
   private zeige(text = this.liste[0]?.text): void {
     this.grund.clear();
     this.text.setVisible(!!text);
     if (!text) return;
     this.text.setze(mitTasten(text, this.zuZweit)).zentriere(BREITE / 2);
-    this.grund.fillStyle(0x2e2832).fillRect(this.text.x - 6, HOEHE - 10, this.text.breite + 12, 10);
-    this.grund.fillStyle(0xd09a5c).fillRect(this.text.x - 6, HOEHE - 10, this.text.breite + 12, 1);
+    const [x, breite] = [this.text.x - 6, this.text.breite + 12];
+    this.grund.fillStyle(0x2e2832).fillRect(x, this.y, breite, HOCH);
+    // Die helle Kante liegt auf der Seite zum Spielfeld.
+    this.grund.fillStyle(0xd09a5c).fillRect(x, this.oben ? this.y + HOCH : this.y, breite, 1);
   }
 }
