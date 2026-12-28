@@ -25,6 +25,8 @@ export class Blase {
   zuendung?: number;
   kette?: Kette;
   seitFang = 0;
+  /** So lange hält sie jemanden fest. */
+  haelt: number = WERTE.gefangen.zeit;
   weg = false;
   /** Von selbst hereingeschwebt oder geniest */
   sorte: Blasensorte = 'nies';
@@ -75,7 +77,7 @@ export class Blase {
   get unruhe(): number {
     const [rest, warnung] = this.leer
       ? [this.lebenszeit - this.alter, W.warnzeit]
-      : [WERTE.gefangen.zeit - this.seitFang, WERTE.gefangen.warnzeit];
+      : [this.haelt - this.seitFang, WERTE.gefangen.warnzeit];
     return this.figur ? 0 : Math.max(0, 1 - rest / warnung);
   }
 

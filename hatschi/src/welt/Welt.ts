@@ -3,6 +3,7 @@ import { Beute } from './Beute';
 import { Blasenbad } from './blasen/Blasenbad';
 import { neuerGegner } from './gegner';
 import type { Gegner } from './gegner/Gegner';
+import { Einrichtung } from './Einrichtung';
 import { Karte } from './Karte';
 import { Nachschub } from './Nachschub';
 import { Spielfigur } from './Spielfigur';
@@ -22,6 +23,7 @@ export class Welt {
   readonly ablauf: Ablauf;
   readonly wirkungen: Wirkungen;
   readonly nachschub: Nachschub;
+  readonly einrichtung: Einrichtung;
   /** Gesammelte Buchstaben von HEU */
   readonly buchstaben: Set<string>;
   readonly punkte: Record<Wer, number>;
@@ -41,6 +43,7 @@ export class Welt {
     this.ablauf = new Ablauf(this);
     this.wirkungen = new Wirkungen(this);
     this.nachschub = new Nachschub(this);
+    this.einrichtung = new Einrichtung(this);
     this.buchstaben = new Set(buchstaben);
   }
 
@@ -78,6 +81,7 @@ export class Welt {
     if (this.ablauf.phase === 'geschafft' || this.ablauf.phase === 'gescheitert') return;
     this.zeit++;
     for (const f of this.figuren) this.bewegeFigur(f, eingaben);
+    this.einrichtung.schritt();
     this.bad.schritt();
     this.wirkungen.schritt();
     for (const g of [...this.gegner]) if (!g.gefangen) g.schritt(this, this.naechste(g.x, g.y));

@@ -91,11 +91,16 @@ export abstract class Grosser extends Gegner {
     if (this.y >= this.boden) this.pause = W.zuckt;
     if (kette.schaden >= W.benommenAb) this.benommen = W.benommenZeit;
     if (this.leben === 0) this.besiegt(welt, kette);
-    else this.beiTreffer(welt, kette);
+    else this.beiTreffer(welt, kette, schaden);
   }
 
   /** Was ein Treffer sonst noch auslöst. */
-  protected beiTreffer(_welt: Welt, _kette: Kette): void {}
+  protected beiTreffer(_welt: Welt, _kette: Kette, _schaden: number): void {}
+
+  /** So viel Gemüse kommt am Ende heraus. */
+  protected get gemuese(): number {
+    return W.gemuese;
+  }
 
   /** Er ist hinüber: Alles, was noch herumläuft, und ein ganzer Berg Gemüse fliegt davon. */
   protected besiegt(welt: Welt, kette: Kette): void {
@@ -104,7 +109,7 @@ export abstract class Grosser extends Gegner {
     welt.gegner.splice(welt.gegner.indexOf(this), 1);
     for (const b of this.plaetze) if (b && !b.weg) b.haftet = undefined;
     for (const g of [...welt.gegner]) if (!g.gefangen) welt.beute.schleudere(g, { x: g.x, y: g.y - 6 }, kette);
-    for (let i = 0; i < W.gemuese; i++) welt.beute.streue(this.x + (i - W.gemuese / 2) * 3, this.y - this.hoehe / 2, i % W.gemueseSorten, kette);
+    for (let i = 0; i < this.gemuese; i++) welt.beute.streue(this.x + (i - this.gemuese / 2) * 3, this.y - this.hoehe / 2, i % W.gemueseSorten, kette);
   }
 
   /** Plätze im Bogen von der einen Seite über den Kopf zur anderen. */

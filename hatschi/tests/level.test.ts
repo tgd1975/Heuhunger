@@ -31,8 +31,8 @@ describe.each(LEVEL.map((l, i) => [i + 1, l] as const))('Level %i', (nr, level) 
     const { karte, stroemung } = level;
     expect([karte.length, stroemung.length]).toEqual([22, 22]);
     for (const reihe of [...karte, ...stroemung]) expect(reihe).toHaveLength(40);
-    expect(karte.join('')).toMatch(/^[#=.~MBlhfskKL]+$/);
-    expect(stroemung.join('')).toMatch(/^[.<>^vou{}]+$/);
+    expect(karte.join('')).toMatch(/^[#=%.~MBlhfskKOFL]+$/);
+    expect(stroemung.join('')).toMatch(/^[.<>^vouw{}]+$/);
     for (const z of 'MB') expect(karte.join('').split(z)).toHaveLength(2);
     for (const reihe of karte.slice(1, 21)) expect(reihe[0] + reihe[39]).toBe('##');
     // Wo man unten hinausfällt, muss man oben hereinkommen.
@@ -41,7 +41,7 @@ describe.each(LEVEL.map((l, i) => [i + 1, l] as const))('Level %i', (nr, level) 
 
   test('Lurche, Leckerli und Startplätze haben Boden unter sich', () => {
     const k = new Karte(level);
-    for (const o of k.orte('MBlhsKL')) expect(k.traegt(Math.floor(o.x / FELD), o.y / FELD), JSON.stringify(o)).toBe(true);
+    for (const o of k.orte('MBlhsKOFL')) expect(k.traegt(Math.floor(o.x / FELD), o.y / FELD), JSON.stringify(o)).toBe(true);
   });
 
   test('am Anfang bleiben ein paar Sekunden zum Schauen', () => {

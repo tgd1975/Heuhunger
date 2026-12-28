@@ -24,7 +24,7 @@ export class Blasenbad {
       if (b.fliegt || b.alter < 3) this.fange(b);
       if (b.zuendung !== undefined && --b.zuendung <= 0) this.platze(b, b.kette);
       else if (b.leer && b.alter >= b.lebenszeit) this.platze(b);
-      else if (b.inhalt.length && b.seitFang >= WERTE.gefangen.zeit) this.lassAus(b);
+      else if (b.inhalt.length && b.seitFang >= b.haelt) this.lassAus(b);
     }
     draengle(this.blasen);
   }
@@ -143,6 +143,7 @@ export class Blasenbad {
     g.gereizt = 0;
     b.inhalt.push(g);
     b.seitFang = 0;
+    b.haelt = this.welt.karte.daten.gefangenZeit ?? WERTE.gefangen.zeit;
     this.welt.fortschritt();
     this.welt.melde({ art: 'faengt', x: b.x, y: b.y, anzahl: b.inhalt.length });
   }

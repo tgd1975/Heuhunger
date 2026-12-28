@@ -78,6 +78,20 @@
     "holZeit": 48, "wurfZeit": 30, "wurf": 2, "wurfWuetend": 3, "wurfSeite": [0.7, 1.7], "wurfHoch": [1.8, 2.6],
     "freutZeit": 170, "sockenHoechstens": 3, "wuetendFaktor": 1.3
   },
+  "oberlurch": {
+    "leben": 100, "lebenZuZweit": 160,
+    "groessen": [{ "breite": 42, "hoehe": 40 }, { "breite": 34, "hoehe": 32 }, { "breite": 26, "hoehe": 25 }],
+    "stufenAb": [0.66, 0.33],
+    "schnellerJeStufe": 0.15,
+    "tempo": 0.32, "gehZeit": 170, "plusterZeit": 55, "rollTempo": 1.5, "duckZeit": 48, "sprungTempo": 3.7, "schwerkraft": 0.12,
+    "landeZeit": 65, "freutZeit": 170,
+    "schadenJeKleiner": 7, "kleineHoechstens": 5, "wurfHoch": [1.6, 2.4],
+    "heimNach": 540, "heimTempo": 0.7, "heilt": 5,
+    "gemuese": 26
+  },
+  "federn": { "tempo": 5.25, "tempoLurch": 4.6, "halb": 6, "schwingt": 26 },
+  "broesel": { "haelt": 34, "fehlt": 260, "waechstNach": 60 },
+  "umschwung": { "warnzeit": 100 },
   "besucher": { "lebenszeit": 1500, "tempo": 0.8, "schaukelt": 3 },
   "wasser": { "tempo": 1.9, "schwerkraft": 0.16, "fallTempo": 3, "zeit": 330, "laenge": 34, "greift": 12, "wendet": 3, "schiebt": 0.7 },
   "wind": { "tempo": 3.6, "halbeHoehe": 9, "tiefe": 46, "schiebt": 0.8 },
@@ -91,6 +105,6 @@
   "flug": { "zeit": 46, "tempoSeite": [0.5, 1.7], "tempoHoch": 2.7, "schwerkraft": 0.11, "fallTempo": 2.4, "abprall": 0.4 },
   "futter": { "breite": 10, "hoehe": 8, "greifWeite": 11, "greifHoehe": 14, "lebenszeit": 660, "warnzeit": 150, "schwerkraft": 0.1, "fallTempo": 2, "reifeZeit": 10 },
   "ablauf": { "sammelZeit": 360, "sammelRest": 60, "scheiternZeit": 130, "troedelZeit": 3600, "roboterNach": 240, "hilfeNach": 4200 },
-  "roboter": { "tempo": 0.42, "schneller": 0.00025, "hoechstTempo": 0.8, "beruehrung": 12, "saugWeite": 30, "saugTempo": 1.4, "schluckWeite": 11 },
+  "roboter": { "tempo": 0.42, "schneller": 0.00025, "hoechstTempo": 0.8, "daheimNach": 270, "beruehrung": 12, "saugWeite": 30, "saugTempo": 1.4, "schluckWeite": 11 },
   "zuZweit": { "huelleZeit": 180, "huelleRadius": 12, "befreiungsDrucke": 5, "wickelSchutz": 45, "doppelZeit": 30, "doppelFaktor": 2, "leckerliNach": 300 }
 }

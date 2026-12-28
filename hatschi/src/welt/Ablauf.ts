@@ -33,7 +33,7 @@ export class Ablauf {
     if (!welt.gegner.length) {
       this.schickRoboterWeg();
       this.phase = 'sammelt';
-      this.rest = W.sammelZeit;
+      this.rest = welt.karte.daten.sammelZeit ?? W.sammelZeit;
       welt.melde({ art: 'sauber' });
       return;
     }
@@ -43,8 +43,9 @@ export class Ablauf {
       return;
     }
     this.troedelt++;
-    const zeit = welt.karte.daten.troedelZeit ?? W.troedelZeit;
-    if (this.troedelt === zeit) welt.melde({ art: 'beeil' });
+    const { troedelZeit, roboterDaheim } = welt.karte.daten;
+    const zeit = roboterDaheim ? WERTE.roboter.daheimNach - W.roboterNach : (troedelZeit ?? W.troedelZeit);
+    if (this.troedelt === zeit && !roboterDaheim) welt.melde({ art: 'beeil' });
     if (this.troedelt === zeit + W.roboterNach) {
       this.roboter = new Roboter();
       welt.melde({ art: 'roboter', kommt: true });

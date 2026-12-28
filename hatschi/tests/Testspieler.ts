@@ -20,6 +20,10 @@ export class Testspieler {
   private vorher: Eingabe = NICHTS;
   /** Wohin der laufende Sprung geht */
   private landung?: Flaeche;
+  private federziel?: Flaeche;
+  private fallziel?: Flaeche;
+  /** Schritte, seit er zuletzt wo gestanden ist */
+  private inDerLuft = 0;
   private holtAus = false;
   private greiftAn = false;
   /** Springt gerade hinauf, um dort zu niesen */
@@ -45,8 +49,9 @@ export class Testspieler {
 
   private entscheide(f: Spielfigur, e: Eingabe): void {
     if (!f.amBoden) return this.fliege(f, e);
-    this.landung = undefined;
+    this.landung = this.fallziel = undefined;
     this.springtAn = false;
+    this.inDerLuft = 0;
     const hier = this.weg.unter(f.x, f.y);
     const beute = this.volleBlase(f);
     const gegner = this.naechster(f, this.welt.gegner.filter((g) => !g.gefangen && !g.gross));
@@ -172,13 +177,22 @@ export class Testspieler {
     if (hier === dort) return this.lauf(e, Math.abs(x - f.x) > 3 ? x - f.x : 0);
     const weg = this.weg.naechster(hier, dort);
     if (weg?.art === 'springen') this.springe(f, e, weg);
-    else if (weg?.art === 'fallen') this.lauf(e, weg.kante! * 9);
-    else if (weg?.art === 'reiten') this.reite(f, e, hier, weg);
+    else if (weg?.art === 'fallen') {
+      this.fallziel = weg.ziel;
+      this.lauf(e, weg.kante! * 9);
+    }
+    else if (weg?.art === 'federn') {
+      this.federziel = weg.ziel;
+      this.lauf(e, weg.feder! - f.x || 9);
+    } else if (weg?.art === 'reiten') this.reite(f, e, hier, weg);
   }
 
   private springe(f: Spielfigur, e: Eingabe, { ziel, absprung }: Weg): void {
     const kosten = (x: number): number => Math.abs(x - f.x) + 1.5 * Math.max(0, ziel.von + 8 - x, x - ziel.bis + 8);
-    const ab = [...absprung!].sort((p, q) => kosten(p) - kosten(q))[0];
+    // Nicht genau unter einer Kluppe hinaufspringen
+    const kluppen = this.welt.gegner.filter((g) => g.art === 'kluppe' && !g.gefangen && g.y < f.y && g.y > f.y - 70);
+    const frei = absprung!.filter((x) => !kluppen.some((g) => Math.abs(g.x - x) < 18));
+    const ab = [...(frei.length ? frei : absprung!)].sort((p, q) => kosten(p) - kosten(q))[0];
     if (Math.abs(ab - f.x) > 3) return this.lauf(e, ab - f.x);
     if (this.vorher.sprung || this.gefahrOben(f)) return;
     e.sprung = true;
@@ -217,8 +231,20 @@ export class Testspieler {
   private fliege(f: Spielfigur, e: Eingabe): void {
     const nah = this.welt.gegner.find((g) => !g.gefangen && this.zieltAuf(f, g) && Math.abs(g.x - f.x) < WEIT[this.wer] && Math.sign(g.x - f.x) === f.blick);
     if (nah) e.niesen = !this.vorher.niesen;
+    // Hüpft er endlos auf Blasen unter der Decke, lässt er einmal los.
+    if (++this.inDerLuft > 200) return;
+    // Von einer Feder hochgeschleudert: dorthin steuern, wohin es gehen sollte.
+    if (f.vy < -4 && this.federziel) this.landung = this.federziel;
+    this.federziel = undefined;
     const l = this.landung;
     if (!l) {
+      if (this.fallziel && f.vy > 0) {
+        // Erst unter die Kante, dann hinein
+        const z = this.fallziel;
+        const drin = Math.min(z.bis - 8, Math.max(z.von + 8, f.x));
+        if (Math.abs(drin - f.x) > 2) this.lauf(e, drin - f.x);
+        return;
+      }
       if (this.springtAn) {
         e.sprung = f.vy < 0;
         return;

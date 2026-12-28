@@ -17,7 +17,7 @@ export type Eingaben = Partial<Record<Wer, Eingabe>>;
 
 export const NICHTS: Eingabe = { links: false, rechts: false, runter: false, sprung: false, niesen: false, neu: { sprung: false, niesen: false } };
 
-export type Gegnerart = 'lurch' | 'hupflurch' | 'flankerl' | 'einzelsocke' | 'kluppe' | 'sockenkoenig';
+export type Gegnerart = 'lurch' | 'hupflurch' | 'flankerl' | 'einzelsocke' | 'kluppe' | 'sockenkoenig' | 'oberlurch';
 export type Blasenart = 'klein' | 'gross';
 /** nies: geniest. Die anderen schweben von selbst herein. */
 export type Blasensorte = 'nies' | 'wasser' | 'foehn' | 'buchstabe' | 'hilfe';
@@ -46,6 +46,17 @@ export interface Leveldaten {
   fundstuecke?: (Auftritt & { was: Fundstueck })[];
   /** Hier schweben H, E und U herum. */
   buchstaben?: boolean;
+  /** Die zweite Strömung, und nach wie vielen Schritten gewechselt wird */
+  stroemung2?: string[];
+  umschwungAlle?: number;
+  /** So lange bleibt jemand in der Blase, statt der üblichen Zeit */
+  gefangenZeit?: number;
+  /** So lange kann man am Ende sammeln */
+  sammelZeit?: number;
+  /** Der Roboter wohnt hier: Er ist gleich da und kommt immer wieder. */
+  roboterDaheim?: boolean;
+  /** Es ist finster, nur Blasen, Figuren, Futter und Augen leuchten. */
+  finster?: boolean;
   /** Statt der üblichen Minute, bis der Roboter kommt */
   troedelZeit?: number;
   /** Kein Level, sondern das Zimmer voller Salat */
@@ -88,5 +99,11 @@ export type Ereignis =
   | { art: 'klebt'; x: number; y: number }
   | { art: 'trifft'; x: number; y: number; schaden: number; leben: number }
   | { art: 'besiegt'; x: number; y: number; punkte: number }
+  | { art: 'knirscht'; x: number; y: number }
+  | { art: 'broeselt'; x: number; y: number }
+  | { art: 'federt'; x: number; y: number }
+  | { art: 'umschwung'; jetzt: boolean }
+  | { art: 'heimweh'; x: number; y: number }
+  | { art: 'waechst'; x: number; y: number }
   | { art: 'geschafft' }
   | { art: 'gescheitert' };

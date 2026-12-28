@@ -11,7 +11,7 @@ export interface Flaeche {
   bis: number;
 }
 
-export type Art = 'springen' | 'fallen' | 'reiten';
+export type Art = 'springen' | 'fallen' | 'reiten' | 'federn';
 export interface Weg {
   ziel: Flaeche;
   art: Art;
@@ -19,9 +19,13 @@ export interface Weg {
   kante?: 1 | -1;
   /** Beim Springen: von wo aus der Kopf frei ist */
   absprung?: number[];
+  /** Beim Federn: wo die Feder steht */
+  feder?: number;
 }
 
-const KOSTEN: Record<Art, number> = { springen: 1, fallen: 1.2, reiten: 4 };
+const KOSTEN: Record<Art, number> = { springen: 1, fallen: 1.2, reiten: 4, federn: 1 };
+/** So viele Felder hoch und weit schleudert eine Feder. */
+const FEDER = { hoch: 11, weit: 7 };
 const HOCH: Record<Wer, number> = { muffin: 5, brownie: 6 };
 const REITHOEHE = 9;
 const { spalten, zeilen } = WERTE.feld;
@@ -36,7 +40,7 @@ export class Wegweiser {
     wer: Wer,
   ) {
     for (let z = 1; z < zeilen; z++) this.sammle(z);
-    for (const f of this.flaechen) this.wege.set(f.nr, [...this.spruenge(f, HOCH[wer]), ...this.faelle(f)]);
+    for (const f of this.flaechen) this.wege.set(f.nr, [...this.spruenge(f, HOCH[wer]), ...this.faelle(f), ...this.federn(f)]);
   }
 
   /** Die Fläche unter einem Fußpunkt. */
@@ -77,11 +81,21 @@ export class Wegweiser {
     }
   }
 
+  private federn(a: Flaeche): Weg[] {
+    return this.karte.orte('F').filter((o) => o.y === a.y && o.x > a.von && o.x < a.bis).flatMap((o) =>
+      this.flaechen.flatMap((b): Weg[] => {
+        const hoch = a.zeile - b.zeile;
+        const weit = Math.max(b.von - o.x, o.x - b.bis, 0) / FELD;
+        return hoch > 0 && hoch <= FEDER.hoch && weit <= FEDER.weit && this.freiHinauf(o.x, a.y, b.y - 14) ? [{ ziel: b, art: 'federn', feder: o.x }] : [];
+      }),
+    );
+  }
+
   private spruenge(a: Flaeche, hoechstens: number): Weg[] {
     return this.flaechen.flatMap((b): Weg[] => {
       const hoch = a.zeile - b.zeile;
       const luecke = Math.max(b.von - a.bis, a.von - b.bis, 0) / FELD;
-      if (a === b || hoch < -6 || this.mauerDazwischen(a, b)) return [];
+      if (a === b || hoch < -6 || this.mauerDazwischen(a, b) || (hoch < 0 && this.brettImBogen(a, b))) return [];
       const weite = hoch > 4 ? 4 : hoch > 2 ? 5 : hoch >= 0 ? 6 : 8;
       const absprung = this.absprungstellen(a, b, weite * FELD);
       if (hoch <= hoechstens && luecke <= weite && (hoch > 0 || luecke > 0) && absprung.length) return [{ ziel: b, art: 'springen', absprung }];
@@ -120,12 +134,29 @@ export class Wegweiser {
     return false;
   }
 
+  /** Hinunter in weitem Bogen: Liegt dazwischen ein höheres Brett, landet man dort. */
+  private brettImBogen(a: Flaeche, b: Flaeche): boolean {
+    const [von, bis] = [Math.min(a.bis, b.bis), Math.max(a.von, b.von)];
+    return this.flaechen.some((c) => c.y < a.y && c.y > a.y - 46 && c.von < bis && c.bis > von);
+  }
+
+  /** Über die Kante und im Fallen unter das eigene Brett zurücklenken. */
+  private zurueckUnterDasBrett(a: Flaeche, kante: 1 | -1, gerade: Flaeche | undefined): Weg[] {
+    const ab = kante < 0 ? a.von - 8 : a.bis + 8;
+    return this.flaechen.filter((b) => b !== gerade && b.y > a.y + 30 && (kante < 0 ? b.von > ab && b.von < a.bis : b.bis < ab && b.bis > a.von)).flatMap((b): Weg[] => {
+      const schritte = 19 + (b.y - a.y - 25) / WERTE.figur.fallTempo;
+      const weit = kante < 0 ? b.von - ab : ab - b.bis;
+      return weit < schritte * 1.1 && (!gerade || gerade.y >= b.y) ? [{ ziel: b, art: 'fallen', kante }] : [];
+    });
+  }
+
   private faelle(a: Flaeche): Weg[] {
     return ([-1, 1] as const).flatMap((kante): Weg[] => {
       const x = kante < 0 ? a.von - 8 : a.bis + 8;
       if ([a.zeile - 1, a.zeile - 2].some((z) => this.karte.fest(Math.floor((x - kante * 6) / FELD), z))) return [];
       const ziel = this.unter(x, a.y + 3) ?? this.unter(x, 0);
-      return ziel && ziel !== a ? [{ ziel, art: 'fallen', kante }] : [];
+      const gerade: Weg[] = ziel && ziel !== a ? [{ ziel, art: 'fallen', kante }] : [];
+      return [...gerade, ...this.zurueckUnterDasBrett(a, kante, ziel)];
     });
   }
 }

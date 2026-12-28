@@ -116,6 +116,21 @@ export class Spielfigur implements Koerper {
     if (this.amBoden && !stand && tempo > 1) melde({ art: 'landet', wer: this.wer, x: this.x, y: this.y });
   }
 
+  /** Von einer Feder hochgeschleudert. Loslassen kürzt den Flug nicht ab. */
+  schleudere(tempo: number): void {
+    this.vy = -tempo;
+    this.amBoden = false;
+    this.steigt = false;
+    this.sprungpuffer = 0;
+    this.seitBoden = W.koyoteZeit + 1;
+    this.richteNotfallsAuf();
+  }
+
+  private richteNotfallsAuf(): void {
+    this.kriecht = false;
+    this.hoehe = W.hoehe;
+  }
+
   /** Von einer Blase abstoßen. */
   hupfe(oben: number, karte: Karte): void {
     if (oben >= 0 && !karte.verbaut(this.x, oben, this.halb, this.hoehe)) this.y = Math.min(this.y, oben);

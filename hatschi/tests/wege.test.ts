@@ -26,14 +26,16 @@ function groessteGruppe(blasen: { x: number; y: number; r: number }[]): number {
   return groesste;
 }
 
-test.each(LEVEL.slice(2, -1).map((l, i) => [i + 3, l] as const))('Level %i: Die Strömung bringt drei Gefangene zusammen, bevor der erste ausbricht', (_, level) => {
+const OHNE_GROSSE = LEVEL.map((l, i) => [i + 1, l] as const).filter(([nr, l]) => nr > 2 && !/[KO]/.test(l.karte.join('')));
+
+test.each(OHNE_GROSSE)('Level %i: Die Strömung bringt drei Gefangene zusammen, bevor der erste ausbricht', (_, level) => {
   const welt = neueWelt(level, ['muffin']);
   welt.figuren[0].setze('draussen');
   welt.ablauf.schritt = () => {};
   welt.nachschub.schritt = () => {};
   for (const g of [...welt.gegner]) welt.bad.packeEin(g);
   let beste = 0;
-  for (let i = 0; i < WERTE.gefangen.zeit - 60; i++) {
+  for (let i = 0; i < (level.gefangenZeit ?? WERTE.gefangen.zeit) - 60; i++) {
     welt.schritt({});
     beste = Math.max(beste, groessteGruppe(welt.bad.blasen));
   }

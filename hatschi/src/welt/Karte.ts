@@ -7,15 +7,21 @@ export interface Ort {
 }
 
 const { spalten, zeilen } = WERTE.feld;
-const GEGNER: Record<string, Gegnerart> = { l: 'lurch', h: 'hupflurch', f: 'flankerl', s: 'einzelsocke', k: 'kluppe', K: 'sockenkoenig' };
-const RICHTUNG: Record<string, Ort> = { '.': { x: 0, y: -1 }, '^': { x: 0, y: -1 }, v: { x: 0, y: 1 }, '<': { x: -1, y: -0.6 }, '>': { x: 1, y: -0.6 }, o: { x: 0, y: 0 }, '{': { x: -2.2, y: -0.15 }, '}': { x: 2.2, y: -0.15 }, u: { x: 0, y: -2.2 } };
+const GEGNER: Record<string, Gegnerart> = { l: 'lurch', h: 'hupflurch', f: 'flankerl', s: 'einzelsocke', k: 'kluppe', K: 'sockenkoenig', O: 'oberlurch' };
+const RICHTUNG: Record<string, Ort> = { '.': { x: 0, y: -1 }, '^': { x: 0, y: -1 }, v: { x: 0, y: 1 }, '<': { x: -1, y: -0.6 }, '>': { x: 1, y: -0.6 }, o: { x: 0, y: 0 }, '{': { x: -2.2, y: -0.15 }, '}': { x: 2.2, y: -0.15 }, u: { x: 0, y: -2.2 }, w: { x: 0, y: 2.2 } };
 
 /**
  * Ein Level aus Zeichen: # fest, = Brett (von unten offen), ~ Wäscheleine (nur Bild), M B Startplätze,
- * l Lurch, h Hupflurch, f Flankerl, s Einzelsocke, k Kluppe, K Sockenkönig, L Leckerli, S Salat (Bonuszimmer).
- * Strömung: . oder ^ hinauf, < > zur Seite, { } schnell zur Seite, u schnell hinauf, v hinunter, o steht.
+ * l Lurch, h Hupflurch, f Flankerl, s Einzelsocke, k Kluppe, K Sockenkönig, O Oberlurch, L Leckerli, S Salat (Bonuszimmer),
+ * % Bröselbrett, F Sprungfeder.
+ * Strömung: . oder ^ hinauf, < > zur Seite, { } schnell zur Seite, u schnell hinauf, v hinunter, w schnell hinunter, o steht.
  */
 export class Karte {
+  /** Bröselbretter, die gerade weg sind, als „Spalte/Zeile“ */
+  readonly weg = new Set<string>();
+  /** Gilt gerade die zweite Strömung? */
+  andersherum = false;
+
   constructor(readonly daten: Leveldaten) {}
 
   zeichen(spalte: number, zeile: number): string {
@@ -30,7 +36,7 @@ export class Karte {
 
   traegt(spalte: number, zeile: number): boolean {
     const z = this.zeichen(spalte, zeile);
-    return z === '#' || z === '=';
+    return z === '#' || z === '=' || (z === '%' && !this.weg.has(`${spalte}/${zeile}`));
   }
 
   /** Steckt ein Kasten mit Fußpunkt (x, y) in einer Mauer? */
@@ -45,7 +51,8 @@ export class Karte {
   stroemung(x: number, y: number): Ort {
     const s = Math.min(spalten - 1, Math.max(0, Math.floor(x / FELD)));
     const z = Math.min(zeilen - 1, Math.max(0, Math.floor(y / FELD)));
-    return RICHTUNG[this.daten.stroemung[z][s]] ?? RICHTUNG['.'];
+    const karte = (this.andersherum && this.daten.stroemung2) || this.daten.stroemung;
+    return RICHTUNG[karte[z][s]] ?? RICHTUNG['.'];
   }
 
   /** Mitte der Unterkante aller Felder mit einem dieser Zeichen. */
