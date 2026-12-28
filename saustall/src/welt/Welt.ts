@@ -69,7 +69,7 @@ export class Welt {
     this.ereignisse.push(e);
   }
 
-  /** Ein großer Stapel schickt der anderen Seite Mist hinüber. */
+  /** Ein großer Stapel schickt der anderen Seite Mist hinüber. Im Endspurt nicht mehr, sonst finge das Regnen von vorn an. */
   private hoere(e: Ereignis): void {
     this.melde(e);
     if (e.art !== 'stapel' || e.anzahl < duell.ab || this.phase !== 'regnet') return;

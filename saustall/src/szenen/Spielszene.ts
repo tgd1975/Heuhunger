@@ -172,6 +172,8 @@ export class Spielszene extends Phaser.Scene {
   }
 
   private verlasse(tue: () => void): void {
+    // Während der Blende zählt kein zweiter Klick, sonst starten zwei Szenen.
+    if (this.geht) return;
     this.geht = true;
     tue();
   }

@@ -62,6 +62,22 @@ describe('Fangen', () => {
   });
 });
 
+describe('Kein Loch im Korb', () => {
+  test.each(['muffin', 'brownie'] as const)('%s fängt auch, was beim Aufstehen oder Aufrichten knapp über dem Korb ist', (wer) => {
+    for (const vorher of [halte('runter'), halte('rechts')])
+      for (let y = 90; y <= 160; y++) {
+        const welt = stille([wer]);
+        const [s] = welt.seiten;
+        laufe(welt, 30, vorher);
+        const d = lege(s, 'kleber', s.figur.x, 'faellt', y);
+        d.vy = WERTE.fall.gerade.tempo;
+        const ueberDemKorb = y < s.figur.fangY - 2;
+        laufe(welt, 165);
+        if (ueberDemKorb) expect(s.figur.korb, `Höhe ${y}`).toEqual(['kleber']);
+      }
+  });
+});
+
 describe('Aufheben', () => {
   test('Muffin sammelt im Kriechen ein, Brownie muss dafür stehen', () => {
     const weg = (['muffin', 'brownie'] as const).map((wer) => {
@@ -177,6 +193,30 @@ describe('Gegeneinander', () => {
     laufe(welt, 100);
     expect(b.dinge.map((d) => d.sorte)).toEqual(Array(mist).fill('mist'));
     expect(a.dinge).toHaveLength(0);
+  });
+
+  test('geschickter Mist fällt nicht auf einen Haufen', () => {
+    const welt = stille(['muffin', 'brownie']);
+    const [a, b] = welt.seiten;
+    a.figur.korb.push(...Array<string>(5).fill('socke'));
+    a.figur.x = mitte(a, 'kasten');
+    laufe(welt, 1, tipp('tun'));
+    laufe(welt, 100);
+    const x = b.dinge.map((d) => d.x);
+    for (const i of [1, 2]) expect(Math.abs(x[i] - x[i - 1])).toBeGreaterThan(2 * WERTE.korb.halb);
+  });
+
+  test('im Endspurt kommt nichts mehr hinüber', () => {
+    const welt = stille(['muffin', 'brownie']);
+    const [a, b] = welt.seiten;
+    for (const s of welt.seiten) Object.assign(s, { regen: [] });
+    lege(b, 'ball', 300, 'liegt');
+    laufe(welt, 5);
+    expect(welt.phase).toBe('rest');
+    a.figur.korb.push('socke', 'socke', 'socke');
+    a.figur.x = mitte(a, 'kasten');
+    expect(laufe(welt, 1, tipp('tun')).some((e) => e.art === 'schickt')).toBe(false);
+    expect(b.leer).toBe(true);
   });
 
   test('niemand kommt über das Klebeband', () => {

@@ -6,6 +6,7 @@ import { schriftform, textbreite } from '../../gemeinsam/schrift/schrift';
 import ansicht from '../daten/ansicht.json';
 import belegung from '../daten/belegung.json';
 import bilder from '../daten/bilder.json';
+import hilfe from '../daten/hilfe.json';
 import hinweise from '../daten/hinweise.json';
 import knoepfe from '../daten/knoepfe.json';
 import moebel from '../daten/moebel.json';
@@ -40,6 +41,12 @@ describe('Texte', () => {
     for (const t of [...Object.values(texte.kommentar), texte.ergebnis.rekord]) expect(textbreite(t), t).toBeLessThanOrEqual(214 - 12);
     for (const t of Object.values(texte.urteil)) expect(textbreite(`99999 PUNKTE, ${t}`)).toBeLessThanOrEqual(TAFEL);
   });
+});
+
+test('Hinweis und Hilfe nennen die Abzüge, die wirklich gelten', () => {
+  const { bett, rest } = WERTE.punkte;
+  expect(hinweise.anlass.stopft).toBe(`KOSTET ${bett} PUNKTE. LIEGEN LASSEN KOSTET ${rest}`);
+  expect(sammle(hilfe).join(' ')).toContain(`das kostet aber ${bett} Punkte je Ding. Liegen lassen kostet ${rest}.`);
 });
 
 describe('Bausteine', () => {

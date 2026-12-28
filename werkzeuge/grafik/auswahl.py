@@ -16,7 +16,7 @@ from hatschi_figuren import lurch
 from futter import futter
 from hintergruende import garten
 from kacheln import kacheln
-from saustall_dinge import DINGE, werfer
+from saustall_dinge import DINGE
 from saustall_zimmer import MOEBEL, zimmer
 from stift import FARBEN as F, neu, heuhaufen
 

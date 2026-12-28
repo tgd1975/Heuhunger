@@ -59,7 +59,7 @@ export class Ding {
     if (DINGE[this.was].fall === 'springt' && !this.gehopst) {
       this.gehopst = true;
       this.wechsle('fliegt');
-      this.vx = this.seite * 0.3;
+      this.vx = this.seite * F.springt.seite;
       this.vy = -F.springt.hopser;
       return false;
     }
@@ -74,7 +74,7 @@ export class Ding {
   }
 
   private fliege(): void {
-    this.vy += wurf.schwerkraft;
+    this.vy += F.schwerkraft;
     this.x += this.vx;
     this.y += this.vy;
   }

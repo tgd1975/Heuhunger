@@ -1,5 +1,4 @@
 {
-  "sorten": ["waesche", "basteln", "mist", "spielzeug", "leckerli"],
   "dinge": {
     "socke": { "sorte": "waesche", "fall": "pendelt" },
     "leiberl": { "sorte": "waesche", "fall": "pendelt" },

@@ -13,7 +13,7 @@ export interface Tropfen {
   seite: 1 | -1;
 }
 
-const { bahnen, hoechstWeg } = WERTE.regen;
+const { bahnen, hoechstWeg, erstes, streuung } = WERTE.regen;
 
 /** Was wann wo fällt. Hängt nur vom Level ab, nie davon, wie jemand spielt. `breite` ist der Bereich in Pixeln. */
 export function plane(level: Leveldaten, breite: number): Tropfen[] {
@@ -25,7 +25,7 @@ export function plane(level: Leveldaten, breite: number): Tropfen[] {
   };
   const weit = Math.max(2, Math.round((hoechstWeg / breite) * bahnen));
   const liste: Tropfen[] = [];
-  let ab = 60;
+  let ab = erstes;
   let bahn = Math.floor(bahnen / 2);
   let vorher = '';
   for (let i = 0; i < level.anzahl; i++) {
@@ -37,7 +37,7 @@ export function plane(level: Leveldaten, breite: number): Tropfen[] {
     bahn = moeglich[Math.floor(zufall() * moeglich.length)];
     liste.push({ was, ab: Math.round(ab), ort: bahn / (bahnen - 1), seite: zufall() < 0.5 ? 1 : -1 });
     const fortschritt = i / Math.max(1, level.anzahl - 1);
-    ab += level.abstand[0] + (level.abstand[1] - level.abstand[0]) * fortschritt + zwischen(zufall, [-10, 10]);
+    ab += level.abstand[0] + (level.abstand[1] - level.abstand[0]) * fortschritt + zwischen(zufall, streuung as [number, number]);
     vorher = was;
   }
   return liste;

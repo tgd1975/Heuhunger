@@ -21,6 +21,8 @@ export class Spielfigur {
   /** Schritte, bis sie wieder etwas aufheben kann */
   bueckt = 0;
   private gedrueckt = 0;
+  /** Höhe der Korböffnung vor diesem Schritt */
+  private fangVorher = zimmer.boden;
 
   constructor(
     readonly wer: Wer,
@@ -43,10 +45,12 @@ export class Spielfigur {
     return this.y - K.hoehe - this.korb.length * K.jeDing + (this.tief ? K.tiefer : 0) - (this.maennchen ? maennchen.hoeher : 0);
   }
 
-  /** Liegt das Ding gerade auf Höhe der Korböffnung? */
+  /** Ist das Ding gerade auf Höhe der Korböffnung, oder ist die eben an ihm vorbeigezogen, etwa beim Aufrichten? */
   faengt(d: Ding): boolean {
+    if (!d.inDerLuft || d.sperre || d.vy <= 0 || Math.abs(d.x - this.x) > K.halb) return false;
     const y = d.y - this.fangY;
-    return d.inDerLuft && !d.sperre && d.vy > 0 && Math.abs(d.x - this.x) <= K.halb && y >= -K.fensterOben && y <= K.fensterUnten;
+    if (y > K.fensterUnten) return d.y - d.vy - this.fangVorher < -K.fensterOben;
+    return y >= -K.fensterOben;
   }
 
   /** Berührt das Ding irgendwo, vom Boden bis oben auf den Stapel. */
@@ -56,6 +60,7 @@ export class Spielfigur {
 
   /** Liefert, ob sie gerade abspringt oder landet. */
   schritt(e: Eingabe): 'springt' | 'landet' | undefined {
+    this.fangVorher = this.fangY;
     if (this.flott > 0) this.flott--;
     if (this.bueckt > 0) this.bueckt--;
     this.gedrueckt = e.neu.sprung ? F.sprungPuffer : Math.max(0, this.gedrueckt - 1);
@@ -79,7 +84,7 @@ export class Spielfigur {
         was = 'landet';
       }
     }
-    this.steht = this.amBoden && Math.abs(this.vx) < 0.05 ? this.steht + 1 : 0;
+    this.steht = this.amBoden && !this.tief && Math.abs(this.vx) < 0.05 ? this.steht + 1 : 0;
     return was;
   }
 

@@ -116,7 +116,7 @@ Man sucht sich Muffin oder Brownie aus.
 
 - Ein Klebeband teilt das Zimmer in der Mitte. Jede Seite hat ihre eigenen Möbel, unters Bett kommt man von beiden Seiten.
 - Auf beiden Seiten fällt dasselbe, zur selben Zeit und gespiegelt. Glück entscheidet also nicht.
-- Wer drei oder mehr gleiche Dinge auf einmal einräumt, schickt der anderen Seite Mist hinüber: ein Stück bei drei, zwei bei vier, drei bei fünf.
+- Wer drei oder mehr gleiche Dinge auf einmal einräumt, schickt der anderen Seite Mist hinüber: ein Stück bei drei, zwei bei vier, drei bei fünf. In den letzten zehn Sekunden kommt nichts mehr hinüber.
 - Jeder Tag geht an die Seite mit mehr Punkten. Wer die ganze Woche spielt, spielt um den Wochensieg.
 
 ```text

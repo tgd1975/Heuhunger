@@ -51,11 +51,11 @@ export class Seite {
     return this.dinge.length + this.figur.korb.length;
   }
 
-  /** Gegeneinander: Mist von drüben. Er fällt, wo gerade Platz ist. */
+  /** Gegeneinander: Mist von drüben. Die Stücke fallen weit auseinander, damit man laufen muss. */
   bekommt(anzahl: number, zeit: number): void {
     const mist = Object.keys(DINGE).filter((n) => sorteVon(n) === 'mist');
     for (let i = 0; i < anzahl; i++) {
-      const nr = this.gefallen + this.regen.length + i;
+      const nr = this.gefallen + this.regen.length;
       this.regen.push({ was: mist[nr % mist.length], ab: zeit + (i + 1) * WERTE.duell.abstand, ort: ((nr * 5 + 3) % 11) / 10, seite: 1 });
     }
     this.regen.sort((a, b) => a.ab - b.ab);

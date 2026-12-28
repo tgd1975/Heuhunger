@@ -112,6 +112,7 @@ export class Menue extends Phaser.Scene {
   }
 
   private los(runde: Runde, tag: number): void {
+    if (this.geht) return;
     this.geht = true;
     starteSpiel(this, { runde, tag });
   }

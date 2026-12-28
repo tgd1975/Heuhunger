@@ -44,8 +44,7 @@
     "weiter": "NÄCHSTER TAG",
     "nochmal": "NOCH EINMAL",
     "revanche": "REVANCHE",
-    "menue": "TAGE",
-    "probe": "MITTWOCH IST NOCH NICHT GEBAUT."
+    "menue": "TAGE"
   },
   "pause": { "titel": "PAUSE", "weiter": "WEITER", "neu": "TAG NEU", "menue": "TAGE" }
 }
