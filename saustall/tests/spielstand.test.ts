@@ -51,3 +51,34 @@ test('Miteinander hat seinen eigenen Fortschritt, und ein alter Stand geht weite
   expect([neu.bestleistung('miteinander', 'montag'), neu.bestesUrteil('miteinander', 'montag'), neu.bestleistung('muffin', 'montag')]).toEqual([900, 'nagut', 700]);
   expect(neu.sitzordnung()).toEqual(['brownie', 'muffin']);
 });
+
+/** So hat die veröffentlichte Version 0.9.0 gespeichert: nur Montag, Dienstag und Donnerstag. */
+const version090 = (urteile: Record<string, string>, best: Record<string, number>): Map<string, string> =>
+  new Map([['saustall', JSON.stringify({ best: { muffin: best }, urteile: { muffin: urteile }, hinweise: ['montag'], links: 'muffin' })]]);
+/** Nummern in der heutigen Reihenfolge */
+const [MITTWOCH, DONNERSTAG, FREITAG] = [2, 3, 4];
+
+test('wer den Donnerstag geschafft hat, behält ihn, der Mittwoch ist neu und offen, der Freitag auch', async () => {
+  const s = await oeffne(version090({ montag: 'nagut', dienstag: 'nagut', donnerstag: 'blitzblank' }, { montag: 900, dienstag: 800, donnerstag: 700 }));
+  expect([MITTWOCH, DONNERSTAG, FREITAG].map((nr) => s.offen('muffin', nr))).toEqual([true, true, true]);
+  expect([s.bestleistung('muffin', 'donnerstag'), s.bestesUrteil('muffin', 'mittwoch')]).toEqual([700, undefined]);
+});
+
+test('wer am Donnerstag alles unters Bett gestopft hat, hat 0 Punkte, aber geschafft ist geschafft', async () => {
+  const s = await oeffne(version090({ montag: 'nagut', dienstag: 'nagut', donnerstag: 'blitzblank' }, { montag: 900, dienstag: 800 }));
+  expect([MITTWOCH, DONNERSTAG, FREITAG].map((nr) => s.offen('muffin', nr))).toEqual([true, true, true]);
+});
+
+test('wer den Donnerstag nur mit Punkten gespielt hat, behält ihn, der Freitag bleibt zu', async () => {
+  const s = await oeffne(version090({ montag: 'nagut', dienstag: 'nagut' }, { montag: 900, dienstag: 800, donnerstag: 150 }));
+  expect([MITTWOCH, DONNERSTAG, FREITAG].map((nr) => s.offen('muffin', nr))).toEqual([true, true, false]);
+  // Für die andere Figur gilt das nicht.
+  expect(s.offen('brownie', DONNERSTAG)).toBe(false);
+});
+
+test('wer den Donnerstag noch nie gespielt hat, kommt über den Mittwoch hin', async () => {
+  const s = await oeffne(version090({ montag: 'nagut', dienstag: 'nagut' }, { montag: 900, dienstag: 800 }));
+  expect([MITTWOCH, DONNERSTAG].map((nr) => s.offen('muffin', nr))).toEqual([true, false]);
+  s.merkeTag('muffin', 'mittwoch', 500, 'nagut');
+  expect(s.offen('muffin', DONNERSTAG)).toBe(true);
+});

@@ -1,6 +1,6 @@
 # Konzept: Saustall!
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4a)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4b)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
 
 Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
 
@@ -168,7 +168,7 @@ Werktags ein Level, ab Freitag zwei. Jedes bringt genau eine Neuigkeit.
 
 Mittwoch hat die Möbel vom Dienstag, ab Freitag stehen alle da.
 
-- **Auswahl:** Alle Tage stehen auf einem Bildschirm (E-8), noch nicht gebaute gar nicht. Ein Tag ist offen, wenn der Tag davor geschafft ist oder wenn man ihn selbst schon einmal mit Punkten gespielt hat. So verliert niemand den Donnerstag, wenn der Mittwoch dazukommt.
+- **Auswahl:** Alle Tage stehen auf einem Bildschirm (E-8), noch nicht gebaute gar nicht. Ein Tag ist offen, wenn der Tag davor geschafft ist oder wenn man ihn selbst schon geschafft oder mit Punkten gespielt hat. So verliert niemand den Donnerstag, wenn der Mittwoch dazukommt.
 - **Zwei werfen gleichzeitig:** Oben stehen zwei Kinder, und immer wieder fallen zwei Dinge zur selben Zeit. Etwa jedes vierte Ding kommt so zu zweit, mindestens 60 Pixel auseinander. Beide zu fangen ist nicht immer möglich, dann liegt eben etwas.
 - **Nacht:** Nur die Kulisse ist finster, bis auf das Licht aus den Fenstern. Figuren, Dinge, Möbel, Schilder, Pfeile und Warnungen bleiben hell. Schwer macht es der Polster, nicht das Suchen.
 - **Luftballon:** Gehört zum Spielzeug und sinkt so langsam, dass man ihn einplanen muss.
@@ -226,6 +226,8 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 | Stufe 4c (Bestenlisten und Abspann) | Bestenlisten mit Namen, Abspann mit der Oma, Musik für den Endspurt | Wer den Sonntagmittag schafft, sieht den Abspann. Wer unter die besten fünf kommt, steht in der Liste |
 
 **Stufe 2 (Nachstellen)** ist erledigt: Nach dem Probespielen, auch zu zweit, passt es so (2026-12-28).
+
+**Stand Stufe 4a:** Mittwoch, Freitag und Freitagnacht sind gebaut. Zwei Abweichungen vom Plan: Getroffen wird man vom Saugroboter nur unter 9 Pixeln Höhe und auf 28 Pixeln Breite (gedacht waren etwa 12 und 32), weil Muffin mit 20 Pixeln Sprunghöhe aus dem Stand sonst kaum drüberkommt. Und was er beim Umrennen selbst verstreut, schluckt er in derselben Durchfahrt nicht, sonst wäre es weg, bevor man es aufheben kann.
 
 **Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander und Wochensieg sind seit Stufe 3 dabei. Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
 

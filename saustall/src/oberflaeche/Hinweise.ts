@@ -43,7 +43,10 @@ export class Hinweise {
   }
 
   hoere(e: Ereignis): void {
-    if (e.art in ANLASS && !this.ohne.includes(e.art) && !this.einwurf && !hinweisErledigt(e.art)) {
+    if (e.art === 'tuer') return this.schweige();
+    // Ein dringender Anlass drängt sich auch vor den, der gerade dasteht.
+    const platz = !this.einwurf || daten.dringend.includes(e.art);
+    if (e.art in ANLASS && !this.ohne.includes(e.art) && platz && !hinweisErledigt(e.art)) {
       merkeHinweis(e.art);
       this.einwurf = daten.anlassSchritte;
       this.zeige(ANLASS[e.art]);
@@ -59,6 +62,12 @@ export class Hinweise {
 
   zeichne(): void {
     if (this.einwurf > 0 && --this.einwurf === 0) this.zeige();
+  }
+
+  /** Der Tag ist um: Hinter der Abrechnung hilft kein Hinweis mehr. Was noch nicht getan ist, kommt beim nächsten Mal wieder. */
+  private schweige(): void {
+    this.liste.length = this.einwurf = 0;
+    this.zeige();
   }
 
   private zeige(text = this.liste[0]?.text): void {

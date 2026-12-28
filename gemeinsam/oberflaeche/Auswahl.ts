@@ -12,6 +12,15 @@ export interface Punkt {
   tue: () => void;
 }
 
+export type Richtung = 'hoch' | 'runter' | 'links' | 'rechts';
+
+export interface Zusatz {
+  /** Wenn die Felder nicht einfach untereinander stehen: wohin es von hier aus geht. Dann zählen auch links und rechts. */
+  nachbar?: (nr: number, richtung: Richtung) => number;
+  /** Jedes Mal, wenn ein anderes Feld ausgesucht ist */
+  gewaehlt?: (nr: number) => void;
+}
+
 /** Auswählbare Felder auf einer Tafel: Tastatur und Gamepad über `lies`, Maus und Finger direkt. */
 export class Auswahl {
   private readonly balken: Phaser.GameObjects.Graphics;
@@ -21,6 +30,7 @@ export class Auswahl {
     private readonly punkte: Punkt[],
     private readonly raus?: () => void,
     private nr = 0,
+    private readonly zusatz: Zusatz = {},
   ) {
     const { scene } = tafel;
     this.balken = scene.add.graphics();
@@ -43,8 +53,13 @@ export class Auswahl {
 
   lies(s: Steuerung): void {
     const n = this.punkte.length;
-    if (s.nimm('hoch')) this.waehle((this.nr + n - 1) % n);
-    if (s.nimm('runter')) this.waehle((this.nr + 1) % n);
+    const { nachbar } = this.zusatz;
+    if (nachbar) {
+      for (const r of ['hoch', 'runter', 'links', 'rechts'] as const) if (s.nimm(r)) this.waehle(nachbar(this.nr, r));
+    } else {
+      if (s.nimm('hoch')) this.waehle((this.nr + n - 1) % n);
+      if (s.nimm('runter')) this.waehle((this.nr + 1) % n);
+    }
     const [ok, zurueck, pause] = [s.nimm('ok'), s.nimm('zurueck'), s.nimm('pause')];
     s.nimmIrgendeine();
     if (ok) this.tue(this.punkte[this.nr].tue);
@@ -61,6 +76,7 @@ export class Auswahl {
     this.nr = nr;
     klick();
     this.zeichne();
+    this.zusatz.gewaehlt?.(nr);
   }
 
   private zeichne(): void {

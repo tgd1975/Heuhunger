@@ -6,18 +6,26 @@
       { "text": "WÄSCHE AUF WÄSCHE, MIST AUF MIST: DAS BRINGT VIEL MEHR", "bis": "stapel" }
     ],
     "dienstag": [{ "text": "NEU: STIFTE UND ZEICHNUNGEN KOMMEN IN DIE LADEN", "bis": "raeumtEin", "mal": 2 }],
-    "donnerstag": [{ "text": "SPIELZEUG HÜPFT AM BODEN NOCH EINMAL HOCH", "bis": "raeumtEin", "mal": 2 }]
+    "donnerstag": [{ "text": "SPIELZEUG HÜPFT AM BODEN NOCH EINMAL HOCH", "bis": "raeumtEin", "mal": 2 }],
+    "mittwoch": [{ "text": "SAUGROBOTER IM ANMARSCH! DRÜBER: {springen} HALTEN", "bis": "drueber" }],
+    "freitag": [{ "text": "ZWEI WERFEN AUF EINMAL! SCHNAPP DIR, WAS GEHT", "bis": "faengt", "mal": 4 }],
+    "freitagnacht": [{ "text": "POLSTERSCHLACHT! NICHT DRUNTER STEHEN BLEIBEN", "bis": "federn", "mal": 2 }]
   },
   "duell": [{ "text": "DREI AUF EINMAL EINRÄUMEN: DRÜBEN REGNET ES MIST", "bis": "schickt" }],
   "miteinander": [{ "text": "{tun} WIRFT ZWISCHEN DEN MÖBELN. GEFANGEN ZÄHLT DOPPELT", "bis": "doppelt" }],
-  "anlassSchritte": 260,
-  "ohne": { "miteinander": ["wirft"] },
+  "anlassSchritte": 320,
+  "ohne": { "allein": ["polster"], "miteinander": ["wirft"] },
+  "dringend": ["kippt"],
   "anlass": {
     "liegt": "WAS LIEGT, HEBST DU MIT {heben} WIEDER AUF",
     "klappert": "DAS GEHÖRT NICHT HIERHER. UNTERS BETT PASST ALLES",
     "stopft": "KOSTET 50 PUNKTE. LIEGEN LASSEN KOSTET 100",
     "prallt": "DER KORB IST VOLL. ZUERST ETWAS EINRÄUMEN",
     "frisst": "EIN LECKERLI MACHT EIN PAAR SEKUNDEN LANG FLOTT",
-    "wirft": "OHNE MÖBEL FLIEGT ES NACH VORN. SO SORTIERST DU UM"
+    "wirft": "OHNE MÖBEL FLIEGT ES NACH VORN. SO SORTIERST DU UM",
+    "sauger": "SAUGROBOTER! {springen} HALTEN UND DRÜBER",
+    "polster": "POLSTER VON OBEN! WEG DA!",
+    "schluckt": "SCHLÜRF! WAS ER SCHLUCKT, BRINGT NIX",
+    "kippt": "HOPPALA! AUFHEBEN MIT {heben}"
   }
 }

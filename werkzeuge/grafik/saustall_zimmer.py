@@ -1,6 +1,6 @@
 """Saustall: das Kinderzimmer mit Stockbett und die Möbel, offen und zu."""
 import random
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 from stift import dunkler, dunst, misch, neu
 
 B, H = 320, 180
@@ -132,12 +132,55 @@ def klebeband(im):
             d.point((162, y), fill=(120, 96, 66))
 
 
-def zimmer(bett, zwei):
-    """bett: x und Breite des unteren Betts."""
+# --- Nacht: finster ist nur die Kulisse -----------------------------------------------
+
+FENSTER = (96, 172)
+
+
+def finster(im, anteil=(0.36, 0.40, 0.62)):
+    """Dunkelt ab und zieht ins Blaue. Durchsichtiges bleibt durchsichtig."""
+    r, g, b, a = im.split()
+    kanaele = [k.point(lambda v, f=f: round(v * f) + 8) for k, f in zip((r, g, b), anteil)]
+    return Image.merge("RGBA", (*kanaele, a))
+
+
+def mondlicht(im):
+    """Nachthimmel in den Fenstern und je ein Lichtfleck, der auf den Boden fällt."""
+    d = ImageDraw.Draw(im)
+    r = random.Random(9)
+    for x in FENSTER:
+        for a in (4, 28):
+            d.rectangle((x + a, 64, x + a + 20, 100), fill=(54, 70, 128))
+            for _ in range(5):
+                d.point((x + a + r.randrange(1, 20), 66 + r.randrange(30)), fill=(226, 232, 255))
+        d.line((x + 24, 62, x + 24, 102), fill=(150, 152, 176))
+    d.ellipse((FENSTER[0] + 30, 68, FENSTER[0] + 40, 78), fill=(250, 246, 210))
+    d.ellipse((FENSTER[0] + 34, 66, FENSTER[0] + 44, 76), fill=(54, 70, 128))
+    licht = neu(B, H)
+    s = ImageDraw.Draw(licht)
+    for x in FENSTER:
+        s.polygon([(x + 2, 108), (x + 50, 108), (x + 78, H), (x + 18, H)], fill=(190, 208, 255, 46))
+        s.polygon([(x + 16, 156), (x + 58, 156), (x + 72, H - 4), (x + 30, H - 4)], fill=(206, 220, 255, 40))
+    im.alpha_composite(licht)
+
+
+def zimmer(bett, zwei, nacht=False):
+    """bett: x und Breite des unteren Betts. Nachts bleiben das untere Bett und das Klebeband hell."""
     im = rueckwand()
     pfosten(im)
+    if nacht:
+        im = finster(im)
+        mondlicht(im)
     unterbett(im, *bett)
-    oberbett(im)
+    if nacht:
+        oben = neu(B, H)
+        oben.alpha_composite(im)
+        oberbett(oben)
+        # Nur das obere Bett nachdunkeln, der Rest ist es schon.
+        dunkel = finster(oben, (0.5, 0.52, 0.7))
+        im.paste(dunkel.crop((0, 0, B, 50)), (0, 0))
+    else:
+        oberbett(im)
     if zwei:
         klebeband(im)
     return im

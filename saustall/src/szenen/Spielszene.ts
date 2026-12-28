@@ -8,6 +8,7 @@ import { ANSICHT } from '../ansicht';
 import { Dingbilder } from '../darstellung/Dingbilder';
 import { Effekte } from '../darstellung/Effekte';
 import { Figurbild } from '../darstellung/Figurbild';
+import { Stoererbilder } from '../darstellung/Stoererbilder';
 import { Tuerlicht } from '../darstellung/Tuerlicht';
 import { Zimmerbild } from '../darstellung/Zimmerbild';
 import { beruehrung, plaetze, steuerung, TOUCH } from '../eingabe';
@@ -36,6 +37,7 @@ export class Spielszene extends Phaser.Scene {
   private zimmer!: Zimmerbild;
   private dinge!: Dingbilder;
   private figuren: Figurbild[] = [];
+  private stoerer!: Stoererbilder;
   private effekte!: Effekte;
   private licht!: Tuerlicht;
   private kopf!: Kopfzeile;
@@ -76,6 +78,7 @@ export class Spielszene extends Phaser.Scene {
     this.zimmer = new Zimmerbild(this, this.welt);
     this.dinge = new Dingbilder(this);
     this.figuren = this.welt.figuren.map((f, i) => new Figurbild(this, f, art === 'miteinander' ? i : 0));
+    this.stoerer = new Stoererbilder(this, this.welt);
     this.effekte = new Effekte(this);
     this.licht = new Tuerlicht(this);
     this.kopf = new Kopfzeile(this, this.welt, () => this.pausiere());
@@ -125,6 +128,7 @@ export class Spielszene extends Phaser.Scene {
     const { welt } = this;
     this.zimmer.zeichne(this.bilder);
     this.dinge.zeichne(welt.seiten.flatMap((s) => s.dinge));
+    this.stoerer.zeichne();
     this.figuren.forEach((f) => f.zeichne(this.bilder, this.vorbei > 45 ? (this.zufrieden(f.figur.wer) ? 'jubelt' : 'erschrickt') : undefined));
     if (this.vorbei) this.licht.oeffne();
     this.reaktionen.zeichne();

@@ -13,6 +13,7 @@ const pruefung = import.meta.env.DEV ? await import('./dev/pruefhilfen') : undef
 document.documentElement.classList.toggle('touch', TOUCH);
 const spiel = baueSpiel([Laden, Menue, Spielszene]);
 spiel.registry.set('wunsch', pruefung?.wunschAusAdresse());
+spiel.registry.set('frei', pruefung?.alleOffen());
 pruefung?.richtePruefungEin(spiel);
 richteEckeEin(spiel, hilfe);
 // Quer dürfen die Knöpfe ein Stück über den Bettpfosten ragen.

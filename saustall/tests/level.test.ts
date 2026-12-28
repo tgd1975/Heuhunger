@@ -81,10 +81,12 @@ describe.each(LEVEL.map((l) => [l.tag, l] as const))('%s', (_, level) => {
         for (const f of s.figuren) expect(f.korb.length).toBeLessThanOrEqual(WERTE.korb.platz);
         expect(s.punkte).toBeGreaterThanOrEqual(0);
         expect(s.bilanz.doppelt).toBeLessThanOrEqual(s.bilanz.eingeraeumt);
+        const { eingeraeumt, gefressen, unterm, geschluckt } = s.bilanz;
+        expect(eingeraeumt + gefressen + unterm + geschluckt + s.rest).toBe(s.gefallen);
       }
       for (const k of welt.nimmEreignisse()) if (k.art === 'schickt') mist += k.anzahl;
     }
-    const alles = welt.seiten.reduce((n, s) => n + s.bilanz.eingeraeumt + s.bilanz.gefressen + s.bilanz.unterm + s.rest, 0);
+    const alles = welt.seiten.reduce((n, s) => n + s.bilanz.eingeraeumt + s.bilanz.gefressen + s.bilanz.unterm + s.bilanz.geschluckt + s.rest, 0);
     const geregnet = art === 'miteinander' ? Math.round(level.anzahl * WERTE.miteinander.mehr) : level.anzahl * wer.length;
     expect(alles).toBe(geregnet + mist);
   });

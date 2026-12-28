@@ -32,5 +32,9 @@
   "miteinander": { "mehr": 1.5, "wurf": { "seite": 2.2, "hoch": 3.2, "sperre": 22, "gipfel": 60 } },
   "ablauf": { "rest": 600, "tuerZeit": 150 },
   "urteil": { "naGut": 0.2 },
-  "regen": { "hoechstWeg": 150, "bahnen": 14, "erstes": 60, "streuung": [-10, 10] }
+  "regen": { "hoechstWeg": 150, "bahnen": 14, "erstes": 60, "streuung": [-10, 10] },
+  "zwei": { "abstand": 60 },
+  "kippen": { "schreck": 40, "schutz": 90, "weit": [-36, 30, -12, 12, 36], "hoch": 1.8, "sperre": 60 },
+  "sauger": { "vorwarnung": 90, "tempo": 1.5, "halb": 14, "hoehe": 9, "schluckt": 4, "draussen": 16 },
+  "polster": { "vorwarnung": 70, "tempo": 0.7, "halb": 16, "hoehe": 16, "figurHalb": 11 }
 }

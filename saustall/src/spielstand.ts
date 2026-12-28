@@ -30,9 +30,13 @@ export function bestesUrteil(wer: Wertung, tag: string): Urteil | undefined {
   return RANG.find((u) => u === stand.urteile[wer]?.[tag]);
 }
 
-/** Ab NA GUT geht der nächste Tag auf. */
+/**
+ * Ab NA GUT geht der nächste Tag auf. Offen ist auch, was man selbst schon geschafft oder mit Punkten gespielt hat: So
+ * behält man seinen Donnerstag, wenn davor ein neuer Mittwoch dazukommt.
+ */
 export function offen(wer: Wertung, nr: number): boolean {
-  return nr === 0 || (bestesUrteil(wer, LEVEL[nr - 1].id) ?? 'saustall') !== 'saustall';
+  const geschafft = (tag: string): boolean => (bestesUrteil(wer, tag) ?? 'saustall') !== 'saustall';
+  return nr === 0 || geschafft(LEVEL[nr - 1].id) || geschafft(LEVEL[nr].id) || bestleistung(wer, LEVEL[nr].id) > 0;
 }
 
 /** Merkt Punkte und Urteil. Liefert, ob es mehr Punkte sind als je zuvor. */

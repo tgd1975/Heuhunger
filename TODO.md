@@ -8,12 +8,12 @@ Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum.
 
 Stufen aus [konzept/offen/saustall.md](konzept/offen/saustall.md).
 
-- [ ] TD-6 - **Stufe 4a (Mittwoch bis Freitag):** Saugroboter, zwei Werfer, Polsterschlacht in der Nacht, Auswahl für zehn Tage. *(Saustall)*
 - [ ] TD-14 - **Stufe 4b (Wochenende):** Luftballons, Einzelsocke, Möbel gehen zu, Finale. *(Saustall)*
 - [ ] TD-15 - **Stufe 4c (Bestenlisten und Abspann):** Listen mit Namen, Abspann mit der Oma, Musik für den Endspurt. *(Saustall)*
 
 ## Erledigt
 
+- [x] TD-6 - **Stufe 4a (Mittwoch bis Freitag):** Saugroboter, zwei Werfer, Polsterschlacht in der Nacht, Auswahl für zehn Tage. *(Saustall)* [2026-12-28]
 - [x] TD-13 - **Stibitzt!, die neuen Spielarten spielen, mit Ton:** passt. *(Stibitzt)* [2026-12-28]
 - [x] TD-3 - **Saustall! spielen, auch zu zweit:** passt, schwer darf es bleiben (E-5). *(Saustall)* [2026-12-28]
 - [x] TD-4 - **Saustall! Stufe 2 (Nachstellen):** nichts nachzustellen, die Werte bleiben. *(Saustall)* [2026-12-28]
