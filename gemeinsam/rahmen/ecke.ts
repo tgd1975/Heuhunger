@@ -1,4 +1,5 @@
 import type * as Phaser from 'phaser';
+import { schirmeAb } from '../eingabe/abschirmen';
 import { richteSpielhilfeEin } from '../hilfe/spielhilfe';
 import hilfetexte from '../hilfe/texte.json';
 import type { Hilfetext } from '../hilfe/typen';
@@ -66,5 +67,6 @@ function baue<K extends 'a' | 'button'>(art: K, name: string, text: string): { e
   element.append(bild);
   // Den Fokus nicht nehmen, sonst löst die Leertaste den Knopf aus.
   element.addEventListener('mousedown', (e) => e.preventDefault());
+  schirmeAb(element);
   return { element, bild };
 }

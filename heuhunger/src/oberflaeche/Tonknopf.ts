@@ -4,6 +4,7 @@ import { tastatur } from '../eingabe';
 import { maleKnopf } from '../eingabe/pixelbild';
 import { stand } from '../spielstand';
 import { beiTonwechsel, schalteTon } from './ton';
+import { schirmeAb } from '../../../gemeinsam/eingabe/abschirmen';
 
 /** Der Lautsprecher am Bildrand: in jeder Szene und an jedem Gerät da. */
 export function richteTonknopfEin(): void {
@@ -26,6 +27,7 @@ export function richteTonknopfEin(): void {
 
   // Den Fokus nicht nehmen, sonst löst die Leertaste beim Springen den Knopf aus.
   knopf.addEventListener('mousedown', (e) => e.preventDefault());
+  schirmeAb(knopf);
   knopf.addEventListener('click', schalteTon);
   window.addEventListener('keydown', (e) => {
     if (e.code !== belegung.tonTaste || e.repeat || e.ctrlKey || e.metaKey || e.altKey || tastatur.tippen) return;
