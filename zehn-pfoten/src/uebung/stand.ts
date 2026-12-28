@@ -14,8 +14,10 @@ export interface Stand {
   teile: Record<string, string[]>;
   tasten: Tastenwerte;
   woerter: Wortzeiten;
-  /** Beste Punkte im Salatregen je Lektion. */
-  regen: Record<string, number>;
+  /** Beste Punkte im Salatregen je Lektion. Das alte Feld „regen“ galt für 16 Blätter mit längeren Wörtern. */
+  regenbest: Record<string, number>;
+  /** Beste Punkte im Salatsturm. */
+  sturm: number;
   /** Tempo des Salatregens vom letzten Mal, 0 = noch keines. */
   fallzeit: number;
   /** So weit ist der ganze Brief schon getippt. */
@@ -24,7 +26,7 @@ export interface Stand {
 }
 
 export function neuerStand(): Stand {
-  return { vorspann: false, finger: true, teile: {}, tasten: {}, woerter: {}, regen: {}, fallzeit: 0, briefstelle: 0, geliefert: false };
+  return { vorspann: false, finger: true, teile: {}, tasten: {}, woerter: {}, regenbest: {}, sturm: 0, fallzeit: 0, briefstelle: 0, geliefert: false };
 }
 
 /** Wirft weg, was in einem gespeicherten Stand nicht brauchbar ist. */
@@ -37,7 +39,8 @@ export function bereinige(s: Stand): Stand {
     teile: nur(s.teile, (t) => Array.isArray(t)),
     tasten: nur(s.tasten, (t) => zahl(t.n) && zahl(t.fehler) && zahl(t.ms)),
     woerter: nur(s.woerter, (w) => zahl(w.erst) && zahl(w.jetzt) && zahl(w.best)),
-    regen: nur(s.regen, zahl),
+    regenbest: nur(s.regenbest, zahl),
+    sturm: zahl(s.sturm) ? s.sturm : 0,
     fallzeit: zahl(s.fallzeit) ? s.fallzeit : 0,
     briefstelle: zahl(s.briefstelle) ? Math.floor(s.briefstelle) : 0,
   };
@@ -80,6 +83,10 @@ export function naechsteLektion(s: Stand): number {
 
 export function schnellFrei(s: Stand): boolean {
   return geschafftBis(s) >= werte.schnell.abLektion;
+}
+
+export function sturmFrei(s: Stand): boolean {
+  return geschafftBis(s) >= werte.sturm.abLektion;
 }
 
 export function briefFrei(s: Stand): boolean {

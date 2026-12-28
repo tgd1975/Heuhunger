@@ -34,7 +34,7 @@ describe('Brieflücken', () => {
   });
 });
 
-describe('Alle zehn Lektionen', () => {
+describe('Alle Lektionen', () => {
   /** Tippt mit 450 ms je Anschlag und jedem zwölften daneben. */
   function mache(s: Stand, nr: number, uhr: Uhr): void {
     const zufall = zufallsfolge(nr);
@@ -65,7 +65,7 @@ describe('Alle zehn Lektionen', () => {
     for (const { nr } of lektionen) {
       expect(naechsteLektion(s)).toBe(nr);
       expect(istFrei(s, nr)).toBe(true);
-      if (nr < 10) expect(istFrei(s, nr + 1)).toBe(false);
+      if (nr < lektionen.length) expect(istFrei(s, nr + 1)).toBe(false);
       expect(schnellFrei(s)).toBe(nr > 4);
       const beginn = uhr.jetzt;
       mache(s, nr, uhr);

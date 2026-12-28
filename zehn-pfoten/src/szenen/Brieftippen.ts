@@ -6,6 +6,7 @@ import type { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { geraeusch, klick, starteMusik } from '../../../gemeinsam/ton';
 import buehne from '../../daten/buehne.json';
 import { speichere, stand } from '../ablage';
+import { Haende } from '../darstellung/Haende';
 import { Schriftbild } from '../darstellung/Schriftbild';
 import { faerbe } from '../darstellung/tippfarben';
 import { umbruch } from '../darstellung/tippschrift';
@@ -20,13 +21,13 @@ import { zumMenue } from './wege';
 const P = buehne.tippbrief;
 const MASS = 2;
 const PLATZ = (304 - 2 * P.rand) / MASS;
-const ZEILEN = 5;
 const zeilen = umbruch(brieftext, PLATZ);
 
 /** Der ganze Brief in großer Schrift. Die Stelle bleibt gespeichert, Pause ist jederzeit möglich. */
 export class Brieftippen extends Phaser.Scene {
   private zeile!: Tippzeile;
   private bilder: Schriftbild[] = [];
+  private haende?: Haende;
   private kopf!: Kopfzeile;
   private unten!: Pixeltext;
   private blatt!: Phaser.GameObjects.Image;
@@ -39,7 +40,8 @@ export class Brieftippen extends Phaser.Scene {
     starteMusik('kinderzimmer');
     this.add.image(0, 0, 'pfoten-tisch').setOrigin(0);
     this.blatt = this.add.image(buehne.papier.x, buehne.papier.y, 'pfoten-papier').setOrigin(0);
-    this.bilder = [...Array(ZEILEN).keys()].map((i) => new Schriftbild(this, buehne.papier.x + P.rand, P.y + i * P.zeile, PLATZ + 4).setScale(MASS));
+    this.bilder = [...Array(stand.finger ? P.mitHaenden : P.zeilen).keys()].map((i) => new Schriftbild(this, buehne.papier.x + P.rand, P.y + i * P.zeile, PLATZ + 4).setScale(MASS));
+    this.haende = stand.finger ? new Haende(this, P.haende) : undefined;
     const zurueck = (): void => {
       speichere();
       zumMenue(this);
@@ -78,12 +80,13 @@ export class Brieftippen extends Phaser.Scene {
     const { stelle } = this.zeile;
     const jetzt = Math.max(0, zeilen.findIndex((z) => stelle < z.bis));
     // Die aktuelle Zeile steht an zweiter Stelle, damit man vorauslesen kann.
-    const erste = Math.min(Math.max(0, jetzt - 1), Math.max(0, zeilen.length - ZEILEN));
+    const erste = Math.min(Math.max(0, jetzt - 1), Math.max(0, zeilen.length - this.bilder.length));
     this.bilder.forEach((bild, i) => {
       const z = zeilen[erste + i];
       if (z) bild.zeile(faerbe(this.zeile, undefined, z.von, z.bis));
       else bild.male(() => {});
     });
+    this.haende?.zeige(this.zeile.soll, true);
     this.kopf.zeigeFortschritt(stelle / brieftext.length);
     this.unten.setze(this.rest()).zentriere(115);
   }
@@ -94,6 +97,7 @@ export class Brieftippen extends Phaser.Scene {
     stand.geliefert = true;
     speichere();
     geraeusch('fertig');
+    this.haende?.verschwinde();
     this.unten.setze(' ');
     this.tweens.add({ targets: this.bilder, alpha: 0, duration: 500 });
     this.tweens.add({

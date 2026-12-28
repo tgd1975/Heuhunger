@@ -1,0 +1,13 @@
+{
+  "ebenen": { "tisch": 0, "gasse": 5, "geschirr": 10, "beute": 20, "gaeste": 25, "getragen": 40, "schwanz": 45, "leiste": 50, "zahlen": 60 },
+  "schwanz": { "glieder": 9, "lang": 3 },
+  "gassenfarbe": "0x6a6684",
+  "lichtFarbe": "0xffe9a8",
+  "bereitMs": 600,
+  "schlussMs": 1500,
+  "sperreMs": 700,
+  "zahlMs": 750,
+  "wackeltMs": 60,
+  "hinweisMs": 1800,
+  "serieFeierAlle": 5
+}

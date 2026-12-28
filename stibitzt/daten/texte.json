@@ -1,0 +1,54 @@
+{
+  "griffe": {
+    "schnappen": { "name": "SCHNAPPEN", "text": "ZIELEN UND KLICKEN", "stueck": "ERWISCHT" },
+    "schleichen": { "name": "SCHLEICHEN", "text": "GENAU FAHREN, NIX UMWERFEN", "stueck": "GEHOLT" },
+    "tragen": { "name": "TRAGEN", "text": "ZIEHEN UND ABLEGEN", "stueck": "GELIEFERT" }
+  },
+  "erklaerung": {
+    "schnappen": ["AM TISCH TAUCHT GEMÜSE AUF.", "FAHR HIN UND KLICK, BEVOR ES WEGROLLT.", "DIE NASE DER MAUS IST DIE SPITZE."],
+    "schleichen": ["FAHR ZUM LEUCHTENDEN KREIS, DANN DURCH", "DIE GASSE BIS ZUM GEMÜSE. KLICKEN MUSST DU NICHT.", "KLIRRT ES, GEHT ES BEIM KREIS WEITER."],
+    "tragen": ["ZIEH DAS GEMÜSE MIT GEDRÜCKTER TASTE IN", "DIE SCHÜSSEL. WER WAS WILL, SAGT DIE BLASE.", "WER ZU LANGE WARTET, FIEPT. AUCH DAS IST LÄRM."]
+  },
+  "laerm": ["DANEBEN KLIRRT ES. BEIM DRITTEN MAL", "GEHT DAS LICHT AN UND ALLES STEHT STILL."],
+  "los": "LOS GEHT'S",
+  "bereit": "HAND AN DIE MAUS",
+  "weiter_gehts": "WEITER GEHT'S",
+  "best": "BEST {n}",
+  "noch_nichts": "NOCH NIX",
+  "hinweis": "EINE MINUTE. LEISE IST BESSER ALS SCHNELL.",
+  "punkte": "PUNKTE {n}",
+  "laut": "LÄRM",
+  "halten": "TASTE GEDRÜCKT HALTEN!",
+  "mag_nicht": "DAS NICHT!",
+  "fiep": "FIEP!",
+  "licht": ["HALLO? IST DA WER?", "WAR DA WAS?", "ICH HÖR DOCH WAS.", "WER IST DA IN DER KÜCHE?"],
+  "aus": "AUS! AB INS LOCH.",
+  "pause": "PAUSE",
+  "weiter": "WEITER",
+  "hilfe": "WIE GEHT DAS?",
+  "neu": "NOCH EINMAL VON VORN",
+  "aufhoeren": "AUFHÖREN",
+  "ergebnis": {
+    "neue_best": "NEUE BESTLEISTUNG",
+    "best": "BESTLEISTUNG {n}",
+    "treffer": "TREFFER",
+    "tempo": "TEMPO",
+    "ruhe": "RUHIGE HAND",
+    "geklirrt": "GEKLIRRT",
+    "gefiept": "GEFIEPT",
+    "serie": "SERIE",
+    "nochmal": "NOCHMAL",
+    "menue": "WAS ANDERES",
+    "sekunden": "{n} S",
+    "prozent": "{n} %"
+  },
+  "noten": { "flott": "FLOTT", "gehtso": "GEHT SO", "ueben": "NOCH ÜBEN" },
+  "keine_maus": ["HIER BRAUCHT MAN EINE MAUS.", "", "STECK EINE AN UND BEWEG SIE.", "EIN TOUCHPAD GEHT AUCH.", "", "MUFFIN UND BROWNIE WARTEN SO LANGE."],
+  "vorspann_weiter": "KLICK: WEITER",
+  "vorspann": [
+    { "text": ["NEBEN DER TASTATUR LIEGT NOCH WAS.", "GRAU, RUND, HINTEN EIN KABEL."], "muffin": "schnuppern", "brownie": "maennchen" },
+    { "text": ["MUFFIN HÄLT ES FÜR EINEN VERWANDTEN.", "REDET NIX. FRISST NIX. ABER FLINK."], "muffin": "stehen", "brownie": "schnuppern" },
+    { "text": ["IN DER KÜCHE LIEGT GEMÜSE.", "DIE ZWEI SIND ZU LAUT DAFÜR. DIE MAUS NICHT."], "muffin": "rund", "brownie": "popcornen" },
+    { "text": ["DIE MAUS BIST DU.", "LEISE, BITTE."], "muffin": "maennchen", "brownie": "maennchen" }
+  ]
+}

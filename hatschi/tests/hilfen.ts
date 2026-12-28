@@ -1,6 +1,6 @@
 import { NICHTS, type Eingabe, type Eingaben, type Ereignis, type Leveldaten, type Wer } from '../src/welt/typen';
 import { Welt } from '../src/welt/Welt';
-import { zufallAus } from '../src/welt/zufall';
+import { zufallAus } from '../../gemeinsam/zufall';
 
 export const ZEILEN = 22;
 const LEER = `#${'.'.repeat(38)}#`;

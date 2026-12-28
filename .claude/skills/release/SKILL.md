@@ -19,7 +19,7 @@ Der Ablauf mit Fehlerfällen steht in [docs/ablauf.md](../../../docs/ablauf.md),
 
 ## 2. Vorbereiten
 
-1. Arbeitszweig von `main`. `CHANGELOG.md` unter „Unveröffentlicht“ lesen: Steht alles drin, was man im Spiel merkt, in Worten für Leute, die spielen?
+1. Arbeitszweig von `main`. `CHANGELOG.md` unter „Unveröffentlicht“ lesen: Steht alles drin, was man im Spiel merkt, in Worten für Leute, die spielen? Kamen seit dem letzten Tag viele Texte dazu, vorher den Agenten `lektor` darüberlesen lassen.
 2. `node werkzeuge/release/version-setzen.mjs <major|minor|fix|X.Y.Z>`
 3. `npm test && npm run build && node werkzeuge/release/version-pruefen.mjs`
 4. Commit `technik: Version X.Y.Z`, PR nach `main`.

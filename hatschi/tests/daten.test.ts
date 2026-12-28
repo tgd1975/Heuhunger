@@ -6,6 +6,7 @@ import musik from '../../gemeinsam/daten/musik.json';
 import schrift from '../../gemeinsam/daten/schrift.json';
 import { lesePartitur } from '../../gemeinsam/ton/partitur';
 import { schriftform, textbreite } from '../../gemeinsam/schrift/schrift';
+import auftritte from '../daten/auftritte.json';
 import belegung from '../daten/belegung.json';
 import futter from '../daten/futter.json';
 import hinweise from '../daten/hinweise.json';
@@ -28,6 +29,7 @@ const mitNamen = (text: string): string[] => namen.map((n) => text.replace(/\{(\
 describe('Texte', () => {
   test.each([
     ...sammle(texte),
+    ...sammle({ ...auftritte, hinweis: '' }),
     ...sammle(belegung.legende),
     ...LEVEL.map((l) => l.name),
     ...[...Object.values(hinweise.level).flat().map((h) => h.text), ...Object.values(hinweise.anlass)].flatMap(mitNamen),
@@ -36,6 +38,19 @@ describe('Texte', () => {
     expect([...schriftform(text.replace('{n}', ''))].filter((z) => !(z in schrift.zeichen))).toEqual([]);
     expect(textbreite(text)).toBeLessThanOrEqual(296);
   });
+});
+
+test('vor jedem Boss gibt es einen Auftritt, und der passt auf die Tafel', () => {
+  const bosse = LEVEL.filter((l) => l.karte.some((z) => /[KO]/.test(z))).map((l) => l.id);
+  expect(Object.keys(auftritte.level)).toEqual(bosse);
+  for (const schritte of Object.values(auftritte.level)) {
+    expect(schritte[0].zeigt).toBe('kommt');
+    for (const { zeigt, text } of schritte) {
+      expect(zeigt in auftritte.dauer).toBe(true);
+      expect(text.length).toBeLessThanOrEqual(2);
+      for (const zeile of text) expect(textbreite(zeile), zeile).toBeLessThanOrEqual(280);
+    }
+  }
 });
 
 describe('Bausteine', () => {

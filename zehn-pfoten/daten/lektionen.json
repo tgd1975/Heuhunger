@@ -44,29 +44,29 @@
   {
     "nr": 7,
     "titel": "WO IST DAS O?",
-    "neu": ["w", "o"],
-    "tipp": "W IST LINKS OBEN, O IST RECHTS OBEN.",
+    "neu": ["w", "o", "q", "p", "ü"],
+    "tipp": "JETZT IST DIE OBERE REIHE KOMPLETT. Q WOHNT GANZ LINKS UND BEKOMMT WENIG BESUCH.",
     "folgen": []
   },
   {
     "nr": 8,
     "titel": "EIN STOCK TIEFER",
-    "neu": ["c", ",", "v", "m"],
+    "neu": ["y", "x", "c", "v", "m"],
     "tipp": "JETZT GEHT ES INS UNTERGESCHOSS.",
     "folgen": ["sch", "ch", "er"]
   },
   {
     "nr": 9,
     "titel": "QUER DURCH",
-    "neu": ["b", "n", "p", "q"],
-    "tipp": "Q WOHNT GANZ LINKS OBEN UND BEKOMMT WENIG BESUCH.",
+    "neu": ["b", "n", "ä", "ß"],
+    "tipp": "DAS SCHARFE S WOHNT OBEN BEI DEN ZAHLEN. DANN SIND ALLE BUCHSTABEN DA.",
     "folgen": ["en", "ein", "sch"]
   },
   {
     "nr": 10,
-    "titel": "DER REST",
-    "neu": ["x", "y", "ä", "ü", "ß", ".", "umschalt"],
-    "tipp": "GROSS WIRD ES MIT DER UMSCHALTTASTE. HALTEN, DANN TIPPEN.",
+    "titel": "GROSS UND KLEIN",
+    "neu": [".", ",", " ", "umschalt"],
+    "tipp": "UMSCHALTTASTE HALTEN, DANN TIPPEN: GROSS. DIE LEERTASTE GEHÖRT DEM DAUMEN.",
     "folgen": ["sch", "ein", "ch", "er", "en"]
   }
 ]

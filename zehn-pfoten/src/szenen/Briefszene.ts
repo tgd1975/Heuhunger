@@ -4,21 +4,19 @@ import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { geraeusch, klick, starteMusik } from '../../../gemeinsam/ton';
 import type { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import buehne from '../../daten/buehne.json';
-import tastatur from '../../daten/tastatur.json';
 import { speichere, stand } from '../ablage';
 import { Briefpapier } from '../darstellung/Briefpapier';
 import { Schriftbild } from '../darstellung/Schriftbild';
+import { tastentext } from '../darstellung/tastenlage';
 import { hoere } from '../eingabe/ohr';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
 import { t } from '../oberflaeche/texte';
 import { lesbar } from '../uebung/brief';
-import { gelernt, lektion } from '../uebung/lektionen';
+import { gelernt, lektion, lektionen } from '../uebung/lektionen';
 import { briefFrei, schliesseAb } from '../uebung/stand';
 import { UMSCHALT } from '../uebung/tastenwerte';
-import { gross, klein } from '../uebung/zeichen';
+import { klein } from '../uebung/zeichen';
 import { zumErgebnis, zumMenue, zurLektion } from './wege';
-
-const beschriftung: Record<string, string> = tastatur.beschriftung;
 
 /** Der Brief mit Lücken. Nach einer Lektion füllt jede neue Taste ihre Lücken selbst. */
 export class Briefszene extends Phaser.Scene {
@@ -38,7 +36,8 @@ export class Briefszene extends Phaser.Scene {
   init(daten: { nr: number; neu: boolean }): void {
     this.nr = daten.nr;
     this.neu = daten.neu;
-    this.offen = daten.neu ? [...lektion(daten.nr).neu] : [];
+    // Leerzeichen fehlen im Brief nie, da gibt es nichts zu füllen.
+    this.offen = daten.neu ? lektion(daten.nr).neu.filter((n) => n !== ' ') : [];
     this.tasten = gelernt(daten.neu ? daten.nr - 1 : daten.nr);
     this.kappen = undefined;
   }
@@ -79,7 +78,7 @@ export class Briefszene extends Phaser.Scene {
     const prozent = t('brief_lesbar', { anteil: Math.round(anteil * 100) });
     if (this.offen.length) {
       this.kopf.schreibe(t('brief_neu'));
-      const text = this.offen.map((o) => beschriftung[o] ?? gross(o)).join(' ');
+      const text = this.offen.map(tastentext).join(' ');
       // Die Zeile rückt nach links, damit die Tasten daneben Platz haben.
       this.kopf.rueckeNachLinks(38);
       this.kappen?.setPosition(this.kopf.ende + 6, 4).einfarbig(text, buehne.farben.folge);
@@ -94,7 +93,7 @@ export class Briefszene extends Phaser.Scene {
   }
 
   private get kannTippen(): boolean {
-    return this.neu ? this.nr === 10 : briefFrei(stand);
+    return this.neu ? this.nr === lektionen.length : briefFrei(stand);
   }
 
   private weiter(): void {

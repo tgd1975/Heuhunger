@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import buehne from '../daten/buehne.json';
 import finger from '../daten/finger.json';
 import schrift from '../daten/schrift.json';
 import tastatur from '../daten/tastatur.json';
 import werte from '../daten/werte.json';
+import { kappenZu } from '../src/darstellung/tastenlage';
+import { breite } from '../src/darstellung/tippschrift';
 import { absaetze, brieftext } from '../src/uebung/brief';
 import { gelernt, laute, lektion, lektionen, tippbar, woerter, zeichenBis } from '../src/uebung/lektionen';
 import { beliebte } from '../src/uebung/Schnell';
-import { vorrat } from '../src/uebung/Woerter';
+import { sturmwoerter } from '../src/uebung/Sturm';
+import { folgenblock, vorrat } from '../src/uebung/Woerter';
 import { gross, klein } from '../src/uebung/zeichen';
 
 const glyphen = schrift.zeichen as Record<string, string[]>;
@@ -15,7 +19,7 @@ const kappen = tastatur.reihen.flatMap((r) => r.tasten.map((t) => (typeof t === 
 describe('Lektionen', () => {
   it('führen die Tasten in der vereinbarten Reihenfolge ein', () => {
     expect(lektionen.map((l) => l.neu.join(' '))).toEqual([
-      'f j d k', 's l a ö', 'e i', 'r u', 'g h', 't z', 'w o', 'c , v m', 'b n p q', 'x y ä ü ß . umschalt',
+      'f j d k', 's l a ö', 'e i', 'r u', 'g h', 't z', 'w o q p ü', 'y x c v m', 'b n ä ß', '. ,   umschalt',
     ]);
     expect(lektionen.map((l) => l.nr)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
@@ -70,6 +74,19 @@ it('Schnellschreiben hat ab seiner Lektion genug Wörter', () => {
   expect(beliebte(10).length).toBeGreaterThan(40);
 });
 
+it('das Leerzeichen kommt erst dran, wenn es geübt wird', () => {
+  const ab = lektionen.find((l) => l.neu.includes(' '))!.nr;
+  for (const { nr } of lektionen) {
+    const texte = [...vorrat(nr), ...folgenblock(nr, {}, () => 0)].map((e) => e.text);
+    expect(texte.some((w) => w.includes(' ')), String(nr)).toBe(nr >= ab);
+  }
+});
+
+it('jedes Wort im Salatsturm hat auf einem Blatt Platz', () => {
+  const platz = Math.max(...buehne.blatt.breiten) - buehne.blatt.rand;
+  for (const w of sturmwoerter(10)) expect(breite([...w].map(gross).join('')) * 2, w).toBeLessThanOrEqual(platz);
+});
+
 describe('Brief', () => {
   it('ist lang genug und mit den gelernten Tasten tippbar', () => {
     expect(brieftext.length).toBeGreaterThanOrEqual(300);
@@ -98,7 +115,7 @@ describe('Schrift und Tastatur', () => {
 
   it('haben für jede gelernte Taste eine Kappe und einen Finger', () => {
     const mitFinger = [...finger.links, ...finger.rechts].join('');
-    for (const t of gelernt(10)) expect(kappen, t).toContain(t);
+    for (const t of gelernt(10)) expect(kappen, t).toContain(kappenZu(t)[0]);
     for (const z of zeichenBis(10)) expect(mitFinger.split(z).length, z).toBe(2);
   });
 

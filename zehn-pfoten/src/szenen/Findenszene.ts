@@ -9,6 +9,7 @@ import { Buehne } from '../darstellung/Buehne';
 import { Haende } from '../darstellung/Haende';
 import { Schriftbild } from '../darstellung/Schriftbild';
 import { Tastatur } from '../darstellung/Tastatur';
+import { tastentext } from '../darstellung/tastenlage';
 import { breite, HOEHE as SCHRIFTHOEHE } from '../darstellung/tippschrift';
 import { hoere } from '../eingabe/ohr';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
@@ -16,14 +17,14 @@ import { t } from '../oberflaeche/texte';
 import { Finden } from '../uebung/Finden';
 import { zaehltGross } from '../uebung/lektionen';
 import { schliesseAb } from '../uebung/stand';
-import { istGross, klein } from '../uebung/zeichen';
+import { istGross } from '../uebung/zeichen';
 import { hinweisZuFehler, tastenZu } from './hinweise';
 import { zumErgebnis, zurLektion, type Lektionsdaten } from './wege';
 
 const MASS = 4;
 const KARTE = { frei: 0, gut: 1, falsch: 2 };
 
-/** Teil 1: Ein Buchstabe erscheint, die Taste dazu leuchtet zuerst gleich, dann immer später. */
+/** Teil 1: Ein Buchstabe erscheint, der Finger dazu leuchtet immer, die Taste zuerst gleich, dann immer später. */
 export class Findenszene extends Phaser.Scene {
   private nr = 1;
   private finden!: Finden;
@@ -66,9 +67,9 @@ export class Findenszene extends Phaser.Scene {
     const { finden } = this;
     const hinweis = finden.zeigtHinweis(performance.now());
     this.tastatur.zeigeHinweis(hinweis ? tastenZu(finden.soll, zaehltGross(this.nr)) : []);
-    this.haende?.zeige(hinweis ? klein(finden.soll) : undefined);
+    this.haende?.zeige(finden.fertig ? undefined : finden.soll, zaehltGross(this.nr));
     const gross = zaehltGross(this.nr) && istGross(finden.soll);
-    this.kopf.schreibe(t(gross ? 'finden_gross' : hinweis ? 'finden_neu' : 'finden_such'));
+    this.kopf.schreibe(t(finden.soll === ' ' ? 'finden_leer' : gross ? 'finden_gross' : hinweis ? 'finden_neu' : 'finden_such'));
   }
 
   private tippe(z: string, feststell: boolean): void {
@@ -95,7 +96,8 @@ export class Findenszene extends Phaser.Scene {
   private zeige(): void {
     const { finden } = this;
     this.kopf.zeigeFortschritt(finden.erledigt / finden.anzahl);
-    this.buchstabe.einfarbig(finden.soll, buehne.farben.tinte).setX(Math.round(BREITE / 2 - (breite(finden.soll) * MASS) / 2));
+    const text = finden.soll === ' ' ? tastentext(' ') : finden.soll;
+    this.buchstabe.einfarbig(text, buehne.farben.tinte).setX(Math.round(BREITE / 2 - (breite(text) * MASS) / 2));
   }
 
   private melde(text = ' '): void {

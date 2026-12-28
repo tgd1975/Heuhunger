@@ -1,6 +1,6 @@
 import werte from '../../daten/werte.json';
 import { merkeZeichen, type Tastenwerte } from './tastenwerte';
-import { passt } from './zeichen';
+import { gross, passt } from './zeichen';
 
 export type Antwort = 'richtig' | 'falsch' | 'fertig' | 'egal';
 
@@ -30,6 +30,11 @@ export class Tippzeile {
 
   get soll(): string | undefined {
     return this.text[this.stelle];
+  }
+
+  /** So steht der Text da. Solange Groß und Klein nicht zählen, groß wie auf den Tasten: Sonst greift man zur Umschalttaste. */
+  get anzeige(): string {
+    return this.genau ? this.text : [...this.text].map(gross).join('');
   }
 
   get fertig(): boolean {

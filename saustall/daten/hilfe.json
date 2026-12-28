@@ -1,0 +1,71 @@
+{
+  "titel": "Saustall!",
+  "einleitung": "Im Stockbett räumt jemand auf, und zwar so, dass alles hinunterfliegt. Muffin und Brownie fangen es mit dem Korb und bringen es dorthin, wo es hingehört.",
+  "abschnitte": [
+    {
+      "titel": "So geht es",
+      "punkte": [
+        "Stell dich unter das, was herunterkommt. Der Korb fängt von selbst, darin ist Platz für fünf Dinge.",
+        "Heraus kommt immer nur das oberste Ding. Der Pfeil zeigt auf das passende Möbel.",
+        "Liegt direkt übereinander, was ins selbe Möbel gehört, wird es auf einmal eingeräumt. Das bringt viel mehr Punkte.",
+        "Was danebenfällt, kannst du wieder aufheben.",
+        "Leckerli werden gleich gefressen und machen ein paar Sekunden lang flott.",
+        "Ist das Bett oben leer, bleiben noch zehn Sekunden. Dann geht die Tür auf. Liegt höchstens ein Fünftel noch da, ist der nächste Tag offen."
+      ]
+    },
+    {
+      "titel": "Was gehört wohin?",
+      "punkte": [
+        "Socken, Leiberl und Hauben in den Wäschekasten.",
+        "Stifte, Kleber und Zeichnungen in die Laden.",
+        "Taschentücher, Sackerl und Apfelputzen in den Mistkübel.",
+        "Bälle, Bauklötze und Autos in die Spielzeugkiste.",
+        "Unters Bett passt alles, das kostet aber 50 Punkte je Ding. Liegen lassen kostet 100."
+      ]
+    },
+    {
+      "titel": "Muffin oder Brownie?",
+      "punkte": [
+        "Muffin kriecht und hebt dabei alles auf, ohne stehen zu bleiben.",
+        "Brownie springt höher und macht im Stehen Männchen. So fängt sie früher."
+      ]
+    },
+    {
+      "titel": "Miteinander",
+      "punkte": [
+        "Ein Zimmer, zwei Körbe, und es fällt um die Hälfte mehr herunter. Punkte und Urteil gehören euch gemeinsam.",
+        "Was eine Figur wirft und die andere aus der Luft fängt, zählt beim Einräumen doppelt. Das geht einmal je Ding.",
+        "Wollen beide dasselbe fangen, bekommt es der Korb, den es zuerst erreicht."
+      ]
+    },
+    {
+      "titel": "Gegeneinander",
+      "text": [
+        "Ein Klebeband teilt das Zimmer, auf beiden Seiten fällt dasselbe. Wer drei oder mehr Dinge auf einmal einräumt, schickt Mist hinüber. Wer am Ende mehr Punkte hat, gewinnt.",
+        "Gespielt wird ein Tag oder die ganze Woche. Die Woche holt, wer mehr Tage gewonnen hat. Sind es gleich viele, zählen die Punkte. Eine angefangene Woche wird nicht gespeichert."
+      ]
+    },
+    {
+      "titel": "Allein",
+      "spalten": ["", "Tastatur", "Gamepad"],
+      "tasten": [
+        ["Laufen", "← und → oder A und D", "Stick"],
+        ["Springen", "Leertaste, ↑ oder W", "A"],
+        ["Einräumen, stopfen, werfen", "F, Strich oder Enter", "X oder B"],
+        ["Aufheben", "↓ oder S", "Stick runter"],
+        ["Pause", "P oder Esc", "Start"]
+      ]
+    },
+    {
+      "titel": "Zu zweit",
+      "spalten": ["", "Links", "Rechts"],
+      "tasten": [
+        ["Laufen", "A und D", "← und →"],
+        ["Springen", "W", "↑"],
+        ["Einräumen, stopfen, werfen", "Q", "Strich"],
+        ["Aufheben", "S", "↓"]
+      ],
+      "text": ["Oder mit zwei Gamepads. Am Tablet sind die Knöpfe links und rechts unten, am Handy ist es dafür zu eng."]
+    }
+  ]
+}

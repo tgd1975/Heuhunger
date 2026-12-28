@@ -36,6 +36,11 @@ describe('Falsche Tasten', () => {
     expect(z.fehler).toBe(1);
   });
 
+  it('groß steht alles da, solange die Umschalttaste nicht zählt', () => {
+    expect(new Tippzeile('süßer Käse', false, {}, 0).anzeige).toBe('SÜßER KÄSE');
+    expect(new Tippzeile('süßer Käse', true, {}, 0).anzeige).toBe('süßer Käse');
+  });
+
   it('eine lange Pause zählt nur bis zur Grenze', () => {
     const z = new Tippzeile('da', false, {}, 0);
     z.tippe('d', 600000);
@@ -96,8 +101,9 @@ describe('Finden', () => {
     }
   });
 
-  it('verlangt in Lektion 10 Groß- und Kleinbuchstaben genau', () => {
+  it('verlangt in der letzten Lektion Groß- und Kleinbuchstaben genau, davor nie', () => {
     const uhr = new Uhr();
+    expect(new Finden(9, {}, zufallsfolge(), 0).tippe('b', 1)).toBe('richtig');
     const f = new Finden(10, {}, zufallsfolge(), 0);
     while (f.soll === klein(f.soll)) f.tippe(f.soll, uhr.nach(500));
     expect(f.tippe(klein(f.soll), uhr.nach(500))).toBe('falsch');

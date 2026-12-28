@@ -28,8 +28,9 @@ export class Figur extends Phaser.GameObjects.Sprite {
     return this.setFrame(posenbild(p));
   }
 
-  pfeif(): void {
-    pfeife(daten[this.wer].pfiff);
+  /** Ohne Anzahl so oft, wie es zur Figur passt. */
+  pfeif(anzahl = daten[this.wer].pfiff.anzahl): void {
+    pfeife({ ...daten[this.wer].pfiff, anzahl });
   }
 
   /** Läuft oder kriecht waagrecht zu x. Tempo in Pixel pro Sekunde. */

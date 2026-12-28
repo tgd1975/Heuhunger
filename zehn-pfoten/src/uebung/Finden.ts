@@ -55,7 +55,7 @@ export class Finden {
   }
 
   tippe(z: string, jetzt: number): 'richtig' | 'falsch' | 'fertig' | 'egal' {
-    if (this.fertig || z === ' ') return 'egal';
+    if (this.fertig || (z === ' ' && this.soll !== ' ')) return 'egal';
     if (!passt(this.soll, z, this.genau)) {
       this.fehler += 1;
       this.daneben += 1;

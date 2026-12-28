@@ -6,9 +6,9 @@ import { BREITE } from '../../../gemeinsam/rahmen/spiel';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { geraeusch, klick } from '../../../gemeinsam/ton';
 import buehne from '../../daten/buehne.json';
-import tastatur from '../../daten/tastatur.json';
 import { stand } from '../ablage';
 import { Schriftbild } from '../darstellung/Schriftbild';
+import { tastentext } from '../darstellung/tastenlage';
 import { breite } from '../darstellung/tippschrift';
 import { hoere } from '../eingabe/ohr';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
@@ -16,11 +16,9 @@ import { t } from '../oberflaeche/texte';
 import { lektion, lektionen } from '../uebung/lektionen';
 import { hatTeil, istFrei, naechsteLektion, TEILE } from '../uebung/stand';
 import type { Steuerung } from '../uebung/zeichen';
-import { gross } from '../uebung/zeichen';
 import { zumMenue, zurLektion } from './wege';
 
 const { spalten, x: X, y: Y, breite: B, hoehe: H, luft: LUFT, unten: UNTEN } = buehne.lektionswahl;
-const beschriftung: Record<string, string> = tastatur.beschriftung;
 
 /** Alle zehn Lektionen mit ihren neuen Tasten. Vier Punkte zeigen, welche Teile schon gemacht sind. */
 export class Lektionswahl extends Phaser.Scene {
@@ -58,7 +56,7 @@ export class Lektionswahl extends Phaser.Scene {
     if (!frei) g.fillStyle(FARBE.holzDunkel).fillRect(x + 1, y + 1, B - 2, H - 3);
     const farbe = frei ? FARBE.schrift : FARBE.tafel;
     new Pixeltext(this, 0, y + 3, String(nr), farbe).zentriere(x + B / 2);
-    const tasten = lektion(nr).neu.map((n) => beschriftung[n] ?? gross(n));
+    const tasten = lektion(nr).neu.map(tastentext);
     const zeilen = tasten.length > 4 ? [tasten.slice(0, 4), tasten.slice(4)] : [tasten];
     zeilen.forEach((zeile, i) => {
       const text = zeile.join(' ');

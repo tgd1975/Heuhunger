@@ -1,0 +1,64 @@
+{
+  "rundeMs": 60000,
+  "feld": { "links": 16, "rechts": 304, "oben": 32, "unten": 166 },
+  "laerm": { "grenze": 3, "lichtMs": 2500 },
+  "schwierigkeit": { "gelungen": 0.045, "klirr": -0.09, "fiep": -0.05, "verpasst": -0.07, "mitnehmen": 0.6 },
+  "punkte": { "grund": 40, "schwer": 60, "flott": 50, "rundung": 5, "serieJe": 5, "serieBonus": 10, "serieHoechstens": 50 },
+  "schnappen": {
+    "ersterMs": 300,
+    "pauseMs": 220,
+    "rand": 2,
+    "abstandMin": 70,
+    "bleibtMs": [3200, 1250],
+    "gehtMs": 260,
+    "rollt": [0, 42],
+    "schnellMs": 550,
+    "langsamMs": 2400
+  },
+  "schleichen": {
+    "vonX": 34,
+    "bisX": 286,
+    "obenY": 54,
+    "untenY": 144,
+    "bogen": 6,
+    "hub": [26, 50],
+    "halb": [16, 8],
+    "glas": 7,
+    "einstieg": 8,
+    "atemMs": 350,
+    "schnellMs": 2600,
+    "langsamMs": 9000
+  },
+  "tragen": {
+    "auflage": { "links": 44, "rechts": 276, "oben": 42, "unten": 78 },
+    "abstand": 40,
+    "stuecke": 4,
+    "rand": 4,
+    "tippPixel": 6,
+    "geduldMs": [16000, 8000],
+    "unruhigMs": 3000,
+    "glas": 7,
+    "glaeser": [0, 6],
+    "glasreihe": { "links": 52, "rechts": 268, "oben": 100, "unten": 122, "abstand": 34 },
+    "schuessel": { "breite": 44, "hoehe": 26, "rand": 5 },
+    "schuesseln": [
+      { "wer": "muffin", "x": 78, "y": 150 },
+      { "wer": "brownie", "x": 242, "y": 150 }
+    ],
+    "schnellMs": 1300,
+    "langsamMs": 5000
+  },
+  "note": {
+    "quote": { "flott": 0.88, "ueben": 0.6 },
+    "ruhe": {
+      "schnappen": { "flott": 0.8, "ueben": 0.6 },
+      "schleichen": { "flott": 0.68, "ueben": 0.5 },
+      "tragen": { "flott": 0.85, "ueben": 0.65 }
+    },
+    "tempoMs": {
+      "schnappen": { "flott": 950, "ueben": 1700 },
+      "schleichen": { "flott": 4200, "ueben": 8000 },
+      "tragen": { "flott": 1700, "ueben": 3800 }
+    }
+  }
+}

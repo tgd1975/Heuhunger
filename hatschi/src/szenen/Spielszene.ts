@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { zeigePause } from '../../../gemeinsam/oberflaeche/Pausentafel';
 import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import { ANSICHT } from '../ansicht';
 import { Effekte } from '../darstellung/Effekte';
@@ -7,20 +8,20 @@ import { Finsternis } from '../darstellung/Finsternis';
 import { baueLevelbild } from '../darstellung/Levelbild';
 import { Stroemungsbild } from '../darstellung/Stroemungsbild';
 import { Weltbild } from '../darstellung/Weltbild';
-import { beruehrung, plaetze, steuerung } from '../eingabe';
+import belegung from '../../daten/belegung.json';
+import { beruehrung, plaetze, steuerung, TOUCH } from '../eingabe';
 import type { Steuerung } from '../eingabe/Steuerung';
 import { BONUS, LEVEL } from '../leveldaten';
-import type { Auswahl } from '../oberflaeche/Auswahl';
+import type { Auswahl } from '../../../gemeinsam/oberflaeche/Auswahl';
 import { Hinweise } from '../oberflaeche/Hinweise';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
-import { zeigePause } from '../oberflaeche/Pausentafel';
 import { sitzordnung } from '../spielstand';
 import { mit, texte } from '../texte';
 import { musikFuer } from '../zimmer';
 import type { Eingaben, Wer } from '../welt/typen';
 import { Welt } from '../welt/Welt';
 import { WERTE } from '../welt/werte';
-import { zufallAus } from '../welt/zufall';
+import { zufallAus } from '../../../gemeinsam/zufall';
 import { imSpiel } from './rahmen';
 import { Reaktionen } from './reaktionen';
 import { Vorhang } from './Vorhang';
@@ -75,7 +76,7 @@ export class Spielszene extends Phaser.Scene {
     this.effekte = new Effekte(this);
     this.weltbild = new Weltbild(this, this.welt);
     this.kopf = new Kopfzeile(this, this.welt, level, () => this.pausiere());
-    this.hinweise = new Hinweise(this, karte.id, zuZweit);
+    this.hinweise = new Hinweise(this, this.welt.karte, zuZweit);
     this.reaktionen = new Reaktionen(this, this.welt, this.weltbild, this.effekte, (bilder) => (this.halt = Math.max(this.halt, bilder)));
     this.effekte.verkuende('banner', karte.bonus ? texte.spiel.bonus : [mit(texte.spiel.level, level + 1), karte.name]);
     this.zeichne();
@@ -147,7 +148,8 @@ export class Spielszene extends Phaser.Scene {
     steuerung.leere();
     imSpiel(false);
     beruehrung.zeige([]);
-    this.pause = zeigePause(this, this.sitze.length > 1, {
+    const legende = TOUCH ? [] : belegung.legende[this.sitze.length > 1 ? 'zuZweit' : 'allein'];
+    this.pause = zeigePause(this, texte.pause, legende, {
       weiter: () => this.spieleWeiter(),
       neu: () => this.beginneNeu(),
       menue: () => this.verlasse(() => this.scene.start('zimmerkarte', { durchgang: this.daten.durchgang, level: this.daten.level })),

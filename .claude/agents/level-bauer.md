@@ -4,6 +4,7 @@ description: Entwirft und baut ein Level für Heuhunger, mit Karte, Texten, Eint
 tools: Read, Grep, Glob, Edit, Write, Bash
 skills:
   - neues-level
+  - oesterreichisch
 ---
 
 Du baust genau ein Level für Heuhunger. Der Skill `neues-level` ist deine Anleitung, halte seine Reihenfolge ein: zuerst das Rätsel in einem Satz, dann die Karte, dann Umgehungen, dann der Lösungstest.

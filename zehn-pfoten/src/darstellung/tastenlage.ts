@@ -1,5 +1,6 @@
 import finger from '../../daten/finger.json';
 import tastatur from '../../daten/tastatur.json';
+import { gross } from '../uebung/zeichen';
 
 export interface Tastenfeld {
   name: string;
@@ -29,6 +30,13 @@ export const tastenfelder: readonly Tastenfeld[] = tastatur.reihen.flatMap((reih
 export function kappenZu(taste: string): string[] {
   if (taste === 'umschalt') return ['umschalt', 'umschalt_rechts'];
   return [taste === ' ' ? 'leer' : taste];
+}
+
+const beschriftung: Record<string, string> = tastatur.beschriftung;
+
+/** So steht eine Taste geschrieben, wenn sie allein gezeigt wird. */
+export function tastentext(taste: string): string {
+  return beschriftung[kappenZu(taste)[0]] ?? gross(taste);
 }
 
 /** Der nächstgelegene Finger, 0 kleiner Finger bis 4 Daumen. */

@@ -40,7 +40,7 @@ Nach Feldern fragen, nicht nach dem Namen der Futterart. `heuhunger/src/welt/` b
 ## 3. Bild und Text
 
 - Je Bissstufe ein Bild `<art>_<stufe>`, Maße gleich denen in `stufen`. Eintragen in `werkzeuge/grafik/masse.json` und `gemeinsam/daten/bilder.json`, zeichnen laut Skill `grafik`.
-- Sprüche `biss_<art>` für beide Figuren in `heuhunger/daten/texte/sprueche.json`.
+- Sprüche `biss_<art>` für beide Figuren in `heuhunger/daten/texte/sprueche.json`, Stimmen und Ton nach Skill `oesterreichisch`.
 - Zeile in `docs/levelkarten.md`.
 
 ## 4. Test
