@@ -1,5 +1,6 @@
 import { richteHilfeEin } from '../gemeinsam/hilfe/hilfe';
 import { maleText } from '../gemeinsam/schrift/textbild';
+import { ladeEin } from './besuch/besuch';
 import hilfe from './hilfe.json';
 import spiele from './spiele.json';
 
@@ -32,6 +33,7 @@ const kacheln = spiele.map((s) => {
   return kachel;
 });
 auswahl.append(titel, ...kacheln);
+ladeEin(kacheln, titel, document.getElementById('fuss')!);
 
 /** Wer aus einem Spiel kommt, findet dessen Kachel ausgesucht vor. Enter geht wieder hinein. */
 function sucheAus(): void {

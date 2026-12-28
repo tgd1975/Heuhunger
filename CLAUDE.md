@@ -11,7 +11,7 @@ Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, krie
 | `stibitzt/` | Maustrainer in Runden zu 60 Sekunden, bisher drei Griffe. `src/regeln/` ohne Phaser, je Griff eine Klasse; `tests/Testhand.ts` spielt sie mit menschlichem Tempo |
 | `saustall/` | Aufräumspiel: fangen und in der richtigen Reihenfolge einräumen. Probe mit drei Tagen, allein und gegeneinander. `src/welt/` ohne Phaser, Regen aus fester Saat; `tests/Testspieler.ts` löst jeden Tag |
 | `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
-| `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json`, Kachelbilder aus `werkzeuge/grafik/auswahl.py` |
+| `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json`, Kachelbilder aus `werkzeuge/grafik/auswahl.py`. Muffin und Brownie klettern dort herum: `start/besuch/`, Werte in `start/besuch.json` |
 | `impressum/` | Impressum und Datenschutz, kein Spiel. Merkt sich ein Spiel etwas Neues oder lädt etwas von anderswo, gehört das dort hinein |
 
 Ein Ordner mit `index.html` ist ein eigenes Spiel (außer `impressum/`) und wird von selbst mitgebaut. Es braucht eine Kachel in `start/spiele.json` samt Szene und eine Hilfe in `<spiel>/daten/hilfe.json`; das Hilfefenster (`gemeinsam/hilfe/`) und die Knöpfe am Rand (`gemeinsam/rahmen/`) sind für alle gleich. Spiele greifen auf `gemeinsam/` zu, nie aufeinander. Alle haben eine gemeinsame Version.
