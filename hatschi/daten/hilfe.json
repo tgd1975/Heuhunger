@@ -7,9 +7,9 @@
       "punkte": [
         "Nies den Lurch an, dann steckt er in der Blase. Spring hinein, bevor er auskommt.",
         "Ein sauberer Lurch gibt sein Gemüse her. Einsammeln!",
-        "Mehrere Blasen auf einmal platzen lassen bringt viel mehr Punkte.",
+        "Mehrere volle Blasen auf einmal platzen lassen bringt viel mehr Punkte.",
         "Halt beim Springen die Taste, dann hüpfst du auf den Blasen weiter.",
-        "Sammelst du H, E und U, geht es ins Heu-Zimmer.",
+        "Sammelst du H, E und U, geht es nach dem Level ins Heu-Zimmer.",
         "Trödelst du zu lang, kommt der Saugroboter."
       ]
     },
@@ -24,7 +24,7 @@
       "titel": "Allein",
       "spalten": ["", "Tastatur", "Gamepad"],
       "tasten": [
-        ["Laufen", "← → oder A und D", "Stick"],
+        ["Laufen", "← und → oder A und D", "Stick"],
         ["Springen", "Leertaste, ↑ oder W", "A"],
         ["Niesen", "F, Strich oder Enter", "X oder B"],
         ["Ducken (nur Muffin)", "↓ oder S", "Stick runter"],
