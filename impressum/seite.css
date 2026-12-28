@@ -1,0 +1,30 @@
+html {
+  background: #2e2832;
+}
+
+body {
+  box-sizing: border-box;
+  max-width: 44rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1.2rem 1.3rem 2.5rem;
+}
+
+.zurueck {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  padding: 0.5rem 1rem;
+  background: #785436;
+  box-shadow: inset 0 3px 0 #ca9a60, inset 0 -4px 0 #4a2e1c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lesetext .zurueck {
+  color: #fffadc;
+}
+
+h3 {
+  margin: 1.1rem 0 0.3rem;
+  font-size: 1.0625rem;
+}

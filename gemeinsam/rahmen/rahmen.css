@@ -22,15 +22,27 @@ body {
   image-rendering: pixelated;
 }
 
+#zurueck,
 #ecke {
   position: fixed;
-  right: calc(10px + env(safe-area-inset-right));
   bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+#zurueck {
+  left: calc(10px + env(safe-area-inset-left));
+}
+
+#ecke {
+  right: calc(10px + env(safe-area-inset-right));
   display: flex;
   gap: 8px;
 }
 
-#ecke button {
+.eckknopf {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
   height: 40px;
   padding: 0 12px;
   border: 0;
@@ -39,7 +51,11 @@ body {
   cursor: pointer;
 }
 
-#ecke canvas {
+.eckknopf:hover {
+  background: #94683e;
+}
+
+.eckknopf canvas {
   display: block;
   image-rendering: pixelated;
   zoom: 2;

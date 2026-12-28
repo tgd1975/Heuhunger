@@ -1,3 +1,4 @@
+import hilfe from '../daten/hilfe.json';
 import { richteEckeEin } from '../../gemeinsam/rahmen/ecke';
 import { baueSpiel } from '../../gemeinsam/rahmen/spiel';
 import { Briefszene } from './szenen/Briefszene';
@@ -19,6 +20,6 @@ const spiel = baueSpiel([
   Laden, Vorspann, Menue, Lektionswahl, Lektionstafel, Findenszene, Woerterszene, Regenszene, Briefszene, Brieftippen, Finale,
   Ergebnis, Schnellszene, Tastenszene,
 ]);
-richteEckeEin();
+richteEckeEin(spiel, hilfe);
 
 if (import.meta.env.DEV) void import('./dev/pruefhilfen').then((m) => m.richtePruefungEin(spiel));

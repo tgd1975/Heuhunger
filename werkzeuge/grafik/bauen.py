@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from PIL import Image
 from atlas import als_json, packe
+import auswahl
 from dinge import dinge
 from figuren import POSE, draw
 from futter import futter
@@ -62,6 +63,7 @@ def main():
         im.save(ZIEL / f"kuckuck-{name}.png")
     pfoten.baue(ZIEL)
     hatschi.baue(ZIEL)
+    auswahl.baue(ZIEL)
 
 
 if __name__ == "__main__":

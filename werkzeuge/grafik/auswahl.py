@@ -1,0 +1,121 @@
+"""Auswahlseite: je Spiel eine kleine Szene für die Kachel, zwei Bilder nebeneinander. Das zweite sieht man beim Zeigen.
+
+Die Szenen sind aus den Bildern der Spiele gesetzt. Größe und Name stehen auch in start/seite.css und start/spiele.json.
+"""
+import json
+from PIL import Image, ImageDraw
+import hatschi
+import kuckuck
+import pfoten
+from figuren import draw, h as rausch
+from hatschi_bad import menue as badezimmer
+from hatschi_blasen import blase, schaumball
+from hatschi_figuren import lurch
+from hintergruende import garten
+from kacheln import kacheln
+from stift import FARBEN as F, neu, heuhaufen
+
+B, H = 96, 64
+
+
+def setze(im, bild, mitte, unten):
+    """Stellt ein Bild mit der Mitte und der Unterkante an diese Stelle, Überstehendes fällt weg."""
+    ganz = neu(B, H)
+    ganz.paste(bild, (mitte - bild.width // 2, unten - bild.height))
+    im.alpha_composite(ganz)
+
+
+def schatten(im, mitte, y, breite):
+    fleck = neu(B, H)
+    ImageDraw.Draw(fleck).ellipse((mitte - breite // 2, y - 2, mitte + breite // 2, y + 1), fill=(30, 40, 30, 70))
+    im.alpha_composite(fleck)
+
+
+def heuhunger(phase):
+    """Muffin kriecht unter dem Brett durch, Brownie springt vom Brett zum Heu."""
+    im = garten().crop((36, 62, 36 + B, 62 + H)).convert("RGBA")
+    teile = dict(zip(("boden_oben", "boden_fuellung", "block", "block_oben", "halb", "brett_links", "brett_mitte", "brett_rechts"), kacheln("garten")))
+    for x in range(0, B, 16):
+        im.alpha_composite(teile["boden_oben"], (x, 52))
+    im.alpha_composite(teile["brett_mitte"], (0, 32))
+    im.alpha_composite(teile["brett_mitte"], (16, 32))
+    im.alpha_composite(teile["brett_rechts"], (32, 32))
+    setze(im, heuhaufen(40, 27, pfoten.HEU, 5), 77, 55)
+    schatten(im, 25 + 2 * phase, 53, 34)
+    setze(im, draw("muffin", "kriechen2" if phase else "kriechen"), 25 + 2 * phase, 54)
+    setze(im, draw("brownie", "springen"), 38 + 8 * phase, 31 - 2 * phase)
+    return im
+
+
+def kuckuck_im_heu(phase):
+    """Zwei Löcher im Heu, zwei Köpfe, davor die Tasten dazu."""
+    luft = 12  # die Halme rund um die Löcher brauchen Platz über den Rand hinaus
+    heu = kuckuck.huegel("links").crop((100, 56, 100 + B + 2 * luft, 56 + H + luft))
+    im, vorne = heu.copy(), neu(*heu.size)
+    orte = ((luft + 25, 28), (luft + 71, 28))
+    wahl = (("brownie", "froh", 0), ("muffin", "blinzeln", 9)) if phase else (("brownie", "schauen", 2), ("muffin", "schauen", 5))
+    for i, ((x, y), (wer, pose, tiefer)) in enumerate(zip(orte, wahl)):
+        kuckuck.hoehle(im, x, y)
+        kuckuck.kranz(im, x, y, 40 + i, 150, 390, 70)
+        kuckuck.lippe(vorne, heu, x, y, 60 + i)
+        tier = kuckuck.kopf(wer, pose)
+        im.alpha_composite(tier, (x - tier.width // 2, max(0, y + 13 + tiefer - tier.height)))
+    im.alpha_composite(vorne)
+    for i, ((x, _), z) in enumerate(zip(orte, "QE")):
+        tief = phase and not i
+        im.alpha_composite(kuckuck.tasten((19, 17))[2 if tief else 0], (x - 9, 45))
+        pfoten.schreibe(im, x - 2, 47 + tief * 2, z, (74, 46, 28))
+    return im.crop((luft, 0, luft + B, H))
+
+
+def zehn_pfoten(phase):
+    """Brownie tippt, Muffin schaut zu, und auf dem Papier steht, worum es geht."""
+    im = pfoten.tisch().crop((60, 52, 60 + B, 52 + H)).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    d.rectangle((36, 3, 65, 30), fill=(255, 250, 232), outline=(196, 178, 140))
+    pfoten.schreibe(im, 41, 6, "HEU", (74, 46, 28))
+    for y, lang in ((18, 19), (22, 21), (26, 12 + 6 * phase)):
+        d.line((41, y, 41 + lang, y), fill=(178, 160, 136))
+    d.rectangle((0, 43, B, H), fill=(70, 60, 76))
+    d.line((0, 42, B, 42), fill=(142, 132, 148))
+    d.line((0, 43, B, 43), fill=(96, 86, 104))
+    for i, z in enumerate("DHEUFK"):
+        an = z in "HEU"
+        unten = an and i == 1 + 2 * phase
+        x = -1 + i * 17
+        pfoten.kappe(d, x, 45 + unten, 16, 16 - unten, pfoten.KAPPEN["hinweis" if unten else "gut" if an else "frei"])
+        pfoten.schreibe(im, x + 5, 48 + unten, z, (74, 64, 74))
+    for i in range(6):
+        pfoten.kappe(d, -9 + i * 17, 62, 16, 16, pfoten.KAPPEN["frei"])
+    setze(im, draw("brownie", "maennchen"), 21 + phase, 47 + phase)
+    setze(im, draw("muffin", "schnuppern" if phase else "stehen").transpose(Image.Transpose.FLIP_LEFT_RIGHT), 77 - 3 * phase, 47)
+    return im
+
+
+def hatschi_szene(phase):
+    """Muffin niest, der Lurch sitzt in der Blase."""
+    im = badezimmer().crop((30, 104, 30 + B, 104 + H)).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    schatten(im, 25, 61, 36)
+    setze(im, hatschi.badegast("muffin", bool(phase)), 26, 61)
+    x, y, r = 72, 23 - 3 * phase, 15
+    setze(im, lurch("lurch", "gefangen2" if phase else "gefangen", 20, 20), x, y + 11)
+    kugel = blase(r, phase)
+    im.alpha_composite(kugel, (x - kugel.width // 2, y - kugel.height // 2))
+    for bx, by, br in ((52, 41, 5), (45, 28, 3), (58, 9, 4)) if phase else ((49, 33, 4), (56, 8, 3)):
+        kugel = blase(br, 1)
+        im.alpha_composite(kugel, (bx - kugel.width // 2, by - kugel.height // 2))
+    for bx, br in ((66, 4), (74, 5), (83, 4), (90, 3)):
+        im.alpha_composite(schaumball(br), (bx - br, 60 - 2 * br))
+    return im
+
+
+SZENEN = {"heuhunger": heuhunger, "kuckuck-im-heu": kuckuck_im_heu, "zehn-pfoten": zehn_pfoten, "hatschi": hatschi_szene}
+
+
+def baue(ziel):
+    for name, male in SZENEN.items():
+        im = neu(2 * B, H)
+        for phase in (0, 1):
+            im.paste(male(phase), (phase * B, 0))
+        im.convert("RGB").save(ziel / f"auswahl-{name}.png")

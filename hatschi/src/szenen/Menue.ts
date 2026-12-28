@@ -3,6 +3,7 @@ import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { textbreite } from '../../../gemeinsam/schrift/schrift';
+import { zurAuswahl } from '../../../gemeinsam/rahmen/wege';
 import { starteMusik } from '../../../gemeinsam/ton';
 import { Badegast } from '../darstellung/Badegast';
 import { beruehrung, HANDY, steuerung, TOUCH } from '../eingabe';
@@ -58,7 +59,7 @@ export class Menue extends Phaser.Scene {
     const felder: Punkt[] = DURCHGAENGE.map((d, i) => ({ x: 4, y: 4 + i * ZEILE, b: B - 8, h: ZEILE - 1, tue: () => this.waehle(d) }));
     const durchgang = (): Durchgang => DURCHGAENGE[Math.min(2, start)];
     felder.push({ x: 4, y: listenY, b: B - 8, h: 13, tue: () => this.scene.start('bestenliste', { durchgang: durchgang() }) });
-    this.auswahl = new Auswahl(tafel, felder, undefined, start);
+    this.auswahl = new Auswahl(tafel, felder, zurAuswahl, start);
     DURCHGAENGE.forEach((d, i) => {
       const y = felder[i].y;
       const rechts = geschafftBis(d) ? mit(T.level, offenBis(d) + 1) : '';

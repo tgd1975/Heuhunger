@@ -3,6 +3,7 @@ import stufen from '../../daten/stufen.json';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel, maleHolz } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
+import { zurAuswahl } from '../../../gemeinsam/rahmen/wege';
 import { klick, starteMusik } from '../../../gemeinsam/ton';
 import { stelleHaufenAuf, stelleKulisseAuf } from '../darstellung/Kulisse';
 import { Zaungaeste } from '../darstellung/Zaungaeste';
@@ -68,7 +69,7 @@ export class Menue extends Phaser.Scene {
     const punkte: Punkt[] = stufen.map((s, i) => ({ x: 5, y: STUFEN_Y + i * ZEILE, b: B - 10, h: ZEILE - 1, tue: () => void this.scene.start('runde', { stufe: s.id }) }));
     if (Satz.kannLeertaste(satz.id)) punkte.push({ x: 5, y: SCHALTER_Y, b: B - 10, h: SCHALTER_H, tue: () => this.stelleUm(schalteLeertaste) });
     const blaettere = (schritt: 1 | -1): void => this.stelleUm(() => blaettereSatz(schritt));
-    this.auswahl = new Auswahl(tafel, punkte, { start, blaettere });
+    this.auswahl = new Auswahl(tafel, punkte, { start, blaettere, raus: zurAuswahl });
     this.schreibeSatz(tafel, satz, blaettere);
     stufen.forEach((s, i) => this.schreibeStufe(tafel, satz, s.id, punkte[i].y));
     this.schreibeSchalter(tafel, satz);

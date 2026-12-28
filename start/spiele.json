@@ -1,6 +1,6 @@
 [
-  { "id": "heuhunger", "titel": "HEUHUNGER", "text": ["AUSBRECHEN, RÄTSELN,", "HEU HOLEN"], "bild": "brownie", "pose": "stehen" },
-  { "id": "kuckuck-im-heu", "titel": "KUCKUCK IM HEU", "text": ["WER SCHAUT DA RAUS?", "FLINKE FINGER AN DIE TASTEN"], "bild": "muffin", "pose": "kriechen" },
-  { "id": "zehn-pfoten", "titel": "ZEHN PFOTEN", "text": ["TIPPEN LERNEN", "UND HEU BESTELLEN"], "bild": "brownie", "pose": "maennchen" },
-  { "id": "hatschi", "titel": "HATSCHI!", "text": ["SEIFENBLASEN GEGEN DEN LURCH", "ALLEIN ODER ZU ZWEIT"], "bild": "muffin", "pose": "popcornen" }
+  { "id": "heuhunger", "titel": "HEUHUNGER", "text": ["AUSBRECHEN, RÄTSELN,", "HEU HOLEN"] },
+  { "id": "kuckuck-im-heu", "titel": "KUCKUCK IM HEU", "text": ["WER SCHAUT DA RAUS?", "FLINKE FINGER AN DIE TASTEN"] },
+  { "id": "zehn-pfoten", "titel": "ZEHN PFOTEN", "text": ["TIPPEN LERNEN", "UND HEU BESTELLEN"] },
+  { "id": "hatschi", "titel": "HATSCHI!", "text": ["SEIFENBLASEN GEGEN DEN LURCH", "ALLEIN ODER ZU ZWEIT"] }
 ]

@@ -11,6 +11,7 @@ export interface Pausenwege {
   nochmal: () => void;
   karte: () => void;
   tasten: () => void;
+  hilfe: () => void;
   /** Nur zu zweit: Eine Person spielt ab hier beide Figuren. */
   allein?: () => void;
 }
@@ -26,6 +27,7 @@ export class Pausentafel {
       { text: () => t('karte'), tue: wege.karte },
       ...(wege.allein ? [{ text: () => zuZweit.allein_weiter, tue: wege.allein }] : []),
       { text: () => t('tasten'), tue: wege.tasten },
+      { text: () => t('hilfe'), tue: wege.hilfe },
       { text: () => t(stand.ton ? 'ton_an' : 'ton_aus'), tue: schalteTon },
     ];
     this.tafel = new Holztafel(szene, 96, 26 + Auswahlliste.hoehe(punkte.length));

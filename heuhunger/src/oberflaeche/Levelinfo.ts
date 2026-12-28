@@ -29,8 +29,9 @@ export class Levelinfo {
     const g = szene.add.graphics();
     maleHolz(g, 2, Y, BREITE - 4, H);
     g.fillStyle(FARBE.holzDunkel).fillRect(8, Y + H - 17, BREITE - 16, 1);
-    this.knopf(6, t('zurueck'), beiZurueck);
-    this.knopf(BREITE - 62, t('starten'), beiLos);
+    // Ganz außen liegen die Knöpfe für Spiele, Hilfe und Ton über dem Bild.
+    this.knopf(44, t('zurueck'), beiZurueck);
+    this.knopf(BREITE - 100, t('starten'), beiLos);
     if (aktuelleRunde()) new Pixeltext(szene, 0, Y + H - 14, zuZweit.abzeichen, FARBE.tafel).zentriere(BREITE / 2);
   }
 
