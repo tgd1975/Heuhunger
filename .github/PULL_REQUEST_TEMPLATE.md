@@ -2,7 +2,7 @@
 
 ## Stufe
 
-Höchste zutreffende ankreuzen, Regeln in [docs/versionierung.md](https://github.com/tgd1975/Heuhunger/blob/main/docs/versionierung.md).
+Höchste zutreffende ankreuzen, Regeln in [docs/versionierung.md](https://github.com/tgd1975/MuffinUndBrownie/blob/main/docs/versionierung.md).
 
 - [ ] MAJOR: alte Spielstände oder Rekorde werden unbrauchbar, oder das Spiel ändert sich grundlegend
 - [ ] MINOR: neuer Inhalt oder neue Möglichkeit

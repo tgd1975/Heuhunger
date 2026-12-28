@@ -23,12 +23,12 @@ Der Ablauf mit Fehlerfällen steht in [docs/ablauf.md](../../../docs/ablauf.md),
 2. `node werkzeuge/release/version-setzen.mjs <major|minor|fix|X.Y.Z>`
 3. `npm test && npm run build && node werkzeuge/release/version-pruefen.mjs`
 4. Commit `technik: Version X.Y.Z`, PR nach `main`.
-5. Die Vorschau prüfen: https://tgd1975.github.io/Heuhunger/vorschau/
+5. Die Vorschau prüfen: https://tgd1975.github.io/MuffinUndBrownie/vorschau/
 
 ## 3. Veröffentlichen
 
 1. PR von `main` nach `release`, Merge-Commit.
 2. Den Lauf „Release“ verfolgen: Qualität, Version prüfen, Tag und GitHub-Release, Spiel ausliefern.
-3. Nachsehen: Gibt es Tag und GitHub-Release mit ZIP? Zeigt https://tgd1975.github.io/Heuhunger/ den neuen Stand? Geht `/vorschau/` noch?
+3. Nachsehen: Gibt es Tag und GitHub-Release mit ZIP? Zeigt https://tgd1975.github.io/MuffinUndBrownie/ den neuen Stand? Geht `/vorschau/` noch?
 
 Nie einen Tag verschieben oder ein Release überschreiben. Ist etwas falsch, folgt ein FIX.
