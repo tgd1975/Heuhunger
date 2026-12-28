@@ -1,0 +1,11 @@
+{
+  "id": "donnerstag",
+  "tag": "DONNERSTAG",
+  "name": "ALLE KISTEN AUSGELEERT",
+  "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
+  "saat": 44,
+  "anzahl": 32,
+  "abstand": [134, 92],
+  "gleiches": 0.45,
+  "dinge": { "ball": 2.5, "klotz": 3, "auto": 2, "socke": 1.5, "haube": 1.2, "stift": 1.3, "papier": 1.3, "taschentuch": 1, "apfelputz": 1, "gurkenschale": 1.4 }
+}

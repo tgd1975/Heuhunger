@@ -1,0 +1,11 @@
+{
+  "id": "montag",
+  "tag": "MONTAG",
+  "name": "DAS TURNSACKERL IST EXPLODIERT",
+  "moebel": ["kasten", "kuebel", "bett"],
+  "saat": 11,
+  "anzahl": 24,
+  "abstand": [138, 98],
+  "gleiches": 0.45,
+  "dinge": { "socke": 4, "leiberl": 3, "haube": 2, "taschentuch": 2, "sackerl": 2, "apfelputz": 1, "karottenstueck": 1.2 }
+}

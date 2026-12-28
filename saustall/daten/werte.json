@@ -1,0 +1,36 @@
+{
+  "hinweis": "Längen in Pixeln, Zeiten in Schritten (60 je Sekunde), Tempo in Pixeln je Schritt.",
+  "zimmer": { "breite": 320, "rand": 16, "boden": 166, "kante": 46 },
+  "figur": {
+    "tempo": 1.45,
+    "beschleunigung": 0.2,
+    "bremsen": 0.24,
+    "schwerkraft": 0.135,
+    "sprungPuffer": 7,
+    "kurzerSprungTempo": 1.0,
+    "koerperHalb": 18,
+    "koerperHoehe": 22,
+    "muffin": { "sprungTempo": 2.4, "kriechTempo": 0.85, "aufhebenAlle": 8 },
+    "brownie": { "sprungTempo": 2.8, "kriechTempo": 0, "aufhebenAlle": 14 }
+  },
+  "maennchen": { "nach": 14, "hoeher": 12 },
+  "korb": { "platz": 5, "hoehe": 22, "tiefer": 9, "jeDing": 8, "halb": 13, "fensterOben": 3, "fensterUnten": 7 },
+  "leckerli": { "zeit": 240, "schneller": 1.35 },
+  "aufheben": { "weite": 18 },
+  "fall": {
+    "wackelt": 48,
+    "gerade": { "tempo": 0.8 },
+    "schnell": { "tempo": 1.2 },
+    "pendelt": { "tempo": 0.58, "weite": 10, "takt": 0.055 },
+    "segelt": { "tempo": 0.5, "seite": 0.42 },
+    "springt": { "tempo": 0.85, "hopser": 2.3, "schwerkraft": 0.11 }
+  },
+  "wurf": { "seite": 0.95, "hoch": 2.8, "schwerkraft": 0.1, "sperre": 22 },
+  "abprall": { "seite": 0.8, "hoch": 1.3, "sperre": 40 },
+  "raeumtEin": { "pause": 10 },
+  "punkte": { "stapel": [50, 100, 200, 400, 800], "leckerli": 50, "bett": 50, "rest": 100 },
+  "duell": { "ab": 3, "weniger": 2, "abstand": 22 },
+  "ablauf": { "rest": 600, "tuerZeit": 150 },
+  "urteil": { "naGut": 0.2 },
+  "regen": { "hoechstWeg": 150, "bahnen": 14 }
+}

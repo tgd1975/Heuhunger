@@ -1,0 +1,20 @@
+{
+  "sorten": ["waesche", "basteln", "mist", "spielzeug", "leckerli"],
+  "dinge": {
+    "socke": { "sorte": "waesche", "fall": "pendelt" },
+    "leiberl": { "sorte": "waesche", "fall": "pendelt" },
+    "haube": { "sorte": "waesche", "fall": "pendelt" },
+    "stift": { "sorte": "basteln", "fall": "schnell" },
+    "kleber": { "sorte": "basteln", "fall": "gerade" },
+    "papier": { "sorte": "basteln", "fall": "segelt" },
+    "taschentuch": { "sorte": "mist", "fall": "gerade" },
+    "sackerl": { "sorte": "mist", "fall": "gerade" },
+    "apfelputz": { "sorte": "mist", "fall": "gerade" },
+    "ball": { "sorte": "spielzeug", "fall": "springt" },
+    "klotz": { "sorte": "spielzeug", "fall": "springt" },
+    "auto": { "sorte": "spielzeug", "fall": "springt" },
+    "karottenstueck": { "sorte": "leckerli", "fall": "gerade" },
+    "salatblatt": { "sorte": "leckerli", "fall": "gerade" },
+    "gurkenschale": { "sorte": "leckerli", "fall": "gerade" }
+  }
+}

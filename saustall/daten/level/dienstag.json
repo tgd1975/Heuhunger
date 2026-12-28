@@ -1,0 +1,11 @@
+{
+  "id": "dienstag",
+  "tag": "DIENSTAG",
+  "name": "BASTELN FÜR DIE SCHULE",
+  "moebel": ["kasten", "kuebel", "bett", "laden"],
+  "saat": 22,
+  "anzahl": 28,
+  "abstand": [134, 94],
+  "gleiches": 0.45,
+  "dinge": { "socke": 1.5, "leiberl": 1.5, "stift": 2.5, "kleber": 2, "papier": 2.5, "taschentuch": 1.5, "sackerl": 1.5, "salatblatt": 1.3 }
+}
