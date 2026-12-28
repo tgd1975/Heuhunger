@@ -41,14 +41,14 @@
     "endspurt": "OBEN IST LEER. SCHNELL NOCH!",
     "schickt": "{n}X MIST HINÜBER!",
     "zugeworfen": "2X!",
-    "doppelt": "+{n} 2X",
+    "doppelt": "2X! +{n}",
     "stapel": { "3": "DREI AUF EINMAL!", "4": "VIER AUF EINMAL!", "5": "DER GANZE KORB!" }
   },
   "urteil": { "saustall": "SAUSTALL!", "nagut": "NA GUT.", "blitzblank": "BLITZBLANK!" },
   "kommentar": {
     "saustall": "NOCH EINMAL, BITTE. MIT BODEN.",
     "nagut": "MAN KANN WIEDER GEHEN.",
-    "blitzblank": "WER SEID IHR, UND WO IST DER BODEN HER?",
+    "blitzblank": "WER WAR DAS, UND WO IST DER BODEN HER?",
     "gestopft": "UNTERS BETT SCHAUT ZUM GLÜCK NIEMAND."
   },
   "duell": { "sieg": "{n} GEWINNT!", "gleich": "UNENTSCHIEDEN", "gleich_text": "BEIDE HABEN ANGEFANGEN." },
@@ -59,6 +59,7 @@
     "tage": "TAGE GEWONNEN",
     "weiter": "NÄCHSTER TAG",
     "ende": "WOCHENSIEG",
+    "aufgeben": "WOCHE AUFGEBEN",
     "neu": "NEUE WOCHE"
   },
   "ergebnis": {
@@ -68,7 +69,7 @@
     "unterm": "UNTERM BETT",
     "rest": "LIEGT NOCH DA",
     "punkte": "PUNKTE",
-    "best": "BISHER {n}",
+    "best": "BISHER HÖCHSTENS {n}",
     "rekord": "SO VIEL WAR ES NOCH NIE",
     "weiter": "NÄCHSTER TAG",
     "nochmal": "NOCH EINMAL",

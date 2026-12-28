@@ -191,18 +191,18 @@ export class Spielszene extends Phaser.Scene {
   private schliesseWochentagAb(vorher: Tagespunkte[]): void {
     const { tag } = this.daten;
     const woche = [...vorher, tagespunkte(this.welt)];
-    const menue: [string, () => void] = [texte.ergebnis.menue, () => this.verlasse(() => zuDenTagen(this, 'duell', true))];
+    const raus = (): void => this.verlasse(() => zuDenTagen(this, 'duell', true));
     const abschluss = { welt: this.welt, rekord: false, best: 0, woche };
     if (LEVEL[tag + 1]) {
       const weiter = (): void => this.verlasse(() => starteSpiel(this, { runde: 'duell', tag: tag + 1, woche }));
-      this.tafel = zeigeErgebnis(this, { ...abschluss, wahl: [[texte.woche.weiter, weiter], menue] }).auswahl;
+      this.tafel = zeigeErgebnis(this, { ...abschluss, wahl: [[texte.woche.weiter, weiter], [texte.woche.aufgeben, raus]] }).auswahl;
       return;
     }
     const ende = (): void => {
       tafel.destroy();
       this.sperreEingaben();
       const neu = (): void => this.verlasse(() => starteSpiel(this, { runde: 'duell', tag: 0, woche: [] }));
-      this.tafel = zeigeWochensieg(this, woche, this.welt.wer, [[texte.woche.neu, neu], menue]);
+      this.tafel = zeigeWochensieg(this, woche, this.welt.wer, [[texte.woche.neu, neu], [texte.ergebnis.menue, raus]]);
       const sieger = wochensieger(woche);
       if (sieger) this.reaktionen.pfeif(sieger);
       geraeusch('fertig');
@@ -245,7 +245,9 @@ export class Spielszene extends Phaser.Scene {
     geraeusch('klick');
     this.zeigeMenue();
     const legende = TOUCH ? [] : belegung.legende[this.sitze.length > 1 ? 'zuZweit' : 'allein'];
-    this.tafel = zeigePause(this, texte.pause, legende, {
+    // Mitten in der Woche geht der Stand verloren, das soll dort stehen.
+    const worte = this.daten.woche ? { ...texte.pause, menue: texte.woche.aufgeben } : texte.pause;
+    this.tafel = zeigePause(this, worte, legende, {
       weiter: () => this.spieleWeiter(),
       neu: () => this.verlasse(() => starteSpiel(this, this.daten)),
       menue: () => this.verlasse(() => zuDenTagen(this, this.daten.runde, !!this.daten.woche)),

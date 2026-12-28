@@ -24,7 +24,7 @@ Vorbilder sind „Kaboom!“ (1981) für das Fangen und „Klax“ (1990) für d
 
 1. Oben im Stockbett wackelt etwas an der Kante, dann fällt es. So sieht man kurz vorher, wohin man laufen muss.
 2. Muffin oder Brownie fängt es mit dem Korb. Darin ist Platz für **fünf Dinge**, eines über dem anderen.
-3. Vor dem passenden Möbel wird eingeräumt. Heraus kommt immer nur **das oberste Ding**, und mit ihm alles Gleiche direkt darunter.
+3. Vor dem passenden Möbel wird eingeräumt. Heraus kommt immer nur **das oberste Ding**, und mit ihm alles direkt darunter, was ins selbe Möbel gehört.
 4. Was niemand fängt, bleibt am Boden liegen. Man kann es später aufheben.
 5. Nach etwa einer Minute ist das Bett leer. Zehn Sekunden bleiben noch für den Rest, dann geht die Tür auf.
 
