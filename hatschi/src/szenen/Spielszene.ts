@@ -2,6 +2,8 @@ import * as Phaser from 'phaser';
 import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import { ANSICHT } from '../ansicht';
 import { Effekte } from '../darstellung/Effekte';
+import { Einrichtungsbild } from '../darstellung/Einrichtungsbild';
+import { Finsternis } from '../darstellung/Finsternis';
 import { baueLevelbild } from '../darstellung/Levelbild';
 import { Stroemungsbild } from '../darstellung/Stroemungsbild';
 import { Weltbild } from '../darstellung/Weltbild';
@@ -32,6 +34,8 @@ export class Spielszene extends Phaser.Scene {
   private daten!: Spieldaten;
   private weltbild!: Weltbild;
   private stroemung!: Stroemungsbild;
+  private einrichtung!: Einrichtungsbild;
+  private finsternis?: Finsternis;
   private effekte!: Effekte;
   private kopf!: Kopfzeile;
   private hinweise!: Hinweise;
@@ -66,6 +70,8 @@ export class Spielszene extends Phaser.Scene {
     this.welt = new Welt(karte, wer, zufallAus(Math.floor(Math.random() * 2 ** 31)), punkte, buchstaben);
     baueLevelbild(this, this.welt.karte);
     this.stroemung = new Stroemungsbild(this, this.welt.karte);
+    this.einrichtung = new Einrichtungsbild(this, this.welt);
+    this.finsternis = karte.finster ? new Finsternis(this, this.welt) : undefined;
     this.effekte = new Effekte(this);
     this.weltbild = new Weltbild(this, this.welt);
     this.kopf = new Kopfzeile(this, this.welt, level, () => this.pausiere());
@@ -117,6 +123,8 @@ export class Spielszene extends Phaser.Scene {
 
   private zeichne(): void {
     this.stroemung.zeichne();
+    this.einrichtung.zeichne();
+    this.finsternis?.zeichne();
     this.weltbild.zeichne();
     this.effekte.zeichne();
     this.kopf.zeichne();

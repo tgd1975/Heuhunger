@@ -1,5 +1,6 @@
 import type { Blase } from '../src/welt/blasen/Blase';
 import type { Grosser } from '../src/welt/gegner/Grosser';
+import { Oberlurch } from '../src/welt/gegner/Oberlurch';
 import { Sockenkoenig } from '../src/welt/gegner/Sockenkoenig';
 import type { Spielfigur } from '../src/welt/Spielfigur';
 import { NICHTS, type Eingabe, type Wer } from '../src/welt/typen';
@@ -22,6 +23,8 @@ export class Testspieler {
   private landung?: Flaeche;
   private federziel?: Flaeche;
   private fallziel?: Flaeche;
+  /** Wohin er vor dem Sprung eines Großen davonläuft */
+  private flucht?: number;
   /** Schritte, seit er zuletzt wo gestanden ist */
   private inDerLuft = 0;
   private holtAus = false;
@@ -106,17 +109,23 @@ export class Testspieler {
     const dx = g.x - f.x;
     const seite = Math.sign(dx) || 1;
     const rand = seite > 0 ? f.x - hier.von : hier.bis - f.x;
-    if (this.greiftAn || g.kleben >= GENUG[this.wer]) {
-      this.greiftAn = g.kleben > 0;
+    if (g instanceof Oberlurch && g.kommt) return this.weicheAufsBrett(f, e, hier, g);
+    // Nur dort hineinspringen, wo auf der eigenen Seite etwas klebt
+    const davor = this.welt.bad.blasen.some((b) => b.haftet === g && (b.x - g.x) * seite < -g.halb / 2);
+    if (davor && (this.greiftAn || g.kleben >= GENUG[this.wer])) {
+      this.greiftAn = true;
       this.lauf(e, dx);
       return;
     }
-    const springt = g instanceof Sockenkoenig && (g.lage === 'duckt' || g.lage === 'springt');
-    if (springt && Math.abs(g.zielX - f.x) < 60) {
-      // Weg von dort, wo er landet, notfalls unter ihm durch
-      const weg = Math.sign(f.x - g.zielX) || -seite;
-      this.lauf(e, (weg > 0 ? hier.bis - f.x : f.x - hier.von) > 24 ? weg * 9 : -weg * 9);
-      return;
+    this.greiftAn = false;
+    const springt = (g instanceof Sockenkoenig || g instanceof Oberlurch) && (g.lage === 'duckt' || g.lage === 'springt');
+    if (!springt) this.flucht = undefined;
+    else if (this.flucht !== undefined || Math.abs(g.zielX - f.x) < 60) {
+      // Einmal entscheiden: zur Wand, wenn hinter der Landung Platz ist, sonst unter ihm durch
+      const platz = seite > 0 ? g.zielX - hier.von : hier.bis - g.zielX;
+      this.flucht ??= g.zielX - (platz > 56 ? seite : -seite) * 50;
+      const versperrt = g.lage === 'duckt' && Math.sign(this.flucht - f.x) === seite;
+      return this.lauf(e, versperrt || Math.abs(this.flucht - f.x) < 4 ? 0 : this.flucht - f.x);
     }
     if (hier.y < g.y - 4) {
       // Wieder hinunter, dorthin, wo Platz ist
@@ -132,6 +141,15 @@ export class Testspieler {
     if (Math.abs(dx) > WEIT[this.wer] + 12) return this.lauf(e, dx);
     if (f.blick !== seite) return this.lauf(e, dx);
     e.niesen = !this.vorher.niesen;
+  }
+
+  /** Rollt er los, geht es aufs nächste Brett, und dort wird gewartet. */
+  private weicheAufsBrett(f: Spielfigur, e: Eingabe, hier: Flaeche, g: Oberlurch): void {
+    this.greiftAn = false;
+    if (hier.y < g.y - 4) return this.lauf(e, Math.abs((hier.von + hier.bis) / 2 - f.x) > 6 ? (hier.von + hier.bis) / 2 - f.x : 0);
+    const weit = (a: Flaeche): number => Math.max(a.von - f.x, f.x - a.bis, 0);
+    const oben = this.weg.flaechen.filter((a) => a.y < hier.y && a.y > hier.y - 50).sort((a, b) => weit(a) - weit(b))[0];
+    if (oben) this.geheNach(f, e, hier, oben, f.x);
   }
 
   private jage(f: Spielfigur, e: Eingabe, hier: Flaeche, g: Punkt): void {
@@ -178,6 +196,8 @@ export class Testspieler {
     const weg = this.weg.naechster(hier, dort);
     if (weg?.art === 'springen') this.springe(f, e, weg);
     else if (weg?.art === 'fallen') {
+      const kante = weg.kante! > 0 ? hier.bis : hier.von;
+      if (Math.abs(kante - f.x) < 16 && this.untenBesetzt(kante + weg.kante! * 8, f.y)) return;
       this.fallziel = weg.ziel;
       this.lauf(e, weg.kante! * 9);
     }
@@ -202,6 +222,11 @@ export class Testspieler {
   /** Niemandem von unten in den Bauch springen. */
   private gefahrOben(f: Spielfigur): boolean {
     return this.welt.gegner.some((g) => !g.gefangen && g.art !== 'kluppe' && Math.abs(g.x - f.x) < 26 && g.y < f.y - 8 && g.y > f.y - 56);
+  }
+
+  /** Vor dem Hinunterlassen schauen, ob dort gerade jemand geht. */
+  private untenBesetzt(x: number, y: number): boolean {
+    return this.welt.gegner.some((g) => !g.gefangen && !g.gross && g.art !== 'kluppe' && Math.abs(g.x - x) < 24 && g.y > y + 8 && g.y < y + 60);
   }
 
   /** An die Wand niesen, warten, bis die Blase steigt, und mit gehaltener Taste darüberhüpfen. */

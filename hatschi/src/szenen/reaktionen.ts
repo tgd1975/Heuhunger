@@ -128,7 +128,7 @@ export class Reaktionen {
         geraeusch('ente');
         return true;
       case 'warnt':
-        effekte.schreibe(e.x, e.y - (e.wen === 'sockenkoenig' ? 52 : 26), '!', 0xff8870, 1, 30);
+        effekte.schreibe(e.x, e.y - (e.wen === 'sockenkoenig' || e.wen === 'oberlurch' ? 52 : 26), '!', 0xff8870, 1, 30);
         geraeusch('warnt');
         return true;
       case 'schnalzt':
@@ -152,10 +152,33 @@ export class Reaktionen {
       case 'besiegt':
         this.halte(ANSICHT.haltemoment.hoechstens * 2);
         this.szene.cameras.main.shake(400, 0.01);
-        effekte.verkuende('kette', [texte.spiel.besiegt], GOLD, 20);
+        effekte.verkuende('kette', [this.welt.karte.daten.id === 'oberlurch' ? texte.spiel.besiegt_ober : texte.spiel.besiegt], GOLD, 20);
         for (let i = 0; i < 4; i++) effekte.platze(e.x + (i % 2 ? 12 : -12), e.y + (i > 1 ? 10 : -10), 11, 2);
         effekte.schreibe(e.x, e.y - 20, String(e.punkte), GOLD, 2, 90);
         geraeusch('besiegt');
+        return true;
+      case 'knirscht':
+        effekte.spritze(e.x, e.y + 5, 2, 2);
+        geraeusch('knirscht');
+        return true;
+      case 'broeselt':
+        effekte.spritze(e.x, e.y + 4, 6, 3);
+        geraeusch('broeselt');
+        return true;
+      case 'federt':
+        geraeusch('federt');
+        return true;
+      case 'umschwung':
+        if (!e.jetzt) effekte.verkuende('kette', [texte.spiel.umschwung], 0xffb0a0, 20, 80);
+        geraeusch(e.jetzt ? 'umschwung' : 'warnt');
+        return true;
+      case 'heimweh':
+        effekte.schreibe(e.x, e.y - 20, '?', 0xffb0a0, 1, 40);
+        geraeusch('folgt');
+        return true;
+      case 'waechst':
+        effekte.schreibe(e.x, e.y - 6, texte.spiel.waechst, 0xffb0a0, 1, 60);
+        geraeusch('waechst');
         return true;
       case 'umlauf':
         geraeusch('schwupp');
@@ -173,7 +196,7 @@ export class Reaktionen {
         geraeusch('fuesse_warnung');
         break;
       case 'roboter':
-        if (e.kommt) this.effekte.schreibe(160, 34, T.roboter, 0xffb0a0, 1, 130);
+        if (e.kommt) this.effekte.schreibe(160, 34, this.welt.karte.daten.roboterDaheim ? T.roboter_daheim : T.roboter, 0xffb0a0, 1, 130);
         geraeusch(e.kommt ? 'roboter' : 'roboter_aus');
         break;
       case 'schluckt':

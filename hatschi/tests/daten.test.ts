@@ -20,7 +20,7 @@ function sammle(wert: unknown): string[] {
   return typeof wert === 'object' && wert !== null ? Object.values(wert).flatMap(sammle) : [];
 }
 
-const NEUE_KLAENGE = ['nieser_muffin', 'nieser_brownie', 'blase_faengt', 'blase_hupf', 'blase_wickelt', 'blase_von_selbst', 'schwall', 'foehn', 'buchstabe', 'warnt', 'schnalzt', 'stampft', 'trifft', 'besiegt', 'blase_klebt', 'ente', 'schwupp'];
+const NEUE_KLAENGE = ['nieser_muffin', 'nieser_brownie', 'blase_faengt', 'blase_hupf', 'blase_wickelt', 'blase_von_selbst', 'schwall', 'foehn', 'buchstabe', 'warnt', 'schnalzt', 'stampft', 'trifft', 'besiegt', 'blase_klebt', 'ente', 'schwupp', 'knirscht', 'broeselt', 'federt', 'umschwung', 'waechst'];
 
 const namen = [...Object.values(belegung.namen), belegung.namenZuZweit];
 const mitNamen = (text: string): string[] => namen.map((n) => text.replace(/\{(\w+)\}/g, (_, was: string) => `[${(n as Record<string, string>)[was]}]`));
@@ -45,7 +45,7 @@ describe('Bausteine', () => {
     for (const name of NEUE_KLAENGE) expect(name in geraeusche).toBe(true);
   });
 
-  test.each([...new Set([...LEVEL, BONUS].map((l) => musikFuer(l.id)))])('das Musikstück %s geht in allen Stimmen auf', (name) => {
+  test.each([...new Set([...LEVEL, BONUS].map((l) => musikFuer(l.id))), 'abspann'])('das Musikstück %s geht in allen Stimmen auf', (name) => {
     const stueck = (musik.stuecke as Record<string, typeof musik.stuecke.badetag>)[name];
     expect(() => lesePartitur(stueck, musik)).not.toThrow();
     for (const stimme of ['melodie', 'begleitung', 'bass', 'schlagwerk'] as const) {

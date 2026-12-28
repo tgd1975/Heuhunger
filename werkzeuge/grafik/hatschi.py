@@ -2,11 +2,14 @@
 import json
 from PIL import Image, ImageDraw
 from figuren import draw
-from hatschi_bad import BAEDER, kacheln, kulisse, menue
+from hatschi_bad import BAEDER, feder, kacheln, kulisse, menue
 from hatschi_blasen import blase, platzer, schaumball
 from hatschi_dinge import fundstueck, inhalt, tuer
 from hatschi_figuren import HAUBE, figur, lurch, roboter
 from hatschi_karte import karte
+from hatschi_keller import KELLER, abspann, trommel
+from hatschi_oberlurch import oberlurch
+from hatschi_sofa import SOFA
 from hatschi_socken import NEUE, koenig
 from hatschi_vorzimmer import MEHR
 from stift import ORT, dunst, neu, rand
@@ -109,6 +112,14 @@ def bilder():
         fertig[f"bad-{name}"] = kulisse(name)
     for name, male in MEHR.items():
         fertig[f"bad-{name}"] = dunst(male(), (232, 232, 232), 0.3)
+    for name, male in {**SOFA, **KELLER}.items():
+        fertig[f"bad-{name}"] = dunst(male(), (196, 190, 208), 0.22)
+    fertig["abspann"] = abspann()
+    o, fe = DATEN["oberlurch"], DATEN["feder"]
+    for stufe in range(3):
+        fertig[f"oberlurch-{stufe}"] = reihe([oberlurch(p, stufe, o["breite"], o["hoehe"], WERTE["oberlurch"]["groessen"]) for p in o["posen"]])
+    fertig["trommel"] = reihe([trommel(i, DATEN["trommel"]) for i in range(4)])
+    fertig["feder"] = reihe([feder(p, fe["breite"], fe["hoehe"]) for p in fe["posen"]])
     fertig["menue"] = menue()
     fertig["titel"] = titel()
     fertig["badegaeste"] = reihe([badegast(w, n) for w in ("muffin", "brownie") for n in (False, True)])

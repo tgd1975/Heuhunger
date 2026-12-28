@@ -11,6 +11,7 @@ import { Namenseingabe } from '../oberflaeche/Namenseingabe';
 import { benenneUm, letzterName, liste, merkeEintrag, merkeName, platz } from '../spielstand';
 import { mit, texte } from '../texte';
 import { imSpiel } from './rahmen';
+import { Vorhang } from './Vorhang';
 import { starteSpiel, zurKarte, type Ergebnisdaten } from './wege';
 
 const T = texte.ergebnis;
@@ -87,19 +88,17 @@ export class Ergebnis extends Phaser.Scene {
     this.uhr = 0;
     const { durchgang, level, punkte, davonHeu, summe } = this.daten;
     const punkteliste: [string, () => void][] = [
-      [T.weiter, () => this.weiter()],
+      [level + 1 < LEVEL.length ? T.weiter : T.schluss, () => this.weiter()],
       [T.karte, () => this.verlasse(() => zurKarte(this, durchgang, level + 1))],
       ...(this.platz ? [[T.name, () => this.frageNamen()] as [string, () => void]] : []),
     ];
-    const letztes = level + 1 >= LEVEL.length;
-    const listeY = 38 + (letztes ? 10 : 0);
+    const listeY = 38;
     const wahlY = listeY + 54;
     const tafel = new Holztafel(this, B, wahlY + punkteliste.length * 13 + 5);
     this.tafel = tafel;
     tafel.schreibe(6, mit(T.geschafft, level + 1), FARBE.tafel);
     tafel.schreibe(16, davonHeu ? `${mit(T.punkte, punkte)}, ${mit(T.davon_heu, davonHeu)}` : mit(T.punkte, punkte));
     tafel.schreibe(26, mit(T.summe, summe), FARBE.tafel);
-    if (letztes) tafel.schreibe(36, T.bald, FARBE.warnung);
     schreibeListe(tafel, 34, listeY, B - 68, liste(durchgang, this.id), this.platz);
     const felder = punkteliste.map(([, tue], i) => ({ x: 44, y: wahlY + i * 13, b: B - 88, h: 12, tue }));
     this.auswahl = new Auswahl(tafel, felder, punkteliste[1][1]);
@@ -109,7 +108,7 @@ export class Ergebnis extends Phaser.Scene {
   private weiter(): void {
     const { durchgang, level, lauf } = this.daten;
     if (level + 1 < LEVEL.length) this.verlasse(() => starteSpiel(this, durchgang, level + 1, lauf));
-    else this.verlasse(() => zurKarte(this, durchgang, level));
+    else this.verlasse(() => Vorhang.wechsle(this, () => this.scene.start('abspann', { durchgang, summe: this.daten.summe })));
   }
 
   private verlasse(tue: () => void): void {

@@ -24,6 +24,16 @@
     "warnfarbe": "0xd04840",
     "leben": { "breite": 90, "farbe": "0xf0a83c", "wuetend": "0xe05040" }
   },
+  "trommel": { "x": 160, "y": 104, "anzeigeX": 112, "anzeigeY": 29 },
+  "finster": {
+    "farbe": "rgb(18 12 34 / 0.86)",
+    "figur": 34,
+    "blase": 12,
+    "futter": 11,
+    "stufen": [[1, 0.35], [0.78, 0.5], [0.55, 0.9]],
+    "kante": "0x9a88c8",
+    "kanteStaerke": 0.42
+  },
   "stroemung": { "anzahl": 26, "leben": 150, "farbe": "0x6fa8cc", "tempo": 1.6 },
   "zahlSteigt": 0.35,
   "zahlDauer": 52,

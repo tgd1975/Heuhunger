@@ -38,6 +38,10 @@
     "noch": "NOCH {n}",
     "heu": "HEU! GLEICH GEHT ES INS HEU-ZIMMER.",
     "besiegt": "ALLES EINGEWEICHT!",
+    "besiegt_ober": "HERR OBER, ZAHLEN BITTE!",
+    "umschwung": "GLEICH DREHT ES SICH UM!",
+    "waechst": "ER WÄCHST!",
+    "roboter_daheim": "DU STEHST IN SEINEM WOHNZIMMER.",
     "ente": "DIE ENTE WAR SCHNELLER.",
     "bonus": ["HEU-ZIMMER", "NUR EINSAMMELN"],
     "wartet": "WARTET AUF EIN LECKERLI",
@@ -48,9 +52,6 @@
     "titel": "{n} IM GANZEN HAUS",
     "zuzweit": "ZU ZWEIT IM GANZEN HAUS",
     "weiter": "WEITER MIT {n} PUNKTEN",
-    "neu": "VON HIER AN NEU",
-    "noch_nicht": "HIER WIRD NOCH GESAUGT",
-    "hinein": "HINEIN",
     "zurueck": "ZURÜCK"
   },
   "ergebnis": {
@@ -64,7 +65,26 @@
     "platz": "PLATZ {n}! WIE HEISST DU?",
     "platz_zwei": "PLATZ {n}! WIE HEISST IHR?",
     "fertig": "FERTIG",
-    "bald": "WEITER GEHT ES GLEICH, UNTERM SOFA."
+    "schluss": "UND JETZT DAS GEMÜSE"
+  },
+  "abspann": {
+    "titel": "ALLES SAUBER!",
+    "zeilen": [
+      ["ZWANZIG ZIMMERECKEN GEPUTZT.", "NIEMAND HAT DARUM GEBETEN."],
+      ["DER LURCH IST JETZT FLAUSCHIG", "UND WOHNT IM WOLLKORB."],
+      ["DER OBERLURCH NIMMT NOCH", "BESTELLUNGEN AUF."],
+      ["DER SOCKENKÖNIG HAT ABGEDANKT.", "EINE SOCKE FEHLT TROTZDEM."],
+      ["DER SAUGROBOTER HAT URLAUB.", "ER FÄHRT INS NACHBARZIMMER."],
+      ["DAS GEMÜSE IST WIEDER DA.", "ALSO: ES WAR WIEDER DA."]
+    ],
+    "namen": ["LURCH", "HUPFLURCH", "FLANKERL", "EINZELSOCKE", "KLUPPE", "SAUGROBOTER"],
+    "punkte": "{n} PUNKTE IM GANZEN HAUS",
+    "best": "BESTER DURCHGANG: {n}",
+    "muffin": "UND BROWNIE? DIE NIEST GRÖSSER.",
+    "brownie": "UND MUFFIN? DER KOMMT UNTEN DURCH.",
+    "zuzweit": "UND ALLEIN? TRAUT SICH WER?",
+    "ende": "HATSCHI!",
+    "weiter": "ZUR KARTE"
   },
   "listen": {
     "titel": "BESTENLISTEN",

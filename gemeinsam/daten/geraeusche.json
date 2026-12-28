@@ -347,5 +347,24 @@
   ] },
   "schwupp": { "laut": 0.3, "streuung": 0.05, "abstand": 0.2, "schichten": [
     { "form": "sine", "laut": 0.8, "dauer": 0.22, "tonhoehe": [700, 260, 900] }
+  ] },
+
+  "knirscht": { "laut": 0.3, "streuung": 0.2, "abstand": 0.1, "schichten": [
+    { "form": "rauschen", "laut": 0.8, "dauer": 0.03, "filter": { "art": "bandpass", "hoehe": [1900, 1200], "guete": 2 }, "mal": { "anzahl": 3, "abstand": 0.05 } }
+  ] },
+  "broeselt": { "laut": 0.4, "streuung": 0.15, "abstand": 0.08, "schichten": [
+    { "form": "rauschen", "laut": 0.8, "dauer": 0.16, "filter": { "art": "bandpass", "hoehe": [1500, 500], "guete": 0.9 } },
+    { "form": "triangle", "laut": 0.4, "dauer": 0.08, "tonhoehe": [260, 120] }
+  ] },
+  "federt": { "laut": 0.42, "streuung": 0.05, "abstand": 0.12, "schichten": [
+    { "form": "triangle", "laut": 0.8, "dauer": 0.42, "tonhoehe": [180, 760, 520], "zittern": { "tempo": 22, "tiefe": 260 } },
+    { "form": "sine", "laut": 0.3, "dauer": 0.2, "tonhoehe": [400, 1200] }
+  ] },
+  "umschwung": { "laut": 0.45, "schichten": [
+    { "form": "rauschen", "laut": 0.7, "dauer": 0.7, "an": 0.1, "halten": 0.4, "filter": { "art": "bandpass", "hoehe": [500, 1300, 600], "guete": 1 } },
+    { "form": "triangle", "laut": 0.6, "dauer": 0.5, "tonhoehe": [220, 110, 240] }
+  ] },
+  "waechst": { "laut": 0.4, "schichten": [
+    { "form": "triangle", "laut": 0.8, "dauer": 0.4, "tonhoehe": [130, 180, 260], "zittern": { "tempo": 14, "tiefe": 140 } }
   ] }
 }

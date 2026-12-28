@@ -1,11 +1,11 @@
 {
-  "hinweis": "Zimmer der Karte in Spielreihenfolge. Level nach Kennung, was es noch nicht gibt, bleibt dunkel. Ort und Größe im Bild 320 x 180.",
-  "eigeneMusik": { "sockenkoenig": "sockenkoenig", "bonus": "heuzimmer" },
+  "hinweis": "Zimmer der Karte in Spielreihenfolge. Level nach Kennung, Ort und Größe im Bild 320 x 180.",
+  "eigeneMusik": { "sockenkoenig": "sockenkoenig", "oberlurch": "oberlurch", "bonus": "heuzimmer" },
   "tuer": { "breite": 18, "hoehe": 26, "erste": 16, "abstand": 25, "ueberBoden": 6 },
   "zimmer": [
     { "id": "bad", "name": "Badezimmer", "x": 6, "y": 20, "b": 152, "h": 70, "musik": "badetag", "level": ["nieser", "wannenrand", "streich", "abfluss", "vorhang"], "leiste": "0x1e465c", "linie": "0x5eaabc", "leisentext": "0xaad8e4" },
     { "id": "vorzimmer", "name": "Vorzimmer", "x": 162, "y": 20, "b": 152, "h": 70, "musik": "vorzimmer", "level": ["zugluft", "schuhregal", "licht", "foehn", "sockenkoenig"], "leiste": "0x5a3426", "linie": "0xd09a5c", "leisentext": "0xf0cfa0" },
-    { "id": "sofa", "name": "Unterm Sofa", "x": 6, "y": 94, "b": 152, "h": 70, "musik": "vorzimmer", "level": ["", "", "", "", ""], "leiste": "0x3a3254", "linie": "0x9a86c8", "leisentext": "0xd0c4ec" },
-    { "id": "keller", "name": "Keller", "x": 162, "y": 94, "b": 152, "h": 70, "musik": "vorzimmer", "level": ["", "", "", "", ""], "leiste": "0x26343a", "linie": "0x7ea0a4", "leisentext": "0xc0d8d8" }
+    { "id": "sofa", "name": "Unterm Sofa", "x": 6, "y": 94, "b": 152, "h": 70, "musik": "untermsofa", "level": ["finster", "einzelsocken", "vase", "broesel", "federkern"], "leiste": "0x3a3254", "linie": "0x9a86c8", "leisentext": "0xd0c4ec" },
+    { "id": "keller", "name": "Keller", "x": 162, "y": 94, "b": 152, "h": 70, "musik": "keller", "level": ["kellerstiege", "waescheleine", "waschmaschine", "saugroboter", "oberlurch"], "leiste": "0x26343a", "linie": "0x7ea0a4", "leisentext": "0xc0d8d8" }
   ]
 }

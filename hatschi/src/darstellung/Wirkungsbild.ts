@@ -1,6 +1,9 @@
 import type * as Phaser from 'phaser';
 import { ANSICHT, EBENE, OBEN } from '../ansicht';
 import { Kluppe } from '../welt/gegner/Kluppe';
+import { Grosser } from '../welt/gegner/Grosser';
+import { Kleinlurch } from '../welt/gegner/Kleinlurch';
+import { Oberlurch } from '../welt/gegner/Oberlurch';
 import { Sockenkoenig } from '../welt/gegner/Sockenkoenig';
 import type { Welt } from '../welt/Welt';
 import { WERTE } from '../welt/werte';
@@ -30,7 +33,9 @@ export class Wirkungsbild {
     this.vorne.clear();
     for (const g of this.welt.gegner) {
       if (g instanceof Kluppe && !g.gefangen) this.kordel(g);
-      if (g instanceof Sockenkoenig) this.koenig(g);
+      if (g instanceof Sockenkoenig || g instanceof Oberlurch) this.warne(g);
+      if (g instanceof Grosser) this.lebensbalken(g);
+      if (g instanceof Kleinlurch && g.heim && !g.gefangen) this.heimweg(g);
     }
     for (const w of this.welt.wirkungen.laufende) {
       if (w instanceof Schwall) this.wasser(w);
@@ -49,12 +54,31 @@ export class Wirkungsbild {
     for (let i = 0; i <= schritte; i++) this.hinten.fillRect(Math.round(x + ((k.x - x) * i) / schritte), oben + i + OBEN, 1, 1);
   }
 
-  /** Lebensbalken über dem Kopf und beim Ducken ein Schatten, wo er landen wird. */
-  private koenig(k: Sockenkoenig): void {
+  /** Beim Ducken ein Schatten, wo er landen wird. Vor dem Rollen Pfeile, wohin es geht. */
+  private warne(k: Sockenkoenig | Oberlurch): void {
+    if (k.lage === 'plustert') {
+      this.vorne.fillStyle(Number(warnfarbe), this.zeit % 10 < 6 ? 0.9 : 0.4);
+      for (let n = 0; n < 3; n++) {
+        const x = k.x + k.richtung * (k.halb + 10 + n * 12 + (this.zeit % 12));
+        for (let i = 0; i < 5; i++) this.vorne.fillRect(Math.round(x + k.richtung * i), 21 * 8 - 14 + OBEN + i, 1, 9 - 2 * i);
+      }
+    }
     if (k.lage === 'duckt' || k.lage === 'springt') {
       const an = this.zeit % 10 < 6;
-      this.hinten.fillStyle(Number(warnfarbe), an ? 0.75 : 0.35).fillRect(Math.round(k.zielX) - 17, 21 * 8 - 3 + OBEN, 34, 3);
+      this.hinten.fillStyle(Number(warnfarbe), an ? 0.75 : 0.35).fillRect(Math.round(k.zielX - k.halb), 21 * 8 - 3 + OBEN, Math.round(k.halb * 2), 3);
     }
+  }
+
+  /** Ein paar Staubkörner zwischen dem Kleinen und dem Großen */
+  private heimweg(g: Kleinlurch): void {
+    this.hinten.fillStyle(Number(warnfarbe), 0.7);
+    for (let i = 1; i < 6; i++) {
+      const t = (i + (this.zeit % 20) / 20) / 6;
+      this.hinten.fillRect(Math.round(g.x + (g.herr.x - g.x) * t), Math.round(g.y - 6 + (g.herr.y - g.herr.hoehe / 2 - g.y + 6) * t) + OBEN, 2, 2);
+    }
+  }
+
+  private lebensbalken(k: Grosser): void {
     const b = leben.breite;
     const [x, y] = [160 - b / 2, ANSICHT.kopfHoehe + 3];
     this.vorne.fillStyle(0x2e2832).fillRect(x - 1, y - 1, b + 2, 6);

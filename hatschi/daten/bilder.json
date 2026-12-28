@@ -14,11 +14,18 @@
     "hoehe": 56,
     "posen": ["geht", "geht2", "duckt", "springt", "landet", "holt", "wirft", "benommen", "freut", "freut2"]
   },
+  "oberlurch": {
+    "breite": 64,
+    "hoehe": 58,
+    "posen": ["geht", "geht2", "plustert", "rollt", "duckt", "springt", "landet", "benommen", "freut", "freut2"]
+  },
+  "trommel": 92,
+  "feder": { "breite": 18, "hoehe": 18, "posen": ["ruht", "gespannt", "schnellt"] },
   "roboter": { "breite": 28, "hoehe": 22 },
   "badegast": { "breite": 48, "hoehe": 40 },
   "schaum": 48,
   "inhalt": { "seite": 23, "folge": ["wasser", "foehn", "hilfe", "H", "E", "U"] },
   "fundstuecke": { "seite": 14, "folge": ["shampoo", "schwamm", "ente"] },
   "tueren": ["zu", "offen", "geschafft", "dunkel"],
-  "kacheln": { "groesse": 8, "spalten": 6, "reihen": ["fliese", "emaille", "holz", "glas", "holzwand", "nuss", "leine"] }
+  "kacheln": { "groesse": 8, "spalten": 6, "reihen": ["fliese", "emaille", "holz", "glas", "holzwand", "nuss", "leine", "polster", "latte", "stein", "bohle", "broesel"] }
 }
