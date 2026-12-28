@@ -4,25 +4,35 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Stibitzt!: neue Spielart „Leuchten“. Es ist finster, die Maus hat eine Taschenlampe, und Muffin kriecht nur im Licht zu seinem Gemüse. Sitzt er zu lange im Finstern, fiept er, und das ist Lärm. Das Menü steht jetzt in zwei Spalten.
+- Stibitzt!: neue Spielart „Knacken“. Das Gemüse ist eingesperrt: Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Wer die falsche Taste nimmt, macht Lärm.
+- Stibitzt!: neue Spielart „Kurbeln“. Mit dem Mausrad fährt man einen Korb am Küchenregal auf und ab und hält ihn beim leuchtenden Streifen still, dann rollt das Gemüse hinein. Wer zu weit dreht, stößt ans Glas.
+- Stibitzt!: „Der große Coup“. Alle sechs Spielarten in einer Runde, immer nur kurz. Beim Wechsel steht groß da, was zu tun ist. Am Schluss gibt es ein Festessen und manchmal einen Tipp, was noch Übung braucht.
+
+## 0.9.0 – 2026-12-28
+
 ### Bruch
 
 - Zehn Pfoten: Der Salatregen in den Lektionen ist gemütlicher: weniger Blätter, kurze Wörter, langsamer, und er wird nicht mehr schneller. Dazu gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Die Bestwerte im Salatregen beginnen deshalb neu, geschaffte Lektionen bleiben.
 
 ### Neu
 
-- Neues Spiel „Stibitzt!“ als Probe: mit der Maus Gemüse vom Küchentisch holen, in Runden zu einer Minute. Schnappen (zielen und klicken), Schleichen (genau fahren) und Tragen (ziehen und ablegen). Wer danebenklickt oder anstößt, macht Lärm, beim dritten Mal geht das Licht an. Beim Tragen fiept auch, wer zu lange auf sein Gemüse wartet, und das ist genauso laut.
+- Neues Spiel „Stibitzt!“ als Probe: mit der Maus Gemüse vom Küchentisch holen, in Runden zu einer Minute. Schnappen (zielen und klicken), Schleichen (genau fahren) und Tragen (ziehen und ablegen). Wer danebenklickt oder anstößt, macht Lärm, beim dritten Mal geht das Licht an. Beim Tragen fiepen auch Muffin und Brownie, wenn sie zu lange auf ihr Gemüse warten, und das ist genauso laut.
 - Neues Spiel „Saustall!“ als Probe: Vom Stockbett regnet es Wäsche, Bastelzeug, Spielzeug und Mist. Auffangen, stapeln und ins richtige Möbel räumen, bevor jemand zur Kontrolle kommt. Drei Tage gibt es schon: Montag, Dienstag und Donnerstag. Allein mit Muffin oder Brownie, zu zweit miteinander oder gegeneinander. Miteinander zählt doppelt, was man einander zuwirft und fängt. Gegeneinander geht es um einen Tag oder um den Wochensieg. Vor dem ersten Tag erklärt eine Tafel die Steuerung.
-- Zehn Pfoten: Salatsturm, ab Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
+- Zehn Pfoten: Salatsturm, nach Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
 - Zehn Pfoten: Beim Finden und beim Abtippen des Briefs zeigen die Hände immer, welcher Finger dran ist. Bei Großbuchstaben auch den für die Umschalttaste.
 - Hatschi!: Vor dem Sockenkönig und dem Oberlurch gibt es einen kurzen Auftritt. Die eigene Figur macht vor, wie man sie besiegt und wie man ausweicht. Mit jeder Taste geht es weiter, Esc überspringt.
 - Hauptseite: Muffin und Brownie treiben sich zwischen den Kacheln herum. Sie laufen, kriechen, springen, machen Männchen und klettern an den Seiten hinauf. Einfach so.
 
 ### Behoben
 
-- Zehn Pfoten: Lektion 8 und 9 verlangten die Leertaste, ohne dass sie je dran war. Lektion 10 bringt jetzt Leertaste, Punkt, Komma und Umschalttaste, die Buchstaben sind alle vorher dran.
+- Zehn Pfoten: Lektion 8 und 9 verlangten die Leertaste, ohne dass sie je dran war. Lektion 10 bringt jetzt Leertaste, Punkt, Beistrich und Umschalttaste, die Buchstaben sind alle vorher dran.
 - Zehn Pfoten: Vor Lektion 10 steht alles in Großbuchstaben da, wie auf den Tasten, und Groß und Klein ist egal. Vorher sah es so aus, als bräuchte man die Umschalttaste.
 - Hatschi!: Der Pauseknopf liegt am Tablet nicht mehr auf dem Knopf zum Ducken.
 - Hatschi!: Hinweise verdecken kein Loch im Boden mehr. In Leveln mit offenem Boden stehen sie oben unter der Kopfzeile.
+- Alle Spiele: Texte durchgelesen. Hilfen und Hinweise sagen wieder, was das Spiel wirklich tut, etwa dass bei Stibitzt! die Uhr weiterläuft, wenn das Licht angeht. In Heuhunger steht am Levelende „Erwischt: nie“ statt „Unerwischt: nie“.
 
 ## 0.8.0 – 2026-12-28
 

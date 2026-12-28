@@ -1,15 +1,36 @@
 import regeln from '../../daten/regeln.json';
+import { Coup } from './Coup';
+import { Knacken } from './Knacken';
+import { Kurbeln } from './Kurbeln';
+import { Leuchten } from './Leuchten';
 import { stueckpunkte } from './punkte';
 import { klemme } from './rechnen';
 import { Schleichen } from './Schleichen';
 import { Schnappen } from './Schnappen';
 import { Tragen } from './Tragen';
-import type { Ereignis, Griff, Griffart, Ort, Umfeld, Zufall } from './typen';
+import type { Ereignis, Griff, Griffart, Ort, Rundenart, Umfeld, Zufall } from './typen';
+import { WERTE } from './werte';
 
-const GRIFFE: Record<Griffart, new (umfeld: Umfeld) => Griff> = { schnappen: Schnappen, schleichen: Schleichen, tragen: Tragen };
-const { laerm: L, schwierigkeit: S } = regeln;
+const GRIFFE: Record<Griffart, new (umfeld: Umfeld) => Griff> = {
+  schnappen: Schnappen,
+  schleichen: Schleichen,
+  tragen: Tragen,
+  leuchten: Leuchten,
+  knacken: Knacken,
+  kurbeln: Kurbeln,
+};
+const { laerm: L, schwierigkeit: S, coup: C } = regeln;
 
-/** Eine Runde mit einem Griff: Zeit, Lärm, Punkte und wie knifflig es gerade ist. Ohne Bild und Ton. */
+/** Was in einer Spielart daneben ging und wie lange sie dran war, ohne Licht und Ansage */
+export interface Bilanz {
+  fehl: number;
+  ms: number;
+}
+
+/**
+ * Eine Runde: Zeit, Lärm, Punkte und wie knifflig es gerade ist. Ohne Bild und Ton.
+ * Allein bleibt es bei einer Spielart, im großen Coup wechselt sie samt Griff.
+ */
 export class Runde implements Umfeld {
   zeit = 0;
   punkte = 0;
@@ -19,6 +40,8 @@ export class Runde implements Umfeld {
   geklirrt = 0;
   gefiept = 0;
   entwischt = 0;
+  /** Fiepen, die auch ein Fehlversuch waren */
+  vergeigt = 0;
   /** Wird es zu laut, geht das Licht an */
   laerm = 0;
   /** So lange ist es noch hell */
@@ -26,19 +49,44 @@ export class Runde implements Umfeld {
   vorbei = false;
   schwierigkeit: number;
   zeiger: Ort = { x: 160, y: 99 };
-  readonly griff: Griff;
+  /** Was gerade gespielt wird */
+  spielart: Griffart;
+  griff: Griff;
+  /** So lange steht im Coup noch da, was jetzt dran ist: Die Uhr steht, und nichts zählt */
+  ansageMs = 0;
+  /** Davor, wenn genug geholt ist: So lange sieht man noch zu, auch da steht die Uhr, und nichts zählt */
+  ausklangMs = 0;
+  /** Zu jedem geholten Stück: Zeit, ruhige Hand und in welcher Spielart, in derselben Reihenfolge */
   readonly zeiten: number[] = [];
   readonly ruhe: number[] = [];
+  readonly geholt: Griffart[] = [];
+  readonly bilanz: Partial<Record<Griffart, Bilanz>> = {};
+  private readonly coup?: Coup;
+  /** Die erste Ansage kommt mit dem ersten Schritt, so wie jede weitere */
+  private anzusagen = false;
   private ereignisse: Ereignis[] = [];
 
   constructor(
-    readonly art: Griffart,
+    readonly art: Rundenart,
     readonly zufall: Zufall,
     /** Wo die letzte Runde aufgehört hat, 0 bis 1 */
     koennen = 0,
+    /** Wo die Maus gerade ist, falls man es schon weiß. Die Spielart richtet sich beim Anlegen danach. */
+    zeiger?: Ort,
   ) {
+    if (zeiger) this.zeiger = zeiger;
     this.schwierigkeit = klemme(koennen * S.mitnehmen, 0, 1);
-    this.griff = new GRIFFE[art](this);
+    if (art === 'coup') {
+      this.coup = new Coup(zufall);
+      this.ansageMs = C.wechselMs;
+      this.anzusagen = true;
+    }
+    this.spielart = art === 'coup' ? this.coup!.spielart : art;
+    this.griff = new GRIFFE[this.spielart](this);
+  }
+
+  get ausklingt(): boolean {
+    return this.ausklangMs > 0;
   }
 
   nimmEreignisse(): Ereignis[] {
@@ -63,15 +111,36 @@ export class Runde implements Umfeld {
     if (this.wach) this.griff.lasse(ort);
   }
 
+  drueckeRechts(ort: Ort): void {
+    this.bewege(ort);
+    if (this.wach) this.griff.drueckeRechts?.(ort);
+  }
+
+  drehe(rasten: number): void {
+    if (this.wach) this.griff.drehe?.(rasten);
+  }
+
   schritt(ms: number): void {
     if (this.vorbei) return;
+    if (this.ansageMs > 0) {
+      if (this.anzusagen) this.sageAn();
+      this.ansageMs -= ms;
+      return;
+    }
+    if (this.ausklangMs > 0 && (this.ausklangMs -= ms) > 0) return;
+    // Nie mitten in einer Meldung wechseln, die Spielart ist dann noch nicht fertig. Und nicht bei Licht.
+    if (this.wechselt && this.coup!.faellig && this.licht <= 0) return this.wechsle(this.coup!);
+    this.coup?.vergeht(ms);
     this.zeit += ms;
     if (this.zeit >= regeln.rundeMs) {
       this.vorbei = true;
       this.griff.unterbrich();
       return this.melde({ art: 'ende' });
     }
-    if (this.licht <= 0) return this.griff.schritt(ms);
+    if (this.licht <= 0) {
+      this.buche().ms += ms;
+      return this.griff.schritt(ms);
+    }
     this.licht -= ms;
     if (this.licht > 0) return;
     this.laerm = 0;
@@ -86,7 +155,10 @@ export class Runde implements Umfeld {
     this.laengsteSerie = Math.max(this.laengsteSerie, this.serie);
     this.zeiten.push(ms);
     this.ruhe.push(ruhe);
-    const punkte = stueckpunkte(this.art, ms, this.schwierigkeit, this.serie);
+    this.geholt.push(this.spielart);
+    this.coup?.zaehleStueck();
+    if (this.wechselt && this.coup!.genug) this.ausklangMs = C.ausklangMs;
+    const punkte = stueckpunkte(this.spielart, ms, this.schwierigkeit, this.serie);
     this.punkte += punkte;
     this.passeAn(S.gelungen);
     this.melde({ art: 'gelungen', ort: { x: ort.x, y: ort.y }, punkte, serie: this.serie });
@@ -94,6 +166,7 @@ export class Runde implements Umfeld {
 
   verpasst(ort: Ort): void {
     this.entwischt++;
+    this.buche().fehl++;
     this.serie = 0;
     this.passeAn(S.verpasst);
     this.melde({ art: 'verpasst', ort: { x: ort.x, y: ort.y } });
@@ -101,15 +174,21 @@ export class Runde implements Umfeld {
 
   klirre(ort: Ort): void {
     this.geklirrt++;
+    this.buche().fehl++;
     this.serie = 0;
     this.passeAn(S.klirr);
     this.melde({ art: 'klirr', ort: { x: ort.x, y: ort.y }, laerm: ++this.laerm });
     this.horche();
   }
 
-  /** Lärm, aber kein Fehlgriff: Die Serie bleibt, und als Versuch zählt es nicht. */
+  /** Lärm. Meistens kein Fehlgriff: Die Serie bleibt, und als Versuch zählt es nicht. */
   fiepe(ort: Ort, wer: string): void {
     this.gefiept++;
+    if (WERTE[this.spielart].fiepZaehlt) {
+      this.vergeigt++;
+      this.buche().fehl++;
+      this.serie = 0;
+    }
     this.passeAn(S.fiep);
     this.melde({ art: 'fiept', ort: { x: ort.x, y: ort.y }, wer, laerm: ++this.laerm });
     this.horche();
@@ -128,7 +207,30 @@ export class Runde implements Umfeld {
   }
 
   private get wach(): boolean {
-    return !this.vorbei && this.licht <= 0;
+    return !this.vorbei && this.licht <= 0 && this.ansageMs <= 0 && !this.ausklingt;
+  }
+
+  /** Kurz vor Schluss bleibt es bei dem, was gerade am Tisch ist. */
+  private get wechselt(): boolean {
+    return !!this.coup && regeln.rundeMs - this.zeit >= C.keinWechselUnterMs;
+  }
+
+  /** Neue Spielart, neuer Griff. Zuerst die Meldung, damit nichts Neues vor ihr ankommt. */
+  private wechsle(coup: Coup): void {
+    this.griff.unterbrich();
+    this.spielart = coup.weiter();
+    this.ansageMs = C.wechselMs;
+    this.sageAn();
+    this.griff = new GRIFFE[this.spielart](this);
+  }
+
+  private sageAn(): void {
+    this.anzusagen = false;
+    this.melde({ art: 'wechsel', spielart: this.spielart });
+  }
+
+  private buche(): Bilanz {
+    return (this.bilanz[this.spielart] ??= { fehl: 0, ms: 0 });
   }
 
   private passeAn(um: number): void {

@@ -1,11 +1,16 @@
+import { Knacken } from '../src/regeln/Knacken';
+import kurbeln from '../daten/arten/kurbeln.json';
+import { Kurbeln } from '../src/regeln/Kurbeln';
+import { Leuchten } from '../src/regeln/Leuchten';
 import { abstand } from '../src/regeln/rechnen';
 import { Runde } from '../src/regeln/Runde';
 import { Schleichen } from '../src/regeln/Schleichen';
 import { Schnappen } from '../src/regeln/Schnappen';
 import { Tragen } from '../src/regeln/Tragen';
-import type { Ereignis, Griffart, Ort } from '../src/regeln/typen';
+import type { Ereignis, Griff, Ort, Rundenart } from '../src/regeln/typen';
 
 export const SCHRITT = 1000 / 60;
+const { raste } = kurbeln;
 
 /** Kleiner, wiederholbarer Zufall. */
 export function wuerfel(saat: number): () => number {
@@ -27,9 +32,21 @@ export interface Koennen {
   zittern: number;
 }
 
+/** Wer etwas Bewegtes verfolgt, schwankt weiter als beim Hinfahren. */
+const LAMPE_SCHWANKT = 3;
+
 export const GEUEBT: Koennen = { tempo: 420, schleichtempo: 95, reaktionMs: 230, zittern: 1.5 };
 export const ANFAENGER: Koennen = { tempo: 190, schleichtempo: 45, reaktionMs: 450, zittern: 5 };
 export const FAHRIG: Koennen = { tempo: 500, schleichtempo: 170, reaktionMs: 150, zittern: 22 };
+
+/**
+ * Wie jemand am Mausrad dreht: Zeit je Raste, wie oft es beim Losdrehen zu viel wird und um wie viele Rasten höchstens.
+ */
+const AM_RAD = new Map<Koennen, { rasteMs: number; zuViel: number; bisZu: number }>([
+  [GEUEBT, { rasteMs: 80, zuViel: 0.15, bisZu: 1 }],
+  [ANFAENGER, { rasteMs: 170, zuViel: 0.35, bisZu: 5 }],
+  [FAHRIG, { rasteMs: 35, zuViel: 0.8, bisZu: 7 }],
+]);
 
 /** Spielt über dieselben Eingaben wie ein Mensch: fahren, drücken, loslassen. */
 export class Testhand {
@@ -39,20 +56,33 @@ export class Testhand {
   private wartet = 0;
   private fehler: Ort = { x: 0, y: 0 };
   private vorhaben = '';
+  /** So viele Rasten will sie am Rad noch drehen, mit Vorzeichen */
+  private rasten = 0;
+  /** Wo Muffin gerade erst war: Die Hand sieht ihn mit Verspätung */
+  private readonly gesehen: Ort[] = [];
+  /** Der zweite Klick eines Doppelklicks, der noch kommt */
+  private zweiter?: { nr: number; ms: number };
+  /** Womit sie gerade spielt, damit sie beim Wechsel alles Alte vergisst */
+  private womit?: Griff;
   private readonly zufall: () => number;
 
-  constructor(art: Griffart, private readonly kann: Koennen, saat = 1, koennen = 0) {
+  constructor(art: Rundenart, private readonly kann: Koennen, saat = 1, koennen = 0) {
     this.runde = new Runde(art, wuerfel(saat), koennen);
     this.zufall = wuerfel(saat + 1000);
   }
 
   spiele(): this {
-    while (!this.runde.vorbei) {
-      this.runde.schritt(SCHRITT);
-      this.handle();
-      this.ereignisse.push(...this.runde.nimmEreignisse());
-    }
+    while (!this.runde.vorbei) this.schritt();
     return this;
+  }
+
+  /** Ein Bild lang: Die Zeit vergeht, die Hand tut etwas. Liefert, was dabei passiert ist. */
+  schritt(): Ereignis[] {
+    this.runde.schritt(SCHRITT);
+    this.handle();
+    const neu = this.runde.nimmEreignisse();
+    this.ereignisse.push(...neu);
+    return neu;
   }
 
   zaehle(art: Ereignis['art']): number {
@@ -60,11 +90,72 @@ export class Testhand {
   }
 
   private handle(): void {
-    if (this.runde.licht > 0) return;
+    if (this.runde.licht > 0 || this.runde.ansageMs > 0 || this.runde.ausklingt) return;
     const { griff } = this.runde;
+    if (griff !== this.womit) this.vergiss(griff);
     if (griff instanceof Schnappen) this.schnappe(griff);
     else if (griff instanceof Schleichen) this.schleiche(griff);
     else if (griff instanceof Tragen) this.trage(griff);
+    else if (griff instanceof Leuchten) this.leuchte(griff);
+    else if (griff instanceof Knacken) this.knacke(griff);
+    else if (griff instanceof Kurbeln) this.kurble(griff);
+  }
+
+  private vergiss(neu: Griff): void {
+    this.womit = neu;
+    this.vorhaben = '';
+    this.rasten = 0;
+    this.gesehen.length = 0;
+    this.zweiter = undefined;
+  }
+
+  /**
+   * Am Rad: nach einer Schrecksekunde Raste für Raste so weit, wie es bis zum Streifen aussieht, ab und zu
+   * auch zu weit. Dann noch einmal hinschauen und, wenn nötig, nachbessern.
+   */
+  private kurble(g: Kurbeln): void {
+    const { ziel } = g;
+    if (!ziel || g.schwingtMs > 0) return void (this.vorhaben = '');
+    const rad = AM_RAD.get(this.kann)!;
+    const vorhaben = `${ziel.nr}/${this.runde.geklirrt}`;
+    const neu = vorhaben !== this.vorhaben;
+    if (neu || (!this.rasten && Math.abs(g.korb - ziel.y) > ziel.halb)) {
+      this.vorhaben = vorhaben;
+      this.wartet = this.kann.reaktionMs;
+      this.rasten = Math.round((ziel.y - g.korb) / raste) || Math.sign(ziel.y - g.korb);
+      if (this.zufall() < rad.zuViel) this.rasten += Math.sign(this.rasten) * Math.ceil(this.zufall() * rad.bisZu);
+    }
+    if (!this.rasten) return;
+    this.wartet -= SCHRITT;
+    if (this.wartet > 0) return;
+    this.wartet += rad.rasteMs;
+    this.runde.drehe(Math.sign(this.rasten));
+    this.rasten -= Math.sign(this.rasten);
+  }
+
+  /** Mit der Lampe hinterher: eine halbe Schrecksekunde zu spät und nie ganz ruhig. */
+  private leuchte(g: Leuchten): void {
+    this.gesehen.push(g.muffin);
+    if (this.gesehen.length > Math.round(this.kann.reaktionMs / 2 / SCHRITT) + 1) this.gesehen.shift();
+    const [damals] = this.gesehen;
+    const weit = this.kann.zittern * LAMPE_SCHWANKT;
+    const t = this.runde.zeit;
+    this.gehe({ x: damals.x + Math.sin(t / 410) * weit, y: damals.y + Math.sin(t / 290) * weit }, this.kann.tempo);
+  }
+
+  /** Bei der Dose kommt der zweite Klick wie bei einem Menschen: nicht sofort und nicht immer gleich schnell. */
+  private knacke({ behaelter: z }: Knacken): void {
+    if (!z) return;
+    if (this.zweiter?.nr === z.nr) {
+      this.zweiter.ms -= SCHRITT;
+      if (this.zweiter.ms > 0) return;
+      this.zweiter = undefined;
+      return this.runde.druecke(this.ort);
+    }
+    if (!this.fahre(`k${z.nr}`, z, this.kann.tempo)) return;
+    if (z.art === 'lade') return this.runde.drueckeRechts(this.ort);
+    this.runde.druecke(this.ort);
+    this.zweiter = { nr: z.nr, ms: this.kann.reaktionMs * (0.5 + this.zufall() * 0.4) };
   }
 
   private schnappe({ ziel }: Schnappen): void {
@@ -81,7 +172,8 @@ export class Testhand {
   private trage(g: Tragen): void {
     if (g.getragen) {
       const { bild } = g.getragen.beute;
-      const ziel = g.schuesseln.find((s) => s.wunsch === bild)!;
+      // Wer daneben gegriffen hat, bringt eben das Falsche zu Muffin.
+      const ziel = g.schuesseln.find((s) => s.wunsch === bild) ?? g.schuesseln[0];
       // Um die Gläser herum: zuerst waagrecht zur Lücke, dann hinunter.
       const luecke = this.luecke(g, ziel.x);
       const oben = this.ort.y < 88;

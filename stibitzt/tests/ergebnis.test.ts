@@ -3,7 +3,7 @@ import type { Ergebnis } from '../src/regeln/auswertung';
 import { lobart } from '../src/regeln/spruch';
 
 const RUNDE: Ergebnis = {
-  griff: 'tragen', punkte: 500, stuecke: 20, geklirrt: 0, gefiept: 0, entwischt: 0, laengsteSerie: 20, quote: 1, note: 'flott', koennen: 0.5,
+  griff: 'tragen', punkte: 500, stuecke: 20, geklirrt: 0, gefiept: 0, vergeigt: 0, entwischt: 0, laengsteSerie: 20, quote: 1, note: 'flott', koennen: 0.5,
 };
 
 test('der Spruch passt zur Runde: Kein Mucks heißt auch wirklich keiner', () => {

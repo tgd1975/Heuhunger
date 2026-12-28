@@ -3,23 +3,31 @@ import ansicht from '../../daten/ansicht.json';
 import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import { Effekte } from '../darstellung/Effekte';
 import type { Griffbild } from '../darstellung/Griffbild';
+import { Knackbild } from '../darstellung/Knackbild';
+import { Kurbelbild } from '../darstellung/Kurbelbild';
 import { Leiste, LEISTE_UNTEN } from '../darstellung/Leiste';
 import { Schleichbild } from '../darstellung/Schleichbild';
 import { Schnappbild } from '../darstellung/Schnappbild';
 import { Tisch } from '../darstellung/Tisch';
+import { Leuchtbild } from '../darstellung/Leuchtbild';
 import { Tragbild } from '../darstellung/Tragbild';
+import { hoereRad, tasteVon } from '../eingabe/maus';
 import { ladeBilder } from '../grafik';
+import { sageAn } from '../oberflaeche/Ansage';
 import { zaehleAn } from '../oberflaeche/Anzaehltafel';
 import { zeigeErklaerung } from '../oberflaeche/Erklaertafel';
 import { schreibeGross } from '../oberflaeche/grossschrift';
 import { zeigePause } from '../oberflaeche/Pausentafel';
 import { werteAus } from '../regeln/auswertung';
+import type { Kurbeln } from '../regeln/Kurbeln';
 import { eines } from '../regeln/rechnen';
+import type { Knacken } from '../regeln/Knacken';
+import type { Leuchten } from '../regeln/Leuchten';
 import { Runde } from '../regeln/Runde';
-import { Schleichen } from '../regeln/Schleichen';
-import { Schnappen } from '../regeln/Schnappen';
+import type { Schleichen } from '../regeln/Schleichen';
+import type { Schnappen } from '../regeln/Schnappen';
 import type { Tragen } from '../regeln/Tragen';
-import type { Ereignis, Griff, Griffart } from '../regeln/typen';
+import type { Ereignis, Griff, Griffart, Ort, Rundenart } from '../regeln/typen';
 import { istErklaert, koennen, merkeErklaerung, merkeRunde } from '../spielstand';
 import { texte } from '../texte';
 import { reagiere } from './reaktionen';
@@ -29,19 +37,27 @@ const LAENGSTER_SCHRITT = 60;
 
 type Zustand = 'wartet' | 'laeuft' | 'pause' | 'aus';
 
-function bildZu(szene: Phaser.Scene, griff: Griff): Griffbild {
-  if (griff instanceof Schnappen) return new Schnappbild(szene, griff);
-  if (griff instanceof Schleichen) return new Schleichbild(szene, griff);
-  return new Tragbild(szene, griff as Tragen);
-}
+const MAC = /Mac/.test(navigator.userAgent);
+
+const BILDER: Record<Griffart, (szene: Phaser.Scene, griff: Griff) => Griffbild> = {
+  schnappen: (szene, griff) => new Schnappbild(szene, griff as Schnappen),
+  schleichen: (szene, griff) => new Schleichbild(szene, griff as Schleichen),
+  tragen: (szene, griff) => new Tragbild(szene, griff as Tragen),
+  leuchten: (szene, griff) => new Leuchtbild(szene, griff as Leuchten),
+  knacken: (szene, griff) => new Knackbild(szene, griff as Knacken),
+  kurbeln: (szene, griff) => new Kurbelbild(szene, griff as Kurbeln),
+};
 
 /** Eine Runde am Bildschirm: Erklärung, Anzählen, sechzig Sekunden, Schluss. */
 export class Rundenszene extends Phaser.Scene {
   runde!: Runde;
-  private art!: Griffart;
+  private art!: Rundenart;
+  /** Was gerade am Tisch liegt. Im Coup zieht das der Runde erst nach, wenn die Meldung da ist */
+  private spielart!: Griffart;
   private zustand: Zustand = 'wartet';
   private tisch!: Tisch;
-  private bild!: Griffbild;
+  private bild?: Griffbild;
+  private ansage?: Phaser.GameObjects.Container;
   private leiste!: Leiste;
   private effekte!: Effekte;
   private ruf?: Phaser.GameObjects.Container;
@@ -50,10 +66,12 @@ export class Rundenszene extends Phaser.Scene {
     super('runde');
   }
 
-  init(daten: { griff: Griffart }): void {
+  init(daten: { griff: Rundenart }): void {
     this.art = daten.griff;
     this.werde('wartet');
     this.ruf = undefined;
+    this.bild = undefined;
+    this.ansage = undefined;
   }
 
   preload(): void {
@@ -63,8 +81,10 @@ export class Rundenszene extends Phaser.Scene {
   create(): void {
     starteMusik('auslauf');
     this.tisch = new Tisch(this);
-    this.runde = new Runde(this.art, Math.random, koennen(this.art));
-    this.bild = bildZu(this, this.runde.griff);
+    this.runde = new Runde(this.art, Math.random, koennen(this.art), this.zeigerort());
+    this.spielart = this.runde.spielart;
+    // Im Coup kommt das erste Bild wie jedes weitere: mit seiner Ansage.
+    if (this.art !== 'coup') this.stelleAuf(this.spielart);
     this.leiste = new Leiste(this, () => this.pausiere());
     this.effekte = new Effekte(this);
     this.richteEingabeEin();
@@ -82,7 +102,36 @@ export class Rundenszene extends Phaser.Scene {
     for (const e of this.runde.nimmEreignisse()) this.verarbeite(e);
     this.leiste.zeige(this.runde);
     this.tisch.aktualisiere();
-    if (this.zustand !== 'pause') this.bild.aktualisiere(ms);
+    if (this.zustand !== 'pause') this.bild?.aktualisiere(ms);
+    this.zeigeAnsage();
+  }
+
+  private stelleAuf(spielart: Griffart): void {
+    this.spielart = spielart;
+    this.bild = BILDER[spielart](this, this.runde.griff);
+  }
+
+  private wechsle(spielart: Griffart): void {
+    this.bild?.raeume();
+    this.effekte.wechsle();
+    this.stelleAuf(spielart);
+    this.ansage?.destroy();
+    this.ansage = sageAn(this, spielart);
+  }
+
+  /** Beim Anzählen und in der Pause steht sie nicht im Weg. */
+  private zeigeAnsage(): void {
+    if (!this.ansage) return;
+    this.ansage.setVisible(this.zustand === 'laeuft');
+    if (this.runde.ansageMs > 0) return;
+    this.ansage.destroy();
+    this.ansage = undefined;
+  }
+
+  /** Wo die Maus gerade steht. Fehlt, solange sie sich noch nie gerührt hat. */
+  private zeigerort(): Ort | undefined {
+    const p = this.input.activePointer;
+    return !p.wasTouch && (p.moveTime || p.downTime) ? { x: p.x, y: p.y } : undefined;
   }
 
   private richteEingabeEin(): void {
@@ -95,12 +144,19 @@ export class Rundenszene extends Phaser.Scene {
       else this.runde.zeiger = { x: p.x, y: p.y };
     });
     input.on('pointerdown', (p: Phaser.Input.Pointer) => {
-      if (p.wasTouch || p.button !== 0 || p.y < LEISTE_UNTEN || this.zustand !== 'laeuft') return;
-      this.runde.druecke({ x: p.x, y: p.y });
+      if (p.wasTouch || p.y < LEISTE_UNTEN || this.zustand !== 'laeuft') return;
+      const taste = tasteVon(p.button, (p.event as MouseEvent).ctrlKey, MAC);
+      if (taste === 'links') this.runde.druecke({ x: p.x, y: p.y });
+      if (taste === 'rechts') this.runde.drueckeRechts({ x: p.x, y: p.y });
     });
     for (const art of ['pointerup', 'pointerupoutside']) {
       input.on(art, (p: Phaser.Input.Pointer) => !p.wasTouch && p.button === 0 && this.zustand === 'laeuft' && this.runde.lasse({ x: p.x, y: p.y }));
     }
+    const beiRad = (n: number): void => {
+      if (this.zustand === 'laeuft') this.runde.drehe(n);
+    };
+    const radAus = hoereRad(this.game.canvas.parentElement ?? this.game.canvas, beiRad, MAC);
+    this.events.once('shutdown', radAus);
     input.keyboard?.on('keydown', (e: KeyboardEvent) => e.code === 'Escape' && this.pausiere());
     const beiWeg = (): void => this.pausiere();
     for (const art of ['blur', 'hidden']) this.game.events.on(art, beiWeg);
@@ -108,8 +164,10 @@ export class Rundenszene extends Phaser.Scene {
   }
 
   private verarbeite(e: Ereignis): void {
-    this.bild.reagiere(e);
-    reagiere(e, this.art, this.effekte);
+    // Alles davor gehört noch zum alten Bild, alles danach zum neuen.
+    if (e.art === 'wechsel') this.wechsle(e.spielart);
+    this.bild?.reagiere(e);
+    reagiere(e, this.spielart, this.effekte);
     if (e.art === 'licht_an') {
       this.tisch.beleuchte(true);
       this.ruf = schreibeGross(this, 160, 84, eines(texte.licht, Math.random), 2).setDepth(ansicht.ebenen.zahlen);

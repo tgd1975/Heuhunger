@@ -1,0 +1,16 @@
+{
+  "ersterMs": 300,
+  "pauseMs": 220,
+  "rand": 2,
+  "abstandMin": 70,
+  "bleibtMs": [3200, 1250],
+  "gehtMs": 260,
+  "rollt": [0, 42],
+  "schnellMs": 550,
+  "langsamMs": 2400,
+  "zeilen": ["geklirrt", "serie"],
+  "note": {
+    "ruhe": { "flott": 0.8, "ueben": 0.6 },
+    "tempoMs": { "flott": 950, "ueben": 1700 }
+  }
+}

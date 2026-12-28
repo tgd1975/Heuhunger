@@ -17,6 +17,11 @@ export interface Wahl {
   raus?: () => void;
   /** Welches Feld am Anfang ausgesucht ist */
   start?: number;
+  /**
+   * Wenn die Felder nicht einfach untereinander oder nebeneinander stehen: wohin die Taste von hier führt.
+   * Ohne Antwort geht es wie sonst der Reihe nach vor und zurück.
+   */
+  nachbar?: (nr: number, taste: string) => number | undefined;
 }
 
 /** Auswählbare Felder auf einer Tafel, für die Maus, aber auch für Pfeile und Enter. Der Zeiger bleibt dabei die Maus. */
@@ -54,8 +59,10 @@ export class Auswahl {
 
   private taste(e: KeyboardEvent): void {
     if (e.repeat || e.timeStamp <= this.seit) return;
-    const { raus } = this.wahl;
+    const { raus, nachbar } = this.wahl;
     const n = this.punkte.length;
+    const daneben = nachbar?.(this.nr, e.code);
+    if (daneben !== undefined) return this.waehle(daneben);
     switch ((menuetasten as Record<string, string>)[e.code]) {
       case 'zurueck':
         return this.waehle((this.nr + n - 1) % n);

@@ -1,0 +1,35 @@
+{
+  "ersterMs": 300,
+  "pauseMs": 350,
+  "nachklickMs": 400,
+  "doppelPixel": 8,
+  "raum": { "links": 40, "rechts": 280, "oben": 64, "unten": 144 },
+  "abstandMin": 70,
+  "rand": 2,
+  "bleibtMs": [6000, 2600],
+  "taktMs": [520, 340],
+  "kleinAb": 0.5,
+  "gleichHoechstens": 3,
+  "hilfeBis": 0.35,
+  "hinweisTiefer": 14,
+  "schnellMs": 800,
+  "langsamMs": 3200,
+  "zeilen": ["geklirrt", "serie"],
+  "note": {
+    "ruhe": { "flott": 0.8, "ueben": 0.6 },
+    "tempoMs": { "flott": 1200, "ueben": 2200 }
+  },
+  "bild": {
+    "gehtMs": 300,
+    "plumpsMs": 110,
+    "plumpsHoch": 5,
+    "gedruecktMs": 90,
+    "hupf": 18,
+    "hupfWeit": 9,
+    "hupfMs": 190,
+    "wegMs": 180,
+    "mausAbstand": 4,
+    "blinkMs": 110,
+    "blinkPauseMs": 420
+  }
+}

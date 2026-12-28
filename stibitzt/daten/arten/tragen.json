@@ -1,0 +1,25 @@
+{
+  "auflage": { "links": 44, "rechts": 276, "oben": 42, "unten": 78 },
+  "abstand": 40,
+  "stuecke": 4,
+  "rand": 4,
+  "tippPixel": 6,
+  "geduldMs": [16000, 8000],
+  "unruhigMs": 3000,
+  "glas": 7,
+  "glaeser": [0, 6],
+  "glasreihe": { "links": 52, "rechts": 268, "oben": 100, "unten": 122, "abstand": 34 },
+  "schuessel": { "breite": 44, "hoehe": 26, "rand": 5 },
+  "schuesseln": [
+    { "wer": "muffin", "x": 78, "y": 150 },
+    { "wer": "brownie", "x": 242, "y": 150 }
+  ],
+  "schnellMs": 1300,
+  "langsamMs": 5000,
+  "frisst": true,
+  "zeilen": ["geklirrt", "gefiept", "serie"],
+  "note": {
+    "ruhe": { "flott": 0.85, "ueben": 0.65 },
+    "tempoMs": { "flott": 1700, "ueben": 3800 }
+  }
+}

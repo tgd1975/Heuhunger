@@ -1,8 +1,10 @@
 import * as Phaser from 'phaser';
 import ansicht from '../../daten/ansicht.json';
 import farben from '../../daten/farben.json';
+import regeln from '../../daten/regeln.json';
 import sprueche from '../../daten/sprueche.json';
 import { Figur } from '../../../gemeinsam/figuren/Figur';
+import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
@@ -12,6 +14,7 @@ import { ladeBilder } from '../grafik';
 import { Auswahl } from '../oberflaeche/Auswahl';
 import type { Ergebnis, Note, Wertart } from '../regeln/auswertung';
 import { lobart, waehleSpruch } from '../regeln/spruch';
+import { WERTE as ARTEN } from '../regeln/werte';
 import { bestleistung } from '../spielstand';
 import { mit, texte } from '../texte';
 
@@ -50,13 +53,13 @@ export class Ergebnistafel extends Phaser.Scene {
     starteMusik('gehege');
     this.tisch = new Tisch(this);
     const { ergebnis: e, rekord } = this.daten;
-    const froh = e.stuecke > 0;
-    new Figur(this, 'muffin', 60, TAFEL_Y + 1).pose(froh ? 'fressen' : 'stehen');
-    new Figur(this, 'brownie', 260, TAFEL_Y + 1).setFlipX(true).pose(froh ? 'rund' : 'maennchen');
+    this.setzeZwei(e);
     this.tafel = new Holztafel(this, B, H).setY(TAFEL_Y);
     this.schreibePunkte(e, rekord);
     this.schreibeWerte(e);
-    this.tafel.schreibe(97, waehleSpruch(sprueche, lobart(e, rekord), Math.random));
+    const { nurBei, ...alle } = sprueche;
+    const eigene = (nurBei as Partial<Record<string, Partial<typeof alle>>>)[e.griff];
+    this.tafel.schreibe(97, waehleSpruch({ ...alle, ...eigene }, lobart(e, rekord), Math.random));
     if (rekord) geraeusch('treffen');
     // Wer noch beim Klicken ist, soll nicht gleich wegklicken.
     this.time.delayedCall(ansicht.sperreMs, () => this.zeigeKnoepfe());
@@ -66,13 +69,30 @@ export class Ergebnistafel extends Phaser.Scene {
     this.tisch.aktualisiere();
   }
 
+  /** Oben auf der Tafel. Nach einem Coup mit Beute gibt es ein Festessen: beide rund, das Gemüse dazwischen. */
+  private setzeZwei({ griff, stuecke }: Ergebnis): void {
+    const fest = griff === 'coup' && stuecke > 0;
+    const F = ansicht.festessen;
+    const froh = stuecke > 0;
+    new Figur(this, 'muffin', fest ? F.muffin : 60, TAFEL_Y + 1).pose(fest ? 'rund' : froh ? 'fressen' : 'stehen');
+    new Figur(this, 'brownie', fest ? F.brownie : 260, TAFEL_Y + 1).setFlipX(true).pose(froh ? 'rund' : 'maennchen');
+    if (!fest) return;
+    // Je mehr geholt wurde, desto höher der Haufen.
+    for (const { bild, x, y } of F.beute.slice(0, stuecke)) neuesBild(this, x, y, bild).setOrigin(0.5, 1);
+  }
+
   private schreibePunkte(e: Ergebnis, rekord: boolean): void {
     const { tafel } = this;
     const { stueck } = texte.griffe[e.griff];
     tafel.add(new Pixeltext(this, 12, 11, String(e.punkte), FARBE.schrift).setScale(3));
     tafel.add(new Pixeltext(this, 12, 38, rekord ? T.neue_best : mit(T.best, bestleistung(e.griff)), rekord ? FARBE.warnung : FARBE.tafel));
-    const zeilen: [string, number][] = [[stueck, e.stuecke], [T.geklirrt, e.geklirrt], [T.serie, e.laengsteSerie]];
-    if (e.griff === 'tragen') zeilen.splice(2, 0, [T.gefiept, e.gefiept]);
+    const moeglich: Record<string, [string, number]> = {
+      geklirrt: [T.geklirrt, e.geklirrt],
+      gefiept: [T.gefiept, e.gefiept],
+      serie: [T.serie, e.laengsteSerie],
+    };
+    const eigene = e.griff === 'coup' ? regeln.coup.zeilen : ARTEN[e.griff].zeilen;
+    const zeilen: [string, number][] = [[stueck, e.stuecke], ...eigene.map((z) => moeglich[z])];
     zeilen.forEach(([name, wert], i) => {
       const y = 53 + i * (zeilen.length > 3 ? 10 : 11);
       tafel.add([new Pixeltext(this, 12, y, name, FARBE.tafel), new Pixeltext(this, 74, y, String(wert), FARBE.schrift)]);
@@ -100,6 +120,8 @@ export class Ergebnistafel extends Phaser.Scene {
         g.fillStyle(k < FUELLUNG[note] ? Number(farben.noten[note]) : FARBE.holzHell).fillRect(x + k * 24 + 1, oben + 10, 20, 4);
       }
     });
+    // Unter den drei Werten ist noch eine Zeile frei.
+    if (e.ueben) this.tafel.add(new Pixeltext(this, x, y + werte.length * zeile + 3, mit(T.ueben, texte.griffe[e.ueben].name), FARBE.warnung));
   }
 
   private zeigeKnoepfe(): void {

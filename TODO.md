@@ -1,26 +1,31 @@
 # Offene Punkte
 
-Nächste Kennung: TD-11
+Nächste Kennung: TD-16
 
 Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum. *(Chat)*`. Kennungen zählen hinauf und werden nie wiederverwendet, beim Anlegen die nächste freie oben nachziehen. Erledigtes abhaken, Datum in eckigen Klammern ans Ende, dann unter „Erledigt“, das Neueste oben. Nichts löschen.
 
 ## Für dich
 
-- [ ] TD-1 - **Stibitzt! mit echter Maus spielen, mit Ton:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/stibitzt/ – gefällt (2026-12-28), offen ist noch, ob es zu leicht oder zu schwer ist, ob das Fiepen beim Tragen im richtigen Moment kommt und wie Klirren und Fiepen klingen. *(Stibitzt)*
-- [ ] TD-2 - **Stibitzt! nach der Probe:** entscheiden, ob Leuchten (dranbleiben), Knacken (Doppel- und Rechtsklick), Kurbeln (Mausrad) und die gemischte Runde dazukommen. *(Stibitzt)*
+- [ ] TD-13 - **Stibitzt!, die neuen Spielarten spielen, mit Ton:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/stibitzt/ – wie sich Leuchten, Knacken, Kurbeln und der große Coup mit echter Maus anfühlen, vor allem Mausrad und Doppelklick, kann kein Test sagen. *(Stibitzt)*
 
 ## Saustall!
 
 Stufen aus [konzept/offen/saustall.md](konzept/offen/saustall.md).
 
 - [ ] TD-6 - **Stufe 4a (Mittwoch bis Freitag):** Saugroboter, zwei Werfer, Polsterschlacht in der Nacht, Auswahl für zehn Tage. *(Saustall)*
-- [ ] TD-9 - **Stufe 4b (Wochenende):** Luftballons, Einzelsocke, Möbel gehen zu, Finale. *(Saustall)*
-- [ ] TD-10 - **Stufe 4c (Bestenlisten und Abspann):** Listen mit Namen, Abspann mit der Oma, Musik für den Endspurt. *(Saustall)*
+- [ ] TD-14 - **Stufe 4b (Wochenende):** Luftballons, Einzelsocke, Möbel gehen zu, Finale. *(Saustall)*
+- [ ] TD-15 - **Stufe 4c (Bestenlisten und Abspann):** Listen mit Namen, Abspann mit der Oma, Musik für den Endspurt. *(Saustall)*
 
 ## Erledigt
 
 - [x] TD-3 - **Saustall! spielen, auch zu zweit:** passt, schwer darf es bleiben (E-5). *(Saustall)* [2026-12-28]
 - [x] TD-4 - **Saustall! Stufe 2 (Nachstellen):** nichts nachzustellen, die Werte bleiben. *(Saustall)* [2026-12-28]
+- [x] TD-12 - **Stibitzt! Stufe 4 (Der große Coup):** alles durcheinander in einer Runde, Konzept in [konzept/erledigt/stibitzt.md](konzept/erledigt/stibitzt.md). *(Stibitzt)* [2026-12-28]
+- [x] TD-10 - **Stibitzt! Stufe 2 (Knacken):** Dosen mit Doppelklick, Laden mit der rechten Taste. *(Stibitzt)* [2026-12-28]
+- [x] TD-11 - **Stibitzt! Stufe 3 (Kurbeln):** einen Korb mit dem Mausrad genau stoppen. *(Stibitzt)* [2026-12-28]
+- [x] TD-9 - **Stibitzt! Stufe 1 (Menü und Leuchten):** Menü in zwei Spalten, mit dem Licht bei Muffin bleiben. *(Stibitzt)* [2026-12-28]
+- [x] TD-2 - **Stibitzt! nach der Probe:** Leuchten, Knacken, Kurbeln und die gemischte Runde kommen alle. *(Stibitzt)* [2026-12-28]
+- [x] TD-1 - **Stibitzt! mit echter Maus spielen, mit Ton:** passt alles, auch das Fiepen beim Tragen. *(Stibitzt)* [2026-12-28]
 - [x] TD-5 - **Saustall! Stufe 3 (Zu zweit):** Miteinander mit Zuwerfen, Wochensieg im Duell. [2026-12-28]
 - [x] TD-8 - **Zehn Pfoten, Regen und Salatsturm spielen:** passt fürs Erste, Tempo bleibt wie in PR #37 und #39. *(Zehn Pfoten)* [2026-12-28]
 - [x] TD-7 - **Saustall! Stufe 1 (Probe):** Montag, Dienstag und Donnerstag, allein und gegeneinander. [2026-12-28]
