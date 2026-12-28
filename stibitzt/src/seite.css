@@ -1,0 +1,5 @@
+/* Während gespielt wird, liegt nichts über dem Tisch: Ein Fehlklick soll klirren und nicht aus dem Spiel führen. */
+.imspiel #zurueck,
+.imspiel #ecke {
+  display: none;
+}

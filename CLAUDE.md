@@ -8,6 +8,7 @@ Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, krie
 | `kuckuck-im-heu/` | Tastentrainer für Q W E R A S D |
 | `zehn-pfoten/` | Tippen lernen |
 | `hatschi/` | Seifenblasen gegen den Lurch, ein Bild je Level, Feld 8 Pixel. 20 Level in vier Zimmern. Zeichenlegende in `hatschi/src/welt/Karte.ts` |
+| `stibitzt/` | Maustrainer in Runden zu 60 Sekunden, bisher drei Griffe. `src/regeln/` ohne Phaser, je Griff eine Klasse; `tests/Testhand.ts` spielt sie mit menschlichem Tempo |
 | `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
 | `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json`, Kachelbilder aus `werkzeuge/grafik/auswahl.py` |
 | `impressum/` | Impressum und Datenschutz, kein Spiel. Merkt sich ein Spiel etwas Neues oder lädt etwas von anderswo, gehört das dort hinein |
