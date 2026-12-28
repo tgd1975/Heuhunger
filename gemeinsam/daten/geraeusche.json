@@ -21,6 +21,11 @@
     { "form": "triangle", "laut": 0.8, "dauer": 0.24, "an": 0.03, "halten": 0.5, "tonhoehe": [380, 260], "zittern": { "tempo": 26, "tiefe": 220 } }
   ] },
 
+  "klirr": { "laut": 0.3, "streuung": 0.12, "schichten": [
+    { "form": "sine", "laut": 0.7, "dauer": 0.22, "tonhoehe": [2900, 2850] },
+    { "form": "sine", "laut": 0.45, "dauer": 0.16, "start": 0.03, "tonhoehe": [4350, 4300] },
+    { "form": "rauschen", "laut": 0.35, "dauer": 0.03, "filter": { "art": "highpass", "hoehe": [3500] } }
+  ] },
   "landet": { "laut": 0.2, "streuung": 0.1, "schichten": [
     { "form": "rauschen", "laut": 0.6, "dauer": 0.05, "filter": { "art": "lowpass", "hoehe": [900, 400] } },
     { "form": "triangle", "laut": 0.5, "dauer": 0.06, "tonhoehe": [170, 90] }

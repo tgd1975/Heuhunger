@@ -8,10 +8,12 @@ import hatschi
 import kuckuck
 import pfoten
 import saustall
+import stibitzt
 from figuren import draw, h as rausch
 from hatschi_bad import menue as badezimmer
 from hatschi_blasen import blase, schaumball
 from hatschi_figuren import lurch
+from futter import futter
 from hintergruende import garten
 from kacheln import kacheln
 from saustall_dinge import DINGE, werfer
@@ -132,7 +134,23 @@ def saustall_szene(phase):
     return im
 
 
-SZENEN = {"heuhunger": heuhunger, "kuckuck-im-heu": kuckuck_im_heu, "zehn-pfoten": zehn_pfoten, "hatschi": hatschi_szene, "saustall": saustall_szene}
+def stibitzt_szene(phase):
+    """Die Maus zieht einen Paprika zwischen den Gläsern durch, Brownie wartet an der Schüssel."""
+    im = stibitzt.tisch_nacht(stibitzt.tisch_hell()).crop((112, 34, 112 + B, 34 + H))
+    d = ImageDraw.Draw(im)
+    for x, y, art in ((10, 10, "glas"), (25, 13, "milch"), (40, 9, "glas"), (8, 53, "kakao"), (23, 56, "glas")):
+        setze(im, stibitzt.geschirr(art), x, y + 7)
+    setze(im, draw("brownie", "popcornen" if phase else "maennchen").transpose(Image.Transpose.FLIP_LEFT_RIGHT), 76, 45 - 3 * phase)
+    setze(im, stibitzt.schuessel(), 70, 64)
+    x, y = 22 + 12 * phase, 31 + 2 * phase
+    for i in range(12):  # das Kabel hinter der Maus
+        d.rectangle((x + 10 - i * 3, y + 12 - (i + phase) % 4 // 2, x + 12 - i * 3, y + 13 - (i + phase) % 4 // 2), fill=(140, 138, 156))
+    setze(im, futter()["paprika_0"], x + 1, y + 10)
+    setze(im, stibitzt.maus(True), x + 7, y + 15)
+    return im
+
+
+SZENEN = {"heuhunger": heuhunger, "kuckuck-im-heu": kuckuck_im_heu, "zehn-pfoten": zehn_pfoten, "hatschi": hatschi_szene, "stibitzt": stibitzt_szene, "saustall": saustall_szene}
 
 
 def baue(ziel):

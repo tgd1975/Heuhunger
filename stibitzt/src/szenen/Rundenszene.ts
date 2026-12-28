@@ -1,0 +1,169 @@
+import * as Phaser from 'phaser';
+import ansicht from '../../daten/ansicht.json';
+import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
+import { Effekte } from '../darstellung/Effekte';
+import type { Griffbild } from '../darstellung/Griffbild';
+import { Leiste, LEISTE_UNTEN } from '../darstellung/Leiste';
+import { Schleichbild } from '../darstellung/Schleichbild';
+import { Schnappbild } from '../darstellung/Schnappbild';
+import { Tisch } from '../darstellung/Tisch';
+import { Tragbild } from '../darstellung/Tragbild';
+import { ladeBilder } from '../grafik';
+import { zaehleAn } from '../oberflaeche/Anzaehltafel';
+import { zeigeErklaerung } from '../oberflaeche/Erklaertafel';
+import { schreibeGross } from '../oberflaeche/grossschrift';
+import { zeigePause } from '../oberflaeche/Pausentafel';
+import { werteAus } from '../regeln/auswertung';
+import { eines } from '../regeln/rechnen';
+import { Runde } from '../regeln/Runde';
+import { Schleichen } from '../regeln/Schleichen';
+import { Schnappen } from '../regeln/Schnappen';
+import type { Tragen } from '../regeln/Tragen';
+import type { Ereignis, Griff, Griffart } from '../regeln/typen';
+import { istErklaert, koennen, merkeErklaerung, merkeRunde } from '../spielstand';
+import { texte } from '../texte';
+import { reagiere } from './reaktionen';
+
+/** Nach einem Ruckler läuft das Spiel lieber kurz langsamer, als dass etwas unbemerkt verschwindet. */
+const LAENGSTER_SCHRITT = 60;
+
+type Zustand = 'wartet' | 'laeuft' | 'pause' | 'aus';
+
+function bildZu(szene: Phaser.Scene, griff: Griff): Griffbild {
+  if (griff instanceof Schnappen) return new Schnappbild(szene, griff);
+  if (griff instanceof Schleichen) return new Schleichbild(szene, griff);
+  return new Tragbild(szene, griff as Tragen);
+}
+
+/** Eine Runde am Bildschirm: Erklärung, Anzählen, sechzig Sekunden, Schluss. */
+export class Rundenszene extends Phaser.Scene {
+  runde!: Runde;
+  private art!: Griffart;
+  private zustand: Zustand = 'wartet';
+  private tisch!: Tisch;
+  private bild!: Griffbild;
+  private leiste!: Leiste;
+  private effekte!: Effekte;
+  private ruf?: Phaser.GameObjects.Container;
+
+  constructor() {
+    super('runde');
+  }
+
+  init(daten: { griff: Griffart }): void {
+    this.art = daten.griff;
+    this.werde('wartet');
+    this.ruf = undefined;
+  }
+
+  preload(): void {
+    ladeBilder(this);
+  }
+
+  create(): void {
+    starteMusik('auslauf');
+    this.tisch = new Tisch(this);
+    this.runde = new Runde(this.art, Math.random, koennen(this.art));
+    this.bild = bildZu(this, this.runde.griff);
+    this.leiste = new Leiste(this, () => this.pausiere());
+    this.effekte = new Effekte(this);
+    this.richteEingabeEin();
+    const los = (): void => {
+      merkeErklaerung(this.art);
+      this.zaehleAn(texte.bereit);
+    };
+    if (istErklaert(this.art)) los();
+    else zeigeErklaerung(this, this.art, los, () => this.insMenue());
+  }
+
+  update(_zeit: number, delta: number): void {
+    const ms = Math.min(delta, LAENGSTER_SCHRITT);
+    if (this.zustand === 'laeuft') this.runde.schritt(ms);
+    for (const e of this.runde.nimmEreignisse()) this.verarbeite(e);
+    this.leiste.zeige(this.runde);
+    this.tisch.aktualisiere();
+    if (this.zustand !== 'pause') this.bild.aktualisiere(ms);
+  }
+
+  private richteEingabeEin(): void {
+    const { input } = this;
+    input.mouse?.disableContextMenu();
+    // Finger zählen hier nicht. Bewegungen gehen auch vor dem Start hinein, damit die Runde weiß, wo der Zeiger ist.
+    input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      if (p.wasTouch) return;
+      if (this.zustand === 'laeuft') this.runde.bewege({ x: p.x, y: p.y });
+      else this.runde.zeiger = { x: p.x, y: p.y };
+    });
+    input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (p.wasTouch || p.button !== 0 || p.y < LEISTE_UNTEN || this.zustand !== 'laeuft') return;
+      this.runde.druecke({ x: p.x, y: p.y });
+    });
+    for (const art of ['pointerup', 'pointerupoutside']) {
+      input.on(art, (p: Phaser.Input.Pointer) => !p.wasTouch && p.button === 0 && this.zustand === 'laeuft' && this.runde.lasse({ x: p.x, y: p.y }));
+    }
+    input.keyboard?.on('keydown', (e: KeyboardEvent) => e.code === 'Escape' && this.pausiere());
+    const beiWeg = (): void => this.pausiere();
+    for (const art of ['blur', 'hidden']) this.game.events.on(art, beiWeg);
+    this.events.once('shutdown', () => ['blur', 'hidden'].forEach((art) => this.game.events.off(art, beiWeg)));
+  }
+
+  private verarbeite(e: Ereignis): void {
+    this.bild.reagiere(e);
+    reagiere(e, this.art, this.effekte);
+    if (e.art === 'licht_an') {
+      this.tisch.beleuchte(true);
+      this.ruf = schreibeGross(this, 160, 84, eines(texte.licht, Math.random), 2).setDepth(ansicht.ebenen.zahlen);
+    }
+    if (e.art === 'licht_aus' || e.art === 'ende') {
+      this.tisch.beleuchte(false);
+      this.ruf?.destroy();
+    }
+    if (e.art === 'ende') this.beende();
+  }
+
+  // --- Ablauf ----------------------------------------------------------------
+
+  /** Die Knöpfe am Rand sind nur da, wenn gerade nicht gespielt wird. */
+  private werde(zustand: Zustand): void {
+    this.zustand = zustand;
+    document.documentElement.classList.toggle('imspiel', zustand === 'laeuft');
+  }
+
+  private zaehleAn(text: string): void {
+    zaehleAn(this, text, () => {
+      geraeusch('wechsel');
+      this.werde('laeuft');
+      // Beim Anzählen in ein anderes Fenster gewechselt: nicht ohne Hand losspielen.
+      if (!document.hasFocus()) this.pausiere();
+    });
+  }
+
+  private pausiere(): void {
+    if (this.zustand !== 'laeuft') return;
+    this.werde('pause');
+    this.runde.griff.unterbrich();
+    const weiter = (): void => {
+      this.werde('wartet');
+      this.zaehleAn(texte.weiter_gehts);
+    };
+    zeigePause(this, {
+      weiter,
+      hilfe: () => zeigeErklaerung(this, this.art, weiter, weiter),
+      neu: () => this.scene.restart({ griff: this.art }),
+      aufhoeren: () => this.insMenue(),
+    });
+  }
+
+  private beende(): void {
+    this.werde('aus');
+    geraeusch('fertig');
+    schreibeGross(this, 160, 82, texte.aus, 2).setDepth(ansicht.ebenen.zahlen);
+    const ergebnis = werteAus(this.runde);
+    const rekord = merkeRunde(ergebnis);
+    this.time.delayedCall(ansicht.schlussMs, () => this.scene.start('ergebnis', { ergebnis, rekord }));
+  }
+
+  private insMenue(): void {
+    this.scene.start('menue', { griff: this.art });
+  }
+}

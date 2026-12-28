@@ -1,0 +1,5 @@
+{
+  "maus": { "breite": 15, "hoehe": 15, "bilder": ["frei", "gedrueckt"], "nase": { "x": 0, "y": 0 }, "schwanz": { "x": 12, "y": 12 } },
+  "geschirr": { "breite": 15, "hoehe": 15, "bilder": ["glas", "milch", "kakao"] },
+  "schuessel": { "breite": 48, "hoehe": 30 }
+}

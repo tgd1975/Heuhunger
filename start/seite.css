@@ -15,13 +15,13 @@ body {
   gap: 20px;
   margin: auto;
   padding: 24px 12px;
-  /* Zwei nebeneinander, auf breiten Bildschirmen alle vier */
+  /* Zwei nebeneinander, auf breiten Bildschirmen drei */
   max-width: 600px;
 }
 
-@media (min-width: 1260px) {
+@media (min-width: 950px) {
   #auswahl {
-    max-width: 1220px;
+    max-width: 910px;
   }
 }
 

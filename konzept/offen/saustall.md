@@ -1,8 +1,8 @@
 # Konzept: Saustall!
 
-Stand: 2026-12-28, Konzeptphase. Gebaut ist noch nichts.
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 1 von 4)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
 
-Fünftes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
+Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
 
 > MUFFIN: DA KOMMT EINE SOCKE. UND NOCH EINE.
 > BROWNIE: DIE ZWEITE PASST NICHT DAZU.
@@ -57,7 +57,7 @@ Skizze, nicht maßstäblich. Zu sehen ist das Zimmer von der Seite, auf einem Bi
 | **Leckerlis:** Karottenstück, Salatblatt, Gurkenschale | in den Mund | Gerade, mittleres Tempo |
 
 - **Leckerlis** kommen nicht in den Korb, sie werden sofort gefressen. Danach popcornt die Figur ein paar Sekunden: Sie ist schneller, und nichts wirft sie um.
-- **Erkennbar ohne Farbe:** Jede Sorte hat ein eigenes Zeichen, und dasselbe klebt am Möbel.
+- **Erkennbar ohne Farbe:** Über jedem Möbel hängt eine Zeichnung mit einem Ding, das hineingehört. Das Möbel, in das das oberste Ding im Korb passt, geht auf und bekommt einen Pfeil.
 
 ## Steuerung
 
@@ -184,14 +184,16 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 | Zehn Level fühlen sich gleich an | mittel | Jeder Tag braucht seine eigene Neuigkeit, nicht nur mehr Tempo |
 | „Nur das oberste“ ist für Jüngere zu streng | gering | Montag kommt mit zwei Möbeln aus und lässt Zeit zum Begreifen |
 
-## Schritte
+## Stufen der Umsetzung
 
-| Schritt | Inhalt | Fertig, wenn |
+| Stufe | Inhalt | Fertig, wenn |
 |---|---|---|
-| 1 Probe | Montag, Dienstag und Donnerstag allein, dazu Donnerstag gegeneinander | Tests lösen die Level mit beiden Figuren, und es macht beim Spielen Spaß |
-| 2 Nachstellen | Tempo, Korbgröße, Punkte, Platz im Duell | Der volle Korb fühlt sich riskant an, aber nicht lästig |
-| 3 Zu zweit | Miteinander und gegeneinander fertig, mit Wochensieg | Tests spielen beide Arten durch |
-| 4 Die ganze Woche | Alle zehn Level, Störenfriede, Bestenlisten, Abspann | Jedes Level hat einen Lösungstest |
+| Stufe 1 (Probe) | Montag, Dienstag und Donnerstag allein, dazu Donnerstag gegeneinander | Tests lösen die Level mit beiden Figuren, und es macht beim Spielen Spaß |
+| Stufe 2 (Nachstellen) | Tempo, Korbgröße, Punkte, Platz im Duell | Der volle Korb fühlt sich riskant an, aber nicht lästig |
+| Stufe 3 (Zu zweit) | Miteinander und gegeneinander fertig, mit Wochensieg | Tests spielen beide Arten durch |
+| Stufe 4 (Die ganze Woche) | Alle zehn Level, Störenfriede, Bestenlisten, Abspann | Jedes Level hat einen Lösungstest |
+
+**Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander, Wochensieg, Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
 
 ## Geprüft und nicht genommen
 
