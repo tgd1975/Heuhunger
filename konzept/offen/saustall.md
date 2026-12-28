@@ -1,6 +1,6 @@
 # Konzept: Saustall!
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 1 von 4)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 3 von 4)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
 
 Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
 
@@ -113,7 +113,9 @@ Man sucht sich Muffin oder Brownie aus.
 
 - Ein Zimmer, zwei Körbe, und es fällt etwa um die Hälfte mehr herunter.
 - Der Wäschekasten steht ganz links, die Schubladen stehen ganz rechts. Wer sich absprechen kann, bleibt auf einer Seite und wirft das Falsche hinüber.
-- Was die andere Figur aus der Luft fängt, zählt beim Einräumen doppelt, aber nur einmal je Ding.
+- Was eine Figur wirft und die andere aus der Luft fängt, zählt beim Einräumen doppelt, aber nur einmal je Ding. Im Korb sieht man ihm das an.
+- Punkte und Urteil gehören beiden zusammen. Der nächste Tag geht wie allein ab NA GUT auf, mit eigenem Fortschritt.
+- Stehen beide unter demselben Ding, fängt es, wessen Korb es zuerst erreicht. Bei Gleichstand bekommt es, wer näher dran ist. Die Figuren stehen einander nicht im Weg.
 
 ### Gegeneinander
 
@@ -121,6 +123,9 @@ Man sucht sich Muffin oder Brownie aus.
 - Auf beiden Seiten fällt dasselbe, zur selben Zeit und gespiegelt. Glück entscheidet also nicht.
 - Wer drei oder mehr gleiche Dinge auf einmal einräumt, schickt der anderen Seite Mist hinüber: ein Stück bei drei, zwei bei vier, drei bei fünf. In den letzten zehn Sekunden kommt nichts mehr hinüber.
 - Jeder Tag geht an die Seite mit mehr Punkten. Wer die ganze Woche spielt, spielt um den Wochensieg.
+- Zur Wahl stehen die ganze Woche oder ein einzelner Tag. Die Woche läuft durch alle vorhandenen Tage, nach jedem steht der Stand da, etwa 2:1.
+- Ein unentschiedener Tag zählt für niemanden. Haben beide gleich viele Tage, entscheiden die Punkte der ganzen Woche. Sind auch die gleich, bleibt es unentschieden.
+- Eine angefangene Woche wird nicht gespeichert.
 
 ```text
 ########################################
