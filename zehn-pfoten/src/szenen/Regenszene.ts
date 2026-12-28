@@ -17,7 +17,7 @@ import { tempo } from '../uebung/Wortfolge';
 import { hinweisZuFehler } from './hinweise';
 import { zumErgebnis, zurLektion, type Lektionsdaten } from './wege';
 
-const { boden: BODEN } = buehne.regen;
+const { boden: BODEN, plusAb: PLUS_AB } = buehne.regen;
 /** Ruckelt der Rechner, fällt nichts auf einmal zu Boden. */
 const HOECHSTENS = 60;
 
@@ -103,6 +103,7 @@ export class Regenszene extends Phaser.Scene {
     if (e.art === 'blatt') {
       this.bilder.set(blatt.nr, new Salatblatt(this, blatt).setDepth(10));
       if (blatt.nr === 3) this.kopf.schreibe(t('regen_los'));
+      if (blatt.nr === 6) this.kopf.schreibe(t('regen_frueh'));
       return;
     }
     const bild = this.bilder.get(blatt.nr);
@@ -122,8 +123,10 @@ export class Regenszene extends Phaser.Scene {
     if (!bild) return;
     geraeusch('salat');
     const x = Phaser.Math.Clamp(bild.x, 24, BREITE - 24);
-    const plus = new Pixeltext(this, 0, bild.y, `+${punkte}`, FARBE.schrift).setDepth(300).zentriere(bild.x);
-    this.tweens.add({ targets: plus, y: bild.y - 16, alpha: 0, duration: 800, onComplete: () => plus.destroy() });
+    // Auch ganz oben Gefangenes zeigt seine Punkte unter dem Brett.
+    const y = Math.max(PLUS_AB, bild.y);
+    const plus = new Pixeltext(this, 0, y, `+${punkte}`, FARBE.schrift).setDepth(300).zentriere(bild.x);
+    this.tweens.add({ targets: plus, y: y - 16, alpha: 0, duration: 800, onComplete: () => plus.destroy() });
     const { brownie } = this;
     this.tweens.killTweensOf(brownie);
     const hoch = Math.max(8, BODEN - (bild.y + 40));

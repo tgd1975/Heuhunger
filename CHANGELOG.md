@@ -4,6 +4,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Bruch
+
+- Zehn Pfoten: Im Salatregen gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Alte Bestwerte bleiben stehen, sind aber leichter zu schlagen.
+
 ## 0.8.0 – 2026-12-28
 
 ### Neu
