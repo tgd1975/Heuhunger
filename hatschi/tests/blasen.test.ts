@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { Wer } from '../src/welt/typen';
-import { Blase } from '../src/welt/Blase';
+import { Blase } from '../src/welt/blasen/Blase';
 import { WERTE } from '../src/welt/werte';
 import { bad, druck, laufe, neueWelt, reihe, setze, tipp } from './hilfen';
 

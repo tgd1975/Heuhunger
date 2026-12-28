@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { Blase } from '../src/welt/Blase';
+import { Blase } from '../src/welt/blasen/Blase';
 import type { Wer } from '../src/welt/typen';
 import type { Welt } from '../src/welt/Welt';
 import { FELD, HOCH, WERTE } from '../src/welt/werte';

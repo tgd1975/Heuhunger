@@ -7,15 +7,15 @@ import { starteMusik } from '../../../gemeinsam/ton';
 import { Badegast } from '../darstellung/Badegast';
 import { beruehrung, HANDY, steuerung, TOUCH } from '../eingabe';
 import { Auswahl, type Punkt } from '../oberflaeche/Auswahl';
-import { bestleistung, sitzordnung, tauscheSeiten, weiterBei, type Durchgang } from '../spielstand';
+import { geschafftBis, offenBis, sitzordnung, tauscheSeiten, type Durchgang } from '../spielstand';
 import { mit, texte } from '../texte';
 import { imSpiel } from './rahmen';
-import { starteSpiel } from './wege';
+import { starteSpiel, zurKarte } from './wege';
 
 const T = texte.menue;
 const DURCHGAENGE: Durchgang[] = ['muffin', 'brownie', 'zuzweit'];
 const B = 172;
-const OBEN = 54;
+const OBEN = 52;
 const ZEILE = 22;
 
 /** Titel und Auswahl: Muffin allein, Brownie allein, zu zweit. */
@@ -53,39 +53,36 @@ export class Menue extends Phaser.Scene {
   }
 
   private zeigeWahl(start: number): void {
-    const tafel = this.neueTafel(8 + DURCHGAENGE.length * ZEILE);
+    const listenY = 4 + DURCHGAENGE.length * ZEILE;
+    const tafel = this.neueTafel(listenY + 17);
     const felder: Punkt[] = DURCHGAENGE.map((d, i) => ({ x: 4, y: 4 + i * ZEILE, b: B - 8, h: ZEILE - 1, tue: () => this.waehle(d) }));
+    const durchgang = (): Durchgang => DURCHGAENGE[Math.min(2, start)];
+    felder.push({ x: 4, y: listenY, b: B - 8, h: 13, tue: () => this.scene.start('bestenliste', { durchgang: durchgang() }) });
     this.auswahl = new Auswahl(tafel, felder, undefined, start);
     DURCHGAENGE.forEach((d, i) => {
       const y = felder[i].y;
-      const best = bestleistung(d);
-      const rechts = best ? mit(T.best, best) : weiterBei(d) ? mit(T.level, weiterBei(d) + 1) : '';
+      const rechts = geschafftBis(d) ? mit(T.level, offenBis(d) + 1) : '';
       const unten = d === 'zuzweit' && HANDY ? T.am_handy : T[d].text;
       tafel.add([new Pixeltext(this, 12, y + 1, T[d].titel, FARBE.schrift), new Pixeltext(this, 12, y + 11, unten, FARBE.tafel)]);
       if (rechts) tafel.add(new Pixeltext(this, B - 12 - textbreite(rechts), y + 1, rechts, FARBE.warnung));
     });
+    tafel.schreibe(listenY + 2, T.bestenlisten, FARBE.tafel);
   }
 
   private waehle(d: Durchgang): void {
     if (d === 'zuzweit') this.zeigePaar();
-    else if (weiterBei(d)) this.frage(d);
+    else this.geheLos(d);
+  }
+
+  /** Beim allerersten Mal gleich ins erste Level, sonst auf die Karte. */
+  private geheLos(d: Durchgang): void {
+    if (geschafftBis(d)) zurKarte(this, d);
     else starteSpiel(this, d, 0);
   }
 
-  /** Es gibt einen angefangenen Durchgang. */
-  private frage(d: Durchgang): void {
-    this.liste(T[d].titel, 14, [
-      [mit(T.weiter_ab, weiterBei(d) + 1), () => starteSpiel(this, d, weiterBei(d))],
-      [T.von_vorn, () => starteSpiel(this, d, 0)],
-      [T.zurueck, () => this.zeigeWahl(DURCHGAENGE.indexOf(d))],
-    ]);
-  }
-
   private zeigePaar(start = 0): void {
-    const ab = weiterBei('zuzweit');
     const punkte: [string, () => void][] = [
-      ...(ab ? [[mit(T.weiter_ab, ab + 1), () => starteSpiel(this, 'zuzweit', ab)] as [string, () => void]] : []),
-      [ab ? T.von_vorn : T.los, () => starteSpiel(this, 'zuzweit', 0)],
+      [T.los, () => this.geheLos('zuzweit')],
       [T.tauschen, () => {
         tauscheSeiten();
         this.zeigePaar(this.auswahl.gewaehlt);

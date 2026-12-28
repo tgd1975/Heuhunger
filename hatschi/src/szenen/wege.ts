@@ -1,7 +1,6 @@
 import type * as Phaser from 'phaser';
 import type { Wer } from '../../../gemeinsam/figuren/wer';
-import { LEVEL } from '../leveldaten';
-import { beendeLauf, merkeLauf, punkteBisher, type Durchgang, type Punkte } from '../spielstand';
+import { buchstabenBisher, merkeGeschafft, punkteBisher, weiterBei, type Durchgang, type Punkte } from '../spielstand';
 import { Vorhang } from './Vorhang';
 
 /** Was die Spielszene wissen muss. */
@@ -10,26 +9,47 @@ export interface Spieldaten {
   level: number;
   /** Punkte beim Eintritt ins Level. Scheitert man, geht es damit wieder los. */
   punkte: Punkte;
+  /** Buchstaben von HEU beim Eintritt */
+  buchstaben: string;
+  /** Im Heu-Zimmer: die Punkte, die das Level davor gebracht hat */
+  bonusNach?: number;
 }
 
-export interface Schlussdaten {
+export interface Ergebnisdaten {
   durchgang: Durchgang;
-  punkte: Record<Wer, number>;
-  rekord: boolean;
+  level: number;
+  /** Punkte in diesem Level, samt Heu-Zimmer */
+  punkte: number;
+  davonHeu: number;
+  summe: number;
+  /** Damit geht es im nächsten Level weiter. */
+  lauf: { punkte: Punkte; buchstaben: string };
 }
 
-export function starteSpiel(szene: Phaser.Scene, durchgang: Durchgang, level: number): void {
-  const daten: Spieldaten = { durchgang, level, punkte: level ? punkteBisher(durchgang) : {} };
+export const summeVon = (p: Punkte): number => (p.muffin ?? 0) + (p.brownie ?? 0);
+
+/** Beim nächsten Level des angefangenen Laufs geht es mit den Punkten weiter, sonst von null. */
+export function starteSpiel(szene: Phaser.Scene, durchgang: Durchgang, level: number, lauf?: Ergebnisdaten['lauf']): void {
+  const gemerkt = level > 0 && level === weiterBei(durchgang) ? { punkte: punkteBisher(durchgang), buchstaben: buchstabenBisher(durchgang) } : { punkte: {}, buchstaben: '' };
+  const daten: Spieldaten = { durchgang, level, ...(lauf ?? gemerkt) };
   Vorhang.wechsle(szene, () => szene.scene.start('spiel', daten));
 }
 
-/** Nach einem geschafften Level: merken und weiter, oder zur Schlusstafel. */
-export function geheWeiter(szene: Phaser.Scene, { durchgang, level }: Spieldaten, punkte: Record<Wer, number>): void {
-  if (level + 1 < LEVEL.length) {
-    merkeLauf(durchgang, level + 1, punkte);
-    Vorhang.wechsle(szene, () => szene.scene.start('spiel', { durchgang, level: level + 1, punkte: { ...punkte } } satisfies Spieldaten));
+/** Nach einem geschafften Level: bei HEU zuerst ins Heu-Zimmer, dann die Tafel mit dem Ergebnis. */
+export function geheWeiter(szene: Phaser.Scene, daten: Spieldaten, punkte: Record<Wer, number>, buchstaben: string, heu: boolean): void {
+  const { durchgang, level, bonusNach } = daten;
+  const gemacht = summeVon(punkte) - summeVon(daten.punkte);
+  const rest = heu || bonusNach !== undefined ? '' : buchstaben;
+  merkeGeschafft(durchgang, level, punkte, rest);
+  if (heu) {
+    const bonus: Spieldaten = { durchgang, level, punkte: { ...punkte }, buchstaben: '', bonusNach: gemacht };
+    Vorhang.wechsle(szene, () => szene.scene.start('spiel', bonus));
     return;
   }
-  const rekord = beendeLauf(durchgang, punkte.muffin + punkte.brownie);
-  Vorhang.wechsle(szene, () => szene.scene.start('schluss', { durchgang, punkte: { ...punkte }, rekord } satisfies Schlussdaten));
+  const ergebnis: Ergebnisdaten = { durchgang, level, punkte: gemacht + (bonusNach ?? 0), davonHeu: bonusNach === undefined ? 0 : gemacht, summe: summeVon(punkte), lauf: { punkte: { ...punkte }, buchstaben: rest } };
+  Vorhang.wechsle(szene, () => szene.scene.start('ergebnis', ergebnis));
+}
+
+export function zurKarte(szene: Phaser.Scene, durchgang: Durchgang, level?: number): void {
+  Vorhang.wechsle(szene, () => szene.scene.start('zimmerkarte', { durchgang, level }));
 }

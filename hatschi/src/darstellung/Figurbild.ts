@@ -1,6 +1,6 @@
 import type * as Phaser from 'phaser';
 import { ANSICHT, EBENE, OBEN } from '../ansicht';
-import { figurbild, type Figurpose } from '../grafik';
+import { figurbild, fundbild, type Figurpose } from '../grafik';
 import type { Spielfigur } from '../welt/Spielfigur';
 
 type Anlass = 'niesen' | 'springen' | 'landen' | 'hupfen';
@@ -8,6 +8,8 @@ type Anlass = 'niesen' | 'springen' | 'landen' | 'hupfen';
 /** Eine Spielfigur im Bild: Pose, Blickrichtung, Strecken und Stauchen. */
 export class Figurbild {
   readonly bild: Phaser.GameObjects.Sprite;
+  /** Fährt auf dem Rücken mit, solange die Figur sie hat. */
+  private readonly ente: Phaser.GameObjects.Sprite;
   private breit = 1;
   private hoch = 1;
   private niest = 0;
@@ -19,6 +21,7 @@ export class Figurbild {
     readonly figur: Spielfigur,
   ) {
     this.bild = szene.add.sprite(0, 0, `hatschi-${figur.wer}`).setOrigin(0.5, 1).setDepth(EBENE.figuren);
+    this.ente = szene.add.sprite(0, 0, 'hatschi-fundstuecke', fundbild('ente')).setOrigin(0.5, 1).setDepth(EBENE.figuren + 1);
   }
 
   strecke(anlass: Anlass): void {
@@ -52,6 +55,11 @@ export class Figurbild {
     bild.setOrigin(0.5, dreh ? 0.7 : 1);
     bild.setAngle(dreh);
     bild.setPosition(Math.round(f.x), Math.round(y) + OBEN - (dreh ? 8 : 0));
+    this.ente.setVisible(f.ente && bild.visible && !dreh).setFlipX(f.blick < 0);
+    this.ente.setPosition(Math.round(f.x) - f.blick * 4, Math.round(y) - f.hoehe + OBEN + (Math.abs(f.vx) > 0.2 && zeit % 12 < 6 ? 1 : 0));
+    // Shampoo schillert, der Schwamm macht gelb um die Nase.
+    const farbe = f.shampoo > 0 && zeit % 16 < 5 ? 0xffc0e0 : f.schwamm > 0 && zeit % 16 > 10 ? 0xfff0a0 : 0xffffff;
+    bild.setTint(farbe);
   }
 
   private pose(zeit: number, jubelt: boolean): Figurpose {

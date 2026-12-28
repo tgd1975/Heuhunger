@@ -1,8 +1,8 @@
 import daten from '../../daten/futter.json';
 import type { Karte } from './Karte';
-import type { Kette } from './Kette';
+import type { Kette } from './blasen/Kette';
 import { bewegeX, bewegeY, laufeUm, type Koerper } from './koerper';
-import type { Gegnerart, Zufall } from './typen';
+import type { Fundstueck, Gegnerart, Zufall } from './typen';
 import { BREIT, FELD, WERTE } from './werte';
 import { zwischen } from './zufall';
 
@@ -81,6 +81,15 @@ export class Futter implements Koerper {
   static leckerli(nr: number, x: number, y: number, bleibt: boolean): Futter {
     const { art, bild, punkte } = daten.leckerli;
     return new Futter(nr, art, bild, punkte, x, y, bleibt);
+  }
+
+  static salat(nr: number, x: number, y: number, bleibt = true): Futter {
+    const { art, bild, punkte } = daten.salatImHeu;
+    return new Futter(nr, art, bild, punkte, x, y, bleibt);
+  }
+
+  static fundstueck(nr: number, was: Fundstueck, x: number, y: number): Futter {
+    return new Futter(nr, was, was, daten.fundstueck.punkte, x, y, true);
   }
 
   get punkte(): number {

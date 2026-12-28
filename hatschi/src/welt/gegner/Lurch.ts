@@ -1,66 +1,43 @@
-import type { Karte } from './Karte';
-import { bewegeX, bewegeY, laufeUm, type Koerper } from './koerper';
-import type { Gegnerart, Zufall } from './typen';
-import { FELD, WERTE } from './werte';
-import { zwischen } from './zufall';
+import type { Karte, Ort } from '../Karte';
+import { bewegeX, bewegeY, laufeUm } from '../koerper';
+import type { Spielfigur } from '../Spielfigur';
+import type { Zufall } from '../typen';
+import type { Welt } from '../Welt';
+import { FELD, WERTE } from '../werte';
+import { zwischen } from '../zufall';
+import { Gegner } from './Gegner';
 
 const W = WERTE.gegner;
 
 /** Ein Staubknäuel: trudelt hin und her, fällt über Kanten und hüpft manchmal ein Brett höher. */
-export class Lurch implements Koerper {
-  vx = 0;
-  vy = 0;
-  readonly halb = W.breite / 2;
-  readonly hoehe = W.hoehe;
-  amBoden = true;
-  richtung: 1 | -1;
-  gefangen = false;
-  /** Schritte, die er noch schneller ist */
-  gereizt = 0;
+export class Lurch extends Gegner {
   private bedenkzeit: number;
-  private pause = W.startPause;
 
   constructor(
-    readonly nr: number,
-    readonly art: Gegnerart,
-    public x: number,
-    public y: number,
+    nr: number,
+    readonly art: 'lurch' | 'hupflurch',
+    x: number,
+    y: number,
     private readonly zufall: Zufall,
   ) {
-    this.richtung = x < 160 ? 1 : -1;
+    super(nr, x, y);
     this.bedenkzeit = zwischen(zufall, W[art].ueberlegt);
   }
 
-  /** `ziel` ist die nächste Figur, falls eine mitspielt. */
-  schritt(karte: Karte, ziel: { x: number; y: number } | undefined): void {
-    if (this.pause > 0) {
-      this.pause--;
-      return;
-    }
-    if (this.gereizt > 0) this.gereizt--;
+  protected handle({ karte }: Welt, ziel: Spielfigur | undefined): void {
     const werte = W[this.art];
     if (this.amBoden && --this.bedenkzeit <= 0) this.ueberlege(karte, ziel);
     if (this.amBoden && werte.hupf) this.vy = Math.min(this.vy, -werte.hupf);
     // Beim Sprung hinauf und im freien Fall geht es fast senkrecht, das sieht man kommen.
     const seitlich = this.amBoden || werte.hupf ? 1 : 0.25;
-    this.vx = this.richtung * werte.tempo * seitlich * (this.gereizt ? WERTE.gefangen.gereiztFaktor : 1);
+    this.vx = this.richtung * werte.tempo * seitlich * this.eile;
     this.vy = Math.min(W.fallTempo, this.vy + W.schwerkraft);
     if (bewegeX(this, karte)) this.richtung = -this.richtung as 1 | -1;
     bewegeY(this, karte);
     laufeUm(this);
   }
 
-  /** Aus der Blase ausgebrochen. */
-  brichAus(x: number, y: number): void {
-    this.gefangen = false;
-    this.x = x;
-    this.y = y + this.hoehe / 2;
-    this.vy = -1;
-    this.amBoden = false;
-    this.gereizt = WERTE.gefangen.gereiztZeit;
-  }
-
-  private ueberlege(karte: Karte, ziel: { x: number; y: number } | undefined): void {
+  private ueberlege(karte: Karte, ziel: Ort | undefined): void {
     const werte = W[this.art];
     this.bedenkzeit = zwischen(this.zufall, werte.ueberlegt) / (this.gereizt ? 2 : 1);
     if (!ziel) return;

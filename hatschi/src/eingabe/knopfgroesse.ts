@@ -1,3 +1,6 @@
+import { BREITE } from '../../../gemeinsam/rahmen/spiel';
+import { WERTE } from '../welt/werte';
+
 const ABSTAND = 6;
 const HOECHSTENS = 88;
 const MINDESTENS = 44;
@@ -15,7 +18,9 @@ export function richteKnopfgroesseEin(): void {
     const seite = (breit - bild.width) / 2;
     const frei = hoch - bild.height;
     const drunter = frei > 150;
-    const quer = drunter ? klemme(Math.min((frei - 3 * ABSTAND) / 2, breit / 4 - 2 * ABSTAND)) : klemme((seite - 2 * ABSTAND) / 2);
+    // Quer dürfen die Knöpfe über die Seitenmauer ragen, dort ist nie jemand.
+    const wand = (bild.width / BREITE) * WERTE.feld.groesse;
+    const quer = drunter ? klemme(Math.min((frei - 3 * ABSTAND) / 2, breit / 4 - 2 * ABSTAND)) : klemme((seite + wand - 2 * ABSTAND) / 2);
     const oben = drunter ? Math.max(0, (frei - FELDHOEHE) / 2) : 0;
     const werte = {
       '--knopf': quer,

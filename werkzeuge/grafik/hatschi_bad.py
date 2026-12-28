@@ -8,10 +8,16 @@ F = 8
 # Rand, Schatten, Grund, Licht, Glanz
 MAUERN = {
     "fliese": ((30, 70, 92), (44, 104, 128), (62, 134, 156), (94, 170, 188), (170, 220, 228)),
+    "holzwand": ((58, 34, 26), (92, 56, 40), (128, 82, 56), (164, 112, 76), (206, 158, 112)),
+    "polster": ((52, 34, 62), (86, 58, 98), (118, 82, 128), (154, 114, 160), (198, 160, 200)),
+    "stein": ((40, 46, 56), (70, 80, 92), (100, 112, 124), (136, 148, 158), (184, 194, 200)),
     "emaille": ((92, 112, 140), (190, 206, 222), (226, 236, 244), (246, 250, 254), (255, 255, 255)),
 }
 BRETTER = {
     "holz": ((92, 52, 32), (150, 92, 52), (202, 142, 84), (234, 184, 120)),
+    "nuss": ((52, 30, 26), (98, 58, 44), (142, 90, 62), (190, 134, 92)),
+    "latte": ((66, 44, 60), (128, 92, 92), (190, 150, 128), (232, 204, 172)),
+    "bohle": ((44, 36, 40), (104, 82, 66), (156, 128, 92), (204, 178, 130)),
     "glas": ((40, 96, 120), (92, 172, 188), (156, 218, 224), (232, 252, 252)),
 }
 
@@ -29,6 +35,18 @@ def mauer(art):
             d.line((1, 1, 1, 6), fill=licht)
             if nr:
                 d.point([(2, 2), (3, 2), (2, 3)], fill=glanz)
+        elif art == "polster":
+            d.line((0, 7, 7, 0), fill=tief)
+            d.line((0, 0, 7, 7), fill=licht if nr else tief)
+            d.rectangle((3, 3, 4, 4), fill=glanz)
+        elif art == "stein":
+            d.rectangle((0, 0, 7, 3), outline=tief)
+            d.rectangle((-4 + nr * 2, 4, 3 + nr * 2, 7), outline=tief)
+            d.line((1, 1, 5, 1), fill=licht)
+        elif art == "holzwand":
+            d.line((7, 0, 7, 7), fill=tief)
+            d.line((0, 0, 0, 7), fill=licht)
+            d.line((3, 1 + nr * 3, 3, 4 + nr * 3), fill=tief)
         elif nr:
             d.line((2, 5, 5, 5), fill=tief)
         bilder.append(im)
@@ -54,7 +72,7 @@ def brett(art):
         d.line((0, 1, 7, 1), fill=licht)
         d.line((0, 4, 7, 4), fill=tief)
         d.line((0, 5, 7, 5), fill=rand)
-        if art == "holz" and nr in (1, 2):
+        if art in ("holz", "nuss", "latte", "bohle") and nr in (1, 2):
             d.line(((1, 3, 4, 3), (4, 2, 6, 2))[nr - 1], fill=tief)
         if art == "glas" and nr == 1:
             d.line((2, 3, 4, 2), fill=licht)
@@ -69,9 +87,62 @@ def brett(art):
     return [*bilder, schatten]
 
 
+def leine():
+    """Wäscheleine, hängt leicht durch."""
+    im = neu(F, F)
+    d = ImageDraw.Draw(im)
+    d.line((0, 1, 7, 1), fill=(236, 230, 214))
+    d.line((0, 2, 7, 2), fill=(120, 104, 96))
+    return [im]
+
+
+def broesel():
+    """Kekskante: ausgefranst und mit Schokostückchen, nie mit einem Brett zu verwechseln. Ganz, ganz, knirscht, Reste."""
+    keks, licht, tief, rand, schoko = (222, 176, 112), (246, 214, 158), (184, 134, 78), (118, 74, 44), (104, 64, 50)
+    bilder = []
+    for nr in range(4):
+        im = neu(F, F)
+        d = ImageDraw.Draw(im)
+        if nr == 3:  # nur noch Brösel, hier wächst es nach
+            for x, y in ((1, 3), (4, 1), (6, 4), (3, 5)):
+                d.point((x, y), fill=keks + (150,))
+            bilder.append(im)
+            continue
+        for x in range(F):
+            unten = 5 + (x * 5 + nr * 3) % 7 % 3
+            d.line((x, 0, x, unten), fill=keks)
+            d.point((x, unten), fill=rand)
+            d.point((x, 0), fill=rand if (x + nr) % 4 else tief)
+            d.point((x, 1), fill=licht)
+        d.rectangle(((2, 3, 3, 4), (5, 2, 6, 3), (1, 2, 2, 3))[nr], fill=schoko)
+        if nr == 2:  # Risse
+            d.line((4, 0, 3, 3, 5, 5), fill=rand)
+            d.line((0, 3, 2, 4), fill=rand)
+            d.point((6, 5), fill=(0, 0, 0, 0))
+        bilder.append(im)
+    return bilder
+
+
+def feder(pose, b, h):
+    """Sprungfeder mit rotem Teller"""
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    oben = {"ruht": h - 9, "gespannt": h - 5, "schnellt": 1}[pose]
+    m, runden = b // 2, 3
+    schritt = (h - 2 - oben - 2) / runden
+    for i in range(runden):
+        y = oben + 2 + i * schritt
+        d.line((m - 5, round(y + schritt), m + 5, round(y)), fill=(96, 98, 118), width=1)
+        d.line((m - 5, round(y), m + 5, round(y + schritt)), fill=(196, 200, 216), width=1)
+    d.rectangle((m - 7, oben, m + 7, oben + 2), fill=(226, 76, 70), outline=(130, 32, 40))
+    d.line((m - 6, oben + 1, m + 5, oben + 1), fill=(250, 150, 130))
+    d.rectangle((m - 6, h - 2, m + 6, h - 1), fill=(96, 98, 118))
+    return im
+
+
 def kacheln():
     """Eine Reihe je Aussehen, sechs Bilder breit. Reihenfolge wie in hatschi/daten/bilder.json."""
-    reihen = [mauer("fliese"), mauer("emaille"), brett("holz"), brett("glas")]
+    reihen = [mauer("fliese"), mauer("emaille"), brett("holz"), brett("glas"), mauer("holzwand"), brett("nuss"), leine(), mauer("polster"), brett("latte"), mauer("stein"), brett("bohle"), broesel()]
     im = neu(6 * F, len(reihen) * F)
     for y, reihe in enumerate(reihen):
         for x, k in enumerate(reihe):

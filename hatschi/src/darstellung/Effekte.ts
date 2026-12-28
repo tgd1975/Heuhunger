@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { ANSICHT, EBENE, OBEN } from '../ansicht';
+import { blasenbild } from '../grafik';
 import { schreibeGross } from '../oberflaeche/grossschrift';
 
 const { tropfen: T } = ANSICHT;
@@ -23,6 +24,8 @@ interface Zahl {
   dauer: number;
   /** Von jeder Rolle gibt es nur eine Zeile, die neue ersetzt die alte. */
   rolle?: string;
+  /** Bilder, bis es zu sehen ist */
+  warte: number;
 }
 
 const zwischen = ([von, bis]: number[]): number => von + Math.random() * (bis - von);
@@ -39,7 +42,7 @@ export class Effekte {
   }
 
   platze(x: number, y: number, r: number, wucht = 1): void {
-    const art = r < 10 ? 'klein' : r < 12 ? 'gross' : 'huelle';
+    const art = blasenbild(r);
     this.ringe.push({ bild: this.szene.add.sprite(Math.round(x), Math.round(y) + OBEN, `hatschi-platzt-${art}`, 0).setDepth(EBENE.effekte), alter: 0 });
     this.spritze(x, y, Math.round(T.jeBlase * wucht), r * 0.7);
   }
@@ -66,15 +69,19 @@ export class Effekte {
     // Nicht hinter der Kopfzeile und nicht übereinander
     let hier = Math.max(ANSICHT.kopfHoehe + 14, y + OBEN);
     while (this.zahlen.some((z) => !z.rolle && Math.abs(z.y - hier) < 8 && Math.abs(z.bild.x - bild.x) < 40)) hier += 9;
-    this.zahlen.push({ bild, y: hier, alter: 0, dauer });
+    this.zahlen.push({ bild, y: hier, alter: 0, dauer, warte: 0 });
   }
 
   /** Große Schrift, die stehen bleibt. Die zweite Zeile ist kleiner. */
-  verkuende(rolle: string, zeilen: string[], farbe: number = FARBE.hell, y: number = ANSICHT.bannerHoehe, dauer: number = ANSICHT.banner): void {
+  verkuende(rolle: string, zeilen: string[], farbe: number = FARBE.hell, y: number = ANSICHT.bannerHoehe, dauer: number = ANSICHT.banner, groesse = 2): void {
     this.zahlen = this.zahlen.filter((z) => z.rolle !== rolle || void z.bild.destroy());
+    // Das große Wort wartet, bis das von der Kette gelesen ist.
+    const kette = rolle === 'kette' ? undefined : this.zahlen.find((z) => z.rolle === 'kette');
+    const warte = kette ? Math.max(0, ANSICHT.kettenwort.allein - kette.alter) : 0;
     zeilen.forEach((zeile, i) => {
-      const bild = schreibeGross(this.szene, 160, y + i * 22, zeile, i || rolle === 'kette' ? 1 : 2, i ? FARBE.auswahl : farbe).setDepth(EBENE.zahlen);
-      this.zahlen.push({ bild, y: y + i * 22, alter: 0, dauer, rolle });
+      const bild = schreibeGross(this.szene, 160, y + i * 22, zeile, i || rolle === 'kette' ? 1 : groesse, i ? FARBE.auswahl : farbe).setDepth(EBENE.zahlen);
+      this.zahlen.push({ bild, y: y + i * 22, alter: 0, dauer, rolle, warte });
+      bild.setVisible(!warte);
     });
   }
 
@@ -95,6 +102,10 @@ export class Effekte {
       return nr <= 2;
     });
     this.zahlen = this.zahlen.filter((z) => {
+      if (z.warte > 0) {
+        z.warte--;
+        return true;
+      }
       if (!z.rolle) z.y = Math.max(ANSICHT.kopfHoehe + 2, z.y - ANSICHT.zahlSteigt * Math.max(0, 1 - z.alter / z.dauer));
       z.bild.setY(Math.round(z.y)).setVisible(z.alter < z.dauer - 12 || z.alter % 4 < 2);
       if (++z.alter < z.dauer) return true;

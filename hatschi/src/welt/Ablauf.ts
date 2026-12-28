@@ -1,6 +1,6 @@
 import { Roboter } from './Roboter';
 import type { Welt } from './Welt';
-import { WERTE } from './werte';
+import { BREIT, FELD, WERTE } from './werte';
 
 const W = WERTE.ablauf;
 
@@ -29,10 +29,11 @@ export class Ablauf {
 
   private spiele(): void {
     const { welt } = this;
+    if (welt.karte.daten.bonus) return this.bonus();
     if (!welt.gegner.length) {
       this.schickRoboterWeg();
       this.phase = 'sammelt';
-      this.rest = W.sammelZeit;
+      this.rest = welt.karte.daten.sammelZeit ?? W.sammelZeit;
       welt.melde({ art: 'sauber' });
       return;
     }
@@ -42,8 +43,10 @@ export class Ablauf {
       return;
     }
     this.troedelt++;
-    if (this.troedelt === W.troedelZeit) welt.melde({ art: 'beeil' });
-    if (this.troedelt === W.troedelZeit + W.roboterNach) {
+    const { troedelZeit, roboterDaheim } = welt.karte.daten;
+    const zeit = roboterDaheim ? WERTE.roboter.daheimNach - W.roboterNach : (troedelZeit ?? W.troedelZeit);
+    if (this.troedelt === zeit && !roboterDaheim) welt.melde({ art: 'beeil' });
+    if (this.troedelt === zeit + W.roboterNach) {
       this.roboter = new Roboter();
       welt.melde({ art: 'roboter', kommt: true });
     }
@@ -51,6 +54,17 @@ export class Ablauf {
       welt.bad.entferne(b);
       welt.melde({ art: 'schluckt', x: b.x, y: b.y });
     });
+  }
+
+  /** Zwanzig Sekunden nur sammeln. Von oben kommt Salat nach. */
+  private bonus(): void {
+    const { welt } = this;
+    const { dauer, regenAlle, regenBis } = WERTE.bonus;
+    this.rest = Math.max(0, dauer - welt.zeit);
+    if (welt.zeit < regenBis && welt.zeit % regenAlle === 0) welt.beute.regneSalat(FELD * 2 + welt.zufall() * (BREIT - FELD * 4));
+    if (this.rest > 0 && (welt.beute.futter.length || welt.zeit < regenBis)) return;
+    this.phase = 'geschafft';
+    welt.melde({ art: 'geschafft' });
   }
 
   private sammle(): void {
