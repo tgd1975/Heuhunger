@@ -1,0 +1,22 @@
+{
+  "korb": { "x": 160, "halb": 6 },
+  "glas": { "x": 147, "hoehe": 13, "brett": 2 },
+  "raste": 4,
+  "start": 60,
+  "weg": { "oben": 46, "unten": 170 },
+  "bild": { "oben": 22, "unten": 178 },
+  "streifen": [10, 5],
+  "glasAbstand": [14, 6],
+  "abstandRasten": 7,
+  "haltMs": 450,
+  "ruhigPixel": 1,
+  "zurueckMs": 600,
+  "rollMs": 500,
+  "schnellMs": 1800,
+  "langsamMs": 6000,
+  "zeilen": ["geklirrt", "serie"],
+  "note": {
+    "ruhe": { "flott": 0.9, "ueben": 0.65 },
+    "tempoMs": { "flott": 2400, "ueben": 4200 }
+  }
+}

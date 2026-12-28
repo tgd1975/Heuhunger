@@ -1,4 +1,5 @@
 """Stibitzt!: Küchentisch bei Nacht und bei Licht, die Maus als Zeiger, Geschirr von oben, Schüssel, Titel.
+Fürs Kurbeln das Küchenregal von der Seite, Korb, Glas und Brett.
 
 Die Maße stehen in stibitzt/daten/bilder.json, damit Bild und Spiel zusammenpassen.
 """
@@ -11,6 +12,7 @@ from kuckuck import titel
 from stift import ORT, dunkler, misch, neu, umrande
 
 MASSE = json.loads((ORT.parents[1] / "stibitzt" / "daten" / "bilder.json").read_text())
+REGAL = json.loads((ORT.parents[1] / "stibitzt" / "daten" / "ansicht.json").read_text())["kurbeln"]
 BREITE, HOEHE = 320, 180
 BRETT = 36
 HOLZ = [(198, 148, 92), (190, 140, 86), (204, 156, 100), (186, 138, 84), (196, 146, 90)]
@@ -119,15 +121,136 @@ def schuessel():
     return im
 
 
+FLIESE, FUGE = [(226, 214, 190), (218, 206, 182), (232, 220, 196)], (188, 174, 152)
+BAUM, BAUM_HELL, BAUM_TIEF = (150, 104, 62), (188, 138, 86), (96, 64, 44)
+EISEN = (108, 108, 124)
+
+
+def leiste(d, x0, y0, x1, y1):
+    """Ein Stück Holz mit Licht von oben und Schatten unten."""
+    d.rectangle((x0, y0, x1, y1), fill=BAUM)
+    d.line((x0, y0, x1, y0), fill=BAUM_HELL)
+    d.line((x0, y1, x1, y1), fill=BAUM_TIEF)
+
+
+def vorrat(d, x, boden, art, farbe):
+    """Was sonst noch im Regal steht: Dose, Häferl oder Topf, flau, damit es nicht nach Ziel aussieht."""
+    wand = FLIESE[0]
+    f, t = misch(farbe, wand, 0.3), misch(dunkler(farbe, 0.6), wand, 0.2)
+    b, h = {"dose": (13, 18), "haeferl": (10, 10), "topf": (20, 12)}[art]
+    d.rectangle((x, boden - h, x + b, boden - 1), fill=f, outline=t)
+    if art == "dose":
+        d.rectangle((x + 1, boden - h - 3, x + b - 1, boden - h), fill=t)
+        d.rectangle((x + 3, boden - 12, x + b - 3, boden - 6), fill=misch(wand, f, 0.2))
+    elif art == "haeferl":
+        d.rectangle((x + b + 1, boden - 8, x + b + 3, boden - 4), outline=t)
+    else:
+        d.line((x - 2, boden - h, x + b + 2, boden - h), fill=t)
+        d.rectangle((x + b // 2 - 2, boden - h - 3, x + b // 2 + 2, boden - h - 1), fill=t)
+        d.line((x - 3, boden - 8, x, boden - 8), fill=t)
+        d.line((x + b, boden - 8, x + b + 3, boden - 8), fill=t)
+
+
+def regal_hell():
+    """Geflieste Küchenwand mit dem Regal von der Seite. In der Mitte bleibt sie frei, dort fährt der Korb."""
+    im = neu(BREITE, HOEHE)
+    d, r = ImageDraw.Draw(im), random.Random(47)
+    for y in range(-6, HOEHE, 22):
+        for x in range(-4, BREITE, 22):
+            d.rectangle((x, y, x + 21, y + 21), fill=r.choice(FLIESE), outline=FUGE)
+    for x, boden, art, farbe in (
+        (14, 104, "dose", (196, 96, 80)), (32, 104, "dose", (110, 150, 180)), (52, 104, "haeferl", (232, 188, 90)),
+        (16, 148, "topf", (150, 156, 170)), (50, 148, "haeferl", (120, 170, 110)), (254, 62, "haeferl", (110, 150, 180)),
+        (276, 62, "dose", (232, 188, 90)), (250, 106, "topf", (196, 96, 80)), (284, 106, "haeferl", (232, 236, 240)),
+        (258, 150, "dose", (120, 170, 110)), (278, 150, "dose", (150, 120, 170)),
+    ):
+        vorrat(d, x, boden, art, farbe)
+    for y in (104, 148):
+        leiste(d, 6, y, 78, y + 3)
+    for y in (62, 106, 150):
+        leiste(d, 242, y, 313, y + 3)
+    # Seitenwangen und oben der Balken mit der Rolle
+    for x in (0, 313):
+        d.rectangle((x, 19, x + 6, HOEHE - 1), fill=BAUM, outline=BAUM_TIEF)
+        d.line((x + 1, 20, x + 1, HOEHE - 2), fill=BAUM_HELL)
+    leiste(d, 0, 17, BREITE - 1, 21)
+    rolle, kurbel, fuss = REGAL["rolle"], REGAL["kurbel"], REGAL["brownie"]["y"]
+    x, y, halb = rolle["x"], rolle["y"], rolle["r"]
+    d.rectangle((x - 1, 22, x + 1, y - halb), fill=EISEN)
+    # Brownies Brett mit Konsole, darauf die Winde
+    leiste(d, 6, fuss, 84, fuss + 3)
+    d.polygon(((7, fuss + 4), (20, fuss + 4), (7, fuss + 15)), fill=BAUM_TIEF)
+    x, y = kurbel["x"], kurbel["y"]
+    d.rectangle((x - 2, y, x + 2, fuss - 1), fill=BAUM, outline=BAUM_TIEF)
+    return im
+
+
+def korb(teil):
+    """Ein Korb von der Seite. „hinten“ ist Henkel und Höhlung, „vorn“ das Geflecht samt roter Schleife in der Mitte."""
+    m = MASSE["korb"]
+    b, h, mitte = m["breite"], m["hoehe"], m["mitte"]
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    rand, unten = mitte - 6, h - 1
+    weide, hell, tief = (206, 150, 84), (240, 196, 122), (112, 72, 40)
+    if teil == "hinten":
+        d.arc((3, 0, b - 4, rand * 2 + 2), 180, 360, fill=tief, width=2)
+        d.arc((4, 1, b - 5, rand * 2 + 1), 190, 350, fill=hell)
+        d.rectangle((1, rand, b - 2, rand + 4), fill=(92, 58, 36))
+        return im
+    form = ((1, rand + 2), (b - 2, rand + 2), (b - 5, unten), (4, unten))
+    d.polygon(form, fill=weide, outline=tief)
+    for y in range(rand + 4, unten, 2):
+        for x in range(3, b - 3):
+            if (x // 2 + y // 2) % 2 and im.getpixel((x, y))[:3] == weide:
+                im.putpixel((x, y), dunkler(weide, 0.8))
+    d.rectangle((0, rand, b - 1, rand + 2), fill=hell, outline=tief)
+    d.line((2, mitte, b - 3, mitte), fill=(200, 64, 56))
+    d.line((3, mitte + 1, b - 4, mitte + 1), fill=(130, 36, 40))
+    d.rectangle((b // 2 - 2, mitte - 1, b // 2 + 1, mitte + 1), fill=(236, 108, 92))
+    return im
+
+
+def glas():
+    """Ein volles Wasserglas von der Seite."""
+    b, h = MASSE["glas"]["breite"], MASSE["glas"]["hoehe"]
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    d.polygon(((0, 0), (b - 1, 0), (b - 2, h - 1), (1, h - 1)), fill=(196, 230, 250), outline=(92, 132, 172))
+    d.rectangle((2, 5, b - 3, h - 3), fill=(92, 162, 220))
+    d.line((2, 5, b - 3, 5), fill=(200, 236, 255))
+    d.line((0, 0, b - 1, 0), fill=(240, 252, 255))
+    d.line((2, 1, 2, h - 3), fill=(255, 255, 255))
+    return im
+
+
+def brett():
+    """Ein kurzes Brett mit Konsole am äußeren Ende. Links wird es gespiegelt."""
+    b, h = MASSE["brett"]["breite"], MASSE["brett"]["hoehe"]
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, b - 1, 2), fill=(212, 160, 100))
+    d.line((0, 0, b - 1, 0), fill=(248, 206, 142))
+    d.line((0, 2, b - 1, 2), fill=BAUM_TIEF)
+    d.polygon(((b - 9, 3), (b - 1, 3), (b - 1, h - 1)), fill=BAUM, outline=BAUM_TIEF)
+    return im
+
+
 def baue(ziel, bogen):
     hell = tisch_hell()
-    m, g = MASSE["maus"], MASSE["geschirr"]
+    m, g, k = MASSE["maus"], MASSE["geschirr"], MASSE["korb"]
+    regal = regal_hell()
     alle = {
         "tisch-hell": hell,
         "tisch-nacht": tisch_nacht(hell),
         "maus": bogen([maus(name == "gedrueckt") for name in m["bilder"]], m["breite"], m["hoehe"]),
         "geschirr": bogen([geschirr(name) for name in g["bilder"]], g["breite"], g["hoehe"]),
         "schuessel": schuessel(),
+        "regal-hell": regal,
+        "regal-nacht": tisch_nacht(regal),
+        "korb": bogen([korb(name) for name in k["bilder"]], k["breite"], k["hoehe"]),
+        "glas": glas(),
+        "brett": brett(),
         "titel": titel("STIBITZT!"),
     }
     for name, im in alle.items():
