@@ -1,3 +1,4 @@
+/** Bestenlisten: nur Rechnen, ohne Phaser. Welche Listen es gibt und wo sie liegen, sagt jedes Spiel selbst. */
 export interface Eintrag {
   name: string;
   punkte: number;

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { levelpunkte } from '../src/punkte';
-import { gesamtliste } from '../src/rangliste';
+import { gesamtliste } from '../../gemeinsam/rangliste';
 import { Spieler } from './Spieler';
 
 const lies = (pfad: string) => JSON.parse(readFileSync(new URL(`../daten/${pfad}`, import.meta.url), 'utf8'));

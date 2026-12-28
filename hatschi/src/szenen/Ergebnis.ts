@@ -1,14 +1,16 @@
 import * as Phaser from 'phaser';
+import { Tastatur } from '../../../gemeinsam/eingabe/Tastatur';
 import type { Wer } from '../../../gemeinsam/figuren/wer';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
+import { klick } from '../../../gemeinsam/ton';
 import { Badegast } from '../darstellung/Badegast';
 import { beruehrung, steuerung } from '../eingabe';
 import { LEVEL } from '../leveldaten';
 import { Auswahl } from '../../../gemeinsam/oberflaeche/Auswahl';
-import { schreibeListe } from '../oberflaeche/listenspalte';
-import { Namenseingabe } from '../oberflaeche/Namenseingabe';
-import { benenneUm, letzterName, liste, merkeEintrag, merkeName, platz } from '../spielstand';
+import { schreibeListe } from '../../../gemeinsam/oberflaeche/listenspalte';
+import { Namenseingabe } from '../../../gemeinsam/oberflaeche/Namenseingabe';
+import { benenneUm, letzterName, liste, merkeEintrag, merkeName, platz, PLAETZE } from '../spielstand';
 import { mit, texte } from '../texte';
 import { imSpiel } from './rahmen';
 import { Vorhang } from './Vorhang';
@@ -73,7 +75,9 @@ export class Ergebnis extends Phaser.Scene {
     const { durchgang } = this.daten;
     tafel.schreibe(8, mit(durchgang === 'zuzweit' ? T.platz_zwei : T.platz, this.platz));
     tafel.schreibe(19, mit(T.punkte, this.daten.punkte), FARBE.tafel);
-    this.eingabe = new Namenseingabe(tafel, 33, letzterName(durchgang), (name) => {
+    const art = { fertig: T.fertig, knopf: 50, tippen: (an: boolean) => (Tastatur.tippen = an) };
+    this.eingabe = new Namenseingabe(tafel, 33, letzterName(durchgang), art, (name) => {
+      klick();
       if (name) merkeName(durchgang, name);
       benenneUm(durchgang, this.id, this.platz, name || NAMENLOS);
       this.eingabe = undefined;
@@ -99,7 +103,7 @@ export class Ergebnis extends Phaser.Scene {
     tafel.schreibe(6, mit(T.geschafft, level + 1), FARBE.tafel);
     tafel.schreibe(16, davonHeu ? `${mit(T.punkte, punkte)}, ${mit(T.davon_heu, davonHeu)}` : mit(T.punkte, punkte));
     tafel.schreibe(26, mit(T.summe, summe), FARBE.tafel);
-    schreibeListe(tafel, 34, listeY, B - 68, liste(durchgang, this.id), this.platz);
+    schreibeListe(tafel, 34, listeY, B - 68, liste(durchgang, this.id), { plaetze: PLAETZE, leer: texte.listen.leer }, this.platz);
     const felder = punkteliste.map(([, tue], i) => ({ x: 44, y: wahlY + i * 13, b: B - 88, h: 12, tue }));
     this.auswahl = new Auswahl(tafel, felder, punkteliste[1][1]);
     punkteliste.forEach(([text], i) => tafel.schreibe(felder[i].y + 1, text));
