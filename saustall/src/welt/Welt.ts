@@ -23,6 +23,11 @@ export class Welt {
     this.seiten = wer.map((w, i) => new Seite(level, art, w, i === 1, (e) => this.hoere(e)));
   }
 
+  /** Schritte bis zur Kontrolle, auch solange noch etwas herunterkommt */
+  get restzeit(): number {
+    return this.phase === 'regnet' ? Math.max(...this.seiten.map((s) => s.letztes)) - this.zeit + ablauf.rest : this.uhr;
+  }
+
   nimmEreignisse(): Ereignis[] {
     const liste = this.ereignisse;
     this.ereignisse = [];

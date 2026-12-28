@@ -7,12 +7,15 @@ from PIL import Image, ImageDraw
 import hatschi
 import kuckuck
 import pfoten
+import saustall
 from figuren import draw, h as rausch
 from hatschi_bad import menue as badezimmer
 from hatschi_blasen import blase, schaumball
 from hatschi_figuren import lurch
 from hintergruende import garten
 from kacheln import kacheln
+from saustall_dinge import DINGE, werfer
+from saustall_zimmer import MOEBEL, zimmer
 from stift import FARBEN as F, neu, heuhaufen
 
 B, H = 96, 64
@@ -110,7 +113,26 @@ def hatschi_szene(phase):
     return im
 
 
-SZENEN = {"heuhunger": heuhunger, "kuckuck-im-heu": kuckuck_im_heu, "zehn-pfoten": zehn_pfoten, "hatschi": hatschi_szene}
+def saustall_szene(phase):
+    """Brownie fängt, was von oben kommt, der Kasten steht schon offen."""
+    raum = zimmer((400, 20), False)
+    im = neu(B, H)
+    im.paste(raum.crop((8, 28, 8 + B, 28 + 16)), (0, 0))
+    im.paste(raum.crop((8, 132, 8 + B, 132 + 48)), (0, 16))
+    ImageDraw.Draw(im).rectangle((0, 16, B, 29), fill=raum.getpixel((40, 60)))
+    kasten, h = MOEBEL["kasten"]
+    schrank = kasten(32, h, bool(phase))
+    im.alpha_composite(schrank.crop((0, 16, 32, h)), (3, 40 - h + 16 - 3))
+    x = 66 - 10 * phase
+    schatten(im, x, 61, 34)
+    im.alpha_composite(saustall.traeger("brownie", "laufen" if phase else "stehen", ["stift", "haube", "leiberl"][: 2 + phase], bool(phase)).crop((0, 14, 48, 76)), (x - 24, 0))
+    if not phase:
+        im.alpha_composite(DINGE["leiberl"], (59, 10))
+    im.alpha_composite(DINGE["ball"], (81, 16 + 34 * phase - (4 if phase else 0)))
+    return im
+
+
+SZENEN = {"heuhunger": heuhunger, "kuckuck-im-heu": kuckuck_im_heu, "zehn-pfoten": zehn_pfoten, "hatschi": hatschi_szene, "saustall": saustall_szene}
 
 
 def baue(ziel):

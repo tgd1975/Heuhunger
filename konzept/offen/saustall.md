@@ -1,0 +1,204 @@
+# Konzept: Saustall!
+
+Stand: 2026-12-28, Konzeptphase. Gebaut ist noch nichts.
+
+Fünftes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
+
+> MUFFIN: DA KOMMT EINE SOCKE. UND NOCH EINE.
+> BROWNIE: DIE ZWEITE PASST NICHT DAZU.
+> MUFFIN: DIE ZWEITE PASST NIE DAZU.
+
+## Entschieden
+
+| Nr. | Frage | Entscheidung (2026-12-28) |
+|---|---|---|
+| E-1 | Spielform | Es regnet vom Stockbett. 10 Level, allein, miteinander und gegeneinander |
+| E-2 | Name | Saustall! |
+| E-3 | Rahmen | Eine Woche in einem Zimmer |
+| E-4 | Unters Bett stopfen | Erlaubt, kostet nur Punkte |
+
+Vorbilder sind „Kaboom!“ (1981) für das Fangen und „Klax“ (1990) für das Sortieren im Stapel.
+
+## Eine Runde
+
+1. Oben im Stockbett wackelt etwas an der Kante, dann fällt es. So sieht man kurz vorher, wohin man laufen muss.
+2. Muffin oder Brownie fängt es mit dem Korb. Darin ist Platz für **fünf Dinge**, eines über dem anderen.
+3. Vor dem passenden Möbel wird eingeräumt. Heraus kommt immer nur **das oberste Ding**, und mit ihm alles Gleiche direkt darunter.
+4. Was niemand fängt, bleibt am Boden liegen. Man kann es später aufheben.
+5. Nach etwa einer Minute ist das Bett leer. Zehn Sekunden bleiben noch für den Rest, dann geht die Tür auf.
+
+Gefangen ist also schnell etwas. Die Kunst ist, es in der richtigen Reihenfolge zu fangen.
+
+```text
+########################################
+#  1250 PUNKTE     DIENSTAG      0:42  #
+#                                      #
+#===== STOCKBETT ========\o/===========#
+#         w                            #    w Wäsche
+#                  z                   #    z Zeichnen und Basteln
+#    m                        l        #    m Mist
+#                 w                    #    l Leckerli
+#                 z                    #
+# KKKK          [KORB]            SSSS #    K Wäschekasten
+# KKKK   XX     MUFFIN  bbbbbbb   SSSS #    X Mistkübel   S Schubladen
+########################################    b unterm Bett
+```
+
+Skizze, nicht maßstäblich. Zu sehen ist das Zimmer von der Seite, auf einem Bild von 320 x 180.
+
+## Wohin damit
+
+| Was fällt | Wohin | Wie es fällt |
+|---|---|---|
+| **Wäsche:** Socken, Leiberl, Haube | Wäschekasten | Pendelt langsam herunter |
+| **Zeichnen und Basteln:** Stifte, Kleber, Papier | Schubladen | Stifte fallen gerade und schnell, Papier segelt zur Seite |
+| **Mist:** Taschentuch, leeres Sackerl | Mistkübel | Gerade, mittleres Tempo |
+| **Spielzeug:** Ball, Bauklotz, Aufziehauto | Spielzeugkiste | Springt am Boden noch einmal hoch |
+| **Leckerlis:** Karottenstück, Salatblatt, Gurkenschale | in den Mund | Gerade, mittleres Tempo |
+
+- **Leckerlis** kommen nicht in den Korb, sie werden sofort gefressen. Danach popcornt die Figur ein paar Sekunden: Sie ist schneller, und nichts wirft sie um.
+- **Erkennbar ohne Farbe:** Jede Sorte hat ein eigenes Zeichen, und dasselbe klebt am Möbel.
+
+## Steuerung
+
+Laufen, springen, ducken und ein Knopf, gleich belegt wie in Hatschi!. Der Knopf heißt immer „weg mit dem obersten Ding“, je nachdem, wo man steht:
+
+| Wo | Was der Knopf macht |
+|---|---|
+| **vor dem passenden Möbel** | Einräumen, mit allem Gleichen direkt darunter |
+| **vor dem falschen Möbel** | Nichts, das Möbel klappert nur |
+| **vor dem Bett** | Das oberste Ding darunterstopfen |
+| **sonst im Zimmer** | In Blickrichtung werfen. Zu zweit fängt es die andere Figur. Allein fängt man inzwischen etwas anderes und hat so umsortiert |
+
+| Figur | Was sie besser kann |
+|---|---|
+| **Muffin** | Kriecht und hebt dabei auf, was am Boden liegt, ohne stehen zu bleiben |
+| **Brownie** | Springt höher und macht im Stehen Männchen. So fängt sie Dinge früher. Aufheben kann sie nur im Stehen |
+
+Jedes Level geht mit beiden.
+
+## Punkte und Urteil
+
+| Was | Punkte |
+|---|---|
+| Einräumen, 1 bis 5 gleiche Dinge auf einmal | 50, 100, 200, 400, 800 für das jeweils nächste Ding |
+| Leckerli | 50 |
+| Unters Bett gestopft | 50 Abzug je Ding |
+| Liegt am Ende noch da oder ist noch im Korb | 100 Abzug je Ding |
+
+Unter null geht es nicht. Am Ende schaut jemand bei der Tür herein:
+
+- **BLITZBLANK:** Nichts liegt mehr da.
+- **NA GUT:** Höchstens ein Fünftel liegt noch da. Der nächste Tag geht auf.
+- **SAUSTALL:** Noch einmal.
+
+Was unterm Bett ist, gilt als aufgeräumt. Es kostet Punkte, sonst nichts. Auch BLITZBLANK geht damit noch.
+
+> BROWNIE: UNTERM BETT IST AUCH AUFGERÄUMT.
+
+Alle Zahlen sind Startwerte für die Probe.
+
+## Die drei Spielarten
+
+Alle drei verwenden dieselben zehn Level und sind von Anfang an offen. Bestenlisten gibt es je Level für Muffin allein, Brownie allein und miteinander.
+
+### Allein
+
+Man sucht sich Muffin oder Brownie aus.
+
+### Miteinander
+
+- Ein Zimmer, zwei Körbe, und es fällt etwa um die Hälfte mehr herunter.
+- Der Wäschekasten steht ganz links, die Schubladen stehen ganz rechts. Wer sich absprechen kann, bleibt auf einer Seite und wirft das Falsche hinüber.
+- Was die andere Figur aus der Luft fängt, zählt beim Einräumen doppelt, aber nur einmal je Ding.
+
+### Gegeneinander
+
+- Ein Klebeband teilt das Zimmer in der Mitte. Jede Seite hat ihre eigenen Möbel, unters Bett kommt man von beiden Seiten.
+- Auf beiden Seiten fällt dasselbe, zur selben Zeit und gespiegelt. Glück entscheidet also nicht.
+- Wer drei oder mehr gleiche Dinge auf einmal einräumt, schickt der anderen Seite Mist hinüber: ein Stück bei drei, zwei bei vier, drei bei fünf.
+- Jeder Tag geht an die Seite mit mehr Punkten. Wer die ganze Woche spielt, spielt um den Wochensieg.
+
+```text
+########################################
+#  LINKS 850       DIENSTAG  RECHTS 700#
+#                                      #
+#===== STOCKBETT ===\o/================#
+#       w           |           w      #
+#                   |                  #
+#   z               |               z  #
+#                   |                  #
+# KKKK XX SSSS  bbbb|bbbb  SSSS XX KKKK#
+#      MUFFIN       |       BROWNIE    #
+########################################
+```
+
+> BEI GLEICHSTAND: UNENTSCHIEDEN. BEIDE HABEN ANGEFANGEN.
+
+## Die Woche
+
+Werktags ein Level, ab Freitag zwei. Jedes bringt genau eine Neuigkeit.
+
+| Level | Tag | Was los ist | Neu |
+|---|---|---|---|
+| 1 | Montag | Das Turnsackerl ist explodiert | Wäsche, Mist, Leckerlis |
+| 2 | Dienstag | Basteln für die Schule | Schubladen, Papier segelt davon |
+| 3 | Mittwoch | Jause im Bett | Der Saugroboter |
+| 4 | Donnerstag | Alle Kisten ausgeleert | Spielzeug und die Spielzeugkiste |
+| 5 | Freitag, Nachmittag | Übernachtungsbesuch | Zwei werfen gleichzeitig |
+| 6 | Freitag, Nacht | Polsterschlacht im Finstern | Pölster, denen man ausweichen muss |
+| 7 | Samstag, Vormittag | Das Fest wird vorbereitet | Luftballons, die ganz langsam sinken |
+| 8 | Samstag, Abend | Geburtstagsfest | Die Einzelsocke hupft wieder aus dem Korb |
+| 9 | Sonntag, Früh | Die Oma hat angerufen | Möbel gehen zwischendurch zu |
+| 10 | Sonntag, Mittag | Die Oma steht vor der Tür | Alles auf einmal |
+
+Im Abspann schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt noch ein Zuckerlpapier dazu.
+
+## Wer stört
+
+| Wer | Was passiert |
+|---|---|
+| **Saugroboter** | Fährt am Boden durch und schluckt bis zu vier Dinge. Die sind weg, bringen aber keine Punkte. Wer nicht drüberspringt, dem kippt der Korb um. |
+| **Polster** | Fällt breit und schwer. Trifft er, kippt der Korb um. Am Boden löst er sich in Federn auf. |
+| **Einzelsocke** | Zählt als Wäsche. Liegt sie zu lange im Korb, hupft sie heraus und läuft davon. |
+
+Kippt der Korb um, liegt alles rundherum am Boden. Herzen gibt es keine, verloren geht nur Zeit.
+
+## Was schon da ist und was fehlt
+
+| Schon da | Neu |
+|---|---|
+| Muffin und Brownie von der Seite in `gemeinsam/`, mit allen nötigen Posen: laufen, kriechen, Männchen, springen, fressen, popcornen, Schreck | Korb mit sichtbarem Stapel |
+| Hintergrund „kinderzimmer“ als Vorlage | Zimmer mit Stockbett, vier Möbel offen und zu, Wochentage |
+| Musikstück „kinderzimmer“ | Musik für den Endspurt |
+| Schrift, Holztafel, Töne, Speicher, Rahmen | Rund 20 Dinge, Polster, Luftballon |
+| Saugroboter und Einzelsocke als bekannte Figuren | Regeln: Stapel, Einräumen, Bett, Urteil, Duell |
+
+Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zufall aus fester Saat: Dasselbe Level wirft immer dasselbe herunter, damit Bestenlisten fair bleiben. Auf Hatschi! greift das Spiel nicht zu. Was beide brauchen, etwa Teile der Eingabe, wandert vorher nach `gemeinsam/`.
+
+## Was schiefgehen kann
+
+| Risiko | Wie wahrscheinlich | Was dann |
+|---|---|---|
+| Gegeneinander wird es eng: 160 Pixel je Seite, eine Figur ist 36 breit, ab Donnerstag stehen vier Möbel da | mittel | Schmälere Möbel oder kleinere Figuren. Zeigt sich in der Probe, bevor viel gezeichnet ist |
+| Zehn Level fühlen sich gleich an | mittel | Jeder Tag braucht seine eigene Neuigkeit, nicht nur mehr Tempo |
+| „Nur das oberste“ ist für Jüngere zu streng | gering | Montag kommt mit zwei Möbeln aus und lässt Zeit zum Begreifen |
+
+## Schritte
+
+| Schritt | Inhalt | Fertig, wenn |
+|---|---|---|
+| 1 Probe | Montag, Dienstag und Donnerstag allein, dazu Donnerstag gegeneinander | Tests lösen die Level mit beiden Figuren, und es macht beim Spielen Spaß |
+| 2 Nachstellen | Tempo, Korbgröße, Punkte, Platz im Duell | Der volle Korb fühlt sich riskant an, aber nicht lästig |
+| 3 Zu zweit | Miteinander und gegeneinander fertig, mit Wochensieg | Tests spielen beide Arten durch |
+| 4 Die ganze Woche | Alle zehn Level, Störenfriede, Bestenlisten, Abspann | Jedes Level hat einen Lösungstest |
+
+## Geprüft und nicht genommen
+
+| Form | Vorbild | Idee |
+|---|---|---|
+| Schleppzug | „Flicky“, „Pac-Man“ | Alles Eingesammelte hängt als Zug hinten dran |
+| Schieben | „Sokoban“ | Ruhige Knobelräume, Dinge ans Ziel schieben |
+| Kasten packen | „Tetris“ | Gewand lückenlos in die Fächer schlichten |
+| Aufziehtiere | „ChuChu Rocket!“, „Lemmings“ | Spielzeug mit Pfeilen in die Kisten lenken |
+| Aufräummaschine | „The Incredible Machine“ | Eine Kettenreaktion bauen |

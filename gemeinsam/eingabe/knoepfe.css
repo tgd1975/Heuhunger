@@ -91,6 +91,10 @@
   grid-template-columns: var(--k);
 }
 
+[data-feld='allein'] .gruppe.pause {
+  right: calc(var(--pause-rechts, 4px) + env(safe-area-inset-right));
+}
+
 .knopf {
   width: var(--k);
   height: var(--h);

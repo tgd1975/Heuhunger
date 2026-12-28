@@ -1,0 +1,21 @@
+{
+  "tage": {
+    "montag": [
+      { "text": "STELL DICH DRUNTER, DER KORB FÄNGT VON SELBST", "bis": "faengt", "mal": 2 },
+      { "text": "DER PFEIL ZEIGT, WOHIN DAS OBERSTE GEHÖRT. DORT {tun}", "bis": "raeumtEin" },
+      { "text": "GLEICHES DIREKT ÜBEREINANDER BRINGT VIEL MEHR", "bis": "stapel" }
+    ],
+    "dienstag": [{ "text": "NEU: STIFTE UND PAPIER KOMMEN IN DIE LADEN", "bis": "raeumtEin", "mal": 2 }],
+    "donnerstag": [{ "text": "SPIELZEUG HUPFT AM BODEN NOCH EINMAL HOCH", "bis": "raeumtEin", "mal": 2 }]
+  },
+  "duell": [{ "text": "DREI GLEICHE AUF EINMAL: DRÜBEN REGNET ES MIST", "bis": "schickt" }],
+  "anlassSchritte": 260,
+  "anlass": {
+    "liegt": "WAS LIEGT, HEBST DU MIT {heben} WIEDER AUF",
+    "klappert": "DAS GEHÖRT NICHT HIERHER. UNTERS BETT PASST ALLES",
+    "stopft": "KOSTET 50 PUNKTE. LIEGEN LASSEN KOSTET 100",
+    "prallt": "DER KORB IST VOLL. ZUERST ETWAS EINRÄUMEN",
+    "frisst": "LECKERLIS MACHEN EIN PAAR SEKUNDEN LANG FLOTT",
+    "wirft": "OHNE MÖBEL FLIEGT ES NACH VORN. SO SORTIERST DU UM"
+  }
+}

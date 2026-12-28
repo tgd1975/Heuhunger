@@ -1,6 +1,6 @@
 {
   "ding": { "breite": 16, "hoehe": 14, "folge": ["socke", "leiberl", "haube", "stift", "kleber", "papier", "taschentuch", "sackerl", "apfelputz", "ball", "klotz", "auto", "karottenstueck", "salatblatt", "gurkenschale"] },
-  "korb": { "breite": 24, "hoehe": 13, "folge": ["hinten", "vorne"] },
+  "korb": { "breite": 24, "hoehe": 10, "folge": ["hinten", "vorne"] },
   "werfer": { "breite": 28, "hoehe": 20, "folge": ["weg", "schaut", "wirft"] },
   "staub": { "breite": 26, "hoehe": 12, "folge": [0, 1, 2] },
   "moebelhoehe": { "kasten": 58, "laden": 36, "kuebel": 34, "kiste": 32 }

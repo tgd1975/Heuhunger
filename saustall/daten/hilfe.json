@@ -1,0 +1,60 @@
+{
+  "titel": "Saustall!",
+  "einleitung": "Im Stockbett räumt jemand auf, indem alles hinunterfliegt. Muffin und Brownie fangen es mit dem Korb und bringen es dorthin, wo es hingehört.",
+  "abschnitte": [
+    {
+      "titel": "So geht es",
+      "punkte": [
+        "Stell dich unter das, was herunterkommt. Der Korb fängt von selbst, darin ist Platz für fünf Dinge.",
+        "Heraus kommt immer nur das oberste Ding. Der Pfeil zeigt auf das passende Möbel.",
+        "Liegt Gleiches direkt übereinander, wird es auf einmal eingeräumt. Das bringt viel mehr Punkte.",
+        "Was danebenfällt, kannst du wieder aufheben.",
+        "Leckerlis werden gleich gefressen und machen ein paar Sekunden lang flott.",
+        "Ist das Bett oben leer, bleiben noch zehn Sekunden. Dann geht die Tür auf."
+      ]
+    },
+    {
+      "titel": "Was gehört wohin?",
+      "punkte": [
+        "Socken, Leiberl und Hauben in den Wäschekasten.",
+        "Stifte, Kleber und Zeichnungen in die Laden.",
+        "Taschentücher, Sackerl und Apfelputzen in den Mistkübel.",
+        "Bälle, Bauklötze und Autos in die Spielzeugkiste.",
+        "Unters Bett passt alles, das kostet aber 50 Punkte je Ding. Liegen lassen kostet 100."
+      ]
+    },
+    {
+      "titel": "Muffin oder Brownie?",
+      "punkte": [
+        "Muffin kriecht und hebt dabei alles auf, ohne stehen zu bleiben.",
+        "Brownie springt höher und macht im Stehen Männchen. So fängt sie früher."
+      ]
+    },
+    {
+      "titel": "Gegeneinander",
+      "text": ["Ein Klebeband teilt das Zimmer, auf beiden Seiten fällt dasselbe. Wer drei oder mehr gleiche Dinge auf einmal einräumt, schickt Mist hinüber. Mehr Punkte gewinnen."]
+    },
+    {
+      "titel": "Allein",
+      "spalten": ["", "Tastatur", "Gamepad"],
+      "tasten": [
+        ["Laufen", "← → oder A und D", "Stick"],
+        ["Springen", "Leertaste, ↑ oder W", "A"],
+        ["Einräumen, stopfen, werfen", "F, Strich oder Enter", "X oder B"],
+        ["Aufheben", "↓ oder S", "Stick runter"],
+        ["Pause", "P oder Esc", "Start"]
+      ]
+    },
+    {
+      "titel": "Zu zweit",
+      "spalten": ["", "Links", "Rechts"],
+      "tasten": [
+        ["Laufen", "A und D", "← →"],
+        ["Springen", "W", "↑"],
+        ["Einräumen, stopfen, werfen", "Q", "Strich"],
+        ["Aufheben", "S", "↓"]
+      ],
+      "text": ["Oder jeder mit einem Gamepad. Am Tablet sind die Knöpfe links und rechts unten."]
+    }
+  ]
+}

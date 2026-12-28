@@ -159,6 +159,8 @@ describe('Gegeneinander', () => {
   test('drüben fällt dasselbe, zur selben Zeit und gespiegelt', () => {
     const welt = new Welt({ ...LEER, anzahl: 12, dinge: { papier: 1, socke: 1, ball: 1 } }, ['muffin', 'brownie']);
     const [a, b] = welt.seiten;
+    // Niemand fängt etwas, Brownie käme sonst früher dran.
+    a.figur.y = b.figur.y = 900;
     for (let i = 0; i < 900; i++) {
       welt.schritt({});
       const lage = (s: typeof a, x: (d: { x: number }) => number): unknown[] => s.dinge.map((d) => [d.was, x(d).toFixed(6), d.y, d.lage]);

@@ -12,6 +12,7 @@ import hintergruende
 import kacheln
 import kuckuck
 import pfoten
+import saustall
 import startbildschirm as start
 
 DATEN = Path(__file__).resolve().parents[2] / "gemeinsam" / "daten"
@@ -63,6 +64,7 @@ def main():
         im.save(ZIEL / f"kuckuck-{name}.png")
     pfoten.baue(ZIEL)
     hatschi.baue(ZIEL)
+    saustall.baue(ZIEL)
     auswahl.baue(ZIEL)
 
 

@@ -41,6 +41,11 @@ export class Seite {
     return !this.regen.length;
   }
 
+  /** Schritt, in dem das letzte Ding an die Kante kommt */
+  get letztes(): number {
+    return this.regen.at(-1)?.ab ?? 0;
+  }
+
   /** Was noch nicht aufgeräumt ist, auch im Korb und in der Luft. */
   get rest(): number {
     return this.dinge.length + this.figur.korb.length;

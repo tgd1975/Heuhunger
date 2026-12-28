@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { zeigePause } from '../../../gemeinsam/oberflaeche/Pausentafel';
 import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import { ANSICHT } from '../ansicht';
 import { Effekte } from '../darstellung/Effekte';
@@ -7,13 +8,13 @@ import { Finsternis } from '../darstellung/Finsternis';
 import { baueLevelbild } from '../darstellung/Levelbild';
 import { Stroemungsbild } from '../darstellung/Stroemungsbild';
 import { Weltbild } from '../darstellung/Weltbild';
-import { beruehrung, plaetze, steuerung } from '../eingabe';
+import belegung from '../../daten/belegung.json';
+import { beruehrung, plaetze, steuerung, TOUCH } from '../eingabe';
 import type { Steuerung } from '../eingabe/Steuerung';
 import { BONUS, LEVEL } from '../leveldaten';
 import type { Auswahl } from '../../../gemeinsam/oberflaeche/Auswahl';
 import { Hinweise } from '../oberflaeche/Hinweise';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
-import { zeigePause } from '../oberflaeche/Pausentafel';
 import { sitzordnung } from '../spielstand';
 import { mit, texte } from '../texte';
 import { musikFuer } from '../zimmer';
@@ -147,7 +148,8 @@ export class Spielszene extends Phaser.Scene {
     steuerung.leere();
     imSpiel(false);
     beruehrung.zeige([]);
-    this.pause = zeigePause(this, this.sitze.length > 1, {
+    const legende = TOUCH ? [] : belegung.legende[this.sitze.length > 1 ? 'zuZweit' : 'allein'];
+    this.pause = zeigePause(this, texte.pause, legende, {
       weiter: () => this.spieleWeiter(),
       neu: () => this.beginneNeu(),
       menue: () => this.verlasse(() => this.scene.start('zimmerkarte', { durchgang: this.daten.durchgang, level: this.daten.level })),

@@ -1,0 +1,8 @@
+.knopf.tun {
+  background: rgb(88 132 84 / 0.92);
+  box-shadow: inset 0 3px 0 rgb(170 208 150 / 0.8), inset 0 -4px 0 rgb(44 72 44 / 0.6);
+}
+
+.knopf.tun.gedrueckt {
+  background: rgb(150 192 130 / 0.95);
+}

@@ -1,0 +1,44 @@
+{
+  "allein": {
+    "ArrowLeft": ["links"], "KeyA": ["links"],
+    "ArrowRight": ["rechts"], "KeyD": ["rechts"],
+    "ArrowUp": ["sprung", "hoch"], "KeyW": ["sprung", "hoch"],
+    "ArrowDown": ["runter"], "KeyS": ["runter"],
+    "Space": ["sprung", "ok"],
+    "KeyF": ["tun"], "Slash": ["tun"],
+    "Enter": ["tun", "ok"], "NumpadEnter": ["tun", "ok"],
+    "KeyP": ["pause"], "Escape": ["pause", "zurueck"]
+  },
+  "links": { "KeyA": ["links"], "KeyD": ["rechts"], "KeyW": ["sprung"], "KeyS": ["runter"], "KeyQ": ["tun"] },
+  "rechts": { "ArrowLeft": ["links"], "ArrowRight": ["rechts"], "ArrowUp": ["sprung"], "ArrowDown": ["runter"], "Slash": ["tun"] },
+  "gamepad": {
+    "tasten": {
+      "0": ["sprung", "ok"], "1": ["tun", "zurueck"], "2": ["tun"], "9": ["pause"],
+      "12": ["hoch"], "13": ["runter"], "14": ["links"], "15": ["rechts"]
+    },
+    "stick": { "x-": ["links"], "x+": ["rechts"], "y-": ["hoch"], "y+": ["runter"] },
+    "schwelleX": 0.35,
+    "schwelleY": 0.6
+  },
+  "namen": {
+    "tastatur": { "laufen": "◀ ▶", "springen": "LEERTASTE", "tun": "F", "heben": "▼" },
+    "gamepad": { "laufen": "STICK", "springen": "A", "tun": "X", "heben": "STICK RUNTER" },
+    "touch": { "laufen": "◀ ▶", "springen": "SPRUNG", "tun": "WEG", "heben": "HEBEN" }
+  },
+  "namenZuZweit": { "laufen": "A D ODER ◀ ▶", "springen": "W ODER ▲", "tun": "Q ODER STRICH", "heben": "S ODER ▼" },
+  "legende": {
+    "allein": [
+      ["LAUFEN", "◀ ▶ ODER A D"],
+      ["SPRINGEN", "LEERTASTE, ▲ ODER W"],
+      ["WEG DAMIT", "F, STRICH ODER ENTER"],
+      ["AUFHEBEN", "▼ ODER S"]
+    ],
+    "zuZweit": [
+      ["", "LINKS", "RECHTS"],
+      ["LAUFEN", "A D", "◀ ▶"],
+      ["SPRINGEN", "W", "▲"],
+      ["WEG DAMIT", "Q", "STRICH"],
+      ["AUFHEBEN", "S", "▼"]
+    ]
+  }
+}
