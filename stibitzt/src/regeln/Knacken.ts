@@ -5,6 +5,8 @@ import { Handweg } from './Handweg';
 import { abstand, eines, inEllipse, mische, zwischen } from './rechnen';
 import type { Griff, Ort, Umfeld } from './typen';
 
+type Taste = 'links' | 'rechts';
+
 const K = knacken;
 
 export type Behaelterart = 'dose' | 'lade';
@@ -37,9 +39,11 @@ export class Knacken implements Griff {
   private nr = 0;
   private weg?: Handweg;
   private readonly letzte: Behaelterart[] = [];
-  /** Der gerade geöffnete Behälter, noch kurz an seinem Ort */
-  private offen?: Behaelter;
-  private seitAuf = 0;
+  /** Der Behälter, der eben noch da war: gerade aufgegangen oder entwischt */
+  private geradeWeg?: Behaelter;
+  private seitWeg = 0;
+  /** Der letzte Fehlklick, solange noch die zweite Hälfte eines Doppelklicks nachkommen kann */
+  private fehlklick?: { taste: Taste; ort: Ort; restMs: number };
 
   constructor(private readonly umfeld: Umfeld) {}
 
@@ -48,13 +52,19 @@ export class Knacken implements Griff {
     return this.umfeld.schwierigkeit <= K.hilfeBis;
   }
 
+  /** Der erste Klick auf die Dose sitzt, der zweite darf noch kommen. */
+  get begonnen(): boolean {
+    return this.seitKlick !== undefined;
+  }
+
   bewege(von: Ort, nach: Ort): void {
     this.weg?.weiter(von, nach);
   }
 
   druecke(ort: Ort): void {
     const z = this.behaelter;
-    if (z?.art !== 'dose' || !trifft(z, ort)) return this.daneben(ort);
+    if (z?.art !== 'dose' || !trifft(z, ort)) return this.daneben(ort, 'links');
+    this.fehlklick = undefined;
     // `seitKlick` gibt es nur, solange der Takt noch läuft.
     if (this.seitKlick !== undefined) return this.oeffne(z, ort);
     this.seitKlick = 0;
@@ -63,14 +73,15 @@ export class Knacken implements Griff {
 
   drueckeRechts(ort: Ort): void {
     const z = this.behaelter;
-    if (z?.art !== 'lade' || !trifft(z, ort)) return this.daneben(ort);
+    if (z?.art !== 'lade' || !trifft(z, ort)) return this.daneben(ort, 'rechts');
     this.oeffne(z, ort);
   }
 
   lasse(): void {}
 
   schritt(ms: number): void {
-    if (this.offen && (this.seitAuf += ms) >= K.nachklickMs) this.offen = undefined;
+    if (this.geradeWeg && (this.seitWeg += ms) >= K.nachklickMs) this.geradeWeg = undefined;
+    if (this.fehlklick && (this.fehlklick.restMs -= ms) <= 0) this.fehlklick = undefined;
     const z = this.behaelter;
     if (!z) {
       this.pause -= ms;
@@ -87,34 +98,40 @@ export class Knacken implements Griff {
     }
     // Wer noch mitten im Doppelklick ist, darf ihn fertig machen.
     if (z.alter < z.bleibt || this.seitKlick !== undefined) return;
-    this.raeumeWeg();
+    this.raeumeWeg(z);
     this.umfeld.verpasst(z);
   }
 
   unterbrich(): void {
     this.behaelter = undefined;
-    this.offen = undefined;
+    this.geradeWeg = undefined;
+    this.fehlklick = undefined;
     this.seitKlick = undefined;
     this.pause = K.ersterMs;
   }
 
   /** Falsche Taste oder daneben. Ein begonnener Doppelklick ist damit auch dahin. */
-  private daneben(ort: Ort): void {
-    // Wer im Schwung noch einmal auf das gerade Geöffnete klickt, macht nichts falsch.
-    if (this.offen && trifft(this.offen, ort)) return;
+  private daneben(ort: Ort, taste: Taste): void {
+    // Wer im Schwung noch einmal dorthin klickt oder einen Augenblick zu spät kommt, macht nichts falsch.
+    if (this.geradeWeg && trifft(this.geradeWeg, ort)) return;
+    const f = this.fehlklick;
+    this.fehlklick = undefined;
+    // Ein Doppelklick am falschen Ort ist ein Irrtum und nicht zwei.
+    if (f?.taste === taste && abstand(f.ort, ort) <= K.doppelPixel) return;
+    this.fehlklick = { taste, ort, restMs: mische(K.taktMs, this.umfeld.schwierigkeit) };
     this.seitKlick = undefined;
     this.umfeld.klirre(ort);
   }
 
   private oeffne(z: Behaelter, ort: Ort): void {
-    this.raeumeWeg();
-    this.offen = z;
-    this.seitAuf = 0;
+    this.raeumeWeg(z);
     this.umfeld.gelungen(z, z.alter, this.weg?.ruhe(ort) ?? 1);
   }
 
-  private raeumeWeg(): void {
+  private raeumeWeg(z: Behaelter): void {
     this.behaelter = undefined;
+    this.geradeWeg = z;
+    this.seitWeg = 0;
     this.seitKlick = undefined;
     this.pause = K.pauseMs;
   }

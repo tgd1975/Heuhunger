@@ -43,8 +43,8 @@ export class Knackbild implements Griffbild {
     this.schatten.clear();
     this.maus.setVisible(false);
     if (!z || !this.bild) return;
-    // Kurz bevor er verschwindet, wird er blass.
-    const rest = Math.min(1, Math.max(0, z.bleibt - z.alter) / B.gehtMs);
+    // Kurz bevor er verschwindet, wird er blass. Wer mitten im Doppelklick ist, sieht die Dose bis zum Schluss.
+    const rest = this.griff.begonnen ? 1 : Math.min(1, Math.max(0, z.bleibt - z.alter) / B.gehtMs);
     const faellt = Math.max(0, 1 - z.alter / B.plumpsMs) * B.plumpsHoch;
     this.bild.setPosition(z.x, Math.round(z.y - faellt) + (this.gedrueckt ? 1 : 0)).setAlpha(rest);
     this.schatten.fillStyle(SCHATTEN, 0.45 * rest).fillEllipse(z.x, z.y + z.h / 2 + 1, z.b + 4, 7);

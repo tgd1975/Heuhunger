@@ -151,13 +151,26 @@ describe('die Lade', () => {
     expect(runde.stuecke).toBe(1);
   });
 
-  test('die linke Taste klirrt, auch doppelt', () => {
+  test('die linke Taste klirrt, ein Doppelklick aber nur einmal', () => {
     const { runde, griff, ort } = mit('lade');
     runde.druecke(ort);
     runde.lasse(ort);
-    runde.druecke(ort);
+    warte(runde, 120);
+    runde.druecke({ x: ort.x + 2, y: ort.y });
     expect(griff.behaelter).toBeDefined();
-    expect(runde).toMatchObject({ stuecke: 0, geklirrt: 2 });
+    expect(runde).toMatchObject({ stuecke: 0, geklirrt: 1 });
+    runde.druecke(ort);
+    expect(runde.geklirrt).toBe(2);
+    warte(runde, taktWeit);
+    runde.druecke(ort);
+    expect(runde.geklirrt).toBe(3);
+  });
+
+  test('zwei Fehlklicks an verschiedenen Orten sind zwei', () => {
+    const { runde } = mit('lade');
+    runde.druecke(DANEBEN);
+    runde.druecke({ x: DANEBEN.x + knacken.doppelPixel + 1, y: DANEBEN.y });
+    expect(runde.geklirrt).toBe(2);
   });
 
   test('ist eckig, daneben klirrt es auch rechts', () => {
@@ -200,6 +213,29 @@ describe('gleich nach dem Aufgehen', () => {
     // Inzwischen steht schon der nächste da, aber weg vom Zeiger.
     runde.drueckeRechts(ort);
     expect(arten(runde)).toEqual(['klirr']);
+  });
+});
+
+describe('einen Augenblick zu spät', () => {
+  test('ein Doppelklick auf die gerade entwischte Dose klirrt nicht, sie ist trotzdem weg', () => {
+    const { runde, ort } = mit('dose');
+    warte(runde, bleibtLang + 20);
+    runde.druecke(ort);
+    warte(runde, 100);
+    runde.druecke(ort);
+    expect(arten(runde)).toEqual(['verpasst']);
+    expect(runde).toMatchObject({ entwischt: 1, geklirrt: 0 });
+  });
+
+  test('auch ein zu langsamer zweiter Klick nach dem Entwischen ist kein Lärm', () => {
+    const { runde, griff, ort } = mit('dose');
+    warte(runde, bleibtLang - 50);
+    runde.druecke(ort);
+    expect(griff.begonnen).toBe(true);
+    warte(runde, taktWeit + 20);
+    expect(griff.begonnen).toBe(false);
+    runde.druecke(ort);
+    expect(arten(runde)).toEqual(['los', 'hinweis', 'verpasst']);
   });
 });
 

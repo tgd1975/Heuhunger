@@ -53,14 +53,14 @@ Das Gemüse ist eingesperrt. Am Tisch taucht immer genau ein Behälter auf:
 | **Dose** | Doppelklick |
 | **Lade** (ein kleines Kasterl mit einer Lade) | Klick mit der rechten Taste |
 
-- **Falsche Taste oder daneben:** klirrt.
+- **Falsche Taste oder daneben:** klirrt. Ein ganzer Doppelklick am falschen Ort klirrt nur einmal.
 - **Doppelklick:** Der zweite Klick muss binnen 520 → 340 ms kommen. Zu langsam ist kein Lärm: Ist die Zeit um, erscheint „SCHNELLER: KLICK-KLICK!“, auch nach einem einzelnen Klick. Der verspätete Klick zählt schon wieder als erster. Wer noch mitten im Doppelklick ist, darf ihn fertig machen.
 - **Am Mac** zählt Klick mit gedrückter Ctrl-Taste als rechte Taste.
 - **Zeit:** Der Behälter bleibt 6 → 2,6 Sekunden, dann ist er weg und zählt als entwischt.
 - **Kniffliger:** kleiner (Dose und Lade in je zwei Größen), kürzer da, engerer Takt.
 - **Abwechslung:** nie öfter als dreimal hintereinander dasselbe.
 - **Hilfe im Bild:** Bis zur Schwierigkeit 0,35 schwebt darüber eine kleine Maus, auf der die richtige Taste leuchtet, bei der Dose blinkt sie doppelt.
-- **Geht auf:** Deckel oder Lade springt auf, das Gemüse hüpft heraus. Ein Klick zu viel auf den gerade geöffneten Behälter tut 400 ms lang nichts.
+- **Geht auf:** Deckel oder Lade springt auf, das Gemüse hüpft heraus. Ein Klick zu viel auf den gerade geöffneten oder gerade entwischten Behälter tut 400 ms lang nichts.
 
 > KNACKEN · DOSE: DOPPELKLICK, LADE: RECHTS
 > DAS GEMÜSE IST EINGESPERRT. / DIE DOSE GEHT MIT EINEM DOPPELKLICK AUF, DIE LADE / MIT DER RECHTEN MAUSTASTE. DIE FALSCHE TASTE KLIRRT.
@@ -83,10 +83,10 @@ Von der Seite: ein hohes Küchenregal bei Nacht. Oben sitzt Brownie an der Kurbe
 
 ## Der große Coup: alles durcheinander
 
-- Alle sechs Spielarten in einer Runde. Gewechselt wird nach zwei Stück, spätestens nach 12 Sekunden. Jede kommt einmal dran, bevor sich eine wiederholt, und nie zweimal hintereinander dieselbe.
+- Alle sechs Spielarten in einer Runde. Gewechselt wird nach zwei Stück, beim Schleichen und Leuchten nach einem, denn die dauern länger. Spätestens nach 9,5 Sekunden geht es weiter, so gehen sich alle sechs in einer Runde aus. Ein angefangenes Stück kostet dabei nichts. Jede kommt einmal dran, bevor sich eine wiederholt, und nie zweimal hintereinander dieselbe. Solange das Licht an ist, wird nicht gewechselt.
 - **Beim Wechsel** steht 1,2 Sekunden groß der Name da und darunter der kurze Text aus dem Menü. So lange steht die Uhr, und nichts zählt.
 - Lärm, Serie und Punkte laufen über den Wechsel weiter.
-- **Am Ende** gibt es ein Festessen: Muffin und Brownie sitzen rund neben der Beute. Die Noten vergleichen jedes Stück mit den Werten seiner eigenen Spielart. Dazu steht da, was am wenigsten geklappt hat: „ÜB NOCH: KURBELN“. Ist nichts auffallend schlecht, steht nichts da.
+- **Am Ende** gibt es ein Festessen: Muffin und Brownie sitzen rund neben der Beute. Die Noten vergleichen jedes Stück mit den Werten seiner eigenen Spielart. Dazu steht da, was am wenigsten geklappt hat: „ÜB NOCH: KURBELN“. Ist nichts auffallend schlecht oder war eine Spielart zu kurz dran, um etwas zu sagen, steht nichts da.
 - Er ist von Anfang an offen.
 
 > DER GROSSE COUP · ALLES DURCHEINANDER
