@@ -1,0 +1,1 @@
+import{a,i,r}from"./figuren-CPI1T46y.js";function n(n,t,e){let o=(Array.isArray(t)?t:[t]).map(i);n.width=Math.max(1,...o.map(a)),n.height=o.length*9;let s=n.getContext(`2d`);s&&(s.fillStyle=e,o.forEach((a,i)=>{let n=0;for(let t of a){let a=r(t);a.forEach((a,r)=>[...a].forEach((a,t)=>a===`#`&&s.fillRect(n+t,i*9+r,1,1))),n+=a[0].length+1}}))}export{n as t};
