@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
+import { zurAuswahl } from '../../../gemeinsam/rahmen/wege';
 import { starteMusik } from '../../../gemeinsam/ton';
 import { speichere, stand } from '../ablage';
 import { Buehne } from '../darstellung/Buehne';
@@ -29,7 +30,7 @@ export class Menue extends Phaser.Scene {
     const punkte = this.punkte();
     const tafel = new Holztafel(this, 196, punkte.length * 14 + 9).setY(43);
     const liste = new Menueliste(tafel, 4, punkte);
-    hoere(this, { steuer: (s) => liste.steuer(s) });
+    hoere(this, { steuer: (s) => (s === 'zurueck' ? zurAuswahl() : liste.steuer(s)) });
   }
 
   private punkte(): Menuepunkt[] {

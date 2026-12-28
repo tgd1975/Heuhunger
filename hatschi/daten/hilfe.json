@@ -1,0 +1,46 @@
+{
+  "titel": "Hatschi!",
+  "einleitung": "Nach dem Baden kommt bei jedem Nieser eine Seifenblase heraus. Fang damit den Lurch, er hat das ganze Gemüse verschluckt.",
+  "abschnitte": [
+    {
+      "titel": "So geht es",
+      "punkte": [
+        "Nies den Lurch an, dann steckt er in der Blase. Spring hinein, bevor er auskommt.",
+        "Ein sauberer Lurch gibt sein Gemüse her. Einsammeln!",
+        "Mehrere Blasen auf einmal platzen lassen bringt viel mehr Punkte.",
+        "Halt beim Springen die Taste, dann hüpfst du auf den Blasen weiter.",
+        "Sammelst du H, E und U, geht es ins Heu-Zimmer.",
+        "Trödelst du zu lang, kommt der Saugroboter."
+      ]
+    },
+    {
+      "titel": "Muffin oder Brownie?",
+      "punkte": [
+        "Muffin bläst weit und kriecht unter niedrigen Stellen durch.",
+        "Brownie macht größere Blasen und springt höher."
+      ]
+    },
+    {
+      "titel": "Allein",
+      "spalten": ["", "Tastatur", "Gamepad"],
+      "tasten": [
+        ["Laufen", "← → oder A und D", "Stick"],
+        ["Springen", "Leertaste, ↑ oder W", "A"],
+        ["Niesen", "F, Strich oder Enter", "X oder B"],
+        ["Ducken (nur Muffin)", "↓ oder S", "Stick runter"],
+        ["Pause", "Esc oder P", "Start"]
+      ]
+    },
+    {
+      "titel": "Zu zweit",
+      "text": ["An einer Tastatur, mit zwei Gamepads oder am Tablet. Am Handy ist es dafür zu eng."],
+      "spalten": ["", "Links", "Rechts"],
+      "tasten": [
+        ["Laufen", "A und D", "← und →"],
+        ["Springen", "W", "↑"],
+        ["Niesen", "Q", "Strich"],
+        ["Ducken (nur Muffin)", "S", "↓"]
+      ]
+    }
+  ]
+}

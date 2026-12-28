@@ -20,6 +20,7 @@ Alle PNGs in `public/grafik/` erzeugt `npm run grafik` (Python 3, Pillow). Geän
 | `stift.py` | Hilfen: `koerper`, `umrande`, `heuhaufen`, `dunst`, `lade_muster` |
 | `masse.json`, `atlas.py` | Zielgrößen und das Packen in `dinge.png` und `dinge.json` |
 | `startbildschirm.py` | Titel und Kulisse |
+| `auswahl.py` | Szenen für die Kacheln der Hauptseite, je Spiel zwei Bilder zu 96 x 64 |
 
 ## Neues Bild
 

@@ -60,6 +60,7 @@ describe.each(Object.keys(RATGEBER).filter((id) => !gewollt || gewollt.includes(
 /** Die Level mit getrennten Wegen haben ihren eigenen Plan. */
 describe.each(Object.keys(PLAENE).filter((id) => (gewollt ? gewollt.includes(id) : zuZweit)))('%s', (id) => {
   test('nach wildem Tastendrücken', () => {
+    const anfang = Date.now();
     let gelöst = 0;
     const lagen = Math.ceil(Number(LAGEN) / PLAENE[id].length);
     for (let n = 0; n < lagen; n++) {
@@ -74,7 +75,7 @@ describe.each(Object.keys(PLAENE).filter((id) => (gewollt ? gewollt.includes(id)
         }
       });
     }
-    tabelle.push({ level: id, art: 'wild', lagen: lagen * PLAENE[id].length, geloest: gelöst, umwege: 0, sekunden: 0 });
+    tabelle.push({ level: id, art: 'wild', lagen: lagen * PLAENE[id].length, geloest: gelöst, umwege: 0, sekunden: Math.round((Date.now() - anfang) / 1000) });
     expect(offen.filter((s) => s.startsWith(`${id} wild`))).toEqual([]);
   });
 });

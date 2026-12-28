@@ -1,43 +1,54 @@
-import figuren from '../gemeinsam/daten/figuren.json';
-import { posenbild, type Pose } from '../gemeinsam/figuren/posen';
+import { richteHilfeEin } from '../gemeinsam/hilfe/hilfe';
 import { maleText } from '../gemeinsam/schrift/textbild';
+import hilfe from './hilfe.json';
 import spiele from './spiele.json';
 
-const { breite, hoehe } = figuren.bild;
 const auswahl = document.getElementById('auswahl')!;
 
-function schrift(text: string | string[], farbe: string, klasse: string): HTMLCanvasElement {
+function schrift(text: string, farbe: string, klasse: string): HTMLCanvasElement {
   const bild = document.createElement('canvas');
   maleText(bild, text, farbe);
   bild.className = klasse;
   return bild;
 }
 
-/** Ein Bild aus dem Posenbogen der Figur. */
-function figur(wer: string, pose: Pose): HTMLCanvasElement {
-  const bild = document.createElement('canvas');
-  bild.width = breite;
-  bild.height = hoehe;
-  bild.className = 'figur';
-  const bogen = new Image();
-  bogen.onload = () => {
-    const nr = posenbild(pose);
-    const spalten = Math.floor(bogen.width / breite);
-    bild.getContext('2d')?.drawImage(bogen, (nr % spalten) * breite, Math.floor(nr / spalten) * hoehe, breite, hoehe, 0, 0, breite, hoehe);
-  };
-  bogen.src = `./grafik/${wer}.png`;
-  return bild;
-}
-
 const titel = document.createElement('h1');
 titel.setAttribute('aria-label', 'Muffin und Brownie');
 titel.append(schrift('MUFFIN UND BROWNIE', '#fffadc', 'titel'));
-auswahl.append(titel);
 
-for (const s of spiele) {
-  const karte = document.createElement('a');
-  karte.href = `./${s.id}/`;
-  karte.setAttribute('aria-label', s.titel);
-  karte.append(figur(s.bild, s.pose as Pose), schrift(s.titel, '#4a2e1c', 'name'), schrift(s.text, '#785436', 'text'));
-  auswahl.append(karte);
+const frage = document.getElementById('hilfe') as HTMLButtonElement;
+frage.append(schrift('?', '#fffadc', 'frage'));
+frage.addEventListener('click', richteHilfeEin(hilfe, { wurzel: './' }));
+
+const kacheln = spiele.map((s) => {
+  const kachel = document.createElement('a');
+  kachel.id = s.id;
+  kachel.href = `./${s.id}/`;
+  kachel.setAttribute('aria-label', `${s.titel}: ${s.text.join(' ')}`);
+  const bild = document.createElement('span');
+  bild.className = 'bild';
+  bild.style.backgroundImage = `url("./grafik/auswahl-${s.id}.png")`;
+  kachel.append(bild, schrift(s.titel, '#4a2e1c', 'name'), ...s.text.map((zeile) => schrift(zeile, '#6a4426', 'text')));
+  return kachel;
+});
+auswahl.append(titel, ...kacheln);
+
+/** Wer aus einem Spiel kommt, findet dessen Kachel ausgesucht vor. Enter geht wieder hinein. */
+function sucheAus(): void {
+  kacheln.find((k) => k.id === location.hash.slice(1))?.focus();
 }
+sucheAus();
+window.addEventListener('pageshow', sucheAus);
+
+/** Pfeiltasten: links und rechts zur nächsten, hoch und runter eine Zeile weiter. */
+window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const spalten = kacheln.filter((k) => k.offsetTop === kacheln[0].offsetTop).length;
+  const schritt = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -spalten, ArrowDown: spalten }[e.key];
+  if (!schritt) return;
+  const jetzt = kacheln.indexOf(document.activeElement as HTMLAnchorElement);
+  const ziel = jetzt < 0 ? kacheln[0] : kacheln[jetzt + schritt];
+  if (!ziel) return;
+  e.preventDefault();
+  ziel.focus();
+});
