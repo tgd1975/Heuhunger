@@ -39,6 +39,11 @@ export class Karte {
     return z === '#' || z === '=' || (z === '%' && !this.weg.has(`${spalte}/${zeile}`));
   }
 
+  /** Hat der Boden ein Loch, durch das man oben wieder hereinkommt? */
+  get bodenOffen(): boolean {
+    return [...this.daten.karte[zeilen - 1]].some((z) => z !== '#');
+  }
+
   /** Steckt ein Kasten mit Fußpunkt (x, y) in einer Mauer? */
   verbaut(x: number, y: number, halb: number, hoehe: number): boolean {
     for (let z = Math.floor((y - hoehe) / FELD); z <= Math.floor((y - 0.01) / FELD); z++) {
