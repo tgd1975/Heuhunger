@@ -13,6 +13,7 @@ import kacheln
 import kuckuck
 import pfoten
 import startbildschirm as start
+import stibitzt
 
 DATEN = Path(__file__).resolve().parents[2] / "gemeinsam" / "daten"
 ZIEL = Path(__file__).resolve().parents[2] / "public" / "grafik"
@@ -63,6 +64,7 @@ def main():
         im.save(ZIEL / f"kuckuck-{name}.png")
     pfoten.baue(ZIEL)
     hatschi.baue(ZIEL)
+    stibitzt.baue(ZIEL, bogen)
     auswahl.baue(ZIEL)
 
 

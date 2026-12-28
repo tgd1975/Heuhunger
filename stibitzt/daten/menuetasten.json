@@ -1,0 +1,6 @@
+{
+  "ArrowUp": "zurueck", "ArrowLeft": "zurueck",
+  "ArrowDown": "vor", "ArrowRight": "vor",
+  "Enter": "ok", "NumpadEnter": "ok", "Space": "ok",
+  "Escape": "raus"
+}

@@ -1,0 +1,130 @@
+import { abstand } from '../src/regeln/rechnen';
+import { Runde } from '../src/regeln/Runde';
+import { Schleichen } from '../src/regeln/Schleichen';
+import { Schnappen } from '../src/regeln/Schnappen';
+import { Tragen } from '../src/regeln/Tragen';
+import type { Ereignis, Griffart, Ort } from '../src/regeln/typen';
+
+export const SCHRITT = 1000 / 60;
+
+/** Kleiner, wiederholbarer Zufall. */
+export function wuerfel(saat: number): () => number {
+  let z = saat * 7919;
+  return () => {
+    z = (z * 1664525 + 1013904223) >>> 0;
+    return z / 2 ** 32;
+  };
+}
+
+export interface Koennen {
+  /** Pixel in der Sekunde, wenn sie frei fährt */
+  tempo: number;
+  /** Pixel in der Sekunde in der Gasse */
+  schleichtempo: number;
+  /** Zeit vom Sehen bis zum Losfahren */
+  reaktionMs: number;
+  /** So weit liegt sie höchstens daneben */
+  zittern: number;
+}
+
+export const GEUEBT: Koennen = { tempo: 420, schleichtempo: 95, reaktionMs: 230, zittern: 1.5 };
+export const ANFAENGER: Koennen = { tempo: 190, schleichtempo: 45, reaktionMs: 450, zittern: 5 };
+export const FAHRIG: Koennen = { tempo: 500, schleichtempo: 170, reaktionMs: 150, zittern: 22 };
+
+/** Spielt über dieselben Eingaben wie ein Mensch: fahren, drücken, loslassen. */
+export class Testhand {
+  readonly runde: Runde;
+  readonly ereignisse: Ereignis[] = [];
+  private ort: Ort = { x: 160, y: 99 };
+  private wartet = 0;
+  private fehler: Ort = { x: 0, y: 0 };
+  private vorhaben = '';
+  private readonly zufall: () => number;
+
+  constructor(art: Griffart, private readonly kann: Koennen, saat = 1, koennen = 0) {
+    this.runde = new Runde(art, wuerfel(saat), koennen);
+    this.zufall = wuerfel(saat + 1000);
+  }
+
+  spiele(): this {
+    while (!this.runde.vorbei) {
+      this.runde.schritt(SCHRITT);
+      this.handle();
+      this.ereignisse.push(...this.runde.nimmEreignisse());
+    }
+    return this;
+  }
+
+  zaehle(art: Ereignis['art']): number {
+    return this.ereignisse.filter((e) => e.art === art).length;
+  }
+
+  private handle(): void {
+    if (this.runde.licht > 0) return;
+    const { griff } = this.runde;
+    if (griff instanceof Schnappen) this.schnappe(griff);
+    else if (griff instanceof Schleichen) this.schleiche(griff);
+    else if (griff instanceof Tragen) this.trage(griff);
+  }
+
+  private schnappe({ ziel }: Schnappen): void {
+    if (ziel && this.fahre(`${ziel.nr}`, ziel, this.kann.tempo)) this.runde.druecke(this.ort);
+  }
+
+  private schleiche(g: Schleichen): void {
+    if (!g.aktiv) return void this.fahre(`marke${g.nr}/${g.s}`, g.marke, this.kann.tempo, 0.3);
+    const vor = g.strecke.punkt(Math.min(g.strecke.laenge, g.s + 5));
+    // Die Hand schwankt langsam um die Mitte der Gasse.
+    this.gehe({ x: vor.x, y: vor.y + Math.sin(this.runde.zeit / 260) * this.kann.zittern }, this.kann.schleichtempo);
+  }
+
+  private trage(g: Tragen): void {
+    if (g.getragen) {
+      const { bild } = g.getragen.beute;
+      const ziel = g.schuesseln.find((s) => s.wunsch === bild)!;
+      // Um die Gläser herum: zuerst waagrecht zur Lücke, dann hinunter.
+      const luecke = this.luecke(g, ziel.x);
+      const oben = this.ort.y < 88;
+      if (oben && Math.abs(this.ort.x - luecke) > 2) return void this.gehe({ x: luecke, y: Math.min(86, this.ort.y + 4) }, this.kann.tempo);
+      if (this.ort.y < 134) return void this.gehe({ x: luecke, y: 135 }, this.kann.tempo);
+      if (this.gehe(ziel, this.kann.tempo)) this.runde.lasse(this.ort);
+      return;
+    }
+    const wunsch = g.stuecke.find((s) => s.beute.bild === g.schuesseln[this.runde.stuecke % 2].wunsch)!;
+    if (this.fahre(`${wunsch.nr}`, wunsch, this.kann.tempo)) this.runde.druecke(this.ort);
+  }
+
+  /** Die Lücke zwischen den Gläsern, die am nächsten bei x liegt. */
+  private luecke(g: Tragen, x: number): number {
+    for (let weit = 0; weit < 200; weit += 2) {
+      for (const hier of [x + weit, x - weit]) {
+        if (hier > 20 && hier < 300 && g.glaeser.every((glas) => Math.abs(glas.x - hier) > 10)) return hier;
+      }
+    }
+    throw new Error('Zwischen den Gläsern ist kein Platz');
+  }
+
+  /** Fährt nach einer Schrecksekunde hin, mit einem Zielfehler. Liefert, ob sie da ist. */
+  private fahre(vorhaben: string, ziel: Ort, tempo: number, genau = 1): boolean {
+    if (vorhaben !== this.vorhaben) {
+      this.vorhaben = vorhaben;
+      this.wartet = this.kann.reaktionMs;
+      const z = this.kann.zittern * genau;
+      this.fehler = { x: (this.zufall() - 0.5) * z * 2, y: (this.zufall() - 0.5) * z * 2 };
+    }
+    this.wartet -= SCHRITT;
+    if (this.wartet > 0) return false;
+    if (!this.gehe({ x: ziel.x + this.fehler.x, y: ziel.y + this.fehler.y }, tempo)) return false;
+    this.vorhaben = '';
+    return true;
+  }
+
+  private gehe(ziel: Ort, tempo: number): boolean {
+    const weit = abstand(this.ort, ziel);
+    const q = Math.min(1, ((tempo * SCHRITT) / 1000) / Math.max(weit, 0.001));
+    this.ort = { x: this.ort.x + (ziel.x - this.ort.x) * q, y: this.ort.y + (ziel.y - this.ort.y) * q };
+    this.runde.bewege(this.ort);
+    return q === 1;
+  }
+
+}

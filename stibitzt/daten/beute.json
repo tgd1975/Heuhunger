@@ -1,0 +1,18 @@
+{
+  "schnappen": [
+    { "bild": "suesskartoffel_0", "b": 30, "h": 16 },
+    { "bild": "paprika_0", "b": 16, "h": 18 },
+    { "bild": "karotte_0", "b": 22, "h": 10 },
+    { "bild": "gurke_0", "b": 12, "h": 12 },
+    { "bild": "salat", "b": 10, "h": 9 },
+    { "bild": "leckerli", "b": 8, "h": 8 }
+  ],
+  "tragen": [
+    { "bild": "suesskartoffel_0", "b": 30, "h": 16 },
+    { "bild": "paprika_0", "b": 16, "h": 18 },
+    { "bild": "karotte_0", "b": 22, "h": 10 },
+    { "bild": "gurke_0", "b": 12, "h": 12 },
+    { "bild": "kohlrabi_0", "b": 14, "h": 23 }
+  ],
+  "schleichen": ["paprika_0", "karotte_0", "gurke_0", "kohlrabi_0", "fenchel_0"]
+}

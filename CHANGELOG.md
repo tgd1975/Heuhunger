@@ -8,6 +8,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 - Zehn Pfoten: Im Salatregen gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Alte Bestwerte bleiben stehen, sind aber leichter zu schlagen.
 
+### Neu
+
+- Neues Spiel „Stibitzt!“ als Probe: mit der Maus Gemüse vom Küchentisch holen, in Runden zu einer Minute. Schnappen (zielen und klicken), Schleichen (genau fahren) und Tragen (ziehen und ablegen). Wer danebenklickt oder anstößt, macht Lärm, beim dritten Mal geht das Licht an.
+
 ### Behoben
 
 - Hatschi!: Hinweise verdecken kein Loch im Boden mehr. In Leveln mit offenem Boden stehen sie oben unter der Kopfzeile.
