@@ -87,6 +87,7 @@ export class Rundenszene extends Phaser.Scene {
 
   private richteEingabeEin(): void {
     const { input } = this;
+    input.mouse?.disableContextMenu();
     // Finger zählen hier nicht. Bewegungen gehen auch vor dem Start hinein, damit die Runde weiß, wo der Zeiger ist.
     input.on('pointermove', (p: Phaser.Input.Pointer) => {
       if (p.wasTouch) return;
@@ -132,6 +133,8 @@ export class Rundenszene extends Phaser.Scene {
     zaehleAn(this, text, () => {
       geraeusch('wechsel');
       this.werde('laeuft');
+      // Beim Anzählen in ein anderes Fenster gewechselt: nicht ohne Hand losspielen.
+      if (!document.hasFocus()) this.pausiere();
     });
   }
 

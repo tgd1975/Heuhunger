@@ -1,7 +1,8 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import regeln from '../daten/regeln.json';
 import { Runde } from '../src/regeln/Runde';
 import type { Schnappen } from '../src/regeln/Schnappen';
+import type { Tragen } from '../src/regeln/Tragen';
 import { wuerfel } from './Testhand';
 
 const DANEBEN = { x: 160, y: 5 };
@@ -48,4 +49,42 @@ test('die Schwierigkeit bleibt zwischen 0 und 1 und nimmt etwas von der letzten 
   expect(runde.schwierigkeit).toBe(0);
   for (let i = 0; i < 80; i++) runde.gelungen(DANEBEN, 500, 1);
   expect(runde.schwierigkeit).toBe(1);
+});
+
+describe('mitten im Tragen', () => {
+  function traegt(): { runde: Runde; griff: Tragen } {
+    const runde = new Runde('tragen', wuerfel(1));
+    const griff = runde.griff as Tragen;
+    const { x, y } = griff.stuecke[0];
+    runde.druecke({ x, y });
+    expect(griff.getragen).toBeDefined();
+    runde.nimmEreignisse();
+    return { runde, griff };
+  }
+
+  test('Pause: Das Stück liegt wieder am Platz, das späte Loslassen macht keinen Lärm', () => {
+    const { runde, griff } = traegt();
+    griff.unterbrich();
+    runde.lasse({ x: 160, y: 150 });
+    expect(griff.getragen).toBeUndefined();
+    expect(griff.stuecke).toHaveLength(regeln.tragen.stuecke);
+    expect(runde.nimmEreignisse()).toEqual([]);
+  });
+
+  test('Licht an: Was man trägt, ist weg aus der Pfote', () => {
+    const { runde, griff } = traegt();
+    for (let i = 0; i < regeln.laerm.grenze; i++) runde.klirre(DANEBEN);
+    expect(griff.getragen).toBeUndefined();
+    runde.lasse({ x: 160, y: 150 });
+    expect(runde.geklirrt).toBe(regeln.laerm.grenze);
+  });
+
+  test('Rundenende: Danach zählt nichts mehr', () => {
+    const { runde, griff } = traegt();
+    runde.schritt(regeln.rundeMs);
+    expect(griff.getragen).toBeUndefined();
+    runde.lasse(griff.schuesseln[0]);
+    expect(runde.punkte).toBe(0);
+    expect(runde.nimmEreignisse()).toEqual([{ art: 'ende' }]);
+  });
 });

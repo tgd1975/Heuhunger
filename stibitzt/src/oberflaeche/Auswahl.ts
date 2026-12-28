@@ -23,7 +23,7 @@ export interface Wahl {
 export class Auswahl {
   /** Nummer des ausgesuchten Felds */
   private nr: number;
-  /** Der Tastendruck, der diese Tafel geöffnet hat, soll nicht auch gleich etwas auswählen. */
+  /** Der Druck auf Taste oder Maus, der diese Tafel geöffnet hat, soll nicht auch gleich etwas auswählen. */
   private readonly seit = performance.now();
   private readonly balken: Phaser.GameObjects.Graphics;
 
@@ -39,7 +39,9 @@ export class Auswahl {
     punkte.forEach((p, i) => {
       const flaeche = szene.add.zone(p.x, p.y, p.b, p.h).setOrigin(0).setInteractive();
       flaeche.on('pointerover', () => this.waehle(i));
-      flaeche.on('pointerup', () => {
+      flaeche.on('pointerup', (z: Phaser.Input.Pointer) => {
+        // Nur ein ganzer Klick auf dieser Tafel zählt: nicht das Loslassen nach dem Tragen und kein Klick in der Hilfe darüber.
+        if (z.downTime <= this.seit || z.downElement !== szene.game.canvas) return;
         this.waehle(i);
         this.tue(p.tue);
       });
