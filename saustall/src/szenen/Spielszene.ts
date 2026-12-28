@@ -51,6 +51,8 @@ export class Spielszene extends Phaser.Scene {
   private bilder = 0;
   /** Bilder seit der Kontrolle */
   private vorbei = 0;
+  /** Millisekunden, die eine neue Tafel noch nichts annimmt */
+  private sperre = 0;
   private geht = false;
 
   constructor() {
@@ -59,7 +61,7 @@ export class Spielszene extends Phaser.Scene {
 
   init(daten: Spieldaten): void {
     this.daten = daten;
-    this.vorrat = this.halt = this.vorbei = this.bilder = 0;
+    this.vorrat = this.halt = this.vorbei = this.bilder = this.sperre = 0;
     this.geht = false;
     this.tafel = undefined;
   }
@@ -89,6 +91,7 @@ export class Spielszene extends Phaser.Scene {
   update(_zeit: number, delta: number): void {
     if (this.geht) return;
     for (const s of new Set([steuerung, ...this.sitze.map(([, s]) => s)])) s.lies();
+    if (this.sperre > 0) return this.warte(delta);
     if (this.tafel) return this.tafel.lies(steuerung);
     if (steuerung.nimm('pause')) return this.pausiere();
     // Fast genau ein Bild gilt als genau eines, sonst ruckelt es alle paar Sekunden.
@@ -197,7 +200,7 @@ export class Spielszene extends Phaser.Scene {
     }
     const ende = (): void => {
       tafel.destroy();
-      steuerung.leere();
+      this.sperreEingaben();
       const neu = (): void => this.verlasse(() => starteSpiel(this, { runde: 'duell', tag: 0, woche: [] }));
       this.tafel = zeigeWochensieg(this, woche, this.welt.wer, [[texte.woche.neu, neu], menue]);
       const sieger = wochensieger(woche);
@@ -206,6 +209,21 @@ export class Spielszene extends Phaser.Scene {
     };
     const { tafel, auswahl } = zeigeErgebnis(this, { ...abschluss, wahl: [[texte.woche.ende, ende]] });
     this.tafel = auswahl;
+  }
+
+  /** Nimmt eine Weile weder Tasten noch Zeiger an, damit ein doppelter Druck die neue Tafel nicht gleich wegräumt. */
+  private sperreEingaben(): void {
+    this.sperre = ANSICHT.siegertafelSperreMs;
+    this.input.enabled = false;
+  }
+
+  /** Was in der Sperre gedrückt wird, ist weg. Wer noch drückt, wenn sie abläuft, muss erst loslassen. */
+  private warte(delta: number): void {
+    steuerung.leere();
+    this.sperre -= delta;
+    if (this.sperre > 0) return;
+    if (this.input.manager.pointers.some((p) => p.isDown)) this.sperre = 1;
+    else this.input.enabled = true;
   }
 
   private verlasse(tue: () => void): void {

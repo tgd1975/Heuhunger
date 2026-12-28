@@ -16,10 +16,10 @@ export class Doppelrand {
     this.zeige(false);
   }
 
-  /** x und y wie beim Bild des Dings, also unten mittig. */
-  zeichne(was: string, x: number, y: number, tiefe: number, zeit: number): void {
+  /** x, y und winkel wie beim Bild des Dings, x und y also unten mittig. */
+  zeichne(was: string, x: number, y: number, tiefe: number, zeit: number, winkel = 0): void {
     this.zeige(true);
-    this.raender.forEach((r, i) => r.setFrame(dingbild(was)).setPosition(x + RAENDER[i][0], y + RAENDER[i][1]).setDepth(tiefe - 0.01));
+    this.raender.forEach((r, i) => r.setFrame(dingbild(was)).setPosition(x + RAENDER[i][0], y + RAENDER[i][1]).setDepth(tiefe - 0.01).setAngle(winkel));
     this.funke.setPosition(x + 6, y - 11).setDepth(tiefe + 0.01).setVisible(zeit % 40 < 24);
   }
 

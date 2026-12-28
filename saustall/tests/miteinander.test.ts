@@ -6,16 +6,25 @@ import { Welt } from '../src/welt/Welt';
 import { WERTE } from '../src/welt/werte';
 import { beide, halte, inhalt, LEER, lege, mitte, packe, stille, tipp } from './hilfen';
 
-const { punkte: P, miteinander, wurf } = WERTE;
+const { punkte: P, miteinander, zimmer } = WERTE;
 const PAAR: Wer[] = ['muffin', 'brownie'];
 const zuzweit = (): Welt => stille(PAAR, 'miteinander');
 
-/** Muffin wirft nach links, Brownie steht dort, wo es herunterkommt. Alles außerhalb der Möbel. */
+/** Muffin wirft nach links, Brownie steht dort, wo es herunterkommt. */
 function zumWerfen(): Welt {
   const welt = zuzweit();
   const [m, b] = welt.figuren;
-  [m.x, m.blick, b.x, b.blick] = [110, -1, 60, 1];
+  [m.x, m.blick, b.x, b.blick] = [256, -1, 118, 1];
   return welt;
+}
+
+/** Geht wie ein Mensch zu einer Stelle und bleibt dort stehen, während das Spiel weiterläuft. */
+function gehe(welt: Welt, wer: Wer, ziel: number, schritte: number): ReturnType<typeof beide> {
+  const figur = welt.figuren.find((f) => f.wer === wer)!;
+  return Array.from({ length: schritte }, () => {
+    const weg = ziel - figur.x - figur.vx * 3;
+    return beide(welt, 1, { [wer]: Math.abs(weg) > 2 ? halte(weg < 0 ? 'links' : 'rechts') : halte() });
+  }).flat();
 }
 
 describe('Ein Zimmer, zwei Körbe', () => {
@@ -105,13 +114,15 @@ describe('Zugeworfen zählt doppelt', () => {
     beide(welt, 1, { muffin: tipp('tun') });
     beide(welt, 90, {});
     expect(b.korb).toHaveLength(1);
+    // Aus der Kiste heraus und zurückwerfen, Muffin läuft drunter.
+    gehe(welt, 'brownie', 104, 40);
     b.blick = 1;
     beide(welt, 1, { brownie: tipp('tun') });
-    const zurueck = beide(welt, 90, {});
+    const zurueck = gehe(welt, 'muffin', 242, 90);
     expect(zurueck.some((k) => k.art === 'faengt' && k.wer === 'muffin')).toBe(true);
     expect(zurueck.some((k) => k.art === 'doppelt')).toBe(false);
     expect(m.korb).toEqual([{ was: 'socke', doppelt: true }]);
-    m.x = mitte(s, 'kasten');
+    gehe(welt, 'muffin', mitte(s, 'kasten'), 200);
     beide(welt, 1, { muffin: tipp('tun') });
     expect(s.punkte).toBe(2 * P.stapel[0]);
   });
@@ -125,12 +136,14 @@ describe('Zugeworfen zählt doppelt', () => {
     m.x = mitte(s, 'kasten');
     beide(welt, 1, { muffin: tipp('tun') });
     expect(s.punkte).toBe(P.stapel[0] + 2 * P.stapel[1] + P.stapel[2]);
+    expect(s.bilanz).toMatchObject({ eingeraeumt: 3, doppelt: 1 });
   });
 
   test('selbst gefangen zählt nicht', () => {
     const welt = zumWerfen();
     const [m, b] = welt.figuren;
-    b.x = 250;
+    // Nur an der Wand kommt man dem eigenen Zuwurf nach.
+    [m.x, b.x] = [60, 250];
     packe(m, 'socke');
     beide(welt, 1, { muffin: tipp('tun') });
     // Selbst hinterher
@@ -139,7 +152,7 @@ describe('Zugeworfen zählt doppelt', () => {
     expect(m.korb).toEqual([{ was: 'socke', doppelt: false }]);
   });
 
-  test.each(['socke', 'ball'])('%s vom Boden aufgehoben oder nach dem Aufprall gefangen zählt nicht', (was) => {
+  test.each(['socke', 'ball'])('%s vom Boden aufgehoben oder nach dem Aufprall am Boden zählt nicht', (was) => {
     const welt = zumWerfen();
     const [s] = welt.seiten;
     const [m, b] = welt.figuren;
@@ -160,8 +173,9 @@ describe('Zugeworfen zählt doppelt', () => {
     // Mit vollem Stapel geworfen fliegt es hoch genug, um drüben von oben auf den vollen Korb zu kommen.
     packe(m, 'stift', 'stift', 'stift', 'stift', 'socke');
     packe(b, 'stift', 'stift', 'stift', 'stift', 'stift');
+    b.x = 133;
     beide(welt, 1, { muffin: tipp('tun') });
-    let e = beide(welt, wurf.sperre, {});
+    let e = beide(welt, miteinander.wurf.sperre, {});
     for (let i = 0; i < 90 && !e.some((k) => k.art === 'prallt'); i++) e = beide(welt, 1, {});
     expect(e.some((k) => k.art === 'prallt')).toBe(true);
     // Schnell ausgeräumt und wieder darunter
@@ -171,6 +185,103 @@ describe('Zugeworfen zählt doppelt', () => {
       beide(welt, 1, {});
     }
     expect(b.korb).toEqual([{ was: 'socke', doppelt: false }]);
+  });
+});
+
+describe('Quer durchs Zimmer', () => {
+  test('vom Wäschekasten ein Bastelding hinüber, drüben gefangen und in die Laden', () => {
+    const welt = zuzweit();
+    const [s] = welt.seiten;
+    const [m, b] = welt.figuren;
+    [m.x, b.x] = [56, 250];
+    m.blick = 1;
+    packe(m, 'stift');
+    beide(welt, 1, { muffin: tipp('tun') });
+    const flug = gehe(welt, 'brownie', 192, 90);
+    const fang = flug.find((k) => k.art === 'faengt')!;
+    expect(fang).toMatchObject({ wer: 'brownie', was: 'stift' });
+    expect('x' in fang && fang.x).toBeGreaterThan(zimmer.breite / 2);
+    expect(b.korb).toEqual([{ was: 'stift', doppelt: true }]);
+    gehe(welt, 'brownie', mitte(s, 'laden'), 90);
+    beide(welt, 1, { brownie: tipp('tun') });
+    expect(s.punkte).toBe(2 * P.stapel[0]);
+    expect(s.bilanz).toMatchObject({ eingeraeumt: 1, doppelt: 1 });
+  });
+
+  const faelle = (['muffin', 'brownie'] as Wer[]).flatMap((wer) => [0, 4].map((darunter) => [wer, darunter] as const));
+
+  /** Wirft aus dem Stand nach rechts und gibt jede Stelle der Flugbahn zurück. */
+  function bahn(wer: Wer, darunter: number, vorher: Parameters<typeof beide>[2] = {}): { x: number; y: number }[] {
+    const welt = stille([wer, wer === 'muffin' ? 'brownie' : 'muffin'], 'miteinander');
+    const [s] = welt.seiten;
+    const [f, andere] = welt.figuren;
+    [f.x, f.blick, andere.x] = [56, 1, 20];
+    packe(f, ...Array<string>(darunter + 1).fill('stift'));
+    beide(welt, 30, {});
+    beide(welt, 12, vorher);
+    beide(welt, 1, { [wer]: tipp('tun') });
+    const [d] = s.dinge;
+    const orte: { x: number; y: number }[] = [];
+    while (d.lage === 'fliegt') {
+      beide(welt, 1, {});
+      orte.push({ x: d.x, y: d.y });
+    }
+    return orte;
+  }
+
+  test.each(faelle)('%s mit %i Dingen darunter: weit genug und unter dem oberen Bett', (wer, darunter) => {
+    const orte = bahn(wer, darunter);
+    // Bis auf die Höhe eines leeren Korbs, der am Boden steht
+    const unten = orte.find((o, i) => o.y >= zimmer.boden - WERTE.korb.hoehe && o.y > orte[Math.max(0, i - 1)].y)!;
+    expect(unten.x - 56).toBeGreaterThan(125);
+    expect(unten.x - 56).toBeLessThan(160);
+    // Ein Ding ist 14 Pixel hoch, seine Oberkante bleibt unter der Bettkante.
+    expect(Math.min(...orte.map((o) => o.y)) - 14).toBeGreaterThanOrEqual(zimmer.kante - 1);
+  });
+
+  test.each(['muffin', 'brownie'] as Wer[])('%s aus dem Sprung mit vollem Korb: auch dann nicht ins obere Bett', (wer) => {
+    const orte = bahn(wer, 4, { [wer]: halte('sprung') });
+    expect(Math.min(...orte.map((o) => o.y)) - 14).toBeGreaterThanOrEqual(zimmer.kante - 1);
+  });
+
+  test.each([-45, 45])('wer %i Pixel daneben steht, läuft noch hin', (daneben) => {
+    const welt = zuzweit();
+    const [m, b] = welt.figuren;
+    [m.x, m.blick, b.x] = [56, 1, 192 + daneben];
+    packe(m, 'stift');
+    beide(welt, 1, { muffin: tipp('tun') });
+    gehe(welt, 'brownie', 192, 90);
+    expect(b.korb).toEqual([{ was: 'stift', doppelt: true }]);
+  });
+
+  test.each(['links', 'rechts'] as const)('an die Wand %s geworfen geht nichts verloren', (wohin) => {
+    const welt = zuzweit();
+    const [s] = welt.seiten;
+    const [m, b] = welt.figuren;
+    [m.x, m.blick] = wohin === 'links' ? [60, -1] : [260, 1];
+    b.x = 160;
+    packe(m, 'kleber');
+    beide(welt, 1, { muffin: tipp('tun') });
+    const e = beide(welt, 120, {});
+    expect(e.some((k) => k.art === 'liegt')).toBe(true);
+    const [d] = s.dinge;
+    expect(d.x).toBeGreaterThanOrEqual(zimmer.rand - 4);
+    expect(d.x).toBeLessThanOrEqual(zimmer.breite - zimmer.rand + 4);
+    for (let i = 0; i < 300 && s.dinge.length; i++) beide(welt, 1, { muffin: halte('runter', wohin) });
+    expect(m.korb).toHaveLength(1);
+  });
+
+  test('allein und gegeneinander fliegt es wie bisher', () => {
+    for (const wer of [['muffin'], ['muffin', 'brownie']] as Wer[][]) {
+      const welt = stille(wer);
+      const [s] = welt.seiten;
+      const [f] = welt.figuren;
+      packe(f, 'kleber');
+      f.x = 60;
+      f.blick = 1;
+      beide(welt, 1, { muffin: tipp('tun') });
+      expect([s.dinge[0].vx, s.dinge[0].vy]).toEqual([WERTE.wurf.seite, -WERTE.wurf.hoch]);
+    }
   });
 });
 

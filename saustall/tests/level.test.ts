@@ -80,6 +80,7 @@ describe.each(LEVEL.map((l) => [l.tag, l] as const))('%s', (_, level) => {
         for (const d of s.dinge) expect(d.x >= 0 && d.x <= 320 && d.y > 0 && d.y <= WERTE.zimmer.boden, `${d.was} ${d.x} ${d.y}`).toBe(true);
         for (const f of s.figuren) expect(f.korb.length).toBeLessThanOrEqual(WERTE.korb.platz);
         expect(s.punkte).toBeGreaterThanOrEqual(0);
+        expect(s.bilanz.doppelt).toBeLessThanOrEqual(s.bilanz.eingeraeumt);
       }
       for (const k of welt.nimmEreignisse()) if (k.art === 'schickt') mist += k.anzahl;
     }

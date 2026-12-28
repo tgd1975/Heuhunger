@@ -39,7 +39,7 @@ export class Dingbilder {
       if (d.doppelt) {
         const rand = this.raender.get(d.nr) ?? new Doppelrand(this.szene);
         this.raender.set(d.nr, rand);
-        rand.zeichne(d.was, bild.x, bild.y, bild.depth, this.uhr);
+        rand.zeichne(d.was, bild.x, bild.y, bild.depth, this.uhr, bild.angle);
       }
     }
   }

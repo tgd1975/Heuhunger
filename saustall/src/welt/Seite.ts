@@ -24,6 +24,7 @@ export class Seite {
   private readonly regen: Tropfen[];
   private readonly von: number;
   private readonly bis: number;
+  private readonly wurfart: 'wurf' | 'zuwurf';
 
   constructor(
     level: Leveldaten,
@@ -33,6 +34,7 @@ export class Seite {
     private readonly melde: (e: Ereignis) => void,
   ) {
     const { breite, rand } = zimmer;
+    this.wurfart = art === 'miteinander' ? 'zuwurf' : 'wurf';
     this.von = rechts ? breite / 2 + rand : rand;
     this.bis = art === 'gegeneinander' && !rechts ? breite / 2 - rand : breite - rand;
     this.moebel = stelleAuf(level, art, rechts);
@@ -189,7 +191,7 @@ export class Seite {
   private wirf(figur: Spielfigur): void {
     const { was, doppelt } = figur.korb.pop()!;
     const d = new Ding(was, figur.x, figur.blick, this.von - 4, this.bis + 4);
-    d.wirf(figur.x, figur.fangY, figur.blick, 'wurf');
+    d.wirf(figur.x, figur.fangY, figur.blick, this.wurfart);
     d.werfer = figur.wer;
     d.doppelt = doppelt;
     this.dinge.push(d);
