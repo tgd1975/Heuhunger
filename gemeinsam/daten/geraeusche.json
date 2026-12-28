@@ -21,6 +21,14 @@
     { "form": "triangle", "laut": 0.8, "dauer": 0.24, "an": 0.03, "halten": 0.5, "tonhoehe": [380, 260], "zittern": { "tempo": 26, "tiefe": 220 } }
   ] },
 
+  "dose_auf": { "laut": 0.4, "streuung": 0.06, "schichten": [
+    { "form": "sine", "laut": 0.8, "dauer": 0.09, "tonhoehe": [240, 760] },
+    { "form": "rauschen", "laut": 0.5, "dauer": 0.03, "filter": { "art": "bandpass", "hoehe": [2600], "guete": 2 } }
+  ] },
+  "lade_auf": { "laut": 0.4, "streuung": 0.06, "schichten": [
+    { "form": "rauschen", "laut": 0.8, "dauer": 0.16, "an": 0.03, "filter": { "art": "bandpass", "hoehe": [500, 1100], "guete": 1.2 } },
+    { "form": "triangle", "laut": 0.7, "dauer": 0.07, "start": 0.15, "tonhoehe": [230, 150] }
+  ] },
   "klirr": { "laut": 0.3, "streuung": 0.12, "schichten": [
     { "form": "sine", "laut": 0.7, "dauer": 0.22, "tonhoehe": [2900, 2850] },
     { "form": "sine", "laut": 0.45, "dauer": 0.16, "start": 0.03, "tonhoehe": [4350, 4300] },

@@ -8,7 +8,8 @@
         "Schnappen: hinfahren und klicken, bevor das Gemüse wegrollt. Wer flott ist, bekommt mehr Punkte.",
         "Schleichen: vom leuchtenden Kreis durch die Gasse bis zum Gemüse, ohne ein Glas anzustoßen. Klicken musst du nicht.",
         "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum. Wer zu lange warten muss, wird zappelig und fiept dann einmal.",
-        "Leuchten: Es ist finster, und die Maus hat eine Taschenlampe. Muffin kriecht nur im Licht zum Gemüse, also bleib an ihm dran. Verlierst du ihn, such seine Augen. Sitzt er zu lange im Finstern, fiept er. Klicken musst du nicht."
+        "Leuchten: Es ist finster, und die Maus hat eine Taschenlampe. Muffin kriecht nur im Licht zum Gemüse, also bleib an ihm dran. Verlierst du ihn, such seine Augen. Sitzt er zu lange im Finstern, fiept er. Klicken musst du nicht.",
+        "Knacken: Das Gemüse ist eingesperrt. Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Die falsche Taste klirrt. Dose und Lade bleiben nicht ewig stehen."
       ]
     },
     {
@@ -28,13 +29,14 @@
       "tasten": [
         ["Zielen", "Die Nase der Maus ist die Spitze"],
         ["Klicken und tragen", "Linke Maustaste"],
+        ["Lade aufmachen", "Rechte Maustaste, am Mac auch Ctrl und Klick"],
         ["Pause in der Runde", "Esc oder ein Klick auf die Uhr"],
         ["Zurück zu den Spielen", "Esc im Hauptmenü"]
       ]
     },
     {
       "titel": "Ohne Maus",
-      "text": ["Am Handy oder Tablet geht es erst, wenn eine Maus dranhängt. Ein Touchpad am Laptop geht auch, ist aber schwieriger."]
+      "text": ["Am Handy oder Tablet geht es erst, wenn eine Maus dranhängt. Ein Touchpad am Laptop geht auch, ist aber schwieriger. Die rechte Taste geht dort meistens, wenn du mit zwei Fingern tippst."]
     }
   ]
 }

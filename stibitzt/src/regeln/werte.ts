@@ -1,3 +1,4 @@
+import knacken from '../../daten/arten/knacken.json';
 import leuchten from '../../daten/arten/leuchten.json';
 import schleichen from '../../daten/arten/schleichen.json';
 import schnappen from '../../daten/arten/schnappen.json';
@@ -24,4 +25,4 @@ export interface Artwerte {
 }
 
 /** Je Spielart eine Datei unter daten/arten/ */
-export const WERTE: Record<Griffart, Artwerte> = { schnappen, schleichen, tragen, leuchten };
+export const WERTE: Record<Griffart, Artwerte> = { schnappen, schleichen, tragen, leuchten, knacken };
