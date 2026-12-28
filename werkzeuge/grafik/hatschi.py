@@ -2,14 +2,22 @@
 import json
 from PIL import Image, ImageDraw
 from figuren import draw
-from hatschi_bad import BAEDER, kacheln, kulisse, menue
+from hatschi_bad import BAEDER, feder, kacheln, kulisse, menue
 from hatschi_blasen import blase, platzer, schaumball
+from hatschi_dinge import fundstueck, inhalt, tuer
 from hatschi_figuren import HAUBE, figur, lurch, roboter
-from stift import ORT, neu, rand
+from hatschi_karte import karte
+from hatschi_keller import KELLER, abspann, trommel
+from hatschi_oberlurch import oberlurch
+from hatschi_sofa import SOFA
+from hatschi_socken import NEUE, koenig
+from hatschi_vorzimmer import MEHR
+from stift import ORT, dunst, neu, rand
 
 WURZEL = ORT.parents[1] / "hatschi" / "daten"
 DATEN = json.loads((WURZEL / "bilder.json").read_text())
 WERTE = json.loads((WURZEL / "werte.json").read_text())
+ZIMMER = json.loads((WURZEL / "zimmer.json").read_text())
 TITEL = {
     "H": ["#..#", "#..#", "#..#", "####", "#..#", "#..#", "#..#"],
     "A": [".##.", "#..#", "#..#", "####", "#..#", "#..#", "#..#"],
@@ -85,8 +93,16 @@ def bilder():
     fertig = {wer: reihe([figur(wer, p, f["breite"], f["hoehe"]) for p in f["posen"]]) for wer in ("muffin", "brownie")}
     for art in ("lurch", "hupflurch"):
         fertig[art] = reihe([lurch(art, p, g["breite"], g["hoehe"]) for p in g["posen"]])
+    for art, male in NEUE.items():
+        fertig[art] = reihe([male(p, g["breite"], g["hoehe"]) for p in g["posen"]])
+    k = DATEN["koenig"]
+    fertig["sockenkoenig"] = reihe([koenig(p, k["breite"], k["hoehe"]) for p in k["posen"]])
+    fertig["inhalt"] = reihe([inhalt(w, DATEN["inhalt"]["seite"]) for w in DATEN["inhalt"]["folge"]])
+    fertig["fundstuecke"] = reihe([fundstueck(w, DATEN["fundstuecke"]["seite"]) for w in DATEN["fundstuecke"]["folge"]])
+    fertig["tueren"] = reihe([tuer(z, ZIMMER["tuer"]["breite"], ZIMMER["tuer"]["hoehe"]) for z in DATEN["tueren"]])
+    fertig["karte"] = karte(ZIMMER["zimmer"])
     fertig["roboter"] = reihe([roboter(i, r["breite"], r["hoehe"]) for i in (0, 1)])
-    radien = {"klein": WERTE["blase"]["klein"]["radius"], "gross": WERTE["blase"]["gross"]["radius"], "huelle": WERTE["zuZweit"]["huelleRadius"]}
+    radien = {"klein": WERTE["blase"]["klein"]["radius"], "gross": WERTE["blase"]["gross"]["radius"], "huelle": WERTE["zuZweit"]["huelleRadius"], "riesig": WERTE["blase"]["gross"]["radius"] + WERTE["fundstuecke"]["shampoo"]["radiusMehr"]}
     for name, radius in radien.items():
         fertig[f"blase-{name}"] = reihe([blase(radius, i % 4, i > 3) for i in range(8)])
         fertig[f"platzt-{name}"] = reihe([platzer(radius, i) for i in range(3)])
@@ -94,6 +110,16 @@ def bilder():
     fertig["kacheln"] = kacheln()
     for name in BAEDER:
         fertig[f"bad-{name}"] = kulisse(name)
+    for name, male in MEHR.items():
+        fertig[f"bad-{name}"] = dunst(male(), (232, 232, 232), 0.3)
+    for name, male in {**SOFA, **KELLER}.items():
+        fertig[f"bad-{name}"] = dunst(male(), (196, 190, 208), 0.22)
+    fertig["abspann"] = abspann()
+    o, fe = DATEN["oberlurch"], DATEN["feder"]
+    for stufe in range(3):
+        fertig[f"oberlurch-{stufe}"] = reihe([oberlurch(p, stufe, o["breite"], o["hoehe"], WERTE["oberlurch"]["groessen"]) for p in o["posen"]])
+    fertig["trommel"] = reihe([trommel(i, DATEN["trommel"]) for i in range(4)])
+    fertig["feder"] = reihe([feder(p, fe["breite"], fe["hoehe"]) for p in fe["posen"]])
     fertig["menue"] = menue()
     fertig["titel"] = titel()
     fertig["badegaeste"] = reihe([badegast(w, n) for w in ("muffin", "brownie") for n in (False, True)])

@@ -12,7 +12,73 @@
     ],
     "streich": [
       { "text": "DIE STRÖMUNG TREIBT DIE BLASEN ZUSAMMEN. WARTEN LOHNT SICH.", "bis": "kette" }
+    ],
+    "abfluss": [
+      { "text": "DER ABFLUSS IST OFFEN: UNTEN HINAUS HEISST OBEN HEREIN.", "bis": "umlauf" }
+    ],
+    "vorhang": [
+      { "text": "DER HUPFLURCH HÜPFT. ZIEL DORTHIN, WO ER LANDET.", "bis": "beute", "mal": 2 }
+    ],
+    "zugluft": [
+      { "text": "ES ZIEHT. DIE BLASEN FAHREN EINMAL RUNDHERUM.", "bis": "kette" }
+    ],
+    "schuhregal": [
+      { "text": "MUFFIN KRIECHT UNTEN DURCH, BROWNIE KOMMT HÖHER HINAUF.", "bis": "faengt" }
+    ],
+    "licht": [
+      { "text": "FLANKERL PRALLEN ÜBERALL AB. DAS LICHT ZIEHT DIE BLASEN AN.", "bis": "beute", "mal": 2 }
+    ],
+    "foehn": [
+      { "text": "UNTER DER KLUPPE NICHT STEHEN BLEIBEN.", "bis": "schnalzt" }
+    ],
+    "sockenkoenig": [
+      { "text": "ZU GROSS FÜR EINE BLASE. KLEB IHN VOLL...", "bis": "klebt", "mal": 4 },
+      { "text": "...UND SPRING HINEIN. JE MEHR AUF EINMAL, DESTO BESSER.", "bis": "trifft", "mal": 4 }
+    ],
+    "finster": [
+      { "text": "FINSTER. JEDER NIESER MACHT EIN BISSERL LICHT.", "bis": "niest", "mal": 3 }
+    ],
+    "einzelsocken": [
+      { "text": "SOCKEN AUFWECKEN, WEGHÜPFEN, AUFLAUFEN LASSEN.", "bis": "beute", "mal": 2 }
+    ],
+    "vase": [
+      { "text": "DIE VASE TROPFT. EINE WASSERBLASE PUTZT DIE GANZE STIEGE.", "bis": "weggetragen" }
+    ],
+    "broesel": [
+      { "text": "KEKSBRETTER ZERBRÖSELN UNTER DIR. SIE WACHSEN WIEDER NACH.", "bis": "broeselt", "mal": 3 }
+    ],
+    "federkern": [
+      { "text": "ROTE TELLER SIND FEDERN. DRAUFSTEIGEN GENÜGT.", "bis": "federt" }
+    ],
+    "kellerstiege": [
+      { "text": "IM KELLER WOHNEN ALLE. OBEN IN DER MITTE SAMMELT ES SICH.", "bis": "beute", "mal": 2 }
+    ],
+    "waescheleine": [
+      { "text": "EINE KLUPPE AM BODEN IST LEICHTE BEUTE.", "bis": "schnalzt", "mal": 2 }
+    ],
+    "waschmaschine": [
+      { "text": "DIE TROMMEL DREHT DIE BLASEN MIT. ROTE PFEILE: GLEICH ANDERSHERUM.", "bis": "umschwung", "mal": 2 }
+    ],
+    "saugroboter": [
+      { "text": "ER IST LANGSAM, ABER ER GIBT NICHT AUF. IN BEWEGUNG BLEIBEN.", "bis": "beute", "mal": 2 }
+    ],
+    "oberlurch": [
+      { "text": "KLEB IHN VOLL UND SPRING HINEIN, WIE BEIM KÖNIG.", "bis": "trifft", "mal": 3 },
+      { "text": "ER ZERFÄLLT! DIE KLEINEN EINFANGEN, BEVOR SIE HEIMFINDEN.", "bis": "beute", "mal": 3 }
     ]
   },
-  "wickelt": { "text": "EINGEWICKELT! STRAMPELN: IRGENDWAS DRÜCKEN.", "schritte": 240 }
+  "anlass": {
+    "warnt:oberlurch": "WIRD ER ROT, ROLLT ER GLEICH LOS. HINAUF AUF EIN BRETT!",
+    "heimweh": "DEN KLEINEN ZIEHT ES HEIM. FANG IHN, SONST WÄCHST DER GROSSE!",
+    "wickelt": "EINGEWICKELT! STRAMPELN: IRGENDWAS DRÜCKEN.",
+    "besuch:wasser": "WASSERBLASE: PLATZEN LASSEN, UND ES RINNT ALLES HINUNTER.",
+    "besuch:foehn": "FÖHNBLASE: BLÄST IN DIE RICHTUNG, IN DIE DU LÄUFST.",
+    "besuch:buchstabe": "H, E UND U SAMMELN. DANN GEHT ES INS HEU-ZIMMER.",
+    "besuch:hilfe": "DAS HERZ HILFT: ES PACKT ALLE AUF EINMAL EIN.",
+    "findet:shampoo": "SHAMPOO: EINE WEILE GRÖSSERE BLASEN.",
+    "findet:schwamm": "SCHWAMM: EINE WEILE SCHNELLER.",
+    "findet:ente": "DIE ENTE FÄHRT MIT UND HÄLT EINMAL DEN KOPF HIN.",
+    "warnt:einzelsocke": "DIE SOCKE IST WACH! AUF GLEICHER HÖHE RENNT SIE LOS."
+  },
+  "anlassSchritte": 260
 }
