@@ -88,7 +88,7 @@ export class Regen {
     const antwort = blatt.zeile.tippe(z, jetzt);
     if (antwort !== 'fertig') return { antwort };
     this.entferne(blatt);
-    const punkte = blatt.wort.length * W.punkte.jeZeichen + (blatt.zeile.fehler ? 0 : W.punkte.fehlerfrei);
+    const punkte = blatt.wort.length * W.punkte.jeZeichen + (blatt.zeile.fehler ? 0 : W.punkte.fehlerfrei) + fruehbonus(blatt.weg);
     this.punkte += punkte;
     this.gefangen += 1;
     this.zeichen += blatt.wort.length;
@@ -134,6 +134,11 @@ export class Regen {
     const i = this.offen.findIndex((w) => !this.blaetter.some((b) => anfang(b.wort) === anfang(w)));
     return this.offen.splice(Math.max(0, i), 1)[0];
   }
+}
+
+/** Ganz oben gibt es den vollen Bonus, am Boden keinen. */
+function fruehbonus(weg: number): number {
+  return Math.round(W.punkte.frueh * (1 - weg));
 }
 
 function begrenzt(ms: number): number {

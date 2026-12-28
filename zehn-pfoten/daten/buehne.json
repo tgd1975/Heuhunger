@@ -8,7 +8,7 @@
   "papier": { "x": 8, "y": 17, "rand": 12, "zeile": 12 },
   "tippbrief": { "zeile": 26, "rand": 12, "y": 24 },
   "blatt": { "breiten": [64, 96, 136], "rand": 32, "bahnen": [68, 160, 252], "oben": -18, "unten": 132, "schaukeln": 5 },
-  "regen": { "boden": 172 },
+  "regen": { "plusAb": 42, "boden": 172 },
   "lektionswahl": { "spalten": 5, "x": 8, "y": 22, "breite": 58, "hoehe": 62, "luft": 3, "unten": 156 },
   "rennen": { "von": 62, "bis": 268, "ich": 108, "rekord": 134 },
   "farben": {

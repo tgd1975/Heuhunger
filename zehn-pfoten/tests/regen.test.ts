@@ -39,6 +39,19 @@ describe('Salatregen', () => {
     expect(r.punkte).toBe(werte.regen.blaetter * werte.regen.punkte.gefressen);
   });
 
+  it('je weiter oben das Blatt, desto mehr Punkte', () => {
+    const fange = (weg: number): number => {
+      const r = new Regen(4, {}, zufallsfolge());
+      r.aktualisiere(BILD);
+      const [blatt] = r.blaetter;
+      blatt.weg = weg;
+      for (let i = 1; r.gefangen === 0; i++) r.tippe(blatt.zeile.soll!, i * 300);
+      return r.punkte - blatt.wort.length * werte.regen.punkte.jeZeichen - werte.regen.punkte.fehlerfrei;
+    };
+    const { frueh } = werte.regen.punkte;
+    expect([0, 0.5, 0.999].map(fange)).toEqual([frueh, frueh / 2, 0]);
+  });
+
   it('wird langsamer, wenn etwas landet, und schneller, wenn man fängt', () => {
     const langsam = new Regen(4, {}, zufallsfolge());
     spiele(langsam, 0);
