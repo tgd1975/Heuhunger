@@ -39,5 +39,5 @@
     "ohneWiederholung": 12
   },
   "schnell": { "abLektion": 4, "anzahl": 8, "bekannte": 5 },
-  "ablauf": { "grossAbLektion": 11, "zeigtWoerter": 4, "zeigtTasten": 6 }
+  "ablauf": { "grossAbLektion": 10, "zeigtWoerter": 4, "zeigtTasten": 6 }
 }

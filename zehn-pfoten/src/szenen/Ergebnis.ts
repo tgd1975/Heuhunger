@@ -10,7 +10,7 @@ import { Menueliste, type Menuepunkt } from '../oberflaeche/Menueliste';
 import { t } from '../oberflaeche/texte';
 import { Vergleichsbild } from '../oberflaeche/Vergleichsbild';
 import { lektionen } from '../uebung/lektionen';
-import { allesGeschafft, istFrei, offenerTeil } from '../uebung/stand';
+import { briefFrei, istFrei, offenerTeil } from '../uebung/stand';
 import { insTeil, zumMenue, zurLektion, type Ergebnisdaten } from './wege';
 
 const B = 200;
@@ -86,7 +86,7 @@ export class Ergebnis extends Phaser.Scene {
     const teil = offenerTeil(stand, nr);
     const punkte: Menuepunkt[] = [];
     if (teil) punkte.push({ text: () => t('weiter_teil', { teil: t(`teil_${teil}`) }), tue: () => insTeil(this, nr, teil) });
-    else if (allesGeschafft(stand)) punkte.push({ text: () => t('weiter_tippen'), tue: () => void this.scene.start('brieftippen') });
+    else if (briefFrei(stand)) punkte.push({ text: () => t('weiter_tippen'), tue: () => void this.scene.start('brieftippen') });
     else if (nr < lektionen.length && istFrei(stand, nr + 1)) punkte.push({ text: () => t('weiter_lektion', { nr: nr + 1 }), tue: () => zurLektion(this, nr + 1) });
     if (art !== 'brief') punkte.push({ text: () => t('nochmal_spielen'), tue: () => insTeil(this, nr, art) });
     punkte.push({ text: () => t('aufhoeren'), tue: () => zumMenue(this) });

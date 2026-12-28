@@ -89,11 +89,6 @@ export function sturmFrei(s: Stand): boolean {
   return geschafftBis(s) >= werte.sturm.abLektion;
 }
 
-export function allesGeschafft(s: Stand): boolean {
-  return geschafftBis(s) === lektionen.length;
-}
-
-/** Wer den Brief schon einmal abgeschickt hat, darf ihn immer tippen, auch wenn Lektionen dazukommen. */
 export function briefFrei(s: Stand): boolean {
-  return s.geliefert || allesGeschafft(s);
+  return geschafftBis(s) === lektionen.length;
 }

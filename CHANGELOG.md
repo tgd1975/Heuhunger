@@ -7,7 +7,6 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 ### Bruch
 
 - Zehn Pfoten: Der Salatregen in den Lektionen ist gemütlicher: weniger Blätter, kurze Wörter, langsamer, und er wird nicht mehr schneller. Dazu gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Die Bestwerte im Salatregen beginnen deshalb neu, geschaffte Lektionen bleiben.
-- Zehn Pfoten: Groß und klein hat jetzt eine eigene Lektion 11. Wer den Brief noch nicht abgeschickt hat, macht sie vorher.
 
 ### Neu
 
@@ -19,8 +18,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Behoben
 
-- Zehn Pfoten: Lektion 8 und 9 verlangten die Leertaste, ohne dass sie je dran war. Jetzt lernt man sie in Lektion 10, vorher kommt sie nicht vor.
-- Zehn Pfoten: Beim Üben steht alles in Großbuchstaben da, wie auf den Tasten. Vorher sah es so aus, als bräuchte man die Umschalttaste.
+- Zehn Pfoten: Lektion 8 und 9 verlangten die Leertaste, ohne dass sie je dran war. Lektion 10 bringt jetzt Leertaste, Punkt, Komma und Umschalttaste, die Buchstaben sind alle vorher dran.
+- Zehn Pfoten: Vor Lektion 10 steht alles in Großbuchstaben da, wie auf den Tasten, und Groß und Klein ist egal. Vorher sah es so aus, als bräuchte man die Umschalttaste.
 - Hatschi!: Der Pauseknopf liegt am Tablet nicht mehr auf dem Knopf zum Ducken.
 - Hatschi!: Hinweise verdecken kein Loch im Boden mehr. In Leveln mit offenem Boden stehen sie oben unter der Kopfzeile.
 

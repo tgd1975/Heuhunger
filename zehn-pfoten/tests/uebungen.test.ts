@@ -103,8 +103,8 @@ describe('Finden', () => {
 
   it('verlangt in der letzten Lektion Groß- und Kleinbuchstaben genau, davor nie', () => {
     const uhr = new Uhr();
-    expect(new Finden(10, {}, zufallsfolge(), 0).tippe('x', 1)).toBe('richtig');
-    const f = new Finden(11, {}, zufallsfolge(), 0);
+    expect(new Finden(9, {}, zufallsfolge(), 0).tippe('b', 1)).toBe('richtig');
+    const f = new Finden(10, {}, zufallsfolge(), 0);
     while (f.soll === klein(f.soll)) f.tippe(f.soll, uhr.nach(500));
     expect(f.tippe(klein(f.soll), uhr.nach(500))).toBe('falsch');
     expect(f.tippe(f.soll, uhr.nach(500))).toBe('richtig');
