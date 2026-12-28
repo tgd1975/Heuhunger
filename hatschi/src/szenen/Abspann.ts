@@ -16,8 +16,12 @@ import { zurKarte } from './wege';
 const T = texte.abspann;
 /** Wer nacheinander vorbeizieht, passend zu den Namen */
 const PARADE: (Gegnerart | 'roboter')[] = ['lurch', 'hupflurch', 'flankerl', 'einzelsocke', 'kluppe', 'roboter'];
-const BODEN = 168;
-const ABSTAND = 58;
+const BODEN = 153;
+/** Die Namen stehen unter dem Zug, damit sie das Gemüse nicht verdecken. */
+const NAMEN = 158;
+/** Weiter rechts liegen die Knöpfe. */
+const NAMEN_BIS = 236;
+const ABSTAND = 74;
 const TEMPO = 0.62;
 const ZEILE_BILDER = 210;
 const NIES_ALLE = 260;
@@ -51,13 +55,13 @@ export class Abspann extends Phaser.Scene {
     this.gemuese = Array.from({ length: 34 }, (_, i) => {
       const reihe = i < 14 ? 0 : i < 24 ? 1 : i < 31 ? 2 : 3;
       const nr = i - [0, 14, 24, 31][reihe];
-      return neuesBild(this, 160 + (nr - [6.5, 4.5, 3, 1][reihe]) * 13, 146 - reihe * 9, futter.stufen[(i * 3 + reihe) % futter.stufen.length].bild).setOrigin(0.5, 1).setDepth(4 - reihe);
+      return neuesBild(this, 160 + (nr - [6.5, 4.5, 3, 1][reihe]) * 13, 138 - reihe * 9, futter.stufen[(i * 3 + reihe) % futter.stufen.length].bild).setOrigin(0.5, 1).setDepth(4 - reihe);
     });
     this.zug = PARADE.map((art, i) => ({
       art,
       ab: i * ABSTAND,
       bild: this.add.sprite(-40, BODEN, `hatschi-${art}`, art === 'roboter' ? 0 : gegnerbild('sauber')).setOrigin(0.5, 1).setDepth(10),
-      name: schreibeGross(this, 0, BODEN - 34, T.namen[i], 1).setDepth(11),
+      name: schreibeGross(this, 0, NAMEN, T.namen[i], 1).setDepth(11),
     }));
     const wer: Wer[] = daten.durchgang === 'zuzweit' ? ['muffin', 'brownie'] : [daten.durchgang];
     wer.forEach((w, i) => this.zug.push({ art: w, ab: PARADE.length * ABSTAND + 14 + i * 34, bild: this.add.sprite(-40, BODEN, `hatschi-${w}`).setOrigin(0.5, 1).setDepth(12) }));
@@ -94,7 +98,7 @@ export class Abspann extends Phaser.Scene {
         if (niest && x > 0 && x < 320 && !z.bild.getData('nies')) this.niese(z.art, x);
         z.bild.setData('nies', niest);
       }
-      z.name?.setX(Math.round(x - z.name.getData('breite') / 2)).setVisible(x > 24 && x < 296);
+      z.name?.setX(Math.round(x - z.name.getData('breite') / 2)).setVisible(x > 24 && x + z.name.getData('breite') / 2 < NAMEN_BIS);
     }
   }
 

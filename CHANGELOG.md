@@ -6,7 +6,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Neu
 
-- Hatschi! hat jetzt zehn Level in Badezimmer und Vorzimmer: Flankerl, Einzelsocken, Kluppen und der Sockenkönig, dazu Wasser- und Föhnblasen, Fundstücke, H-E-U-Buchstaben für das Heu-Zimmer, eine Karte mit Türen und Bestenlisten je Level. Spielstände der Probe gelten weiter.
+- Hatschi! ist fertig: 20 Level in Badezimmer, Vorzimmer, unterm Sofa und im Keller, mit Flankerln, Einzelsocken, Kluppen, dem Sockenkönig und dem Oberlurch. Dazu Wasser- und Föhnblasen, Fundstücke, H-E-U-Buchstaben für das Heu-Zimmer, Bröselbretter, Federn, eine Waschmaschine, eine Karte mit Türen, Bestenlisten je Level und ein Abspann. Spielstände der Probe gelten weiter.
 
 ## 0.5.0 – 2026-12-27
 
