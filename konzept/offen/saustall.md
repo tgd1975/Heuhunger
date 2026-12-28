@@ -78,7 +78,7 @@ Laufen, springen, ducken und ein Knopf, gleich belegt wie in Hatschi!. Der Knopf
 
 Jedes Level geht mit beiden.
 
-Vor dem ersten Tag erklärt eine Tafel die Steuerung, passend zum Gerät: je einmal für Muffin, für Brownie und fürs Gegeneinander. Danach steht sie in der Pause und in der Hilfe.
+Vor dem ersten Tag erklärt eine Tafel die Steuerung, passend zum Gerät: je einmal für Muffin, für Brownie, fürs Miteinander und fürs Gegeneinander. Danach steht sie in der Pause und in der Hilfe.
 
 ## Punkte und Urteil
 
@@ -113,7 +113,9 @@ Man sucht sich Muffin oder Brownie aus.
 
 - Ein Zimmer, zwei Körbe, und es fällt etwa um die Hälfte mehr herunter.
 - Der Wäschekasten steht ganz links, die Schubladen stehen ganz rechts. Wer sich absprechen kann, bleibt auf einer Seite und wirft das Falsche hinüber.
-- Was eine Figur wirft und die andere aus der Luft fängt, zählt beim Einräumen doppelt, aber nur einmal je Ding. Im Korb sieht man ihm das an.
+- Was eine Figur wirft und die andere aus der Luft fängt, zählt beim Einräumen doppelt, aber nur einmal je Ding. Im Korb sieht man ihm das an, und es bleibt doppelt, auch wenn es noch einmal fliegt oder am Boden landet. Was vorher den Boden berührt oder von einem vollen Korb abspringt, gilt nicht als zugeworfen.
+- Ein Wurf fliegt hier fast durch das halbe Zimmer, viel weiter als allein.
+- Über dem Pfeil am Möbel steht M oder B, damit man weiß, für wessen Korb er gilt.
 - Punkte und Urteil gehören beiden zusammen. Der nächste Tag geht wie allein ab NA GUT auf, mit eigenem Fortschritt.
 - Stehen beide unter demselben Ding, fängt es, wessen Korb es zuerst erreicht. Bei Gleichstand bekommt es, wer näher dran ist. Die Figuren stehen einander nicht im Weg.
 
@@ -201,7 +203,7 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 | Stufe 3 (Zu zweit) | Miteinander und gegeneinander fertig, mit Wochensieg | Tests spielen beide Arten durch |
 | Stufe 4 (Die ganze Woche) | Alle zehn Level, Störenfriede, Bestenlisten, Abspann | Jedes Level hat einen Lösungstest |
 
-**Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander, Wochensieg, Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
+**Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander und Wochensieg sind seit Stufe 3 dabei. Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
 
 ## Geprüft und nicht genommen
 
