@@ -2,7 +2,7 @@
 import json
 from PIL import ImageDraw
 from figuren import draw
-from saustall_dinge import DINGE, ding, korb, polster, sauger, sitzt, stern, werfer
+from saustall_dinge import DINGE, ding, korb, kram, oma, polster, sauger, sitzt, stern, werfer, zuckerlpapier
 from saustall_zimmer import MOEBEL, menue, zimmer
 from stift import FARBEN as F, ORT, dunkler, neu, umrande
 
@@ -80,6 +80,11 @@ def bilder():
     for nacht, zusatz in ((False, ""), (True, "-nacht")):
         fertig[f"zimmer-allein{zusatz}"] = zimmer((bett["x"], bett["b"]), False, nacht)
         fertig[f"zimmer-halb{zusatz}"] = zimmer((halb["x"], 320 - 2 * halb["x"]), True, nacht)
+    fertig["zimmer-abspann"] = zimmer((bett["x"], bett["b"]), False, leer=True)
+    m = DATEN["oma"]
+    fertig["oma"] = reihe([oma(p, m["breite"], m["hoehe"]) for p in m["folge"]])
+    fertig["papier"] = zuckerlpapier(DATEN["papier"]["breite"], DATEN["papier"]["hoehe"])
+    fertig["kram"] = kram(DATEN["kram"]["breite"], DATEN["kram"]["hoehe"])
     fertig["menue"] = menue()
     fertig["titel"] = titel()
     return fertig

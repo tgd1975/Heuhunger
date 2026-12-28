@@ -6,6 +6,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Neu
 
+- Saustall!: Bestenlisten mit Namen. Jeder Tag hat fünf Plätze für Muffin, für Brownie und fürs Miteinander, dazu kommt eine Liste über alle Tage. Wer den Sonntagmittag schafft, bekommt am Schluss noch Besuch. Und in den letzten Sekunden jedes Tages wird die Musik hektisch.
 - Saustall!: das Wochenende, damit ist die Woche voll. Am Samstag sinken Luftballons im Schneckentempo. Am Abend hupft die Einzelsocke wieder aus dem Korb und rennt davon. Am Sonntag ruft die Oma an, und wo das Kind mit dem Telefon sitzt, geht nichts hinein. Am Sonntagmittag steht sie vor der Tür, und alles kommt auf einmal. Na gut, schön nacheinander.
 - Saustall!: drei neue Tage. Am Mittwoch kommt der Saugroboter: drüberhupfen, sonst kippt der Korb um, und was am Boden liegt, schluckt er. Am Freitag ist Übernachtungsbesuch da, und zwei werfen gleichzeitig. In der Freitagnacht fliegen im Finstern die Pölster. Alle drei gehen allein, miteinander und gegeneinander.
 - Saustall!: Die Tage stehen jetzt in zwei Spalten. Suchst du einen aus, steht darunter, was dort los ist. Wer den Donnerstag schon geschafft oder mit Punkten gespielt hat, behält ihn.

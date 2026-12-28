@@ -231,6 +231,8 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 
 **Stand Stufe 4b:** Die zehn Tage sind da. Dazugekommen ist, was der Plan offen gelassen hat: Die Einzelsocke bleibt rund sechs Sekunden im Korb, die letzten anderthalb davon zappelt sie, und wer sie wieder aufhebt, stellt die Uhr neu. Wird sie im letzten Moment eingeräumt, ist sie weg. Den Saugroboter überlebt sie nicht, er schluckt sie wie alles, was liegt. Unter den letzten vier Dingen eines Tages ist kein Luftballon, sonst wartet man am Ende nur. Und am Sonntagmittag zählt die Einzelsocke nicht als Störenfried für „nie zwei zugleich“: Das gilt für Saugroboter, Polster und gesperrte Möbel.
 
+**Stand Stufe 4c:** Bestenlisten, Schluss und die Musik für den Endspurt sind da. Festgelegt ist dabei, was der Plan offen gelassen hat: Die Liste eines Tags kommt nach dem Druck auf der Abrechnung, egal was man dort gewählt hat, und danach geht es so weiter wie gewählt. Nach dem geschafften Sonntagmittag steht auf der Abrechnung nur WEITER, weil ohnehin der Schluss folgt. In den Listen zum Nachschauen stehen zuerst alle Tage zusammen, dann je zwei Tage auf einer Seite. Im Endspurt spielt das vorhandene Stück `finale`, in der Pause wieder `kinderzimmer`. Neue Musik gibt es keine. Die Namenseingabe, die Rangliste und die Listenspalte liegen für alle Spiele in `gemeinsam/`.
+
 **Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander und Wochensieg sind seit Stufe 3 dabei. Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
 
 ## Geprüft und nicht genommen

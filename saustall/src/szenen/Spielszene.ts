@@ -1,9 +1,11 @@
 import * as Phaser from 'phaser';
 import type { Auswahl } from '../../../gemeinsam/oberflaeche/Auswahl';
+import type { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { zeigePause } from '../../../gemeinsam/oberflaeche/Pausentafel';
 import { imSpiel } from '../../../gemeinsam/rahmen/imSpiel';
 import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import belegung from '../../daten/belegung.json';
+import { kommtAbspann, musikFuer } from '../ablauf';
 import { ANSICHT } from '../ansicht';
 import { Dingbilder } from '../darstellung/Dingbilder';
 import { Effekte } from '../darstellung/Effekte';
@@ -14,18 +16,19 @@ import { Zimmerbild } from '../darstellung/Zimmerbild';
 import { beruehrung, plaetze, steuerung, TOUCH } from '../eingabe';
 import type { Steuerung } from '../eingabe/Steuerung';
 import { LEVEL } from '../leveldaten';
+import { Bestenplatz, NAMENLOS } from '../oberflaeche/Bestenplatz';
 import { zeigeErgebnis, zeigeWochensieg } from '../oberflaeche/Ergebnistafel';
 import { Hinweise } from '../oberflaeche/Hinweise';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
 import { zeigeSteuerung } from '../oberflaeche/Steuerungstafel';
-import { bestleistung, hinweisErledigt, merkeHinweis, merkeTag, offen, sitzordnung, type Wertung } from '../spielstand';
+import { bestleistung, hinweisErledigt, letzterName, merkeEintrag, merkeHinweis, merkeTag, offen, sitzordnung, type Wertung } from '../spielstand';
 import { texte } from '../texte';
 import type { Eingaben, Spielart, Wer } from '../welt/typen';
 import { Welt } from '../welt/Welt';
 import { WERTE } from '../welt/werte';
 import { tagespunkte, wochensieger, type Tagespunkte } from '../welt/Woche';
 import { Reaktionen } from './reaktionen';
-import { blendeEin, starteSpiel, zuDenTagen, type Spieldaten } from './wege';
+import { blendeEin, starteSpiel, zuDenTagen, zumAbspann, type Spieldaten } from './wege';
 
 const { bildMs, einrastenMs, hoechstens } = ANSICHT.schrittweite;
 const URTEILFARBE = { saustall: 0xffa080, nagut: 0xfff0c0, blitzblank: 0xc8f0a0 };
@@ -44,8 +47,11 @@ export class Spielszene extends Phaser.Scene {
   private hinweise!: Hinweise;
   private reaktionen!: Reaktionen;
   private sitze: [Wer, Steuerung][] = [];
-  /** Pause oder Ergebnis */
-  private tafel?: Auswahl;
+  /** Pause, Ergebnis oder Bestenliste */
+  private tafel?: Pick<Auswahl, 'lies'>;
+  /** Allein und miteinander: die Tafel mit der Abrechnung, bis die Bestenliste kommt */
+  private abrechnung?: Holztafel;
+  private bestenplatz?: Bestenplatz;
   /** Angesammelte Zeit in Millisekunden */
   private vorrat = 0;
   /** Bilder, die das Spiel nach einem großen Stapel kurz stehen bleibt */
@@ -66,6 +72,8 @@ export class Spielszene extends Phaser.Scene {
     this.vorrat = this.halt = this.vorbei = this.bilder = this.sperre = 0;
     this.geht = false;
     this.tafel = undefined;
+    this.abrechnung = undefined;
+    this.bestenplatz = undefined;
   }
 
   create(): void {
@@ -89,6 +97,7 @@ export class Spielszene extends Phaser.Scene {
     blendeEin(this);
     this.richteUmgebungEin();
     this.erklaereSteuerung(wer);
+    this.events.once('shutdown', () => this.bestenplatz?.schliesse());
   }
 
   update(_zeit: number, delta: number): void {
@@ -177,18 +186,49 @@ export class Spielszene extends Phaser.Scene {
     const T = texte.ergebnis;
     const [s] = this.welt.seiten;
     const { id } = this.welt.level;
+    const urteil = this.welt.urteil(s);
     const best = bestleistung(wertung, id);
-    const rekord = merkeTag(wertung, id, s.punkte, this.welt.urteil(s));
-    const wahl: [string, () => void][] = [
-      [T.nochmal, () => this.verlasse(() => starteSpiel(this, this.daten))],
-      [T.menue, () => this.verlasse(() => zuDenTagen(this, runde))],
-    ];
-    if (LEVEL[tag + 1] && offen(wertung, tag + 1)) {
-      const weiter: [string, () => void] = [T.weiter, () => this.verlasse(() => starteSpiel(this, { runde, tag: tag + 1 }))];
-      if (this.welt.urteil(s) === 'saustall') wahl.splice(1, 0, weiter);
-      else wahl.unshift(weiter);
+    const rekord = merkeTag(wertung, id, s.punkte, urteil);
+    // Gleich eingetragen: Wer jetzt die Seite zumacht, verliert nichts.
+    const platz = merkeEintrag(wertung, id, { name: letzterName(wertung) || NAMENLOS, punkte: s.punkte });
+    /** Wer in die Liste kommt, sieht sie zuerst, dann geht es wie gewählt weiter. */
+    const dann = (tue: () => void) => (): void => {
+      if (platz) this.zeigeBestenplatz(wertung, platz, s.punkte, tue);
+      else tue();
+    };
+    const wahl: [string, () => void][] = [];
+    if (kommtAbspann(runde, tag, urteil)) wahl.push([T.schluss, dann(() => this.verlasse(() => zumAbspann(this, runde)))]);
+    else {
+      wahl.push(
+        [T.nochmal, dann(() => this.verlasse(() => starteSpiel(this, this.daten)))],
+        [T.menue, dann(() => this.verlasse(() => zuDenTagen(this, runde)))],
+      );
+      if (LEVEL[tag + 1] && offen(wertung, tag + 1)) {
+        const weiter: [string, () => void] = [T.weiter, dann(() => this.verlasse(() => starteSpiel(this, { runde, tag: tag + 1 })))];
+        if (urteil === 'saustall') wahl.splice(1, 0, weiter);
+        else wahl.unshift(weiter);
+      }
     }
-    this.tafel = zeigeErgebnis(this, { welt: this.welt, rekord, best, wahl }).auswahl;
+    const { tafel, auswahl } = zeigeErgebnis(this, { welt: this.welt, rekord, best, wahl });
+    this.abrechnung = tafel;
+    this.tafel = auswahl;
+  }
+
+  private zeigeBestenplatz(wertung: Wertung, platz: number, punkte: number, weiter: () => void): void {
+    this.abrechnung?.destroy();
+    this.sperreEingaben();
+    const { id, tag } = this.welt.level;
+    this.bestenplatz = new Bestenplatz(this, { wertung, id, tag, platz, punkte, weiter, sperre: () => this.sperreEingaben() });
+    this.tafel = this.bestenplatz;
+  }
+
+  /** Prüfhilfe (?szene=liste): die Tafel der Bestenliste, ohne den Tag zu spielen. */
+  pruefeBestenplatz(punkte: number): void {
+    const { runde } = this.daten;
+    if (runde === 'duell') return;
+    this.zeigeMenue();
+    const platz = merkeEintrag(runde, this.welt.level.id, { name: letzterName(runde) || NAMENLOS, punkte });
+    if (platz) this.zeigeBestenplatz(runde, platz, punkte, () => this.verlasse(() => zuDenTagen(this, runde)));
   }
 
   /** `vorher`: die Tage davor. Der heutige kommt erst jetzt dazu, so zählt ein neu begonnener Tag nur einmal. */
@@ -247,6 +287,7 @@ export class Spielszene extends Phaser.Scene {
   private pausiere(): void {
     if (this.tafel || this.vorbei || this.geht) return;
     geraeusch('klick');
+    starteMusik(musikFuer(this.welt.phase, true));
     this.zeigeMenue();
     const legende = TOUCH ? [] : belegung.legende[this.sitze.length > 1 ? 'zuZweit' : 'allein'];
     // Mitten in der Woche geht der Stand verloren, das soll dort stehen.
@@ -270,6 +311,7 @@ export class Spielszene extends Phaser.Scene {
   }
 
   private spieleWeiter(): void {
+    starteMusik(musikFuer(this.welt.phase, false));
     this.tafel = undefined;
     this.vorrat = 0;
     imSpiel(true);

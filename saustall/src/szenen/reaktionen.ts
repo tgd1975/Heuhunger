@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import figuren from '../../../gemeinsam/daten/figuren.json';
-import { geraeusch, pfeife } from '../../../gemeinsam/ton';
+import { geraeusch, pfeife, starteMusik } from '../../../gemeinsam/ton';
+import { musikFuer } from '../ablauf';
 import { ANSICHT } from '../ansicht';
 import type { Effekte } from '../darstellung/Effekte';
 import type { Figurbild } from '../darstellung/Figurbild';
@@ -120,9 +121,11 @@ export class Reaktionen {
         effekte.verkuende([mit(texte.spiel.schickt, e.anzahl)], ZAHLFARBE[e.von], 70, 1);
         return geraeusch('ente');
       case 'endspurt':
+        starteMusik(musikFuer('rest', false));
         effekte.verkuende([texte.spiel.endspurt], ROT, 90, 1);
         return geraeusch('warnt');
       case 'tuer':
+        starteMusik(musikFuer('tuer', false));
         return geraeusch('tuer');
     }
   }

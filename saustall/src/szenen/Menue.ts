@@ -15,7 +15,7 @@ import { LEVEL } from '../leveldaten';
 import { nachbar, plane } from '../oberflaeche/tageplan';
 import { bestesUrteil, bestleistung, offen, sitzordnung, tauscheSeiten } from '../spielstand';
 import { mit, texte } from '../texte';
-import { blendeEin, starteSpiel, type Runde, type Spieldaten } from './wege';
+import { blendeEin, starteSpiel, wechsle, type Runde, type Spieldaten } from './wege';
 
 const T = texte.menue;
 const RUNDEN: Runde[] = ['muffin', 'brownie', 'miteinander', 'duell'];
@@ -35,7 +35,8 @@ export class Menue extends Phaser.Scene {
     super('menue');
   }
 
-  create(daten: { runde?: Runde; woche?: boolean }): void {
+  /** `listen`: zurück aus den Bestenlisten */
+  create(daten: { runde?: Runde; woche?: boolean; listen?: boolean }): void {
     this.geht = false;
     imSpiel(false);
     beruehrung.zeigeFuer(0);
@@ -48,7 +49,7 @@ export class Menue extends Phaser.Scene {
     this.figuren = [figur('muffin', 38), figur('brownie', 282)];
     this.tafel = undefined;
     steuerung.leere();
-    if (!daten.runde) this.zeigeRunden(0);
+    if (!daten.runde) this.zeigeRunden(daten.listen ? RUNDEN.length : 0);
     else if (daten.woche) this.zeigeLaenge();
     else this.zeigeTage(daten.runde);
   }
@@ -70,17 +71,16 @@ export class Menue extends Phaser.Scene {
     return this.tafel;
   }
 
-  /** Zeilen mit Überschrift und kleinem Text darunter. */
-  private zeigeZeilen(kopf: string | undefined, zeilen: { titel: string; text: string; tue: () => void }[], raus: () => void, start: number): void {
+  /** Zeilen mit Überschrift und kleinem Text darunter. Unten der Knopf `unten`, mit Überschrift ist es „Zurück“. */
+  private zeigeZeilen(kopf: string | undefined, zeilen: { titel: string; text: string; tue: () => void }[], raus: () => void, start: number, unten?: { titel: string; tue: () => void }): void {
     const ab = kopf ? 15 : 4;
-    const tafel = this.neueTafel(ab + zeilen.length * ZEILE + (kopf ? 16 : 3));
+    const knopf = kopf ? { titel: T.zurueck, tue: raus } : unten;
+    const tafel = this.neueTafel(ab + zeilen.length * ZEILE + (knopf ? 16 : 3));
     const felder: Punkt[] = zeilen.map((z, i) => ({ x: 4, y: ab + i * ZEILE, b: B - 8, h: ZEILE - 1, tue: z.tue }));
-    if (kopf) felder.push({ x: 44, y: ab + zeilen.length * ZEILE + 1, b: B - 88, h: 12, tue: raus });
+    if (knopf) felder.push({ x: 44, y: ab + zeilen.length * ZEILE + 1, b: B - 88, h: 12, tue: knopf.tue });
     this.auswahl = new Auswahl(tafel, felder, raus, start);
-    if (kopf) {
-      tafel.schreibe(4, kopf, FARBE.tafel);
-      tafel.schreibe(felder.at(-1)!.y + 1, T.zurueck);
-    }
+    if (kopf) tafel.schreibe(4, kopf, FARBE.tafel);
+    if (knopf) tafel.schreibe(felder.at(-1)!.y + 1, knopf.titel);
     zeilen.forEach((z, i) => {
       const y = felder[i].y;
       tafel.add([new Pixeltext(this, 12, y + 1, z.titel, FARBE.schrift), new Pixeltext(this, 12, y + 11, z.text, FARBE.tafel)]);
@@ -93,7 +93,13 @@ export class Menue extends Phaser.Scene {
       text: (r === 'miteinander' || r === 'duell') && HANDY ? T.am_handy : T[r].text,
       tue: () => (r === 'miteinander' || r === 'duell' ? this.zeigeSitze(r) : this.zeigeTage(r)),
     }));
-    this.zeigeZeilen(undefined, zeilen, zurAuswahl, start);
+    this.zeigeZeilen(undefined, zeilen, zurAuswahl, start, { titel: texte.listen.titel, tue: () => this.zuDenListen() });
+  }
+
+  private zuDenListen(): void {
+    if (this.geht) return;
+    this.geht = true;
+    wechsle(this, () => this.scene.start('bestenliste'));
   }
 
   /** Gegeneinander: um die ganze Woche oder nur einen Tag */

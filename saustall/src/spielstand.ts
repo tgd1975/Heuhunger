@@ -1,11 +1,13 @@
 import type { Wer } from '../../gemeinsam/figuren/wer';
+import { gesamtliste, platzFuer, trageEin, type Eintrag } from '../../gemeinsam/rangliste';
 import { lade, sichere } from '../../gemeinsam/speicher';
 import { LEVEL } from './leveldaten';
 import type { Urteil } from './welt/typen';
 
 const NAME = 'saustall';
+export const PLAETZE = 5;
 
-/** Wofür Punkte und Urteile gemerkt werden: je Figur allein und beide miteinander. */
+/** Wofür Punkte, Urteile und Bestenlisten gemerkt werden: je Figur allein und beide miteinander. */
 export type Wertung = Wer | 'miteinander';
 
 /** Felder und Kennungen der Tage nicht umbenennen, sonst ist der Fortschritt weg. */
@@ -14,6 +16,11 @@ const stand = lade(NAME, {
   best: {} as Record<string, Record<string, number>>,
   /** Je Wertung und Tag das beste Urteil */
   urteile: {} as Record<string, Record<string, string>>,
+  /** Je Wertung und Tag die Bestenliste. Sie beginnt leer, auch wenn es schon `best` gibt. */
+  listen: {} as Record<string, Record<string, Eintrag[]>>,
+  /** Zuletzt eingetippte Namen, allein und zu zweit */
+  name: '',
+  nameZuZweit: '',
   /** Tage und Anlässe, deren Hinweise schon erledigt sind. Dazu „steuerung-…“ je Runde, sobald die Steuerung erklärt ist */
   hinweise: [] as string[],
   /** Zu zweit: wer links sitzt */
@@ -47,6 +54,51 @@ export function merkeTag(wer: Wertung, tag: string, punkte: number, urteil: Urte
   sichere(NAME, stand);
   return rekord;
 }
+
+/** Die Punkte der ganzen Woche: von jedem Tag die meisten */
+export function wochensumme(wer: Wertung): number {
+  return LEVEL.reduce((summe, l) => summe + bestleistung(wer, l.id), 0);
+}
+
+// --- Bestenlisten --------------------------------------------------------------------
+
+export function liste(wer: Wertung, tag: string): Eintrag[] {
+  const l = stand.listen[wer]?.[tag];
+  return Array.isArray(l) ? l : [];
+}
+
+/** Über alle Tage: je Name sein bestes Ergebnis von jedem Tag, zusammengezählt */
+export function gesamt(wer: Wertung): Eintrag[] {
+  return gesamtliste(Object.fromEntries(LEVEL.map((l) => [l.id, liste(wer, l.id)])), PLAETZE);
+}
+
+/** Trägt ein, wenn es reicht, und liefert den Platz (ab 1), sonst 0. */
+export function merkeEintrag(wer: Wertung, tag: string, eintrag: Eintrag): number {
+  const platz = platzFuer(liste(wer, tag), eintrag.punkte, PLAETZE);
+  if (!platz) return 0;
+  stand.listen[wer] = { ...stand.listen[wer], [tag]: trageEin(liste(wer, tag), eintrag, PLAETZE) };
+  sichere(NAME, stand);
+  return platz;
+}
+
+/** Den eben gemachten Eintrag umbenennen. */
+export function benenneUm(wer: Wertung, tag: string, platz: number, name: string): void {
+  const eintrag = liste(wer, tag)[platz - 1];
+  if (!eintrag) return;
+  eintrag.name = name;
+  sichere(NAME, stand);
+}
+
+export function letzterName(wer: Wertung): string {
+  return wer === 'miteinander' ? stand.nameZuZweit : stand.name;
+}
+
+export function merkeName(wer: Wertung, name: string): void {
+  stand[wer === 'miteinander' ? 'nameZuZweit' : 'name'] = name;
+  sichere(NAME, stand);
+}
+
+// --- Sonstiges -----------------------------------------------------------------------
 
 export function hinweisErledigt(id: string): boolean {
   return stand.hinweise.includes(id);

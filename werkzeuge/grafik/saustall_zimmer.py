@@ -93,13 +93,25 @@ def unterbett(im, x, b):
         kasten(d, a, 110, a + 5, 154, HOLZ, HOLZ_HELL, HOLZ_TIEF)
 
 
-def oberbett(im):
+def gemacht(d):
+    """Das obere Bett nach der Woche: Polster und Decke, sonst nichts."""
+    d.rectangle((0, 20, B, 30), fill=(108, 146, 196))
+    d.line((0, 21, B, 21), fill=(150, 184, 224))
+    for x in range(14, B, 24):
+        d.rectangle((x, 24, x + 2, 26), fill=(236, 214, 130))
+    d.rounded_rectangle((12, 13, 62, 24), 5, fill=(250, 246, 236), outline=(178, 170, 168))
+    d.line((18, 16, 44, 16), fill=(255, 255, 252))
+
+
+def oberbett(im, leer=False):
     """Quer über das ganze Zimmer. Über die Kante kommt alles geflogen."""
     d = ImageDraw.Draw(im)
     d.rectangle((0, 12, B, 30), fill=(150, 172, 172))
     r = random.Random(3)
     farben = [(214, 108, 96), (108, 146, 196), (240, 200, 100), (132, 176, 112), (176, 132, 190), (244, 238, 224)]
-    for _ in range(62):  # ein Berg Zeug, der noch kommt
+    if leer:
+        gemacht(d)
+    for _ in range(0 if leer else 62):  # ein Berg Zeug, der noch kommt
         g = r.randrange(8, 16)
         x, y = r.randrange(-4, B), 30 - round(g * 0.8) - r.randrange(0, 4)
         f = r.choice(farben)
@@ -164,8 +176,8 @@ def mondlicht(im):
     im.alpha_composite(licht)
 
 
-def zimmer(bett, zwei, nacht=False):
-    """bett: x und Breite des unteren Betts. Nachts bleiben das untere Bett und das Klebeband hell."""
+def zimmer(bett, zwei, nacht=False, leer=False):
+    """bett: x und Breite des unteren Betts. Nachts bleiben das untere Bett und das Klebeband hell. leer: aufgeräumt."""
     im = rueckwand()
     pfosten(im)
     if nacht:
@@ -180,7 +192,7 @@ def zimmer(bett, zwei, nacht=False):
         dunkel = finster(oben, (0.5, 0.52, 0.7))
         im.paste(dunkel.crop((0, 0, B, 50)), (0, 0))
     else:
-        oberbett(im)
+        oberbett(im, leer)
     if zwei:
         klebeband(im)
     return im
