@@ -9,7 +9,6 @@ Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum.
 - [ ] TD-1 - **Stibitzt! mit echter Maus spielen, mit Ton:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/stibitzt/ – gefällt (2026-12-28), offen ist noch, ob es zu leicht oder zu schwer ist, ob das Fiepen beim Tragen im richtigen Moment kommt und wie Klirren und Fiepen klingen. *(Stibitzt)*
 - [ ] TD-2 - **Stibitzt! nach der Probe:** entscheiden, ob Leuchten (dranbleiben), Knacken (Doppel- und Rechtsklick), Kurbeln (Mausrad) und die gemischte Runde dazukommen. *(Stibitzt)*
 - [ ] TD-3 - **Saustall! spielen, mit Ton und wenn möglich Gamepad:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/saustall/ – gefällt, und schwer darf es bleiben (E-5, 2026-12-28). Offen ist noch, wie es klingt und ob das Duell Spaß macht. Davon hängt Stufe 2 ab. *(Saustall)*
-- [ ] TD-8 - **Zehn Pfoten, Regen und Salatsturm spielen:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/zehn-pfoten/ – ob der Regen in Lektion 9 jetzt gemütlich genug ist und der Salatsturm im richtigen Tempo anzieht, kann kein Test sagen. *(Zehn Pfoten)*
 
 ## Saustall!
 
@@ -21,4 +20,5 @@ Stufen aus [konzept/offen/saustall.md](konzept/offen/saustall.md).
 
 ## Erledigt
 
+- [x] TD-8 - **Zehn Pfoten, Regen und Salatsturm spielen:** passt fürs Erste, Tempo bleibt wie in PR #37 und #39. *(Zehn Pfoten)* [2026-12-28]
 - [x] TD-7 - **Saustall! Stufe 1 (Probe):** Montag, Dienstag und Donnerstag, allein und gegeneinander. [2026-12-28]
