@@ -1,5 +1,5 @@
-"""Stibitzt!: Küchentisch bei Nacht und bei Licht, die Maus als Zeiger, Geschirr von oben, Schüssel, Titel.
-Fürs Kurbeln das Küchenregal von der Seite, Korb, Glas und Brett.
+"""Stibitzt!: Küchentisch bei Nacht und bei Licht, die Maus als Zeiger, Geschirr von oben, Schüssel, Titel,
+dazu Dose, Lade und Hilfsmaus fürs Knacken. Fürs Kurbeln das Küchenregal von der Seite, Korb, Glas und Brett.
 
 Die Maße stehen in stibitzt/daten/bilder.json, damit Bild und Spiel zusammenpassen.
 """
@@ -118,6 +118,198 @@ def schuessel():
         y = h - 4 - round(5 * (abs(i - b / 2) / (b / 2)) ** 2.4)
         if rausch(i, 1, 5) > 0.1:
             d.point((i, y), fill=(222, 244, 246))
+    return im
+
+
+BLECH_RAND, BLECH, BLECH_HELL, BLECH_TIEF = (66, 70, 86), (174, 180, 192), (224, 230, 236), (116, 122, 138)
+ROT, ROT_TIEF, ROT_HELL = (194, 42, 48), (112, 22, 36), (232, 84, 70)
+BLAU, BLAU_HELL, BLAU_TIEF, BLAU_RAND = (72, 142, 214), (148, 204, 244), (34, 72, 134), (24, 36, 70)
+MESSING, MESSING_HELL, MESSING_TIEF = (252, 212, 72), (255, 244, 180), (138, 88, 24)
+# Die gemeinte Taste an der Hilfsmaus: viel heller als die andere, das sieht man auch ohne Farbe.
+MESSING_LICHT = (255, 232, 96)
+DUNKEL, DUNKEL_HELL = (46, 40, 50), (84, 58, 44)
+
+
+def scheibe(d, cx, cy, r, farbe):
+    """Ein Kreis aus ganzen Pixeln, Mitte zwischen den Pixeln."""
+    for y in range(int(cy - r), int(cy + r) + 1):
+        for x in range(int(cx - r), int(cx + r) + 1):
+            if (x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r:
+                d.point((x, y), fill=farbe)
+
+
+# Die Lasche zum Aufziehen, schräg am Deckel: unten der Ring fürs Kralle-Einhaken, oben die Niete.
+LASCHE = [
+    [
+        "......KKK.",
+        ".....KHHHK",
+        ".....KHKHK",
+        "...KKHHHHK",
+        "..KHHHHKK.",
+        ".KHKKHHK..",
+        "KHKDDKHK..",
+        "KHKDKKHK..",
+        "KHHKKHHK..",
+        ".KHHHHK...",
+        "..KKKK....",
+    ],
+    [
+        ".....KK.",
+        "....KHHK",
+        "...KHHHK",
+        "..KKHKK.",
+        ".KHHHK..",
+        "KHDDHK..",
+        "KHDDHK..",
+        ".KHHK...",
+        "..KK....",
+    ],
+]
+
+
+def lege(im, muster, mx, my, farben):
+    """Ein kleines Zeichenmuster mittig auf (mx, my)."""
+    x0, y0 = mx - len(muster[0]) // 2, my - len(muster) // 2
+    for y, zeile in enumerate(muster):
+        for x, z in enumerate(zeile):
+            if z in farben:
+                im.putpixel((x0 + x, y0 + y), farben[z] + (255,))
+
+
+def dose(groesse, offen):
+    """Eine Konservendose schräg von oben: runder Deckel mit Lasche, darunter ein roter Streifen. Offen klappt der Deckel auf."""
+    b, h = MASSE["dose"]["breite"], MASSE["dose"]["hoehe"]
+    mass = MASSE["dose"]["groessen"][groesse]
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    wand = 4 if groesse == 0 else 3
+    r = mass["b"] / 2
+    cx, cy = b / 2, h / 2 - wand / 2
+    # Die Seitenwand mit dem Etikett
+    for i in range(wand, 0, -1):
+        scheibe(d, cx, cy + i, r, BLECH_TIEF if i == wand else ROT)
+    for y in range(h):
+        for x in range(b):
+            p = im.getpixel((x, y))
+            if p[:3] == ROT:
+                q = (x + 0.5 - cx) / r
+                im.putpixel((x, y), (ROT_HELL if q < -0.45 else ROT_TIEF if q > 0.45 else ROT) + (255,))
+    # Der Falz oben
+    for y in range(h):
+        for x in range(b):
+            u, v = x + 0.5 - cx, y + 0.5 - cy
+            weit = math.hypot(u, v)
+            if weit > r:
+                continue
+            licht = u + v < 0
+            if weit > r - 1:
+                farbe = BLECH_HELL if licht else BLECH_TIEF
+            elif weit > r - 2:
+                farbe = BLECH
+            elif weit > r - 3:
+                farbe = BLECH_TIEF if licht else BLECH_HELL
+            elif offen:
+                # Hineinschauen: hinten sieht man die Innenwand, vorne ist es finster.
+                farbe = BLECH_TIEF if math.hypot(u, v - wand) > r - 3 else DUNKEL
+            elif groesse == 0 and r * 0.6 < weit <= r * 0.6 + 1:
+                farbe = BLECH_TIEF if licht else BLECH_HELL
+            else:
+                farbe = BLECH_HELL if u + v < -r * 0.45 else BLECH
+            im.putpixel((x, y), farbe + (255,))
+    mx, my = int(cx), int(cy)
+    if not offen:
+        lege(im, LASCHE[groesse], mx, my, {"K": BLECH_RAND, "H": BLECH_HELL, "D": BLECH_TIEF})
+    umrandung(im, BLECH_RAND)
+    if offen:
+        # Der Deckel steht hinten hochgeklappt, man sieht seine Innenseite und die Lasche.
+        breit, hoch = int(mass["b"] * 0.82), int(mass["h"] * 0.5)
+        deckel = neu(b, h)
+        dd = ImageDraw.Draw(deckel)
+        unten = int(cy - r) + 4
+        links = mx - breit // 2
+        dd.ellipse((links, unten - hoch, links + breit, unten), fill=BLECH, outline=BLECH_RAND)
+        dd.ellipse((links + 3, unten - hoch + 2, links + breit - 3, unten - 3), outline=BLECH_HELL)
+        dd.rectangle((mx - 2, unten - hoch - 1, mx + 2, unten - hoch + 2), fill=BLECH_HELL, outline=BLECH_RAND)
+        im.alpha_composite(deckel)
+    return im
+
+
+def umrandung(im, farbe):
+    """Ein Pixel dunkler Rand rundherum, außen an der Form."""
+    px = im.load()
+    voll = {(x, y) for y in range(im.height) for x in range(im.width) if px[x, y][3]}
+    for x, y in voll:
+        if any((x + a, y + c) not in voll for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            px[x, y] = farbe + (255,)
+
+
+def lade(groesse, offen):
+    """Ein kleines Kasterl mit einer Lade, eckig und mit Füßen. Offen steht die Lade nach vorn heraus."""
+    b, h = MASSE["lade"]["breite"], MASSE["lade"]["hoehe"]
+    mass = MASSE["lade"]["groessen"][groesse]
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    bb, hh = mass["b"], mass["h"]
+    x0, y0 = (b - bb) // 2, (h - hh) // 2
+    x1, y1 = x0 + bb - 1, y0 + hh - 1
+    platte = round(hh * 0.28)
+    fuss = 3 if groesse == 0 else 2
+    # Die Platte oben, etwas von oben gesehen, und darunter die Vorderseite
+    d.rectangle((x0, y0, x1, y0 + platte), fill=BLAU_HELL, outline=BLAU_RAND)
+    d.line((x0 + 2, y0 + 1, x1 - 2, y0 + 1), fill=BLECH_HELL)
+    d.rectangle((x0 + 1, y0 + platte, x1 - 1, y1 - fuss), fill=BLAU, outline=BLAU_RAND)
+    d.line((x0 + 2, y0 + platte + 1, x1 - 2, y0 + platte + 1), fill=BLAU_HELL)
+    d.line((x1 - 2, y0 + platte + 2, x1 - 2, y1 - fuss - 1), fill=BLAU_TIEF)
+    for fx in (x0 + 2, x1 - 5):
+        d.rectangle((fx, y1 - fuss, fx + 3, y1), fill=BLAU_TIEF, outline=BLAU_RAND)
+    # Die Lade
+    lx0, lx1 = x0 + 4, x1 - 4
+    ly0, ly1 = y0 + platte + 3, y1 - fuss - 2
+    if offen:
+        vor = 9 if groesse == 0 else 7
+        d.rectangle((lx0, ly0, lx1, ly1), fill=DUNKEL, outline=BLAU_RAND)
+        # Seiten und Boden der herausgezogenen Lade
+        d.rectangle((lx0, ly0 + 2, lx1, ly0 + vor + 1), fill=DUNKEL_HELL, outline=BLAU_RAND)
+        d.rectangle((lx0 + 2, ly0 + 2, lx1 - 2, ly0 + vor), fill=DUNKEL)
+        ly0, ly1 = ly0 + vor, ly1 + vor
+    d.rectangle((lx0, ly0, lx1, ly1), fill=BLAU, outline=BLAU_RAND)
+    d.line((lx0 + 1, ly0 + 1, lx1 - 1, ly0 + 1), fill=BLAU_HELL)
+    d.line((lx0 + 1, ly1 - 1, lx1 - 1, ly1 - 1), fill=BLAU_TIEF)
+    # Der Knopf
+    mx, my = b // 2, (ly0 + ly1) // 2 + 1
+    gross = 3 if groesse == 0 else 2
+    d.ellipse((mx - gross, my - gross, mx + gross - 1, my + gross - 1), fill=MESSING, outline=MESSING_TIEF)
+    d.point((mx - 1, my - 1), fill=MESSING_HELL)
+    return im
+
+
+def hilfsmaus(taste):
+    """Eine Maus von oben, groß genug, dass man die zwei Tasten sieht. Die gemeinte leuchtet und hat Striche darüber."""
+    b, h = MASSE["hilfsmaus"]["breite"], MASSE["hilfsmaus"]["hoehe"]
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    mx = b // 2
+    x0, x1, y0, y1 = mx - 6, mx + 6, 4, h - 1
+    d.rounded_rectangle((x0, y0, x1, y1), radius=6, fill=GRAU_HELL, outline=DUNKEL)
+    mitte = y0 + 8
+    for name, (a, e) in (("links", (x0, mx)), ("rechts", (mx, x1))):
+        hell = name == taste
+        halb = neu(b, h)
+        ImageDraw.Draw(halb).rounded_rectangle((x0, y0, x1, y1), radius=6, fill=(MESSING_LICHT if hell else GRAU_TIEF) + (255,), outline=DUNKEL)
+        im.alpha_composite(halb.crop((a, y0, e + 1, mitte + 1)), (a, y0))
+        if hell:
+            d.line((a + 3, y0 + 2, e - 2, y0 + 2) if name == "rechts" else (a + 2, y0 + 2, e - 3, y0 + 2), fill=MESSING_HELL)
+            r = 1 if name == "rechts" else -1
+            aussen = x1 if name == "rechts" else x0
+            # Drei Striche schräg weg von der Taste: So sieht man sie auch ohne Farbe.
+            for sx, sy in ((aussen + r, y0 + 3), (aussen - r, y0 - 1), (mx + 2 * r, y0 - 2)):
+                for i in range(2):
+                    px, py = sx + r * i, sy - i
+                    if 0 <= px < b and 0 <= py < h:
+                        d.point((px, py), fill=(255, 255, 255))
+    d.line((x0 + 1, mitte, x1 - 1, mitte), fill=DUNKEL)
+    d.line((mx, y0, mx, mitte), fill=DUNKEL)
+    d.rectangle((mx - 1, y0 + 2, mx + 1, y0 + 5), fill=BLECH_HELL, outline=DUNKEL)
     return im
 
 
@@ -246,6 +438,9 @@ def baue(ziel, bogen):
         "maus": bogen([maus(name == "gedrueckt") for name in m["bilder"]], m["breite"], m["hoehe"]),
         "geschirr": bogen([geschirr(name) for name in g["bilder"]], g["breite"], g["hoehe"]),
         "schuessel": schuessel(),
+        "dose": bogen([dose(g, o) for g in (0, 1) for o in (False, True)], MASSE["dose"]["breite"], MASSE["dose"]["hoehe"]),
+        "lade": bogen([lade(g, o) for g in (0, 1) for o in (False, True)], MASSE["lade"]["breite"], MASSE["lade"]["hoehe"]),
+        "hilfsmaus": bogen([hilfsmaus(n) for n in MASSE["hilfsmaus"]["bilder"]], MASSE["hilfsmaus"]["breite"], MASSE["hilfsmaus"]["hoehe"]),
         "regal-hell": regal,
         "regal-nacht": tisch_nacht(regal),
         "korb": bogen([korb(name) for name in k["bilder"]], k["breite"], k["hoehe"]),

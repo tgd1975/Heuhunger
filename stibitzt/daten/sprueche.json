@@ -10,6 +10,10 @@
     "leuchten": {
       "laut": ["DAS HAT MAN BIS ZUM NACHBARN GEHÖRT.", "MUFFIN HAT SICH BESCHWERT. MEHRMALS."],
       "gemuetlich": ["PASST SCHON. MIT JEDER RUNDE WIRD'S RUHIGER.", "MUFFIN HAT DAZWISCHEN EIN NICKERL GEMACHT."]
+    },
+    "knacken": {
+      "entwischt": ["DIE DOSE WAR FLOTTER. DAS WIRD SCHON."],
+      "gemuetlich": ["PASST SCHON. MIT JEDER RUNDE WIRD'S RUHIGER."]
     }
   }
 }

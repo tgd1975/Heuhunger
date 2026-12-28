@@ -1,3 +1,4 @@
+import { Knacken } from '../src/regeln/Knacken';
 import kurbeln from '../daten/arten/kurbeln.json';
 import { Kurbeln } from '../src/regeln/Kurbeln';
 import { Leuchten } from '../src/regeln/Leuchten';
@@ -59,6 +60,8 @@ export class Testhand {
   private rasten = 0;
   /** Wo Muffin gerade erst war: Die Hand sieht ihn mit Verspätung */
   private readonly gesehen: Ort[] = [];
+  /** Der zweite Klick eines Doppelklicks, der noch kommt */
+  private zweiter?: { nr: number; ms: number };
   private readonly zufall: () => number;
 
   constructor(art: Griffart, private readonly kann: Koennen, saat = 1, koennen = 0) {
@@ -86,6 +89,7 @@ export class Testhand {
     else if (griff instanceof Schleichen) this.schleiche(griff);
     else if (griff instanceof Tragen) this.trage(griff);
     else if (griff instanceof Leuchten) this.leuchte(griff);
+    else if (griff instanceof Knacken) this.knacke(griff);
     else if (griff instanceof Kurbeln) this.kurble(griff);
   }
 
@@ -121,6 +125,21 @@ export class Testhand {
     const weit = this.kann.zittern * LAMPE_SCHWANKT;
     const t = this.runde.zeit;
     this.gehe({ x: damals.x + Math.sin(t / 410) * weit, y: damals.y + Math.sin(t / 290) * weit }, this.kann.tempo);
+  }
+
+  /** Bei der Dose kommt der zweite Klick wie bei einem Menschen: nicht sofort und nicht immer gleich schnell. */
+  private knacke({ behaelter: z }: Knacken): void {
+    if (!z) return;
+    if (this.zweiter?.nr === z.nr) {
+      this.zweiter.ms -= SCHRITT;
+      if (this.zweiter.ms > 0) return;
+      this.zweiter = undefined;
+      return this.runde.druecke(this.ort);
+    }
+    if (!this.fahre(`k${z.nr}`, z, this.kann.tempo)) return;
+    if (z.art === 'lade') return this.runde.drueckeRechts(this.ort);
+    this.runde.druecke(this.ort);
+    this.zweiter = { nr: z.nr, ms: this.kann.reaktionMs * (0.5 + this.zufall() * 0.4) };
   }
 
   private schnappe({ ziel }: Schnappen): void {

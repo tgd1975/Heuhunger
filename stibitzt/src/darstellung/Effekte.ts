@@ -10,15 +10,24 @@ const { zahlen } = ansicht.ebenen;
 
 /** Kurzlebiges: Zahlen, Herzen und Klirrstriche. */
 export class Effekte {
+  private wort?: Phaser.GameObjects.Container;
+
   constructor(private readonly szene: Phaser.Scene) {}
 
   /** Zahl oder Wort steigt über dem Ort auf. */
-  schreibe({ x, y }: Ort, text: string, farbe: number = FARBE.hell, dauer = ansicht.zahlMs): void {
+  schreibe({ x, y }: Ort, text: string, farbe: number = FARBE.hell, dauer = ansicht.zahlMs): Phaser.GameObjects.Container {
     const halb = Math.ceil(textbreite(text) / 2) + 3;
     const mitte = Phaser.Math.Clamp(x, halb, this.szene.scale.width - halb);
     const oben = Math.max(30, y - 18);
     const zahl = schreibeGross(this.szene, mitte, oben, text, 1, farbe).setDepth(zahlen + 1);
     this.szene.tweens.add({ targets: zahl, y: oben - 9, duration: dauer, ease: 'Quad.easeOut', onComplete: () => zahl.destroy() });
+    return zahl;
+  }
+
+  /** Ein Wort zur Bedienung. Das vorige geht dabei weg, sonst stehen zwei verschmiert übereinander. */
+  hinweise(ort: Ort, text: string, farbe: number, dauer: number): void {
+    if (this.wort?.active) this.wort.destroy();
+    this.wort = this.schreibe(ort, text, farbe, dauer);
   }
 
   herzen({ x, y }: Ort, anzahl: number): void {
