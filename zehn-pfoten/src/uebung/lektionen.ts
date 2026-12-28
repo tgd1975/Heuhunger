@@ -6,7 +6,7 @@ import { UMSCHALT } from './tastenwerte';
 export interface Lektion {
   nr: number;
   titel: string;
-  /** Neue Tasten, klein geschrieben. „umschalt“ ist die Umschalttaste. */
+  /** Neue Tasten, klein geschrieben. " " ist die Leertaste, „umschalt“ die Umschalttaste. */
   neu: string[];
   tipp: string;
   /** Häufige Buchstabenfolgen, die extra geübt werden. */
@@ -53,11 +53,12 @@ export function zeichenBis(nr: number): string[] {
   return gelernt(nr).filter((t) => t !== UMSCHALT);
 }
 
+/** Auch das Leerzeichen muss gelernt sein. */
 export function tippbar(text: string, zeichen: readonly string[]): boolean {
-  return [...klein(text)].every((z) => z === ' ' || zeichen.includes(z));
+  return [...klein(text)].every((z) => zeichen.includes(z));
 }
 
-/** Ab der letzten Lektion zählen Groß- und Kleinbuchstaben. */
+/** Nur die letzte Lektion übt Groß und Klein. Davor geht es ums Finden, da steht alles groß da. */
 export function zaehltGross(nr: number): boolean {
   return nr >= werte.ablauf.grossAbLektion;
 }

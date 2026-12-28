@@ -84,7 +84,7 @@ export class Schnellszene extends Phaser.Scene {
       this.seit = jetzt;
       this.schnell.beginneNeu(jetzt);
     }
-    const { soll, text } = this.schnell.zeile;
+    const { soll, text, anzeige } = this.schnell.zeile;
     const kannte = this.bestzeit() !== undefined;
     const antwort = this.schnell.tippe(z, jetzt);
     if (antwort === 'egal') return;
@@ -97,7 +97,7 @@ export class Schnellszene extends Phaser.Scene {
     if (antwort === 'fertig') {
       if (kannte) this.bekannt += 1;
       const { ms, rekord } = this.schnell.letztes!;
-      this.schild.flieg(text);
+      this.schild.flieg(anzeige);
       geraeusch(rekord ? 'leckerli' : 'salat');
       this.unten.setze(t(rekord ? 'schnell_geschlagen' : 'wort_fertig', { wort: text, zeit: sekunden(ms) })).zentriere(BREITE / 2);
       this.seit = undefined;

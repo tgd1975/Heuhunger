@@ -21,7 +21,7 @@ export class Wortschild {
   }
 
   zeige(zeile: Tippzeile, folge?: string): void {
-    const b = breite(zeile.text) * MASS;
+    const b = breite(zeile.anzeige) * MASS;
     const rand = Math.max(120, b + 28);
     const x = Math.round((BREITE - rand) / 2);
     const h = buehne.wort.hoehe;

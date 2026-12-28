@@ -30,7 +30,6 @@ export function merke(alle: Tastenwerte, taste: string, ms: number, fehler: bool
 
 /** Trägt ein getipptes Zeichen ein. Bei Großbuchstaben zählt die Umschalttaste mit, wenn `genau` gilt. */
 export function merkeZeichen(alle: Tastenwerte, z: string, ms: number, fehler: boolean, genau: boolean): void {
-  if (z === ' ') return;
   merke(alle, klein(z), ms, fehler);
   if (genau && istGross(z)) merke(alle, UMSCHALT, ms, fehler);
 }

@@ -72,7 +72,7 @@ export class Woerterszene extends Phaser.Scene {
 
   private tippe(z: string, feststell: boolean): void {
     const { zeile } = this.woerter;
-    const { soll, text } = zeile;
+    const { soll, anzeige } = zeile;
     const antwort = this.woerter.tippe(z, performance.now());
     if (antwort === 'egal') return;
     if (antwort === 'falsch') {
@@ -88,7 +88,7 @@ export class Woerterszene extends Phaser.Scene {
     this.tastatur.leuchte(z, 'gut');
     klick();
     if (antwort === 'fertig') {
-      this.schild.flieg(text);
+      this.schild.flieg(anzeige);
       this.buehne.lobe();
       geraeusch('salat');
       this.meldeWort(this.woerter.letztes!);

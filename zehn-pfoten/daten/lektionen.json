@@ -65,8 +65,15 @@
   {
     "nr": 10,
     "titel": "DER REST",
-    "neu": ["x", "y", "ä", "ü", "ß", ".", "umschalt"],
-    "tipp": "GROSS WIRD ES MIT DER UMSCHALTTASTE. HALTEN, DANN TIPPEN.",
+    "neu": ["x", "y", "ä", "ü", "ß", ".", " "],
+    "tipp": "DIE LEERTASTE IST DIE LANGE GANZ UNTEN. SIE GEHÖRT DEM DAUMEN.",
     "folgen": ["sch", "ein", "ch", "er", "en"]
+  },
+  {
+    "nr": 11,
+    "titel": "GROSS UND KLEIN",
+    "neu": ["umschalt"],
+    "tipp": "GROSS WIRD ES MIT DER UMSCHALTTASTE. HALTEN, DANN TIPPEN.",
+    "folgen": []
   }
 ]

@@ -65,6 +65,6 @@ describe('Stufen', () => {
     expect(Object.keys(alle)).toEqual(['h']);
     merkeZeichen(alle, 'H', 500, false, true);
     merkeZeichen(alle, ' ', 500, false, true);
-    expect(Object.keys(alle)).toEqual(['h', 'umschalt']);
+    expect(Object.keys(alle)).toEqual(['h', 'umschalt', ' ']);
   });
 });

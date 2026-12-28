@@ -3,11 +3,11 @@ import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import buehne from '../../daten/buehne.json';
-import tastatur from '../../daten/tastatur.json';
 import werte from '../../daten/werte.json';
 import { stand } from '../ablage';
 import { Schriftbild } from '../darstellung/Schriftbild';
 import { Tastatur } from '../darstellung/Tastatur';
+import { tastentext } from '../darstellung/tastenlage';
 import { breite } from '../darstellung/tippschrift';
 import { hoere } from '../eingabe/ohr';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
@@ -15,11 +15,9 @@ import { t } from '../oberflaeche/texte';
 import { gelernt } from '../uebung/lektionen';
 import { naechsteLektion } from '../uebung/stand';
 import { gewicht, stufe } from '../uebung/tastenwerte';
-import { gross } from '../uebung/zeichen';
 import { zumMenue } from './wege';
 
 const B = 246;
-const beschriftung: Record<string, string> = tastatur.beschriftung;
 const { farben } = buehne;
 
 /** Die Tastatur mit allem, was schon sitzt, und den Tasten, die noch Zuwendung brauchen. */
@@ -47,7 +45,7 @@ export class Tastenszene extends Phaser.Scene {
       .slice(0, werte.ablauf.zeigtTasten);
     if (!schwach.length) return;
     tafel.schreibe(30, t('tasten_ueben'), FARBE.tafel);
-    const text = schwach.map((n) => beschriftung[n] ?? gross(n)).join(' ');
+    const text = schwach.map(tastentext).join(' ');
     tafel.add(new Schriftbild(this, Math.round(B / 2 - breite(text)), 40, 80).setScale(2).einfarbig(text, farben.tinte));
   }
 

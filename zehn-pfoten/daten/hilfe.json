@@ -5,10 +5,10 @@
     {
       "titel": "So geht es",
       "punkte": [
-        "Es gibt zehn Lektionen. Jede bringt ein paar neue Tasten und macht den Brief ein Stück lesbarer.",
+        "Es gibt elf Lektionen. Jede bringt ein paar neue Tasten und macht den Brief ein Stück lesbarer. Groß und klein zählt erst in der letzten.",
         "Zuerst findest du die Tasten, dann tippst du Wörter, dann regnet es Salat, und am Schluss kommt der Brief dran.",
         "Leg die Zeigefinger auf F und J. Dort sind kleine Höcker, die spürst du ohne Hinschauen.",
-        "Die Hände zeigen, welcher Finger dran ist. Im Menü schaltest du den Fingerzeiger aus, wenn du ihn nicht mehr brauchst."
+        "Beim Finden zeigen die Hände immer, welcher Finger dran ist, sonst nur, wenn du hängst. Im Menü schaltest du den Fingerzeiger aus, wenn du ihn nicht mehr brauchst."
       ]
     },
     {
@@ -17,7 +17,8 @@
         "Ein Fehler ist kein Drama. Es geht erst weiter, wenn die richtige Taste kommt.",
         "Lieber jeden Tag zehn Minuten als am Sonntag zwei Stunden.",
         "„Meine Tasten“ zeigt, was du schon gut findest und was noch ein bisserl braucht.",
-        "Nach Lektion 4 geht Schnellschreiben auf: gegen deine eigene Bestzeit."
+        "Nach Lektion 4 geht Schnellschreiben auf: gegen deine eigene Bestzeit.",
+        "Dann gibt es auch den Salatsturm: Die Blätter fallen immer schneller, die Wörter werden länger. Hat Muffin fünf Blätter gefressen, ist Schluss."
       ]
     },
     {
@@ -26,7 +27,7 @@
         ["Aussuchen", "Pfeil hoch und runter, dann Enter"],
         ["Zurück oder Pause", "Esc"],
         ["Zurück zu den Spielen", "Esc im Hauptmenü"],
-        ["Blatt im Salatregen loslassen", "Rücktaste"]
+        ["Blatt wieder loslassen", "Rücktaste"]
       ]
     }
   ]

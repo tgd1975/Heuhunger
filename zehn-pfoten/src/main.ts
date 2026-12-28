@@ -12,13 +12,14 @@ import { Lektionswahl } from './szenen/Lektionswahl';
 import { Menue } from './szenen/Menue';
 import { Regenszene } from './szenen/Regenszene';
 import { Schnellszene } from './szenen/Schnellszene';
+import { Sturmszene } from './szenen/Sturmszene';
 import { Tastenszene } from './szenen/Tastenszene';
 import { Vorspann } from './szenen/Vorspann';
 import { Woerterszene } from './szenen/Woerterszene';
 
 const spiel = baueSpiel([
   Laden, Vorspann, Menue, Lektionswahl, Lektionstafel, Findenszene, Woerterszene, Regenszene, Briefszene, Brieftippen, Finale,
-  Ergebnis, Schnellszene, Tastenszene,
+  Ergebnis, Schnellszene, Sturmszene, Tastenszene,
 ]);
 richteEckeEin(spiel, hilfe);
 

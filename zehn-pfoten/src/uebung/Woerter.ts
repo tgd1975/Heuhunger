@@ -1,5 +1,5 @@
 import werte from '../../daten/werte.json';
-import { laute, lektion, woerter, zaehltGross } from './lektionen';
+import { laute, lektion, tippbar, woerter, zaehltGross, zeichenBis } from './lektionen';
 import { wortgewicht, type Tastenwerte } from './tastenwerte';
 import { Wortfolge, type Eintrag } from './Wortfolge';
 import { wortzeit, type Wortzeiten } from './wortzeiten';
@@ -17,12 +17,13 @@ export function vorrat(nr: number): Eintrag[] {
 export function folgenblock(nr: number, tasten: Tastenwerte, zufall: Zufall): Eintrag[] {
   const folgen = zieheMehrere(lektion(nr).folgen, W.folgenJeUebung, (f) => wortgewicht(f, tasten), zufall);
   const benutzt = new Set<string>();
+  const dazwischen = tippbar(' ', zeichenBis(nr)) ? ' ' : '';
   return folgen.flatMap((folge) => {
     const passend = woerter(nr).filter((w) => klein(w).includes(folge) && !w.includes(' ') && !benutzt.has(w));
     const dazu = zieheMehrere(passend, W.woerterJeFolge, (w) => wortgewicht(w, tasten), zufall);
     for (const w of dazu) benutzt.add(w);
     return [
-      { text: Array(W.folgeMal).fill(folge).join(' '), folge, nurFolge: true },
+      { text: Array(W.folgeMal).fill(folge).join(dazwischen), folge, nurFolge: true },
       ...dazu.map((text) => ({ text, folge })),
     ];
   });
