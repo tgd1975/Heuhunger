@@ -5,25 +5,25 @@
     {
       "titel": "So wird stibitzt",
       "punkte": [
-        "Schnappen: hinfahren und klicken, bevor das Gemüse wegrollt. Wer flott ist, bekommt mehr Punkte.",
+        "Schnappen: hinfahren und klicken, bevor das Gemüse wegrollt.",
         "Schleichen: vom leuchtenden Kreis durch die Gasse bis zum Gemüse, ohne ein Glas anzustoßen. Klicken musst du nicht.",
         "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum. Wer zu lange warten muss, wird zappelig und fiept dann einmal.",
         "Leuchten: Es ist finster, und die Maus hat eine Taschenlampe. Muffin kriecht nur im Licht zum Gemüse, also bleib an ihm dran. Verlierst du ihn, such seine Augen. Sitzt er zu lange im Finstern, fiept er. Klicken musst du nicht.",
         "Knacken: Das Gemüse ist eingesperrt. Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Die falsche Taste klirrt. Dose und Lade bleiben nicht ewig stehen.",
-        "Kurbeln: Brownie steht an der Kurbel, du drehst am Mausrad. Bring den Korb zum leuchtenden Streifen und halt ihn dort kurz still, bis das Gemüse drin ist. Fährst du zu weit, stößt er ans Glas und schwingt zurück. Klicken musst du nicht. Für die ruhige Hand zählt, wie wenig du hin und her drehst.",
-        "Der große Coup: alle sechs Spielarten in einer Runde, immer nur kurz. Bei jedem Wechsel steht groß da, was zu tun ist. So lange steht die Uhr. Lärm, Serie und Punkte laufen weiter. Am Schluss steht vielleicht da, was du noch üben kannst."
+        "Kurbeln: Dreh am Mausrad, dann kurbelt Brownie den Korb auf und ab. Halt ihn beim leuchtenden Streifen kurz still, bis das Gemüse drin ist. Drehst du zu weit, stößt er ans Glas und schwingt zurück.",
+        "Der große Coup: alle sechs Spielarten in einer Runde, immer nur kurz. Beim Wechsel liest du groß, was zu tun ist, und die Uhr wartet. Punkte, Serie und Lärm nimmst du mit. Fällt eine Spielart deutlich ab, steht am Schluss, welche du noch üben kannst."
       ]
     },
     {
       "titel": "Lärm",
-      "text": ["Danebenklicken, die falsche Taste, Anstoßen, Fallenlassen und die falsche Schüssel machen Lärm, das Fiepen auch. Beim Leuchten drückt es außerdem die Treffer. Beim dritten Mal geht das Licht an, und du musst kurz warten. Die Uhr läuft weiter, die Punkte bleiben dir.", "Läuft es gut, wird es kniffliger, sonst wieder leichter."]
+      "text": ["Danebenklicken, die falsche Taste, Anstoßen, Fallenlassen und die falsche Schüssel machen Lärm, das Fiepen auch. Beim dritten Mal geht das Licht an, und du musst kurz warten. Die Uhr läuft weiter, die Punkte bleiben dir. Beim Leuchten zählt das Fiepen auch als Fehlversuch.", "Läuft es gut, wird es kniffliger, sonst wieder leichter. Kniffliges bringt mehr Punkte, Flottes auch."]
     },
     {
       "titel": "Was am Schluss dasteht",
       "punkte": [
         "Treffer: wie viele Versuche geklappt haben.",
         "Tempo: wie lange du für ein Stück brauchst.",
-        "Ruhige Hand: wie gerade du fährst. Beim Schleichen zählt, wie gut du in der Mitte bleibst, beim Leuchten, wie nah du an Muffin bleibst."
+        "Ruhige Hand: wie gerade du fährst. Beim Schleichen zählt, wie gut du in der Mitte bleibst, beim Leuchten, wie nah du an Muffin bleibst, beim Kurbeln, wie wenig du hin und her drehst."
       ]
     },
     {
@@ -31,15 +31,16 @@
       "tasten": [
         ["Zielen", "Die Nase der Maus ist die Spitze"],
         ["Klicken und tragen", "Linke Maustaste"],
+        ["Dose aufmachen", "Doppelklick"],
         ["Lade aufmachen", "Rechte Maustaste, am Mac auch Ctrl und Klick"],
-        ["Korb fahren", "Mausrad, zu dir heißt hinunter"],
+        ["Korb auf und ab", "Mausrad, am Touchpad mit zwei Fingern wischen"],
         ["Pause in der Runde", "Esc oder ein Klick auf die Uhr"],
         ["Zurück zu den Spielen", "Esc im Hauptmenü"]
       ]
     },
     {
       "titel": "Ohne Maus",
-      "text": ["Am Handy oder Tablet geht es erst, wenn eine Maus dranhängt. Ein Touchpad am Laptop geht auch, ist aber schwieriger. Die rechte Taste geht dort meistens, wenn du mit zwei Fingern tippst.", "Das Rad geht am Touchpad mit zwei Fingern."]
+      "text": ["Am Handy oder Tablet brauchst du eine Maus dazu. Am Laptop geht auch das Touchpad, es ist nur schwieriger. Mit zwei Fingern tippen ist dort meistens die rechte Taste, mit zwei Fingern wischen das Mausrad."]
     }
   ]
 }

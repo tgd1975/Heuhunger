@@ -19,10 +19,14 @@ export class Coup {
     this.spielart = this.ziehe();
   }
 
+  /** Von dieser Spielart ist genug geholt */
+  get genug(): boolean {
+    return this.stuecke >= ((C.stueckeBei as Partial<Record<Griffart, number>>)[this.spielart] ?? C.stuecke);
+  }
+
   /** Genug geholt, oder die Zeit für diese Spielart ist um */
   get faellig(): boolean {
-    const genug = (C.stueckeBei as Partial<Record<Griffart, number>>)[this.spielart] ?? C.stuecke;
-    return this.stuecke >= genug || this.ms >= C.hoechstensMs;
+    return this.genug || this.ms >= C.hoechstensMs;
   }
 
   zaehleStueck(): void {

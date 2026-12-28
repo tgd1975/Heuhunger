@@ -54,6 +54,8 @@ export class Runde implements Umfeld {
   griff: Griff;
   /** So lange steht im Coup noch da, was jetzt dran ist: Die Uhr steht, und nichts zählt */
   ansageMs = 0;
+  /** Davor, wenn genug geholt ist: So lange sieht man noch zu, auch da steht die Uhr, und nichts zählt */
+  ausklangMs = 0;
   /** Zu jedem geholten Stück: Zeit, ruhige Hand und in welcher Spielart, in derselben Reihenfolge */
   readonly zeiten: number[] = [];
   readonly ruhe: number[] = [];
@@ -81,6 +83,10 @@ export class Runde implements Umfeld {
     }
     this.spielart = art === 'coup' ? this.coup!.spielart : art;
     this.griff = new GRIFFE[this.spielart](this);
+  }
+
+  get ausklingt(): boolean {
+    return this.ausklangMs > 0;
   }
 
   nimmEreignisse(): Ereignis[] {
@@ -121,8 +127,9 @@ export class Runde implements Umfeld {
       this.ansageMs -= ms;
       return;
     }
+    if (this.ausklangMs > 0 && (this.ausklangMs -= ms) > 0) return;
     // Nie mitten in einer Meldung wechseln, die Spielart ist dann noch nicht fertig. Und nicht bei Licht.
-    if (this.coup?.faellig && this.licht <= 0) return this.wechsle(this.coup);
+    if (this.wechselt && this.coup!.faellig && this.licht <= 0) return this.wechsle(this.coup!);
     this.coup?.vergeht(ms);
     this.zeit += ms;
     if (this.zeit >= regeln.rundeMs) {
@@ -150,6 +157,7 @@ export class Runde implements Umfeld {
     this.ruhe.push(ruhe);
     this.geholt.push(this.spielart);
     this.coup?.zaehleStueck();
+    if (this.wechselt && this.coup!.genug) this.ausklangMs = C.ausklangMs;
     const punkte = stueckpunkte(this.spielart, ms, this.schwierigkeit, this.serie);
     this.punkte += punkte;
     this.passeAn(S.gelungen);
@@ -199,7 +207,12 @@ export class Runde implements Umfeld {
   }
 
   private get wach(): boolean {
-    return !this.vorbei && this.licht <= 0 && this.ansageMs <= 0;
+    return !this.vorbei && this.licht <= 0 && this.ansageMs <= 0 && !this.ausklingt;
+  }
+
+  /** Kurz vor Schluss bleibt es bei dem, was gerade am Tisch ist. */
+  private get wechselt(): boolean {
+    return !!this.coup && regeln.rundeMs - this.zeit >= C.keinWechselUnterMs;
   }
 
   /** Neue Spielart, neuer Griff. Zuerst die Meldung, damit nichts Neues vor ihr ankommt. */

@@ -10,7 +10,7 @@
   "wackeltMs": 60,
   "hinweisMs": 1800,
   "serieFeierAlle": 5,
-  "ansage": { "y": 62, "groesse": 3, "textY": 96 },
+  "ansage": { "y": 58, "hoehe": 50, "rand": 14, "nameY": 9, "textY": 36, "groesse": 3 },
   "festessen": {
     "muffin": 112,
     "brownie": 208,

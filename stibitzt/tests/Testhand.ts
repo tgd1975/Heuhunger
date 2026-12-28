@@ -90,7 +90,7 @@ export class Testhand {
   }
 
   private handle(): void {
-    if (this.runde.licht > 0 || this.runde.ansageMs > 0) return;
+    if (this.runde.licht > 0 || this.runde.ansageMs > 0 || this.runde.ausklingt) return;
     const { griff } = this.runde;
     if (griff !== this.womit) this.vergiss(griff);
     if (griff instanceof Schnappen) this.schnappe(griff);

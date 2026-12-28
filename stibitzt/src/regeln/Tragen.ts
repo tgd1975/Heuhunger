@@ -76,6 +76,7 @@ export class Tragen implements Griff {
     }
     this.stuecke.splice(this.stuecke.indexOf(stueck), 1);
     this.umfeld.gelungen(s, this.ms, this.weg?.ruhe(ort) ?? 1);
+    if (this.umfeld.ausklingt) return;
     this.ms = 0;
     this.legeNach();
     this.wuensche(s);

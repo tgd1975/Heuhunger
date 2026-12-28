@@ -44,6 +44,8 @@ export interface Umfeld {
   readonly schwierigkeit: number;
   readonly zufall: Zufall;
   readonly zeiger: Ort;
+  /** Im Coup, gleich nach dem letzten Stück vor dem Wechsel: Jetzt wird nichts Neues mehr hingelegt */
+  readonly ausklingt: boolean;
   /** `ruhe`: 0 zittrig bis 1 ruhig */
   gelungen(ort: Ort, ms: number, ruhe: number): void;
   verpasst(ort: Ort): void;

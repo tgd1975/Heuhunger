@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import griffe from '../daten/griffe.json';
+import tragenDaten from '../daten/arten/tragen.json';
 import regeln from '../daten/regeln.json';
 import { werteAus } from '../src/regeln/auswertung';
 import { Runde } from '../src/regeln/Runde';
 import { lobart } from '../src/regeln/spruch';
+import type { Schleichen } from '../src/regeln/Schleichen';
 import type { Tragen } from '../src/regeln/Tragen';
 import type { Ereignis, Griffart, Ort } from '../src/regeln/typen';
 import { WERTE } from '../src/regeln/werte';
@@ -33,6 +35,7 @@ function gaenge(kann: Koennen, saat: number): { hand: Testhand; liste: Gang[] } 
       if (e.art === 'wechsel') {
         expect(hand.runde.licht).toBeLessThanOrEqual(0);
         if (liste.length) liste[liste.length - 1].bis = hand.runde.zeit;
+        if (liste.length) expect(regeln.rundeMs - hand.runde.zeit).toBeGreaterThanOrEqual(C.keinWechselUnterMs);
         liste.push({ art: e.spielart, stuecke: 0, von: hand.runde.zeit, bis: regeln.rundeMs });
       }
       if (e.art === 'gelungen') liste[liste.length - 1].stuecke++;
@@ -50,6 +53,26 @@ function beginntMit(art: Griffart): Runde {
     return runde;
   }
   throw new Error(`Keine Saat fängt mit ${art} an`);
+}
+
+/** Weiter, bis die nächste Spielart angesagt ist. */
+function bisWechsel(runde: Runde): void {
+  while (runde.ansageMs <= 0 && !runde.vorbei) runde.schritt(SCHRITT);
+}
+
+/** Holt eine Schüssel voll, wie mit der Maus: nehmen, ziehen, loslassen. */
+function liefere(runde: Runde): void {
+  const griff = runde.griff as Tragen;
+  griff.glaeser = [];
+  const schuessel = griff.schuesseln[0];
+  const { x, y } = griff.stuecke.find((s) => s.beute.bild === schuessel.wunsch)!;
+  runde.druecke({ x, y });
+  runde.lasse(schuessel);
+}
+
+/** Fährt eine Gasse vom Kreis bis zum Gemüse. */
+function durchschleiche(runde: Runde): void {
+  for (const ort of (runde.griff as Schleichen).strecke.punkte) runde.bewege(ort);
 }
 
 function sageAus(runde: Runde): void {
@@ -143,20 +166,104 @@ describe('beim Wechsel', () => {
     expect(runde.zeit).toBe(SCHRITT);
   });
 
-  test('erst beim nächsten Schritt, nicht schon beim Stück', () => {
+  test('nach genug Stücken klingt es zuerst aus: Uhr und Eingaben stehen, gewechselt wird danach', () => {
     const runde = beginntMit('schnappen');
-    const { griff } = runde;
+    const { griff, zeit } = runde;
     runde.gelungen(DANEBEN, 500, 1);
+    expect(runde.ausklingt).toBe(false);
     runde.gelungen(DANEBEN, 500, 1);
-    expect(runde).toMatchObject({ spielart: 'schnappen', griff });
+    expect(runde).toMatchObject({ spielart: 'schnappen', griff, ausklangMs: C.ausklangMs });
     expect(arten(runde)).toEqual(['gelungen', 'gelungen']);
-    const { zeit } = runde;
-    runde.schritt(SCHRITT);
+    let ms = 0;
+    for (; runde.ansageMs <= 0; ms += SCHRITT) {
+      runde.druecke(DANEBEN);
+      runde.drueckeRechts(DANEBEN);
+      runde.drehe(3);
+      expect(runde.zeiger).toEqual(DANEBEN);
+      expect(runde).toMatchObject({ zeit, geklirrt: 0, griff });
+      runde.schritt(SCHRITT);
+    }
+    expect(ms).toBeGreaterThanOrEqual(C.ausklangMs - 0.01);
+    expect(ms).toBeLessThan(C.ausklangMs + 2 * SCHRITT);
     expect(runde.spielart).not.toBe('schnappen');
     expect(runde.griff).not.toBe(griff);
-    expect(runde.zeit).toBe(zeit);
-    expect(runde.ansageMs).toBe(C.wechselMs);
+    expect(runde).toMatchObject({ zeit, ansageMs: C.wechselMs });
     expect(arten(runde)).toEqual(['wechsel']);
+  });
+
+  test('die Pause hält den Ausklang mit an', () => {
+    const runde = beginntMit('knacken');
+    runde.gelungen(DANEBEN, 500, 1);
+    runde.gelungen(DANEBEN, 500, 1);
+    for (let ms = 0; ms < 200; ms += SCHRITT) runde.schritt(SCHRITT);
+    const rest = runde.ausklangMs;
+    expect(rest).toBeGreaterThan(100);
+    runde.griff.unterbrich();
+    expect(runde).toMatchObject({ ausklangMs: rest, spielart: 'knacken' });
+    bisWechsel(runde);
+    expect(runde.spielart).not.toBe('knacken');
+  });
+
+  test('beim Tragen und Schleichen kommt im Ausklang nichts Neues auf den Tisch', () => {
+    const tragen = beginntMit('tragen');
+    liefere(tragen);
+    expect(arten(tragen)).toEqual(['genommen', 'gelungen', 'neu']);
+    liefere(tragen);
+    expect(arten(tragen)).toEqual(['genommen', 'gelungen']);
+    expect((tragen.griff as Tragen).stuecke).toHaveLength(tragenDaten.stuecke - 1);
+
+    const schleichen = beginntMit('schleichen');
+    const { nr, strecke } = schleichen.griff as Schleichen;
+    durchschleiche(schleichen);
+    expect(arten(schleichen)).toEqual(['los', 'gelungen']);
+    expect(schleichen.griff).toMatchObject({ nr, strecke });
+  });
+
+  test('ist die Zeit für eine Spielart um, wird ohne Ausklang gewechselt', () => {
+    const runde = beginntMit('kurbeln');
+    for (let ms = 0; ms < C.hoechstensMs; ms += SCHRITT) {
+      expect(runde.spielart).toBe('kurbeln');
+      runde.schritt(SCHRITT);
+      expect(runde.ausklingt).toBe(false);
+    }
+    runde.schritt(SCHRITT);
+    expect(runde.spielart).not.toBe('kurbeln');
+    expect(runde.ansageMs).toBeGreaterThan(0);
+  });
+
+  test.each([
+    ['genug geholt', gut],
+    ['die Zeit um', nichts],
+  ])('knapp vor Schluss wird nicht mehr gewechselt, auch wenn %s ist', (_, tat) => {
+    const runde = beginntMit('schnappen');
+    runde.zeit = regeln.rundeMs - C.keinWechselUnterMs + 1;
+    // Die Zeit für die Spielart allein reicht auch nicht für einen Wechsel.
+    tat(runde);
+    expect(runde.ausklingt).toBe(false);
+    runde.nimmEreignisse();
+    const ereignisse: Ereignis['art'][] = [];
+    while (!runde.vorbei) {
+      runde.schritt(SCHRITT);
+      ereignisse.push(...arten(runde));
+    }
+    expect(runde.spielart).toBe('schnappen');
+    expect(ereignisse).not.toContain('wechsel');
+  });
+
+  test('mit genau der Restzeit wird noch gewechselt', () => {
+    const runde = beginntMit('schnappen');
+    runde.zeit = regeln.rundeMs - C.keinWechselUnterMs;
+    gut(runde);
+    bisWechsel(runde);
+    expect(runde.spielart).not.toBe('schnappen');
+  });
+
+  test('kurz vor Schluss legt Tragen weiter nach', () => {
+    const runde = beginntMit('tragen');
+    runde.zeit = regeln.rundeMs - C.keinWechselUnterMs + 1;
+    liefere(runde);
+    liefere(runde);
+    expect((runde.griff as Tragen).stuecke).toHaveLength(tragenDaten.stuecke);
   });
 
   test('laufen Lärm, Serie, Punkte und Schwierigkeit weiter', () => {
@@ -166,7 +273,7 @@ describe('beim Wechsel', () => {
     runde.gelungen(DANEBEN, 500, 1);
     runde.gelungen(DANEBEN, 500, 1);
     const { punkte, serie, schwierigkeit } = runde;
-    runde.schritt(SCHRITT);
+    bisWechsel(runde);
     expect(runde).toMatchObject({ laerm: 2, punkte, serie, schwierigkeit });
     sageAus(runde);
     runde.klirre(DANEBEN);
@@ -175,8 +282,8 @@ describe('beim Wechsel', () => {
 
   test('nicht, solange das Licht an ist, danach gleich', () => {
     const runde = beginntMit('schnappen');
-    runde.gelungen(DANEBEN, 500, 1);
-    runde.gelungen(DANEBEN, 500, 1);
+    // Kurz bevor die Zeit für das Schnappen um ist, wird es laut.
+    for (let ms = 0; ms < C.hoechstensMs - 500; ms += SCHRITT) runde.schritt(SCHRITT);
     for (let i = 0; i < regeln.laerm.grenze; i++) runde.klirre(DANEBEN);
     runde.nimmEreignisse();
     while (runde.licht > 0) {
@@ -249,7 +356,7 @@ describe('die Noten', () => {
     };
     hole();
     hole();
-    runde.schritt(SCHRITT);
+    bisWechsel(runde);
     sageAus(runde);
     hole();
     expect(new Set(runde.geholt).size).toBe(2);
