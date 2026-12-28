@@ -16,6 +16,7 @@ Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und z
 | E-2 | Name | Saustall! |
 | E-3 | Rahmen | Eine Woche in einem Zimmer |
 | E-4 | Unters Bett stopfen | Erlaubt, kostet nur Punkte |
+| E-5 | Schwierigkeit | Nach dem Probespielen: Es ist schwer und bleibt es. Die Spiele der Reihe sind verschieden, da darf ein schwereres dabei sein |
 
 Vorbilder sind „Kaboom!“ (1981) für das Fangen und „Klax“ (1990) für das Sortieren im Stapel.
 
@@ -191,7 +192,7 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 | Stufe | Inhalt | Fertig, wenn |
 |---|---|---|
 | Stufe 1 (Probe) | Montag, Dienstag und Donnerstag allein, dazu Donnerstag gegeneinander | Tests lösen die Level mit beiden Figuren, und es macht beim Spielen Spaß |
-| Stufe 2 (Nachstellen) | Tempo, Korbgröße, Punkte, Platz im Duell | Der volle Korb fühlt sich riskant an, aber nicht lästig |
+| Stufe 2 (Nachstellen) | Korbgröße, Punkte, Platz im Duell, Klang. Leichter wird es nicht (E-5) | Der volle Korb fühlt sich riskant an, aber nicht lästig |
 | Stufe 3 (Zu zweit) | Miteinander und gegeneinander fertig, mit Wochensieg | Tests spielen beide Arten durch |
 | Stufe 4 (Die ganze Woche) | Alle zehn Level, Störenfriede, Bestenlisten, Abspann | Jedes Level hat einen Lösungstest |
 
