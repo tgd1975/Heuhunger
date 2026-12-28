@@ -17,6 +17,10 @@ Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und z
 | E-3 | Rahmen | Eine Woche in einem Zimmer |
 | E-4 | Unters Bett stopfen | Erlaubt, kostet nur Punkte |
 | E-5 | Schwierigkeit | Nach dem Probespielen: Es ist schwer und bleibt es. Die Spiele der Reihe sind verschieden, da darf ein schwereres dabei sein |
+| E-6 | Was an späteren Tagen bleibt | Gezielt gemischt: Montag, Dienstag und Donnerstag bleiben, wie sie sind. Ab Freitag bringt jeder Tag seine Neuigkeit und höchstens ein, zwei Bekannte dazu |
+| E-7 | Was der Saugroboter schluckt | Gilt als weg, bringt aber keine Punkte. Er kommt höchstens dreimal am Tag |
+| E-8 | Auswahl der Tage | Zwei Spalten zu fünf Tagen mit vollem Namen. Untertitel, Punkte und Urteil stehen unten für den gewählten Tag |
+| E-9 | Woran man ein gesperrtes Möbel erkennt | Das Kind sitzt davor oder darauf und telefoniert mit der Oma |
 
 Vorbilder sind „Kaboom!“ (1981) für das Fangen und „Klax“ (1990) für das Sortieren im Stapel.
 
@@ -103,7 +107,7 @@ Alle Zahlen sind Startwerte für die Probe.
 
 ## Die drei Spielarten
 
-Alle drei verwenden dieselben zehn Level und sind von Anfang an offen. Bestenlisten gibt es je Level für Muffin allein, Brownie allein und miteinander, dazu eine über alle Tage. Sie funktionieren wie in Hatschi!.
+Alle drei verwenden dieselben zehn Level und sind von Anfang an offen. Bestenlisten gibt es je Level für Muffin allein, Brownie allein und miteinander, dazu eine über alle Tage. Sie funktionieren wie in Hatschi!, kommen aber als eigene Tafel nach der Abrechnung und nur, wenn man hineinkommt. Sie beginnen leer, alte Bestleistungen bleiben daneben erhalten.
 
 ### Allein
 
@@ -149,27 +153,29 @@ Man sucht sich Muffin oder Brownie aus.
 
 Werktags ein Level, ab Freitag zwei. Jedes bringt genau eine Neuigkeit.
 
-| Level | Tag | Was los ist | Neu |
-|---|---|---|---|
-| 1 | Montag | Das Turnsackerl ist explodiert | Wäsche, Mist, Leckerlis |
-| 2 | Dienstag | Basteln für die Schule | Schubladen, Papier segelt davon |
-| 3 | Mittwoch | Jause im Bett | Der Saugroboter |
-| 4 | Donnerstag | Alle Kisten ausgeleert | Spielzeug und die Spielzeugkiste |
-| 5 | Freitag, Nachmittag | Übernachtungsbesuch | Zwei werfen gleichzeitig |
-| 6 | Freitag, Nacht | Polsterschlacht im Finstern | Pölster, denen man ausweichen muss |
-| 7 | Samstag, Vormittag | Das Fest wird vorbereitet | Luftballons, die ganz langsam sinken |
-| 8 | Samstag, Abend | Geburtstagsfest | Die Einzelsocke hupft wieder aus dem Korb |
-| 9 | Sonntag, Früh | Die Oma hat angerufen | Möbel gehen zwischendurch zu |
-| 10 | Sonntag, Mittag | Die Oma steht vor der Tür | Alles auf einmal |
+| Level | Tag im Spiel | Kennung | Was los ist | Neu | Bekanntes dazu (E-6) |
+|---|---|---|---|---|---|
+| 1 | MONTAG | `montag` | Das Turnsackerl ist explodiert | Wäsche, Mist, Leckerli | |
+| 2 | DIENSTAG | `dienstag` | Basteln für die Schule | Schubladen, Papier segelt davon | |
+| 3 | MITTWOCH | `mittwoch` | Jause im Bett | Der Saugroboter | |
+| 4 | DONNERSTAG | `donnerstag` | Alle Kisten ausgeleert | Spielzeug und die Spielzeugkiste | |
+| 5 | FREITAG | `freitag` | Übernachtungsbesuch | Zwei werfen gleichzeitig | Saugroboter |
+| 6 | FREITAGNACHT | `freitagnacht` | Polsterschlacht im Finstern | Pölster, denen man ausweichen muss | Zwei Werfer |
+| 7 | SAMSTAG | `samstag` | Das Fest wird vorbereitet | Luftballons, die ganz langsam sinken | Saugroboter |
+| 8 | SAMSTAGABEND | `samstagabend` | Geburtstagsfest | Die Einzelsocke hupft wieder aus dem Korb | Zwei Werfer, Luftballons |
+| 9 | SONNTAG | `sonntag` | Die Oma hat angerufen | Möbel gehen zwischendurch zu | Polster |
+| 10 | SONNTAGMITTAG | `sonntagmittag` | Die Oma steht vor der Tür | Alles auf einmal | Alles außer der Nacht |
 
-- **Auswahl:** Alle zehn Tage stehen auf einem Bildschirm, wie auf einem Wochenplan. Wer den Donnerstag schon geschafft hat, behält ihn, auch wenn der Mittwoch davor neu dazukommt.
-- **Zwei werfen gleichzeitig:** Oben stehen zwei Kinder, und immer wieder fallen zwei Dinge zur selben Zeit. Beide zu fangen ist nicht immer möglich, dann liegt eben etwas.
-- **Nacht:** Das Zimmer ist finster bis auf das Licht aus den Fenstern. Was fällt, was im Korb liegt, die Möbel und jede Warnung bleiben gut zu erkennen. Schwer macht es der Polster, nicht das Suchen.
+Mittwoch hat die Möbel vom Dienstag, ab Freitag stehen alle da.
+
+- **Auswahl:** Alle Tage stehen auf einem Bildschirm (E-8), noch nicht gebaute gar nicht. Ein Tag ist offen, wenn der Tag davor geschafft ist oder wenn man ihn selbst schon einmal mit Punkten gespielt hat. So verliert niemand den Donnerstag, wenn der Mittwoch dazukommt.
+- **Zwei werfen gleichzeitig:** Oben stehen zwei Kinder, und immer wieder fallen zwei Dinge zur selben Zeit. Etwa jedes vierte Ding kommt so zu zweit, mindestens 60 Pixel auseinander. Beide zu fangen ist nicht immer möglich, dann liegt eben etwas.
+- **Nacht:** Nur die Kulisse ist finster, bis auf das Licht aus den Fenstern. Figuren, Dinge, Möbel, Schilder, Pfeile und Warnungen bleiben hell. Schwer macht es der Polster, nicht das Suchen.
 - **Luftballon:** Gehört zum Spielzeug und sinkt so langsam, dass man ihn einplanen muss.
-- **Möbel gehen zu:** Immer nur eines auf einmal, ein paar Sekunden lang und mit Vorwarnung. Das Bett bleibt offen.
+- **Möbel gehen zu:** Immer nur eines auf einmal, etwa vier Sekunden lang und mit Vorwarnung (E-9). Der Knopf klappert dann nur. Das Bett bleibt offen.
 - **Sonntag, Mittag:** Alles kommt noch einmal, aber nacheinander und nie zwei Störenfriede zugleich.
 
-Nach dem letzten Tag kommt ab NA GUT der Abspann, allein und miteinander. Darin schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt noch ein Zuckerlpapier dazu.
+Nach dem Sonntagmittag kommt ab NA GUT jedes Mal der Abspann, allein und miteinander, nach Abrechnung und Bestenliste. Der erste Druck springt zum Schluss, der zweite führt zur Auswahl. Darin schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt noch ein Zuckerlpapier dazu.
 
 ## Wer stört
 
@@ -182,10 +188,10 @@ Nach dem letzten Tag kommt ab NA GUT der Abspann, allein und miteinander. Darin 
 Kippt der Korb um, liegt alles rundherum am Boden. Herzen gibt es keine, verloren geht nur Zeit.
 
 - **Ankündigung:** Jeder Störenfried ist vorher zu sehen und zu hören: der Saugroboter am Rand, der Polster an der Bettkante, die Einzelsocke zappelt im Korb.
-- **Nach dem Umkippen** ist die Figur kurz erschrocken und danach einen Moment lang geschützt. Wer gerade ein Leckerli gefressen hat, den wirft nichts um.
-- **Saugroboter:** Kommt ein paarmal am Tag, fährt einmal quer durch und verschwindet. Was er schluckt, zählt beim Urteil als weg. Leckerli schluckt er auch.
-- **Polster:** Lässt sich nicht fangen und nicht aufräumen, er zählt nirgends mit.
-- **Einzelsocke:** Hupft auch aus der Mitte des Stapels, der Rest rutscht nach. Am Boden läuft sie vor den Figuren davon, aufheben kann man sie trotzdem. Sie bleibt im Zimmer und zählt am Ende wie jedes andere Ding.
+- **Nach dem Umkippen** ist die Figur etwa 40 Schritte lang erschrocken und lässt sich nicht steuern, danach 90 Schritte geschützt. Wer gerade ein Leckerli gefressen hat, den wirft nichts um. Was herausfällt, springt weg wie von einem vollen Korb: Doppeltes bleibt doppelt, aber nichts davon gilt als zugeworfen.
+- **Saugroboter:** Kommt höchstens dreimal am Tag (E-7), fährt einmal quer durch und verschwindet. Leckerli schluckt er auch. Beide Figuren kommen aus dem Stand und im Laufen drüber, dafür ist er flach genug. Gegeneinander kommt er von der Außenwand und verschwindet am Klebeband. In der Abrechnung steht, wie viel er geschluckt hat.
+- **Polster:** Trifft er Figur oder Korb, kippt der Korb um. Er lässt sich nicht fangen und nicht aufräumen, er zählt nirgends mit.
+- **Einzelsocke:** Hupft auch aus der Mitte des Stapels, der Rest rutscht nach. Am Boden läuft sie vor den Figuren davon, aufheben kann man sie trotzdem. Sie bleibt im Zimmer und zählt am Ende wie jedes andere Ding. Man erkennt sie an Ringeln und Augen.
 - **Gegeneinander** bekommt jede Seite ihren eigenen Störenfried, gleichzeitig und gespiegelt. Miteinander gibt es einen für beide.
 
 ## Was schon da ist und was fehlt
@@ -215,9 +221,9 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 | Stufe 1 (Probe) | Montag, Dienstag und Donnerstag allein, dazu Donnerstag gegeneinander | Tests lösen die Level mit beiden Figuren, und es macht beim Spielen Spaß |
 | Stufe 2 (Nachstellen) | Korbgröße, Punkte, Platz im Duell, Klang. Leichter wird es nicht (E-5) | Der volle Korb fühlt sich riskant an, aber nicht lästig |
 | Stufe 3 (Zu zweit) | Miteinander und gegeneinander fertig, mit Wochensieg | Tests spielen beide Arten durch |
-| Stufe 4a (Mittwoch bis Freitag) | Umkippen, Saugroboter, zwei Werfer, Polster, Nacht, Auswahl für zehn Tage | Mittwoch und beide Freitage haben Lösungstests in allen Spielarten |
-| Stufe 4b (Wochenende) | Luftballon, Einzelsocke, Möbel gehen zu, das Finale | Alle zehn Level haben Lösungstests in allen Spielarten |
-| Stufe 4c (Bestenlisten und Abspann) | Bestenlisten mit Namen, Abspann mit der Oma, Musik für den Endspurt | Wer den Sonntag schafft, sieht den Abspann und steht in der Liste |
+| Stufe 4a (Mittwoch bis Freitag) | Umkippen, Saugroboter, zwei Werfer, Polster, Nacht, Auswahl für zehn Tage | Mittwoch, Freitag und Freitagnacht haben Lösungstests in allen Spielarten. Tests zeigen: Beide springen über den Saugroboter, weichen dem Polster aus, und beim Umkippen geht nichts verloren. Der Regen der alten Tage ist unverändert, alte Spielstände behalten ihre Tage |
+| Stufe 4b (Wochenende) | Luftballon, Einzelsocke, Möbel gehen zu, das Finale | Alle zehn Level haben Lösungstests in allen Spielarten, und jede Neuigkeit hat ihren eigenen Test |
+| Stufe 4c (Bestenlisten und Abspann) | Bestenlisten mit Namen, Abspann mit der Oma, Musik für den Endspurt | Wer den Sonntagmittag schafft, sieht den Abspann. Wer unter die besten fünf kommt, steht in der Liste |
 
 **Stufe 2 (Nachstellen)** ist erledigt: Nach dem Probespielen, auch zu zweit, passt es so (2026-12-28).
 
