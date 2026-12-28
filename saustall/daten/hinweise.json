@@ -17,7 +17,7 @@
   },
   "duell": [{ "text": "DREI AUF EINMAL EINRÄUMEN: DRÜBEN REGNET ES MIST", "bis": "schickt" }],
   "miteinander": [{ "text": "{tun} WIRFT ZWISCHEN DEN MÖBELN. GEFANGEN ZÄHLT DOPPELT", "bis": "doppelt" }],
-  "anlassSchritte": 320,
+  "anlassSchritte": 390,
   "ohne": { "allein": ["polster"], "miteinander": ["wirft"] },
   "dringend": ["kippt", "besetzt"],
   "anlass": {

@@ -33,3 +33,8 @@ export function starteSpiel(szene: Phaser.Scene, daten: Spieldaten): void {
 export function zuDenTagen(szene: Phaser.Scene, runde: Runde, woche = false): void {
   wechsle(szene, () => szene.scene.start('menue', { runde, woche }));
 }
+
+/** Der Schluss nach dem Sonntagmittag */
+export function zumAbspann(szene: Phaser.Scene, runde: Runde): void {
+  wechsle(szene, () => szene.scene.start('abspann', { runde }));
+}

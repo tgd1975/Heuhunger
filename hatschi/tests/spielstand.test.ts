@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { LEVEL } from '../src/leveldaten';
-import { gesamtliste, platzFuer, trageEin } from '../src/rangliste';
+import { gesamtliste, platzFuer, trageEin } from '../../gemeinsam/rangliste';
 
 /** Lädt den Spielstand frisch, als hätte jemand die Seite geöffnet. */
 async function oeffne(gespeichert: object): Promise<typeof import('../src/spielstand')> {

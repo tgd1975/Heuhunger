@@ -1,17 +1,16 @@
 # Offene Punkte
 
-Nächste Kennung: TD-16
+Nächste Kennung: TD-17
 
 Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum. *(Chat)*`. Kennungen zählen hinauf und werden nie wiederverwendet, beim Anlegen die nächste freie oben nachziehen. Erledigtes abhaken, Datum in eckigen Klammern ans Ende, dann unter „Erledigt“, das Neueste oben. Nichts löschen.
 
-## Saustall!
+## Für dich
 
-Stufen aus [konzept/offen/saustall.md](konzept/offen/saustall.md).
-
-- [ ] TD-15 - **Stufe 4c (Bestenlisten und Abspann):** Listen mit Namen, Abspann mit der Oma, Musik für den Endspurt. *(Saustall)*
+- [ ] TD-16 - **Saustall!, die ganze Woche spielen, mit Ton:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/saustall/ – ob die sieben neuen Tage Spaß machen, der Sonntagmittag zu schaffen ist und die Musik im Endspurt passt, kann kein Test sagen, auch zu zweit und mit Gamepad. *(Saustall)*
 
 ## Erledigt
 
+- [x] TD-15 - **Stufe 4c (Bestenlisten und Abspann):** Listen mit Namen, Abspann mit der Oma, Musik für den Endspurt, Konzept in [konzept/erledigt/saustall.md](konzept/erledigt/saustall.md). *(Saustall)* [2026-12-28]
 - [x] TD-14 - **Stufe 4b (Wochenende):** Luftballons, Einzelsocke, Möbel gehen zu, Finale. *(Saustall)* [2026-12-28]
 - [x] TD-6 - **Stufe 4a (Mittwoch bis Freitag):** Saugroboter, zwei Werfer, Polsterschlacht in der Nacht, Auswahl für zehn Tage. *(Saustall)* [2026-12-28]
 - [x] TD-13 - **Stibitzt!, die neuen Spielarten spielen, mit Ton:** passt. *(Stibitzt)* [2026-12-28]

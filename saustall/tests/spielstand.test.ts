@@ -82,3 +82,85 @@ test('wer den Donnerstag noch nie gespielt hat, kommt über den Mittwoch hin', a
   s.merkeTag('muffin', 'mittwoch', 500, 'nagut');
   expect(s.offen('muffin', DONNERSTAG)).toBe(true);
 });
+
+const namen = (liste: { name: string; punkte: number }[]): string[] => liste.map((e) => `${e.name} ${e.punkte}`);
+
+test('die Bestenliste hat fünf Plätze, bei Gleichstand bleibt der Ältere vorn', async () => {
+  const speicher = new Map<string, string>();
+  const s = await oeffne(speicher);
+  const eintragen = (name: string, punkte: number): number => s.merkeEintrag('muffin', 'montag', { name, punkte });
+  expect([eintragen('A', 500), eintragen('B', 800), eintragen('C', 500), eintragen('D', 100), eintragen('E', 300)]).toEqual([1, 1, 3, 4, 4]);
+  expect(namen(s.liste('muffin', 'montag'))).toEqual(['B 800', 'A 500', 'C 500', 'E 300', 'D 100']);
+  // Gleich viel wie der Fünfte oder weniger reicht nicht.
+  expect([eintragen('F', 100), eintragen('G', 50)]).toEqual([0, 0]);
+  expect(eintragen('H', 600)).toBe(2);
+  expect(namen(s.liste('muffin', 'montag'))).toEqual(['B 800', 'H 600', 'A 500', 'C 500', 'E 300']);
+  expect(namen((await oeffne(speicher)).liste('muffin', 'montag'))).toEqual(namen(s.liste('muffin', 'montag')));
+});
+
+test('mit 0 Punkten kommt man in keine Liste, mit einem schon', async () => {
+  const s = await oeffne();
+  expect(s.merkeEintrag('brownie', 'montag', { name: 'A', punkte: 0 })).toBe(0);
+  expect(s.liste('brownie', 'montag')).toEqual([]);
+  expect(s.merkeEintrag('brownie', 'montag', { name: 'A', punkte: 1 })).toBe(1);
+});
+
+test('jede Figur und das Miteinander haben ihre eigenen Listen und Namen', async () => {
+  const speicher = new Map<string, string>();
+  const s = await oeffne(speicher);
+  expect([s.letzterName('muffin'), s.letzterName('miteinander')]).toEqual(['', '']);
+  s.merkeEintrag('muffin', 'montag', { name: '???', punkte: 100 });
+  s.merkeName('muffin', 'MIRA');
+  s.benenneUm('muffin', 'montag', 1, 'MIRA');
+  s.merkeName('miteinander', 'DIE ZWEI');
+  const neu = await oeffne(speicher);
+  expect([neu.letzterName('muffin'), neu.letzterName('brownie'), neu.letzterName('miteinander')]).toEqual(['MIRA', 'MIRA', 'DIE ZWEI']);
+  expect(namen(neu.liste('muffin', 'montag'))).toEqual(['MIRA 100']);
+  expect([neu.liste('brownie', 'montag'), neu.liste('miteinander', 'montag')]).toEqual([[], []]);
+});
+
+test('„Alle Tage“ zählt je Name das beste Ergebnis jedes Tags zusammen', async () => {
+  const s = await oeffne();
+  const eintragen = (tag: string, name: string, punkte: number): number => s.merkeEintrag('muffin', tag, { name, punkte });
+  eintragen('montag', 'A', 500);
+  eintragen('montag', 'A', 300);
+  eintragen('dienstag', 'A', 200);
+  eintragen('dienstag', 'B', 900);
+  s.merkeEintrag('brownie', 'montag', { name: 'B', punkte: 5000 });
+  expect(namen(s.gesamt('muffin'))).toEqual(['B 900', 'A 700']);
+  ['C', 'D', 'E', 'F'].forEach((n, i) => eintragen('sonntagmittag', n, 1000 + i));
+  expect(s.gesamt('muffin')).toHaveLength(5);
+});
+
+test('ein Stand von 0.9.0 lädt, die Listen beginnen leer, Bestleistungen und Urteile bleiben', async () => {
+  const speicher = version090({ montag: 'nagut' }, { montag: 900 });
+  const s = await oeffne(speicher);
+  expect([s.liste('muffin', 'montag'), s.gesamt('muffin'), s.letzterName('muffin')]).toEqual([[], [], '']);
+  s.merkeEintrag('muffin', 'montag', { name: 'A', punkte: 10 });
+  const neu = await oeffne(speicher);
+  expect([neu.bestleistung('muffin', 'montag'), neu.bestesUrteil('muffin', 'montag'), neu.sitzordnung()[0]]).toEqual([900, 'nagut', 'muffin']);
+  expect(namen(neu.liste('muffin', 'montag'))).toEqual(['A 10']);
+});
+
+test('eine kaputte Liste gilt als leer', async () => {
+  const s = await oeffne(new Map([['saustall', JSON.stringify({ listen: { muffin: { montag: 'nix' } } })]]));
+  expect(s.liste('muffin', 'montag')).toEqual([]);
+  expect(s.merkeEintrag('muffin', 'montag', { name: 'A', punkte: 10 })).toBe(1);
+});
+
+test('beschädigte Einträge fallen heraus, die anderen bleiben', async () => {
+  const montag = [null, { name: 'A', punkte: 30 }, { name: 'B' }, { punkte: 5 }, 'nix', { name: 'C', punkte: 10 }];
+  const s = await oeffne(new Map([['saustall', JSON.stringify({ listen: { muffin: { montag } } })]]));
+  expect(s.gesamt('muffin').map((e) => e.name)).toEqual(['A', 'C']);
+  expect(s.merkeEintrag('muffin', 'montag', { name: 'D', punkte: 20 })).toBe(2);
+  s.benenneUm('muffin', 'montag', 2, 'E');
+  expect(s.liste('muffin', 'montag').map((e) => e.name)).toEqual(['A', 'E', 'C']);
+});
+
+test('die Punkte der Woche sind die Bestleistungen aller Tage zusammen', async () => {
+  const s = await oeffne();
+  s.merkeTag('muffin', 'montag', 500, 'nagut');
+  s.merkeTag('muffin', 'montag', 200, 'nagut');
+  s.merkeTag('muffin', 'sonntagmittag', 1500, 'nagut');
+  expect([s.wochensumme('muffin'), s.wochensumme('miteinander')]).toEqual([2000, 0]);
+});

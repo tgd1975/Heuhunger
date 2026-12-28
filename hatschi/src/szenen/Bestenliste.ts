@@ -5,8 +5,8 @@ import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { klick } from '../../../gemeinsam/ton';
 import { steuerung } from '../eingabe';
 import { LEVEL } from '../leveldaten';
-import { schreibeListe } from '../oberflaeche/listenspalte';
-import { gesamt, liste, type Durchgang } from '../spielstand';
+import { schreibeListe } from '../../../gemeinsam/oberflaeche/listenspalte';
+import { gesamt, liste, PLAETZE, type Durchgang } from '../spielstand';
 import { mit, texte } from '../texte';
 
 const T = texte.listen;
@@ -82,7 +82,7 @@ export class Bestenliste extends Phaser.Scene {
       const mitte = x + (SPALTE - 12) / 2;
       tafel.add(new Pixeltext(this, 0, 29, nr < 0 ? T.gesamt : mit(T.level, nr + 1), FARBE.schrift).zentriere(mitte));
       tafel.add(this.add.graphics().fillStyle(FARBE.holzDunkel).fillRect(x, 40, SPALTE - 12, 1));
-      schreibeListe(tafel, x, 44, SPALTE - 12, nr < 0 ? gesamt(d) : liste(d, level.id));
+      schreibeListe(tafel, x, 44, SPALTE - 12, nr < 0 ? gesamt(d) : liste(d, level.id), { plaetze: PLAETZE, leer: T.leer });
     }
     for (const [zeichen, x, weite] of [['◀', 10, -1], ['▶', B - 18, 1]] as const) {
       tafel.add(new Pixeltext(this, x, 9, zeichen, FARBE.warnung).setScale(2));

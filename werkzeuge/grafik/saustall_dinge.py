@@ -163,3 +163,138 @@ def stern(b, h, phase):
         r = 2.4 - phase * 0.7
         d.ellipse((x - r, y - r, x + r, y + r), fill=(236, 226, 206, 200 - phase * 50))
     return im
+
+
+# --- Der Abspann: die Oma, und was unterm Bett liegt ---------------------------------
+
+HAUT, HAUTRAND = (240, 196, 168, 255), (170, 114, 92, 255)
+GRAU, GRAU_HELL, GRAU_TIEF = (196, 194, 204, 255), (232, 230, 238, 255), (128, 124, 144, 255)
+JACKE, JACKE_HELL, JACKE_TIEF = (150, 84, 130, 255), (186, 116, 164, 255), (96, 50, 86, 255)
+ROCK, ROCK_HELL, ROCK_TIEF = (96, 118, 104, 255), (128, 150, 132, 255), (56, 74, 66, 255)
+PATSCHEN, PATSCHEN_TIEF = (188, 76, 66, 255), (118, 42, 42, 255)
+TASCHE, TASCHE_TIEF = (146, 98, 62, 255), (90, 58, 40, 255)
+
+
+def _omakopf(d, x, y, blick):
+    """Kopf mit Dutt und Brille, x/y ist die Mitte. blick: -1 nach links, 1 nach rechts."""
+    d.ellipse((x + 3, y - 11, x + 10, y - 4), fill=GRAU, outline=GRAU_TIEF)  # Dutt
+    d.point((x + 5, y - 9), fill=GRAU_HELL)
+    d.ellipse((x - 7, y - 7, x + 7, y + 8), fill=HAUT, outline=HAUTRAND)
+    d.pieslice((x - 8, y - 9, x + 8, y + 5), 180, 360, fill=GRAU, outline=GRAU_TIEF)
+    d.rectangle((x + 4, y - 3, x + 7, y + 3), fill=GRAU, outline=GRAU_TIEF)  # Haar hinten
+    d.line((x - 4, y - 7, x + 2, y - 7), fill=GRAU_HELL)
+    d.point((x - 8, y + 2), fill=HAUTRAND)  # Nase
+    d.point((x - 7, y + 2), fill=HAUT)
+    for a in (-6, 0):  # Brille
+        d.rectangle((x + a, y - 2, x + a + 4, y + 2), outline=F["K"], fill=(206, 232, 246, 255))
+        d.point((x + a + 2 + blick, y), fill=F["K"])
+    d.point((x - 1, y - 1), fill=F["K"])
+    d.line((x - 5, y + 5, x - 2, y + 5), fill=(160, 70, 80, 255))
+    d.point((x - 1, y + 4), fill=(160, 70, 80, 255))  # sie schmunzelt
+    d.point((x + 3, y + 3), fill=(232, 156, 140, 255))
+
+
+def _arm(d, *punkte, farbe=JACKE):
+    d.line(punkte, fill=JACKE_TIEF, width=6, joint="curve")
+    d.line(punkte, fill=farbe, width=4, joint="curve")
+
+
+def _hand(d, x, y):
+    d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=HAUT, outline=HAUTRAND)
+
+
+def _tasche(d, x, y):
+    """Die Handtasche, ohne die geht sie nirgends hin."""
+    d.arc((x - 3, y - 5, x + 3, y + 3), 180, 360, fill=TASCHE_TIEF)
+    d.rounded_rectangle((x - 5, y, x + 5, y + 8), 2, fill=TASCHE, outline=TASCHE_TIEF)
+    d.line((x - 4, y + 2, x + 4, y + 2), fill=(186, 138, 96, 255))
+    d.point((x, y + 3), fill=(244, 206, 104, 255))
+
+
+def _patschen(d, x, boden):
+    d.rounded_rectangle((x - 5, boden - 3, x + 2, boden), 1, fill=PATSCHEN, outline=PATSCHEN_TIEF)
+    d.point((x - 3, boden - 3), fill=(250, 240, 228, 255))
+
+
+def oma(pose, b, h):
+    """Die Oma von der Seite, sie schaut nach links. Die Füße stehen unten in der Mitte."""
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    m, boden = b // 2, h - 1
+    if pose in ("geh1", "geh2", "schau", "guckt"):
+        schritt = 3 if pose == "geh1" else -2 if pose == "geh2" else 0
+        _patschen(d, m - 2 - schritt, boden - (1 if pose == "geh2" else 0))
+        _patschen(d, m + 5 + schritt, boden - (1 if pose == "geh1" else 0))
+        d.polygon([(m - 6, 29), (m + 8, 29), (m + 11, boden - 4), (m - 9, boden - 4)], fill=ROCK, outline=ROCK_TIEF)
+        for x in (-4, 2, 7):
+            d.line((m + x, 34, m + x + (x // 4), boden - 6), fill=ROCK_HELL)
+        # Strickjacke mit rundem Rücken
+        d.rounded_rectangle((m - 7, 18, m + 10, 32), 6, fill=JACKE, outline=JACKE_TIEF)
+        d.line((m - 4, 20, m - 4, 31), fill=(246, 240, 228, 255), width=2)  # Bluse
+        for y in (23, 27):
+            d.point((m - 2, y), fill=(246, 214, 130, 255))
+        _omakopf(d, m - 3, 13, 1 if pose == "guckt" else -1)
+        for x in range(m - 7, m + 1, 2):  # Perlenkette
+            d.point((x, 21 + (x % 4 == 1)), fill=(252, 250, 244, 255))
+        if pose == "guckt":
+            _arm(d, (m + 4, 22), (m + 3, 30), (m - 8, 19))
+            _hand(d, m - 9, 17)
+            _tasche(d, m + 9, 30)
+        else:
+            _arm(d, (m + 4, 22), (m + 6, 30), (m - 1, 31))
+            _hand(d, m - 2, 31)
+            _tasche(d, m + 4, 33)
+        d.line((m + 2, 23, m + 5, 28), fill=JACKE_HELL)
+        return im
+    if pose == "buecken":
+        _patschen(d, m + 1, boden)
+        _patschen(d, m + 9, boden)
+        d.polygon([(m - 1, 33), (m + 12, 30), (m + 15, 40), (m + 12, boden - 4), (m - 2, boden - 4), (m + 2, 42)], fill=ROCK, outline=ROCK_TIEF)
+        d.line((m + 5, 38, m + 4, boden - 7), fill=ROCK_HELL)
+        d.polygon([(m - 8, 26), (m + 3, 23), (m + 12, 29), (m + 10, 37), (m - 2, 37), (m - 10, 33)], fill=JACKE, outline=JACKE_TIEF)
+        d.line((m - 1, 26, m + 7, 29), fill=JACKE_HELL)
+        _omakopf(d, m - 11, 27, -1)
+        _arm(d, (m - 3, 32), (m - 6, 41), (m - 6, 45))
+        _hand(d, m - 6, 46)
+        _tasche(d, m + 2, 38)
+        return im
+    # Unten auf den Knien, die Nase fast am Boden
+    _patschen(d, m + 19, boden)
+    d.rounded_rectangle((m + 2, 34, m + 17, boden), 7, fill=ROCK, outline=ROCK_TIEF)
+    d.line((m + 8, 38, m + 6, boden - 3), fill=ROCK_HELL)
+    d.line((m + 13, 39, m + 14, boden - 4), fill=ROCK_HELL)
+    d.polygon([(m - 9, 36), (m + 4, 32), (m + 10, 37), (m + 7, 45), (m - 6, 46), (m - 11, 43)], fill=JACKE, outline=JACKE_TIEF)
+    d.line((m - 4, 36, m + 4, 36), fill=JACKE_HELL)
+    _omakopf(d, m - 12, 40, -1)
+    if pose == "schieb":
+        _arm(d, (m - 4, 43), (m - 9, 50), (m - 18, boden - 2))
+        _hand(d, m - 20, boden - 2)
+    else:
+        _arm(d, (m - 2, 43), (m - 3, boden - 2), (m - 8, boden - 2))
+        _hand(d, m - 9, boden - 2)
+    _tasche(d, m + 1, 41)
+    return im
+
+
+def zuckerlpapier(b, h):
+    """Verdreht an beiden Enden und glänzend."""
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    f, hell, tief = (236, 92, 150, 255), (255, 196, 220, 255), (140, 40, 90, 255)
+    d.polygon([(0, 0), (3, h // 2), (0, h - 1)], fill=(244, 206, 104, 255), outline=tief)
+    d.polygon([(b - 1, 0), (b - 4, h // 2), (b - 1, h - 1)], fill=(244, 206, 104, 255), outline=tief)
+    d.ellipse((2, 0, b - 3, h - 1), fill=f, outline=tief)
+    d.line((4, 1, b - 6, 1), fill=hell)
+    return im
+
+
+def kram(b, h):
+    """Was die ganze Woche unters Bett gewandert ist, und noch länger."""
+    im = neu(b, h)
+    # Bei 28 bis 40 bleibt ein Fleck frei: Dort landet im Abspann das Zuckerlpapier.
+    liegt = [("papier", 2, 3), ("socke", 0, 0), ("sackerl", 9, 0), ("klotz", 15, 1), ("apfelputz", 41, 1), ("ball", 50, 2),
+             ("einzelsocke", 59, 0), ("taschentuch", 68, 1), ("stift", 12, 0), ("auto", 43, 0), ("leiberl", 66, 0)]
+    for was, x, hoch in liegt:
+        bild = DINGE[was]
+        im.alpha_composite(bild, (min(x, b - bild.width), h - bild.height - hoch))
+    return im

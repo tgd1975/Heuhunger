@@ -6,5 +6,8 @@
   "sauger": { "breite": 30, "hoehe": 12, "folge": [0, 1] },
   "sitzt": { "breite": 24, "hoehe": 32, "folge": [0, 1] },
   "polster": { "breite": 34, "hoehe": 18 },
+  "oma": { "breite": 48, "hoehe": 54, "folge": ["geh1", "geh2", "schau", "guckt", "buecken", "unten", "schieb"] },
+  "papier": { "breite": 10, "hoehe": 6 },
+  "kram": { "breite": 82, "hoehe": 16 },
   "moebelhoehe": { "kasten": 58, "laden": 36, "kuebel": 34, "kiste": 32 }
 }

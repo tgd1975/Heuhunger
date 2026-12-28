@@ -1,7 +1,7 @@
 import { richteTonEin } from '../../gemeinsam/ton';
 import garten from '../daten/garten.json';
 import { fuerZwei, reihenfolge } from './leveldaten';
-import { gesamtliste, type Eintrag } from './rangliste';
+import { gesamtliste, type Eintrag } from '../../gemeinsam/rangliste';
 
 export interface Auszeichnungen {
   leckerli: boolean;

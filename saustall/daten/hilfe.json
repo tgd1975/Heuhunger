@@ -59,6 +59,14 @@
       ]
     },
     {
+      "titel": "Bestenlisten und Schluss",
+      "punkte": [
+        "Jeder Tag hat fünf Plätze, eigene für Muffin, für Brownie und fürs Miteinander. Dazu kommt je eine Liste über alle Tage. Gegeneinander gibt es keine, da seht ihr eh, wer gewonnen hat.",
+        "Kommst du hinein, kannst du deinen Namen eintragen. Beim nächsten Mal steht er schon da. Spielt wer anderer, dann NAME ÄNDERN. Die Listen stehen im Hauptmenü unter BESTENLISTEN und bleiben auf diesem Gerät.",
+        "Schaffst du den Sonntagmittag, allein oder miteinander, kommt noch wer nachschauen."
+      ]
+    },
+    {
       "titel": "Allein",
       "spalten": ["", "Tastatur", "Gamepad"],
       "tasten": [

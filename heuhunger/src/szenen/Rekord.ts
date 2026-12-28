@@ -1,11 +1,11 @@
 import * as Phaser from 'phaser';
 import { stelleAnsichtEin } from '../anzeige';
 import { hintergrundtextur, ladeGrundbilder, ladeWelt, richteBilderEin } from '../../../gemeinsam/grafik/bilder';
-import { steuerung } from '../eingabe';
+import { steuerung, tastatur } from '../eingabe';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { Meldung } from '../oberflaeche/Meldung';
-import { Namenseingabe } from '../oberflaeche/Namenseingabe';
+import { Namenseingabe } from '../../../gemeinsam/oberflaeche/Namenseingabe';
 import { Rekordtafel } from '../oberflaeche/Rekordtafel';
 import { t } from '../oberflaeche/texte';
 import { rekordPlatz, stand, trageRekordEin, type Listenart } from '../spielstand';
@@ -58,7 +58,7 @@ export class Rekord extends Phaser.Scene {
   }
 
   update(): void {
-    if (this.eingabe) return this.eingabe.aktualisiere();
+    if (this.eingabe) return this.eingabe.lies(steuerung);
     if (this.tafel && steuerung.nimm('links')) this.tafel.blaettere(-1);
     if (this.tafel && steuerung.nimm('rechts')) this.tafel.blaettere(1);
     if (this.tafel && (steuerung.nimm('hoch') || steuerung.nimm('runter'))) this.tafel.wechsleListe();
@@ -72,7 +72,8 @@ export class Rekord extends Phaser.Scene {
     tafel.grund.fillStyle(FARBE.holzDunkel).fillRect(20, 30, 174, 1);
     const paar = this.art === 'zuzweit';
     tafel.schreibe(35, paar ? zuZweit.wer_wart_ihr : t('rekord_name'));
-    this.eingabe = new Namenseingabe(tafel, 50, paar ? stand.nameZuZweit : stand.name, (name) => {
+    const art = { fertig: t('fertig'), knopf: 52, tippen: (an: boolean) => (tastatur.tippen = an) };
+    this.eingabe = new Namenseingabe(tafel, 50, paar ? stand.nameZuZweit : stand.name, art, (name) => {
       if (name) stand[paar ? 'nameZuZweit' : 'name'] = name;
       const erreicht = trageRekordEin(this.level, { name: name || NAMENLOS, punkte: this.punkte }, this.art);
       this.eingabe = undefined;

@@ -26,5 +26,7 @@
   "siegertafelSperreMs": 500,
   "wochentafel": { "breite": 214, "kopf": 39, "zeile": 10, "platzTage": 80, "fuss": 59 },
   "steuerungstafel": { "breite": 276, "zeile": 24, "bildX": 8, "textX": 40, "spalten": [112, 190] },
+  "listentafel": { "breite": 180, "namenBreite": 204 },
+  "bestenliste": { "breite": 236, "hoehe": 118, "oben": 52, "spalte": 112, "liste": 100 },
   "schrittweite": { "bildMs": 16.667, "einrastenMs": 2.5, "hoechstens": 4 }
 }

@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import garten from '../../daten/garten.json';
 import { BREITE } from '../anzeige';
 import { fuerZwei, leveltext, platzVon, reihenfolge } from '../leveldaten';
-import type { Eintrag } from '../rangliste';
+import type { Eintrag } from '../../../gemeinsam/rangliste';
 import { gesamtrekorde, rekorde, type Listenart } from '../spielstand';
 import zuZweit from '../../daten/texte/zuzweit.json';
 import { klick } from '../../../gemeinsam/ton';
