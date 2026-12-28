@@ -79,7 +79,7 @@ Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen
 - `gefahr`: Riesenfüße (`fuesse`) oder Raubvogel (`vogel`) zwischen zwei Spalten, mit Dauer von Ruhe, Warnung und Gefahr in Sekunden.
 - `erstSchauen`: Spalte, die Muffin erst überschreitet, wenn er in diesem Level einmal geschaut hat. Nur für das Einführungslevel, davor muss ein Dach sein.
 - `blickNoetig`: Spalten, über die Brownie nur geht, solange Muffins Markierungen leuchten. Er braucht davor ein Dach, zu dem er immer zurückkann.
-- `rastet`: Gatter, die offen bleiben, sobald eine Figur hindurch ist. Nötig, wenn die Wege getrennt sind, sonst sperrt eine Person die andere aus.
+- `rastet`: Gatter, die schon offen bleiben, sobald eine Figur hindurch ist. Jedes andere Gatter bleibt offen, sobald alle Figuren hindurch sind. Nötig, wenn die Wege getrennt sind, sonst sperrt eine Person die andere aus.
 - `zeit`: macht daraus ein Gartenlevel mit Punkten.
 - `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`. Ein Hinweis mit `zuZweit` zeigt diesen Text statt `text`, wenn zwei Personen spielen, mit einem leeren gar keinen. Nötig, sobald `{wechseln}` oder Folgen vorkommt.
 

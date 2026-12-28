@@ -92,6 +92,37 @@ test('2-2 Ist eine Figur schon hinter dem letzten Gatter, kommt die andere allei
   }
 });
 
+test('2-2 Sind beide durch ein Gatter, geht es nicht mehr zu, auch wenn Brownie umkehrt und alles auffrisst', () => {
+  const s = new Spieler('2-2');
+  s.als('brownie').geh(11.4).maennchen();
+  s.bis((w) => w.brocken[0].aufBoden).links('kohlrabi').friss(1).bis(() => s.an('a'), ['rechts']).spring('rechts').geh(23.4).geh(31.5, { springt: true }).geh(34);
+  s.als('muffin').bis((w) => s.an('b') && w.figur.x > 31 * 16, ['runter', 'rechts'], 25).spring('rechts').geh(39, { springt: true });
+  s.als('brownie').geh(44.4).maennchen();
+  s.bis((w) => w.brocken[1].aufBoden).links('kohlrabi', 1).bis(() => s.an('c'), ['rechts']);
+  s.als('muffin').bis((w) => w.gatter[2].offen === 1).geh(57, { springt: true });
+  // Muffin ist hinter Gatter 3. Brownie frisst den Kohlrabi von der Platte, geht zurück und frisst auch den anderen.
+  s.als('brownie').links('kohlrabi', 1).friss(2).warte(2).geh(39, { springt: true }).geh(36, { springt: true }).geh(34).dreh('links').friss(1).warte(2);
+  expect(s.an('c')).toBe(false);
+  expect(s.spalte('brownie')).toBeLessThan(37);
+  s.geh(31, { springt: true });
+  expect(s.an('b')).toBe(false);
+  s.geh(39.4, { springt: true });
+  expect(s.spalte('muffin')).toBeGreaterThan(55);
+  s.bis(() => heil(s, 'kohlrabi').some((b) => b.x > 37 * 16), [], 4);
+});
+
+test('4-4 Sind beide durch Gatter 1, sperrt sich Brownie links davon nicht mehr aus', () => {
+  const s = new Spieler('4-4');
+  s.als('brownie').geh(9.4).maennchen();
+  s.bis((w) => w.brocken.find((b) => b.art === 'kohlrabi')!.aufBoden).links('kohlrabi').friss(1).geh(24, { springt: true });
+  s.als('muffin').bis((w) => s.an('a') && w.figur.x > 20 * 16, ['runter', 'rechts'], 25).spring('rechts').geh(31, { springt: true });
+  s.als('brownie').geh(29.5).geh(24).geh(20, { springt: true }).links('kohlrabi').friss(1).warte(2);
+  // Wäre Muffin schon über dem Klotz, könnte er ihr nicht mehr helfen: Vom Häuschen dahinter traut er sich nicht so weit zurück.
+  s.geh(24).warte(1);
+  expect(s.an('a')).toBe(false);
+  s.geh(29.5);
+});
+
 test('2-2 Der halbe Kohlrabi in der Ecke lässt sich ersetzen', () => {
   const s = new Spieler('2-2');
   s.als('brownie').geh(11.4).maennchen();

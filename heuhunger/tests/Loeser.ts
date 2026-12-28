@@ -2,7 +2,7 @@ import { mitteX, trifft, unten } from '../src/welt/geometrie';
 import type { Brocken } from '../src/welt/Brocken';
 import type { Wer } from '../src/welt/typen';
 import type { Welt } from '../src/welt/Welt';
-import { erkunde, spalte } from './Erkunder';
+import { druecke, erkunde, spalte, wuerfel } from './Erkunder';
 
 /** Ein Handgriff im Plan: Diese Figur bringt das Ziel zustande, während die andere stillhält. */
 interface Handgriff {
@@ -130,4 +130,25 @@ export function ort(w: Welt): string {
     w.schalter.map((s) => s.zeichen + (s.an ? '+' : '-')).join(' '),
     w.gatter.map((g) => g.ziffer + (g.rastet ? '+' : '-')).join(' '),
   ].join(' | ');
+}
+
+/** Beide drücken so lange irgendetwas. */
+export function druecktWild(w: Welt, sekunden: number, saat: number): Welt {
+  const zufall = wuerfel(saat * 7919);
+  const griffe = [['rechts'], ['links'], ['rechts', 'sprung'], ['links', 'sprung'], ['rechts', 'runter'], ['fressen'], ['hoch'], ['sinn'], []] as const;
+  const haelt = { muffin: { griff: griffe[0] as readonly string[], noch: 0 }, brownie: { griff: griffe[0] as readonly string[], noch: 0 } };
+  const eingabe = (wer: Wer) => {
+    const frisch = haelt[wer].noch-- <= 0;
+    if (frisch) haelt[wer] = { griff: griffe[Math.floor(zufall() * griffe.length)], noch: 3 + Math.floor(zufall() * 40) };
+    return druecke([...haelt[wer].griff] as Parameters<typeof druecke>[0], frisch);
+  };
+  for (let i = 0; i < sekunden * 60 && !w.fertig; i++) {
+    w.schritt({ muffin: eingabe('muffin'), brownie: eingabe('brownie') });
+    w.ereignisse = [];
+    for (const k of [...w.figuren, ...w.brocken.filter((b) => !b.weg)]) {
+      const drin = k.x > 8 && k.x + k.b < w.karte.breite * 16 - 8 && k.y > -80 && k.y + k.h <= w.karte.hoehe * 16;
+      if (!drin) throw new Error(`etwas verlässt das Level: ${ort(w)}`);
+    }
+  }
+  return w;
 }

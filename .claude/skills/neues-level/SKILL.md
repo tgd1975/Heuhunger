@@ -84,4 +84,12 @@ Bestehende Kennungen nicht ändern: Fortschritt und Rekorde hängen daran.
 
 ## 6. Prüfen
 
-`npm test`. `heuhunger/tests/daten.test.ts` prüft Form, Texte und wildes Tastendrücken. Danach im Browser spielen (Skill `spieltest`) und den Agenten `level-pruefer` ansetzen.
+`npm test`. `heuhunger/tests/daten.test.ts` prüft Form, Texte und wildes Tastendrücken.
+
+Danach auf Sackgassen: `LEVEL=2-2 npm run sackgassen`. Die Suche stellt beide Figuren in jeden Abschnitt und lässt sie Unfug treiben (fressen, falsch schieben, umkehren), dann muss der Löser das Level noch schaffen. Mit `LAGEN=50` geht es schneller, `ZUZWEIT=1` spielt mit zwei Personen, `SAAT=1000` nimmt andere Lagen. Das ganze Spiel dauert über eine halbe Stunde, deshalb gehört es nicht zu `npm test`.
+
+- Ein neues Level für beide Figuren braucht einen Eintrag in `heuhunger/suche/rat/index.ts`: einen Ratgeber (was man in welcher Lage als Nächstes täte, aus den Bausteinen in `heuhunger/suche/Teilziele.ts`) und je Abschnitt einen Ort.
+- Meldet die Suche eine Lage als offen, zuerst nachdenken, ob ein Mensch weiterkäme. Dann fehlt dem Ratgeber ein Vorschlag. Kommt auch ein Mensch nicht weiter, ist es ein Fehler im Level.
+- `loese(welt, 90, console.log)` zeigt jeden Versuch.
+
+Zuletzt im Browser spielen (Skill `spieltest`) und den Agenten `level-pruefer` ansetzen.

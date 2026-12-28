@@ -29,12 +29,13 @@ Ein Ordner mit `index.html` ist ein eigenes Spiel und wird von selbst mitgebaut.
 - `heuhunger/daten/level/` Karten und Reihenfolge, Zeichenlegende in [docs/levelkarten.md](docs/levelkarten.md) · `heuhunger/daten/texte/` Texte · `heuhunger/daten/*.json` Werte
 - Zu zweit: `heuhunger/src/runde.ts` (wer wo sitzt), `heuhunger/src/welt/ZuZweit.ts` (Regeln), `heuhunger/src/darstellung/Doppelblick.ts` (Kameras) · `heuhunger/daten/zuzweit.json`, `heuhunger/daten/texte/zuzweit.json`
 - Welt 1 zu zweit: eigene Level `z1-1` bis `z1-4` in `heuhunger/daten/level-zuzweit/`, sie ersetzen 1-1 bis 1-4 (`statt` in `zuzweit.json`). Regeln für getrennte Wege in `heuhunger/src/welt/Getrennt.ts`
-- `heuhunger/tests/Spieler.ts` spielt Level im Test, `heuhunger/tests/Paar.ts` zu zweit, `heuhunger/tests/Loeser.ts` findet selbst einen Weg und prüft so auf Sackgassen · `werkzeuge/` Grafik und Release
+- `heuhunger/tests/Spieler.ts` spielt Level im Test, `heuhunger/tests/Paar.ts` zu zweit, `heuhunger/tests/Loeser.ts` (getrennte Wege) und `heuhunger/suche/` (alle anderen) finden selbst einen Weg und prüfen so auf Sackgassen · `werkzeuge/` Grafik und Release
 
 ## Befehle
 
 - `npm run dev` Entwicklung, mit `?level=2-2` und `?frei=1`
 - `npm test` alle Tests, einzeln: `npx vitest run heuhunger/tests/welt2.test.ts`
+- `npm run sackgassen` große Suche nach Lagen, aus denen es nicht weitergeht, rechnet lange. Einzeln: `LEVEL=2-2 LAGEN=50 npm run sackgassen`
 - `npm run build` Typen prüfen und bauen
 - `npm run grafik` PNGs erzeugen (Python 3 mit Pillow)
 
