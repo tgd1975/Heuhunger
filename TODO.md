@@ -8,7 +8,7 @@ Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum.
 
 - [ ] TD-1 - **Stibitzt! mit echter Maus spielen, mit Ton:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/stibitzt/ – wie sich die Maus anfühlt, ob es zu leicht oder zu schwer ist und wie das Klirren klingt, kann kein Test sagen. *(Stibitzt)*
 - [ ] TD-2 - **Stibitzt! nach der Probe:** entscheiden, ob Leuchten (dranbleiben), Knacken (Doppel- und Rechtsklick), Kurbeln (Mausrad) und die gemischte Runde dazukommen. *(Stibitzt)*
-- [ ] TD-3 - **Saustall! spielen, mit Ton und wenn möglich Gamepad:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/saustall/ – ob der volle Korb Spaß macht, ob es zu leicht oder zu schwer ist und wie es klingt, kann kein Test sagen. Davon hängt Stufe 2 ab. *(Saustall)*
+- [ ] TD-3 - **Saustall! spielen, mit Ton und wenn möglich Gamepad:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/saustall/ – gefällt (2026-12-28), offen ist noch, ob es zu leicht oder zu schwer ist und wie es klingt. Davon hängt Stufe 2 ab. *(Saustall)*
 - [ ] TD-8 - **Zehn Pfoten, Regen und Salatsturm spielen:** https://tgd1975.github.io/MuffinUndBrownie/vorschau/zehn-pfoten/ – ob der Regen in Lektion 9 jetzt gemütlich genug ist und der Salatsturm im richtigen Tempo anzieht, kann kein Test sagen. *(Zehn Pfoten)*
 
 ## Saustall!

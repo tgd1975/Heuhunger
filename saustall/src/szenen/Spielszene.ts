@@ -16,7 +16,8 @@ import { LEVEL } from '../leveldaten';
 import { zeigeErgebnis } from '../oberflaeche/Ergebnistafel';
 import { Hinweise } from '../oberflaeche/Hinweise';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
-import { bestleistung, merkeTag, offen, sitzordnung } from '../spielstand';
+import { zeigeSteuerung } from '../oberflaeche/Steuerungstafel';
+import { bestleistung, hinweisErledigt, merkeHinweis, merkeTag, offen, sitzordnung } from '../spielstand';
 import { texte } from '../texte';
 import type { Eingaben, Wer } from '../welt/typen';
 import { Welt } from '../welt/Welt';
@@ -80,6 +81,7 @@ export class Spielszene extends Phaser.Scene {
     this.zeichne();
     blendeEin(this);
     this.richteUmgebungEin();
+    this.erklaereSteuerung(wer);
   }
 
   update(_zeit: number, delta: number): void {
@@ -194,6 +196,17 @@ export class Spielszene extends Phaser.Scene {
       weiter: () => this.spieleWeiter(),
       neu: () => this.verlasse(() => starteSpiel(this, this.daten)),
       menue: () => this.verlasse(() => zuDenTagen(this, this.daten.runde)),
+    });
+  }
+
+  /** Beim ersten Mal mit dieser Figur, und beim ersten Mal gegeneinander. Das Zimmer wartet solange. */
+  private erklaereSteuerung(wer: Wer[]): void {
+    const kennung = `steuerung-${this.daten.runde}`;
+    if (hinweisErledigt(kennung)) return;
+    this.zeigeMenue();
+    this.tafel = zeigeSteuerung(this, wer, steuerung.letztes, () => {
+      merkeHinweis(kennung);
+      this.spieleWeiter();
     });
   }
 
