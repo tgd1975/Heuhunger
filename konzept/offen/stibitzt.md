@@ -1,6 +1,6 @@
 # Konzept: Stibitzt!, die übrigen Spielarten
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 1 von 4)** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 2 und 3 von 4)** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
 
 ## Ziel
 
@@ -41,8 +41,8 @@ Es ist finster. Die Maus hat eine Taschenlampe, rund um den Zeiger ist es hell. 
 - **Klicken** muss man nicht, es macht auch keinen Lärm.
 - **Bild:** der Tisch bei Nacht, noch einmal deutlich abgedunkelt, mit einem runden Loch aus ganzen Pixeln. Das Gemüse sieht man schwach auch im Finstern, damit man ahnt, wohin es geht.
 
-> LEUCHTEN · AN MUFFIN DRANBLEIBEN
-> MUFFIN HAT HUNGER, ABER ES IST FINSTER. / BLEIB MIT DEM LICHT AUF IHM, DANN KRIECHT ER WEITER. / SITZT ER ZU LANGE IM FINSTERN, FIEPT ER.
+> LEUCHTEN · MIT DEM LICHT BEI MUFFIN BLEIBEN
+> ES IST FINSTER. DEINE MAUS IST DIE TASCHENLAMPE. / BLEIB MIT DEM LICHT AUF MUFFIN, DANN KRIECHT ER ZUM GEMÜSE. / SITZT ER ZU LANGE IM FINSTERN, FIEPT ER.
 
 ## Knacken: beide Tasten
 
@@ -62,8 +62,9 @@ Das Gemüse ist eingesperrt. Am Tisch taucht immer genau ein Behälter auf:
 - **Hilfe im Bild:** Bis zur Schwierigkeit 0,35 schwebt darüber eine kleine Maus, auf der die richtige Taste leuchtet, bei der Dose blinkt sie doppelt.
 - **Geht auf:** Deckel oder Lade springt auf, das Gemüse hüpft heraus.
 
-> KNACKEN · DOPPELKLICK UND RECHTE TASTE
-> DOSEN GEHEN MIT EINEM DOPPELKLICK AUF, / LADEN MIT DER RECHTEN MAUSTASTE. / DIE FALSCHE TASTE KLIRRT.
+> KNACKEN · DOSE: DOPPELKLICK, LADE: RECHTS
+> DAS GEMÜSE IST EINGESPERRT. / DIE DOSE GEHT MIT EINEM DOPPELKLICK AUF, DIE LADE / MIT DER RECHTEN MAUSTASTE. DIE FALSCHE TASTE KLIRRT.
+> Ergebnis: „GEKNACKT“. Spruch, wenn viel entwischt: „DIE DOSE WAR FLOTTER. DAS WIRD SCHON.“
 
 ## Kurbeln: das Rad
 
@@ -74,10 +75,11 @@ Von der Seite: ein hohes Küchenregal bei Nacht. Oben sitzt Brownie an der Kurbe
 - **Kniffliger:** Der Streifen reicht 10 → 5 Pixel nach oben und unten, das Glas steht 14 → 6 Pixel dahinter.
 - **Rad:** Eine Raste sind 4 Pixel. Rad zu sich drehen heißt hinunter. Ein Touchpad liefert Bruchteile einer Raste, die zählen genauso. Ein einzelnes Ereignis bewegt höchstens drei Rasten. Die Seite selbst darf dabei nicht rollen oder zoomen.
 - **Ruhige Hand:** wie wenig man hin und her korrigiert.
-- **Klicken** macht keinen Lärm, sondern gibt den Hinweis „AM RAD DREHEN!“. Wo der Zeiger steht, ist egal.
+- **Klicken** macht keinen Lärm, sondern gibt den Hinweis „AM MAUSRAD DREHEN!“. Wo der Zeiger steht, ist egal.
 
-> KURBELN · MIT DEM RAD GENAU STOPPEN
-> DREH AM MAUSRAD: BROWNIE LÄSST DEN KORB HINUNTER / ODER ZIEHT IHN HERAUF. HALT IM HELLEN STREIFEN STILL. / DAHINTER STEHT EIN GLAS.
+> KURBELN · KORB MIT DEM MAUSRAD STOPPEN
+> DREH AM MAUSRAD, DANN FÄHRT DER KORB AUF UND AB. / HALT IHN BEIM LEUCHTENDEN STREIFEN KURZ STILL, BIS / DAS GEMÜSE DRIN IST. DAHINTER STEHT EIN GLAS.
+> Lärm: „STÖSST DER KORB AN, KLIRRT ES. BEIM DRITTEN MAL“. Ergebnis: „IM KORB“.
 
 ## Der große Coup: alles durcheinander
 
@@ -88,7 +90,8 @@ Von der Seite: ein hohes Küchenregal bei Nacht. Oben sitzt Brownie an der Kurbe
 - Er ist von Anfang an offen.
 
 > DER GROSSE COUP · ALLES DURCHEINANDER
-> ALLES DURCHEINANDER, IMMER NUR KURZ. / WAS DRAN IST, STEHT GROSS DA.
+> ALLE SECHS SPIELARTEN, IMMER NUR KURZ. / BEI JEDEM WECHSEL STEHT GROSS DA, WAS ZU TUN IST. / WAS DU NOCH NICHT KENNST, ÜB VORHER EINZELN.
+> Lärm: „DER LÄRM ZÄHLT ÜBERALL MIT. BEIM DRITTEN MAL“. Ergebnis: „BEUTE“.
 
 ## Spielstand
 
