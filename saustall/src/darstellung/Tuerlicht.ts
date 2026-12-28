@@ -15,8 +15,9 @@ export class Tuerlicht {
     this.g = szene.add.graphics().setDepth(tiefe);
   }
 
-  oeffne(): void {
-    if (this.offen < 1) this.offen = Math.min(1, this.offen + 0.035);
+  /** `schritte`: wie viel Zeit seit dem letzten Mal vergangen ist, 60 je Sekunde */
+  oeffne(schritte = 1): void {
+    if (this.offen < 1) this.offen = Math.min(1, this.offen + 0.035 * schritte);
     const q = 1 - (1 - this.offen) ** 2;
     const links = 320 - 210 * q;
     this.g.clear();

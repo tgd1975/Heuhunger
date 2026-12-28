@@ -71,18 +71,19 @@ export class Abspann extends Phaser.Scene {
   }
 
   update(_zeit: number, ms: number): void {
-    this.uhr += Math.min(4, ms / 16.667);
-    this.zeichne();
+    const schritte = Math.min(4, ms / 16.667);
+    this.uhr += schritte;
+    this.zeichne(schritte);
     steuerung.lies();
     const gedrueckt = steuerung.nimmIrgendeine();
     if (this.sperre > 0) this.sperre -= ms;
     else if (gedrueckt) this.weiter();
   }
 
-  private zeichne(): void {
+  private zeichne(schritte: number): void {
     const jetzt = augenblick(this.uhr);
     const { vorher } = this;
-    if (jetzt.tuer) this.tuer.oeffne();
+    if (jetzt.tuer) this.tuer.oeffne(schritte);
     if (jetzt.tuer && !vorher?.tuer) geraeusch('tuer');
     this.oma.setVisible(!!jetzt.oma);
     if (jetzt.oma) this.oma.setX(jetzt.oma.x).setFrame(omabild(jetzt.oma.bild));
@@ -96,6 +97,8 @@ export class Abspann extends Phaser.Scene {
     if (jetzt.licht) this.schein.fillStyle(0xffe9a8, 0.28).fillRect(kramX - 1, kramY - 16, 84, 16);
     for (const [wer, bild] of this.figuren) this.zeichneFigur(wer, bild, jetzt.stimmung);
     if (!vorher || jetzt.zeile !== vorher.zeile || jetzt.schluss !== vorher.schluss) this.schreibe(jetzt);
+    // Auch wenn er von selbst kommt: Wer gerade drückt, soll den Schluss noch sehen.
+    if (jetzt.schluss && !vorher?.schluss) this.sperre = ANSICHT.siegertafelSperreMs;
     this.vorher = jetzt;
   }
 

@@ -1,5 +1,5 @@
 import type { Wer } from '../../gemeinsam/figuren/wer';
-import { gesamtliste, platzFuer, trageEin, type Eintrag } from '../../gemeinsam/rangliste';
+import { gesamtliste, gueltige, platzFuer, trageEin, type Eintrag } from '../../gemeinsam/rangliste';
 import { lade, sichere } from '../../gemeinsam/speicher';
 import { LEVEL } from './leveldaten';
 import type { Urteil } from './welt/typen';
@@ -63,8 +63,7 @@ export function wochensumme(wer: Wertung): number {
 // --- Bestenlisten --------------------------------------------------------------------
 
 export function liste(wer: Wertung, tag: string): Eintrag[] {
-  const l = stand.listen[wer]?.[tag];
-  return Array.isArray(l) ? l : [];
+  return gueltige(stand.listen[wer]?.[tag]);
 }
 
 /** Über alle Tage: je Name sein bestes Ergebnis von jedem Tag, zusammengezählt */

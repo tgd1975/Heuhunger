@@ -88,6 +88,8 @@ export class Namenseingabe {
     const z = e.key.toUpperCase();
     if (z.length !== 1 || !RAD.includes(z) || this.stelle >= LAENGE) return;
     e.preventDefault();
+    // Die Leertaste, mit der man eben hierhergekommen ist, soll nicht gleich den Namen löschen. Vorn steht ohnehin nie eine Lücke.
+    if (e.repeat || (z === ' ' && this.stelle === 0)) return;
     this.zeichen[this.stelle] = z;
     this.gehe(1);
   }

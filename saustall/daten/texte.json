@@ -70,7 +70,7 @@
     "geschluckt": "IM SAUGROBOTER",
     "rest": "LIEGT NOCH DA",
     "punkte": "PUNKTE",
-    "best": "BISHER HÖCHSTENS {n}",
+    "best": "REKORD BISHER: {n}",
     "rekord": "SO VIEL WAR ES NOCH NIE",
     "weiter": "NÄCHSTER TAG",
     "nochmal": "NOCH EINMAL",
@@ -92,7 +92,7 @@
     "zurueck": "ZURÜCK"
   },
   "abspann": {
-    "zeilen": ["DAS ZIMMER IST AUFGERÄUMT.", "DIE OMA IST DA.", "SIE SCHAUT SICH GENAU UM.", "UNTERS BETT SCHAUT EH NIEMAND.", "NIEMAND AUSSER DER OMA."],
+    "zeilen": ["DAS ZIMMER IST AUFGERÄUMT.", "DIE OMA IST DA.", "SIE SAGT NIX. VERDÄCHTIG.", "UNTERS BETT SCHAUT EH NIEMAND.", "NIEMAND AUSSER DER OMA."],
     "punkte": "DEINE WOCHE: {n} PUNKTE",
     "punkte_zwei": "EURE WOCHE: {n} PUNKTE",
     "schluss": "VON DER OMA KANN MAN NOCH WAS LERNEN.",

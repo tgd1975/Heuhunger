@@ -148,6 +148,15 @@ test('eine kaputte Liste gilt als leer', async () => {
   expect(s.merkeEintrag('muffin', 'montag', { name: 'A', punkte: 10 })).toBe(1);
 });
 
+test('beschädigte Einträge fallen heraus, die anderen bleiben', async () => {
+  const montag = [null, { name: 'A', punkte: 30 }, { name: 'B' }, { punkte: 5 }, 'nix', { name: 'C', punkte: 10 }];
+  const s = await oeffne(new Map([['saustall', JSON.stringify({ listen: { muffin: { montag } } })]]));
+  expect(s.gesamt('muffin').map((e) => e.name)).toEqual(['A', 'C']);
+  expect(s.merkeEintrag('muffin', 'montag', { name: 'D', punkte: 20 })).toBe(2);
+  s.benenneUm('muffin', 'montag', 2, 'E');
+  expect(s.liste('muffin', 'montag').map((e) => e.name)).toEqual(['A', 'E', 'C']);
+});
+
 test('die Punkte der Woche sind die Bestleistungen aller Tage zusammen', async () => {
   const s = await oeffne();
   s.merkeTag('muffin', 'montag', 500, 'nagut');

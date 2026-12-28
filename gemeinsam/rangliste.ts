@@ -4,6 +4,11 @@ export interface Eintrag {
   punkte: number;
 }
 
+/** Was aus dem Speicher kommt, kann beschädigt sein. Durch kommen nur Einträge mit Namen und Punkten. */
+export function gueltige(liste: unknown): Eintrag[] {
+  return Array.isArray(liste) ? liste.filter((e): e is Eintrag => typeof e?.name === 'string' && Number.isFinite(e.punkte)) : [];
+}
+
 /** Der Platz (ab 1), den so viele Punkte bekämen, oder 0. Bei Gleichstand bleibt der Ältere vorn. */
 export function platzFuer(liste: Eintrag[], punkte: number, plaetze: number): number {
   const platz = liste.filter((e) => e.punkte >= punkte).length + 1;
