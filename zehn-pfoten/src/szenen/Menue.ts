@@ -9,13 +9,13 @@ import { hoere } from '../eingabe/ohr';
 import { Menueliste, type Menuepunkt } from '../oberflaeche/Menueliste';
 import { t } from '../oberflaeche/texte';
 import { lektion } from '../uebung/lektionen';
-import { allesGeschafft, geschafftBis, istGeschafft, naechsteLektion, schnellFrei, sturmFrei } from '../uebung/stand';
+import { briefFrei, geschafftBis, istGeschafft, naechsteLektion, schnellFrei, sturmFrei } from '../uebung/stand';
 import { zurLektion } from './wege';
 
 const TITEL = { x: 30, y: 9, abstand: 26, tasten: 10 };
 const ZEILE = 12;
 
-/** Hauptmenü. Die zehn Tasten des Titels werden grün, eine je geschaffter Lektion. Die elfte hat keine eigene. */
+/** Hauptmenü. Die zehn Tasten des Titels werden grün, eine je geschaffter Lektion. */
 export class Menue extends Phaser.Scene {
   constructor() {
     super('menue');
@@ -36,7 +36,7 @@ export class Menue extends Phaser.Scene {
 
   private punkte(): Menuepunkt[] {
     const nr = naechsteLektion(stand);
-    const allesFertig = allesGeschafft(stand);
+    const allesFertig = briefFrei(stand);
     const starte = (szene: string, daten?: object) => (): void => void this.scene.start(szene, daten);
     const weiter: Menuepunkt = allesFertig
       ? { text: () => t('menue_brief_tippen'), tue: starte('brieftippen'), erledigt: stand.geliefert }
