@@ -103,7 +103,6 @@ export class Kurbelbild implements Griffbild {
     if (e.art === 'licht_aus' || e.art === 'ende') this.hell.setVisible(false);
   }
 
-  /** Alles wieder weg, der Tisch darunter kommt zum Vorschein. */
   raeume(): void {
     this.ganz.destroy();
   }

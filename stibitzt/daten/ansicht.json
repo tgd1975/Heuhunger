@@ -10,6 +10,21 @@
   "wackeltMs": 60,
   "hinweisMs": 1800,
   "serieFeierAlle": 5,
+  "ansage": { "y": 58, "hoehe": 50, "rand": 14, "nameY": 9, "textY": 36, "groesse": 3 },
+  "festessen": {
+    "muffin": 112,
+    "brownie": 208,
+    "beute": [
+      { "bild": "suesskartoffel_0", "x": 158, "y": 43 },
+      { "bild": "paprika_0", "x": 177, "y": 43 },
+      { "bild": "kohlrabi_0", "x": 142, "y": 43 },
+      { "bild": "karotte_0", "x": 165, "y": 33 },
+      { "bild": "gurke_0", "x": 151, "y": 33 },
+      { "bild": "salat", "x": 158, "y": 26 },
+      { "bild": "leckerli", "x": 171, "y": 27 },
+      { "bild": "leckerli", "x": 147, "y": 24 }
+    ]
+  },
   "leuchten": {
     "finsterFarbe": "0x080a18",
     "finsterDeckt": 0.88,

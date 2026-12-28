@@ -1,6 +1,12 @@
 # Konzept: Stibitzt!, die übrigen Spielarten
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4)** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
+Stand: 2026-12-28 · Status: **umgesetzt** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
+
+Umgesetzt am 2026-12-28 in vier Stufen (PR #53, #55, #54 und der große Coup). Wo beim Bauen etwas anders geworden ist als zuerst geplant, steht unten schon der neue Stand. Das Wichtigste davon:
+
+- **Knacken:** Ein Doppelklick am falschen Ort klirrt nur einmal. Knapp zu spät geklickt ist kein Lärm.
+- **Kurbeln:** Der Abstand zum Glas gilt für die Korbmitte. Am Mac zählt eine einzelne langsame Bewegung am Rad als ganze Raste.
+- **Der große Coup:** Gewechselt wird nach 9,5 statt 12 Sekunden, bei Schleichen und Leuchten nach einem Stück. Die Ansage steht länger da und auf einem Brett.
 
 ## Ziel
 
@@ -84,7 +90,8 @@ Von der Seite: ein hohes Küchenregal bei Nacht. Oben sitzt Brownie an der Kurbe
 ## Der große Coup: alles durcheinander
 
 - Alle sechs Spielarten in einer Runde. Gewechselt wird nach zwei Stück, beim Schleichen und Leuchten nach einem, denn die dauern länger. Spätestens nach 9,5 Sekunden geht es weiter, so gehen sich alle sechs in einer Runde aus. Ein angefangenes Stück kostet dabei nichts. Jede kommt einmal dran, bevor sich eine wiederholt, und nie zweimal hintereinander dieselbe. Solange das Licht an ist, wird nicht gewechselt.
-- **Beim Wechsel** steht 1,2 Sekunden groß der Name da und darunter der kurze Text aus dem Menü. So lange steht die Uhr, und nichts zählt.
+- **Beim Wechsel** steht 1,5 Sekunden auf einem Brett groß der Name da und darunter der kurze Text aus dem Menü. So lange steht die Uhr, und nichts zählt. Vorher bleibt nach dem letzten Stück 0,4 Sekunden Zeit zum Zuschauen, auch da steht die Uhr.
+- **Kurz vor Schluss**, unter 3 Sekunden, wird nicht mehr gewechselt.
 - Lärm, Serie und Punkte laufen über den Wechsel weiter.
 - **Am Ende** gibt es ein Festessen: Muffin und Brownie sitzen rund neben der Beute. Die Noten vergleichen jedes Stück mit den Werten seiner eigenen Spielart. Dazu steht da, was am wenigsten geklappt hat: „ÜB NOCH: KURBELN“. Ist nichts auffallend schlecht oder war eine Spielart zu kurz dran, um etwas zu sagen, steht nichts da.
 - Er ist von Anfang an offen.

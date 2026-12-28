@@ -4,5 +4,15 @@
   "laerm": { "grenze": 3, "lichtMs": 2500 },
   "schwierigkeit": { "gelungen": 0.045, "klirr": -0.09, "fiep": -0.05, "verpasst": -0.07, "mitnehmen": 0.6 },
   "punkte": { "grund": 40, "schwer": 60, "flott": 50, "rundung": 5, "serieJe": 5, "serieBonus": 10, "serieHoechstens": 50 },
-  "note": { "quote": { "flott": 0.88, "ueben": 0.6 } }
+  "note": { "quote": { "flott": 0.88, "ueben": 0.6 } },
+  "coup": {
+    "wechselMs": 1500,
+    "ausklangMs": 400,
+    "keinWechselUnterMs": 3000,
+    "hoechstensMs": 9500,
+    "stuecke": 2,
+    "stueckeBei": { "schleichen": 1, "leuchten": 1 },
+    "zeilen": ["geklirrt", "gefiept", "serie"],
+    "uebNoch": { "versuche": 2, "drangewesenMs": 8000, "hoechstens": 0.35, "abstand": 0.35 }
+  }
 }

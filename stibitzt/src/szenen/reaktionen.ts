@@ -45,6 +45,9 @@ export function reagiere(e: Ereignis, griff: Griffart, effekte: Effekte): void {
     case 'fiept':
       effekte.schreibe(e.ort, texte.fiep, 0xf0946c, ansicht.hinweisMs);
       break;
+    case 'wechsel':
+      geraeusch('wechsel');
+      break;
     case 'licht_an':
     case 'licht_aus':
       geraeusch('schaltet');

@@ -8,6 +8,7 @@ import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import type { Schuessel, Tragen } from '../regeln/Tragen';
 import type { Ereignis } from '../regeln/typen';
+import { Ablage } from './Ablage';
 import { Geschirr } from './Geschirr';
 import type { Griffbild } from './Griffbild';
 
@@ -32,19 +33,21 @@ export class Tragbild implements Griffbild {
   private readonly stuecke = new Map<number, Phaser.GameObjects.Image>();
   private readonly plaetze: Platz[];
   private readonly geschirr: Geschirr;
+  private readonly ablage: Ablage;
   private stand: unknown;
 
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly griff: Tragen,
   ) {
-    this.geschirr = new Geschirr(szene);
-    const g = szene.add.graphics().setDepth(E.gaeste);
+    const ablage = (this.ablage = new Ablage(szene));
+    this.geschirr = new Geschirr(szene, ablage);
+    const g = ablage.lege(szene.add.graphics()).setDepth(E.gaeste);
     this.plaetze = griff.schuesseln.map((s, i) => {
       const seite = i === 0 ? -1 : 1;
-      szene.add.image(s.x, s.y + 2, 'stibitzt-schuessel').setDepth(E.geschirr);
+      ablage.lege(szene.add.image(s.x, s.y + 2, 'stibitzt-schuessel')).setDepth(E.geschirr);
       const x = s.x + seite * SITZT.neben;
-      const figur = new Figur(szene, s.wer as Wer, x, SITZT.y).setFlipX(seite > 0).setDepth(E.gaeste);
+      const figur = ablage.lege(new Figur(szene, s.wer as Wer, x, SITZT.y)).setFlipX(seite > 0).setDepth(E.gaeste);
       const blaseX = i === 0 ? 4 + BLASE.b / 2 : regeln.feld.rechts + 12 - BLASE.b / 2;
       maleBlase(g, blaseX);
       return { figur, blaseX, wunsch: '', poseMs: 0, zappeltMs: 0 };
@@ -62,7 +65,7 @@ export class Tragbild implements Griffbild {
     const { x, y } = szene.input.activePointer;
     for (const s of griff.stuecke) {
       let bild = this.stuecke.get(s.nr);
-      if (!bild) this.stuecke.set(s.nr, (bild = neuesBild(szene, s.x, s.y, s.beute.bild)));
+      if (!bild) this.stuecke.set(s.nr, (bild = this.ablage.lege(neuesBild(szene, s.x, s.y, s.beute.bild))));
       const dabei = griff.getragen === s;
       bild.setDepth(dabei ? E.getragen : E.beute).setPosition(dabei ? x : s.x, dabei ? y : s.y);
     }
@@ -74,6 +77,10 @@ export class Tragbild implements Griffbild {
     if (e.art === 'gelungen') this.posiere(e.ort.x, 'fressen');
     if (e.art === 'mag_nicht') this.posiere(e.ort.x, 'schreck');
     if (e.art === 'fiept') this.posiere(e.ort.x, 'maennchen').pfeif(1);
+  }
+
+  raeume(): void {
+    this.ablage.raeume();
   }
 
   private posiere(x: number, pose: Pose): Figur {
@@ -92,7 +99,7 @@ export class Tragbild implements Griffbild {
     if (p.wunsch === wunsch) return;
     p.wunsch = wunsch;
     p.bild?.destroy();
-    p.bild = neuesBild(this.szene, p.blaseX, BLASE.y, wunsch).setDepth(E.gaeste + 1);
+    p.bild = this.ablage.lege(neuesBild(this.szene, p.blaseX, BLASE.y, wunsch)).setDepth(E.gaeste + 1);
   }
 }
 

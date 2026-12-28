@@ -7,7 +7,7 @@ import { Runde } from '../src/regeln/Runde';
 import { Schleichen } from '../src/regeln/Schleichen';
 import { Schnappen } from '../src/regeln/Schnappen';
 import { Tragen } from '../src/regeln/Tragen';
-import type { Ereignis, Griffart, Ort } from '../src/regeln/typen';
+import type { Ereignis, Griff, Ort, Rundenart } from '../src/regeln/typen';
 
 export const SCHRITT = 1000 / 60;
 const { raste } = kurbeln;
@@ -62,20 +62,27 @@ export class Testhand {
   private readonly gesehen: Ort[] = [];
   /** Der zweite Klick eines Doppelklicks, der noch kommt */
   private zweiter?: { nr: number; ms: number };
+  /** Womit sie gerade spielt, damit sie beim Wechsel alles Alte vergisst */
+  private womit?: Griff;
   private readonly zufall: () => number;
 
-  constructor(art: Griffart, private readonly kann: Koennen, saat = 1, koennen = 0) {
+  constructor(art: Rundenart, private readonly kann: Koennen, saat = 1, koennen = 0) {
     this.runde = new Runde(art, wuerfel(saat), koennen);
     this.zufall = wuerfel(saat + 1000);
   }
 
   spiele(): this {
-    while (!this.runde.vorbei) {
-      this.runde.schritt(SCHRITT);
-      this.handle();
-      this.ereignisse.push(...this.runde.nimmEreignisse());
-    }
+    while (!this.runde.vorbei) this.schritt();
     return this;
+  }
+
+  /** Ein Bild lang: Die Zeit vergeht, die Hand tut etwas. Liefert, was dabei passiert ist. */
+  schritt(): Ereignis[] {
+    this.runde.schritt(SCHRITT);
+    this.handle();
+    const neu = this.runde.nimmEreignisse();
+    this.ereignisse.push(...neu);
+    return neu;
   }
 
   zaehle(art: Ereignis['art']): number {
@@ -83,14 +90,23 @@ export class Testhand {
   }
 
   private handle(): void {
-    if (this.runde.licht > 0) return;
+    if (this.runde.licht > 0 || this.runde.ansageMs > 0 || this.runde.ausklingt) return;
     const { griff } = this.runde;
+    if (griff !== this.womit) this.vergiss(griff);
     if (griff instanceof Schnappen) this.schnappe(griff);
     else if (griff instanceof Schleichen) this.schleiche(griff);
     else if (griff instanceof Tragen) this.trage(griff);
     else if (griff instanceof Leuchten) this.leuchte(griff);
     else if (griff instanceof Knacken) this.knacke(griff);
     else if (griff instanceof Kurbeln) this.kurble(griff);
+  }
+
+  private vergiss(neu: Griff): void {
+    this.womit = neu;
+    this.vorhaben = '';
+    this.rasten = 0;
+    this.gesehen.length = 0;
+    this.zweiter = undefined;
   }
 
   /**
@@ -156,7 +172,8 @@ export class Testhand {
   private trage(g: Tragen): void {
     if (g.getragen) {
       const { bild } = g.getragen.beute;
-      const ziel = g.schuesseln.find((s) => s.wunsch === bild)!;
+      // Wer daneben gegriffen hat, bringt eben das Falsche zu Muffin.
+      const ziel = g.schuesseln.find((s) => s.wunsch === bild) ?? g.schuesseln[0];
       // Um die Gläser herum: zuerst waagrecht zur Lücke, dann hinunter.
       const luecke = this.luecke(g, ziel.x);
       const oben = this.ort.y < 88;

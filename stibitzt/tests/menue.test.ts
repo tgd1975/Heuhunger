@@ -9,6 +9,7 @@ const ALLE = [...menue.links, ...menue.rechts, menue.breit];
 
 test('jede gebaute Spielart hat ihren Platz im Menü, mehr zeigt es nicht', () => {
   expect(plane(griffe).felder.map((f) => f.kennung).sort()).toEqual([...griffe].sort());
+  expect(plane([...griffe, 'coup']).felder.map((f) => f.kennung).sort()).toEqual([...ALLE].sort());
 });
 
 test.each([['was gebaut ist', griffe], ['allen sieben', ALLE]])('mit %s bleibt das Brett über der Hinweiszeile und nichts überlappt', (_, gebaut) => {
@@ -24,10 +25,11 @@ test.each([['was gebaut ist', griffe], ['allen sieben', ALLE]])('mit %s bleibt d
 });
 
 test('Name, Text und Bestleistung passen in ihre Spalte', () => {
-  const schmal = plane(ALLE).felder.find((f) => f.spalte === 0)!.b - 12;
-  for (const { name, text } of Object.values(texte.griffe)) {
-    expect(textbreite(name) + 6 + textbreite('BEST 99999')).toBeLessThanOrEqual(schmal);
-    expect(textbreite(text)).toBeLessThanOrEqual(schmal);
+  const { felder } = plane(ALLE);
+  for (const [kennung, { name, text }] of Object.entries(texte.griffe)) {
+    const platz = felder.find((f) => f.kennung === kennung)!.b - 12;
+    expect(textbreite(name) + 6 + textbreite('BEST 99999')).toBeLessThanOrEqual(platz);
+    expect(textbreite(text)).toBeLessThanOrEqual(platz);
   }
 });
 

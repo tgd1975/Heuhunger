@@ -12,12 +12,13 @@ import { Tisch } from '../darstellung/Tisch';
 import { ladeBilder } from '../grafik';
 import { Auswahl } from '../oberflaeche/Auswahl';
 import { type Feld, nachbar, plane, type Plan, type Richtung } from '../oberflaeche/menueplan';
-import type { Griffart } from '../regeln/typen';
+import type { Griffart, Rundenart } from '../regeln/typen';
 import { bestleistung, letzteNote } from '../spielstand';
 import { mit, texte } from '../texte';
 
 const M = menue.masse;
-const GRIFFE = griffe as Griffart[];
+/** Die Spielarten und der große Coup mit allen durcheinander */
+const ARTEN: Rundenart[] = [...(griffe as Griffart[]), 'coup'];
 /** Die zwei sitzen oben an den Ecken des Bretts */
 const ECKE = 40;
 const RICHTUNGEN = menue.richtungen as Record<string, Richtung>;
@@ -34,15 +35,15 @@ export class Menue extends Phaser.Scene {
     ladeBilder(this);
   }
 
-  create(daten: { griff?: Griffart }): void {
+  create(daten: { griff?: Rundenart }): void {
     starteMusik('gehege');
     this.tisch = new Tisch(this);
     this.add.image(160, 5, 'stibitzt-titel').setOrigin(0.5, 0);
-    const plan = plane(GRIFFE);
+    const plan = plane(ARTEN);
     new Figur(this, 'muffin', M.x + ECKE, plan.y + 1);
     new Figur(this, 'brownie', M.x + M.breite - ECKE, plan.y + 1).setFlipX(true).pose('maennchen');
     const tafel = new Holztafel(this, M.breite, plan.hoehe).setPosition(M.x, plan.y);
-    const felder = plan.felder.map((f) => ({ ...f, griff: f.kennung as Griffart }));
+    const felder = plan.felder.map((f) => ({ ...f, griff: f.kennung as Rundenart }));
     new Auswahl(
       tafel,
       felder.map((f) => ({ ...f, tue: () => void this.scene.start('runde', { griff: f.griff }) })),
@@ -72,7 +73,7 @@ export class Menue extends Phaser.Scene {
     tafel.add(g);
   }
 
-  private schreibeGriff(tafel: Holztafel, { griff, spalte, x, y, b }: Feld & { griff: Griffart }): void {
+  private schreibeGriff(tafel: Holztafel, { griff, spalte, x, y, b }: Feld & { griff: Rundenart }): void {
     const { name, text } = texte.griffe[griff];
     // In den schmalen Spalten ginge sich die Note neben dem Text nicht aus, dort steht sie eine Zeile tiefer.
     const zeile = spalte < 0 ? menue.zeilen.breit : menue.zeilen.spalte;

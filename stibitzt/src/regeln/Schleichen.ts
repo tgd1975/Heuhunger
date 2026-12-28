@@ -79,7 +79,7 @@ export class Schleichen implements Griff {
     this.gemessen++;
     if (this.strecke.laenge - this.s > 3) return true;
     this.umfeld.gelungen(this.strecke.ende, this.ms, 1 - this.schwankt / this.gemessen);
-    this.neueStrecke();
+    if (!this.umfeld.ausklingt) this.neueStrecke();
     return false;
   }
 
