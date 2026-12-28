@@ -62,6 +62,9 @@ export function klotz(w: Welt, k: Klotz): Vorschlag[] {
       const hinauf = { x: k.von + 2, y: 4 };
       const oben = (v: Welt): boolean => zeile(v, 'muffin') < 4.2 && spalte(v, 'muffin') > k.von - 0.8 && v.hole('muffin')!.aufBoden;
       rat.unshift([schafft('muffin', 'steigt über die Karotte', oben, hinauf.x, 4, { runden: 250 })], leiter(k.von - 1.8, 9, 'auf den Klotz', oben, hinauf));
+      // Liegt noch ein Rest Süßkartoffel an der Wand, steht Brownie eben darauf.
+      if (kartoffel(w)?.stufe === 1) rat.push(leiter(k.von - 1.8, 8.45, 'auf den Klotz', oben, hinauf));
+      if (kartoffel(w)) rat.push([frissAuf(w, 'muffin', kartoffel)]);
     }
     return rat;
   }

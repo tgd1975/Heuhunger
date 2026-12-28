@@ -10,7 +10,11 @@ export const parkett: Ratgeber = (w) => {
   if (!hinten.length) return [...ueberMauer(w, 87, { von: 88, bis: 90, y: 6 }), ...heim(w, 94)];
   const b = k(w);
   if (beschwert(w, k, 'a')) return [...hinten.map((wer) => [nach(wer, 85)]), ...hinten.map((wer) => [nach(wer, 61)]), ...hinten.map((wer) => [frissAuf(w, wer, k)])];
-  if (b?.haengt) rat.push(...hinten.map((wer) => [wer === 'brownie' ? hole(k) : frissAuf(w, 'muffin', k)]));
+  // Allein beißt Muffin ihn im Sprung herunter. Bis dorthin geht er von Deckung zu Deckung.
+  if (b?.haengt) {
+    const etappen = [47, 26].filter((x) => spalte(w, 'muffin') > x + 2).map((x) => nach('muffin', x));
+    rat.push(...hinten.map((wer) => (wer === 'brownie' ? [hole(k)] : [...etappen, frissAuf(w, 'muffin', k)])));
+  }
   else if (b && futterX(b) < 2) rat.push(...hinten.map((wer) => [frissAuf(w, wer, k)]));
   else if (b) {
     // In Etappen von Deckung zu Deckung, dazwischen kommen die Füße.
