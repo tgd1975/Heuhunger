@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest';
 import eingabe from '../daten/eingabe.json';
-import griffe from '../daten/griffe.json';
 import { rasten, tasteVon } from '../src/eingabe/maus';
 import { Runde } from '../src/regeln/Runde';
 import type { Griffart } from '../src/regeln/typen';
@@ -25,7 +24,10 @@ test('das Rad kommt in Rasten an, auch in Bruchteilen, höchstens drei auf einma
   expect(rasten(-1, 2)).toBe(-rastenHoechstens);
 });
 
-test.each(griffe as Griffart[])('%s: rechte Taste und Rad tun nichts, auch keinen Lärm', (art) => {
+/** Die kennen nur die linke Taste. Knacken und Kurbeln gehören nicht hierher. */
+const NUR_LINKS: Griffart[] = ['schnappen', 'schleichen', 'tragen', 'leuchten'];
+
+test.each(NUR_LINKS)('%s: rechte Taste und Rad tun nichts, auch keinen Lärm', (art) => {
   const runde = new Runde(art, wuerfel(6));
   runde.schritt(500);
   runde.nimmEreignisse();
