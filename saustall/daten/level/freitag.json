@@ -1,0 +1,16 @@
+{
+  "id": "freitag",
+  "tag": "FREITAG",
+  "name": "ÜBERNACHTUNGSBESUCH",
+  "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
+  "saat": 17,
+  "anzahl": 36,
+  "abstand": [162, 122],
+  "gleiches": 0.45,
+  "zwei": 0.25,
+  "dinge": { "socke": 2, "haube": 1.5, "leiberl": 1.5, "stift": 1.5, "kleber": 1.2, "ball": 1.5, "klotz": 1.5, "taschentuch": 1.5, "sackerl": 1.2, "salatblatt": 1.6 },
+  "stoerer": [
+    { "art": "sauger", "ab": 1000, "von": "links" },
+    { "art": "sauger", "ab": 2500, "von": "rechts" }
+  ]
+}

@@ -27,11 +27,13 @@ export interface Abschluss {
   woche?: Tagespunkte[];
 }
 
-const werte = (s: Seite, miteinander: boolean): [string, number][] => [
+/** Die Zeilen der Abrechnung. Das Geschluckte steht nur an Tagen, an denen der Saugroboter kommt. */
+const werte = (welt: Welt, s: Seite): [string, number][] => [
   [T.eingeraeumt, s.bilanz.eingeraeumt],
-  ...(miteinander ? [[T.doppelt, s.bilanz.doppelt] as [string, number]] : []),
+  ...(welt.art === 'miteinander' ? [[T.doppelt, s.bilanz.doppelt] as [string, number]] : []),
   [T.gefressen, s.bilanz.gefressen],
   [T.unterm, s.bilanz.unterm],
+  ...(welt.level.stoerer?.some((p) => p.art === 'sauger') ? [[T.geschluckt, s.bilanz.geschluckt] as [string, number]] : []),
   [T.rest, s.rest],
   [T.punkte, s.punkte],
 ];
@@ -52,8 +54,7 @@ export function zeigeErgebnis(szene: Phaser.Scene, a: Abschluss): { tafel: Holzt
   const { seiten } = a.welt;
   // Zwei Spalten gibt es nur gegeneinander.
   const zuZweit = seiten.length > 1;
-  const miteinander = a.welt.art === 'miteinander';
-  const zeilen = werte(seiten[0], miteinander);
+  const zeilen = werte(a.welt, seiten[0]);
   const ab = zuZweit ? 39 : 30;
   const stand = a.woche && wochenstand(a.woche).tage;
   const wahlY = ab + zeilen.length * ZEILE + (!zuZweit && a.best ? 12 : 4) + (stand ? 13 : 0);
@@ -74,7 +75,7 @@ export function zeigeErgebnis(szene: Phaser.Scene, a: Abschluss): { tafel: Holzt
     if (zuZweit) {
       schreibe(16, y, String(zahl), farbe);
       tafel.add(new Pixeltext(szene, 0, y, wort, farbe).zentriere(B / 2));
-      schreibe(B - 16, y, String(werte(seiten[1], miteinander)[i][1]), farbe, true);
+      schreibe(B - 16, y, String(werte(a.welt, seiten[1])[i][1]), farbe, true);
     } else {
       schreibe(40, y, wort, farbe);
       schreibe(B - 40, y, String(zahl), farbe, true);

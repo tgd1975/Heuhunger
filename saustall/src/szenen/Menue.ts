@@ -9,8 +9,10 @@ import { imSpiel } from '../../../gemeinsam/rahmen/imSpiel';
 import { zurAuswahl } from '../../../gemeinsam/rahmen/wege';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { klick, starteMusik } from '../../../gemeinsam/ton';
+import { ANSICHT } from '../ansicht';
 import { beruehrung, HANDY, steuerung, TOUCH } from '../eingabe';
 import { LEVEL } from '../leveldaten';
+import { nachbar, plane } from '../oberflaeche/tageplan';
 import { bestesUrteil, bestleistung, offen, sitzordnung, tauscheSeiten } from '../spielstand';
 import { mit, texte } from '../texte';
 import { blendeEin, starteSpiel, type Runde, type Spieldaten } from './wege';
@@ -61,14 +63,15 @@ export class Menue extends Phaser.Scene {
     b.setFrame(posenbild(this.uhr % 4700 < 1900 ? 'maennchen' : 'stehen'));
   }
 
-  private neueTafel(hoehe: number): Holztafel {
+  private neueTafel(hoehe: number, breite = B, oben = OBEN): Holztafel {
     this.tafel?.destroy();
-    this.tafel = new Holztafel(this, B, hoehe).setY(OBEN) as Holztafel;
+    this.tafel = new Holztafel(this, breite, hoehe);
+    this.tafel.setY(oben);
     return this.tafel;
   }
 
-  /** Zeilen mit Überschrift und kleinem Text darunter. `aus` ist gesperrt. */
-  private zeigeZeilen(kopf: string | undefined, zeilen: { titel: string; text: string; aus?: boolean; tue: () => void }[], raus: () => void, start: number): void {
+  /** Zeilen mit Überschrift und kleinem Text darunter. */
+  private zeigeZeilen(kopf: string | undefined, zeilen: { titel: string; text: string; tue: () => void }[], raus: () => void, start: number): void {
     const ab = kopf ? 15 : 4;
     const tafel = this.neueTafel(ab + zeilen.length * ZEILE + (kopf ? 16 : 3));
     const felder: Punkt[] = zeilen.map((z, i) => ({ x: 4, y: ab + i * ZEILE, b: B - 8, h: ZEILE - 1, tue: z.tue }));
@@ -80,7 +83,7 @@ export class Menue extends Phaser.Scene {
     }
     zeilen.forEach((z, i) => {
       const y = felder[i].y;
-      tafel.add([new Pixeltext(this, 12, y + 1, z.titel, z.aus ? FARBE.gesperrt : FARBE.schrift), new Pixeltext(this, 12, y + 11, z.text, z.aus ? FARBE.gesperrt : FARBE.tafel)]);
+      tafel.add([new Pixeltext(this, 12, y + 1, z.titel, FARBE.schrift), new Pixeltext(this, 12, y + 11, z.text, FARBE.tafel)]);
     });
   }
 
@@ -102,27 +105,45 @@ export class Menue extends Phaser.Scene {
     this.zeigeZeilen(T.wie_lang, zeilen, () => this.zeigeSitze('duell'), start);
   }
 
+  /** Alle Tage auf einmal in zwei Spalten, darunter steht mehr zum gewählten (E-8). */
   private zeigeTage(runde: Runde): void {
     const zurueck = (): void => {
       if (runde === 'duell') this.zeigeLaenge(1);
       else if (runde === 'miteinander') this.zeigeSitze(runde);
       else this.zeigeRunden(RUNDEN.indexOf(runde));
     };
-    const frei = (nr: number): boolean => runde === 'duell' || offen(runde, nr);
-    const zeilen = LEVEL.map((l, nr) => {
-      const best = runde === 'duell' ? 0 : bestleistung(runde, l.id);
-      const urteil = runde === 'duell' ? undefined : bestesUrteil(runde, l.id);
-      const stand = best || urteil ? `${mit(T.best, best)}${urteil ? `, ${texte.urteil[urteil]}` : ''}` : l.name;
-      return {
-        titel: l.tag,
-        text: frei(nr) ? stand : mit(T.gesperrt, LEVEL[nr - 1].tag),
-        aus: !frei(nr),
-        tue: () => (frei(nr) ? this.los({ runde, tag: nr }) : klick()),
-      };
-    });
+    const frei = (nr: number): boolean => runde === 'duell' || !!this.registry.get('frei') || offen(runde, nr);
+    const plan = plane(LEVEL.length);
+    const { breite, oben } = ANSICHT.tageauswahl;
+    const tafel = this.neueTafel(plan.hoehe, breite, oben);
     // Gleich beim ersten Tag, der noch nicht geschafft ist
-    const naechster = runde === 'duell' ? 0 : LEVEL.findIndex((l, nr) => frei(nr) && !bestesUrteil(runde, l.id));
-    this.zeigeZeilen(T.welcher_tag, zeilen, zurueck, Math.max(0, naechster));
+    const naechster = runde === 'duell' ? 0 : Math.max(0, LEVEL.findIndex((l, nr) => frei(nr) && !bestesUrteil(runde, l.id)));
+    const info = [0, 1].map(() => new Pixeltext(this, 0, 0, ' ', FARBE.tafel));
+    const zeige = (nr: number): void => {
+      const zeilen = this.zumTag(runde, nr, frei);
+      info.forEach((t, i) => t.setze(zeilen[i] || ' ').zentriere(breite / 2).setY(plan.infoY + i * 9));
+    };
+    const felder: Punkt[] = plan.felder.map((f, nr) => ({
+      ...f,
+      tue: nr === LEVEL.length ? zurueck : (): void => (frei(nr) ? this.los({ runde, tag: nr }) : klick()),
+    }));
+    this.auswahl = new Auswahl(tafel, felder, zurueck, naechster, { nachbar: (nr, r) => nachbar(plan, nr, r), gewaehlt: zeige });
+    tafel.schreibe(4, T.welcher_tag, FARBE.tafel);
+    LEVEL.forEach((l, nr) => tafel.add(new Pixeltext(this, felder[nr].x + 6, felder[nr].y + 3, l.tag, frei(nr) ? FARBE.schrift : FARBE.gesperrt)));
+    tafel.schreibe(felder[LEVEL.length].y + 3, T.zurueck);
+    tafel.add([this.add.graphics().fillStyle(FARBE.holzDunkel).fillRect(10, plan.infoY - 3, breite - 20, 1), ...info]);
+    zeige(naechster);
+  }
+
+  /** Was unter den Tagen zum gewählten steht: sein Untertitel, dann Punkte und Urteil oder was noch fehlt. */
+  private zumTag(runde: Runde, nr: number, frei: (nr: number) => boolean): string[] {
+    const level = LEVEL[nr];
+    if (!level) return [];
+    if (!frei(nr)) return [level.name, mit(T.gesperrt, LEVEL[nr - 1].tag)];
+    if (runde === 'duell') return [level.name, ''];
+    const best = bestleistung(runde, level.id);
+    const urteil = bestesUrteil(runde, level.id);
+    return [level.name, best || urteil ? `${mit(T.best, best)}${urteil ? `, ${texte.urteil[urteil]}` : ''}` : ''];
   }
 
   private los(daten: Spieldaten): void {

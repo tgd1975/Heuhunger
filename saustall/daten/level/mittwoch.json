@@ -1,0 +1,16 @@
+{
+  "id": "mittwoch",
+  "tag": "MITTWOCH",
+  "name": "JAUSE IM BETT",
+  "moebel": ["kasten", "kuebel", "bett", "laden"],
+  "saat": 47,
+  "anzahl": 30,
+  "abstand": [130, 92],
+  "gleiches": 0.45,
+  "dinge": { "apfelputz": 2.5, "sackerl": 2.5, "taschentuch": 1.5, "socke": 1.2, "leiberl": 1.2, "stift": 1.3, "papier": 1.3, "karottenstueck": 0.8, "gurkenschale": 0.8 },
+  "stoerer": [
+    { "art": "sauger", "ab": 720, "von": "rechts" },
+    { "art": "sauger", "ab": 1800, "von": "links" },
+    { "art": "sauger", "ab": 2760, "von": "rechts" }
+  ]
+}

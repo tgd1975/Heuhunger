@@ -1,4 +1,4 @@
-"""Saustall: was vom Bett fällt, der Korb und wer da oben wirft."""
+"""Saustall: was vom Bett fällt, der Korb, wer da oben wirft und wer stört."""
 import math
 from PIL import ImageDraw
 from stift import FARBEN as F, dunkler, lade_muster, neu
@@ -34,11 +34,19 @@ def korb(teil, b, h):
     return im
 
 
-def werfer(pose, b, h):
+# Haar, Strähne und Ärmel: das Kind, dem das Zimmer gehört, und sein Besuch
+KINDER = [
+    ((150, 84, 42, 255), (192, 122, 66, 255), (92, 142, 200, 255)),
+    ((62, 46, 52, 255), (106, 82, 92, 255), (214, 108, 96, 255)),
+]
+
+
+def werfer(pose, b, h, kind=0):
     """Von dem Kind oben sieht man nur den Schopf und die Hände."""
     im = neu(b, h)
     d = ImageDraw.Draw(im)
-    haut, hautrand, haar = (244, 196, 160, 255), (176, 116, 92, 255), (150, 84, 42, 255)
+    haut, hautrand = (244, 196, 160, 255), (176, 116, 92, 255)
+    haar, straehne, aermel = KINDER[kind]
     if pose == "weg":
         return im
     m = b // 2
@@ -47,14 +55,62 @@ def werfer(pose, b, h):
     d.pieslice((m - 8, hoch - 1, m + 8, hoch + 13), 180, 360, fill=haar)
     for x, k in ((-6, 3), (-2, 4), (3, 3), (6, 2)):
         d.polygon([(m + x - 2, hoch + 2), (m + x + 2, hoch + 2), (m + x + 1, hoch - k)], fill=haar)
-    d.line((m - 5, hoch + 2, m + 1, hoch + 1), fill=(192, 122, 66, 255))
+    d.line((m - 5, hoch + 2, m + 1, hoch + 1), fill=straehne)
+    if kind:  # der Besuch trägt zwei Zöpfchen
+        for x in (-9, 9):
+            d.ellipse((m + x - 2, hoch + 4, m + x + 2, hoch + 9), fill=haar)
     for x in (-3, 3):
         d.rectangle((m + x - 1, hoch + 8, m + x, hoch + 10), fill=F["K"])
     for x in (-10, 10):
         y = h - 5 if pose == "schaut" else 3
         if pose == "wirft":
-            d.line((m + x, h - 1, m + x, y + 2), fill=(92, 142, 200, 255), width=4)
+            d.line((m + x, h - 1, m + x, y + 2), fill=aermel, width=4)
         d.ellipse((m + x - 3, y - 1, m + x + 2, y + 4), fill=haut, outline=hautrand)
+    return im
+
+
+def sauger(phase, b, h):
+    """Der Saugroboter von der Seite, fährt nach rechts. Flach, damit man ihm den Sprung darüber glaubt."""
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    rumpf, hell, tief, rand = (92, 98, 118, 255), (168, 176, 196, 255), (58, 60, 78, 255), (34, 30, 40, 255)
+    oben = h - 9
+    d.rounded_rectangle((1, oben, b - 2, h - 2), 3, fill=rumpf, outline=rand)
+    d.line((4, oben + 1, b - 5, oben + 1), fill=hell)
+    d.line((2, h - 4, b - 3, h - 4), fill=tief)
+    d.rectangle((b - 4, oben + 2, b - 2, h - 3), fill=(232, 236, 244, 255), outline=rand)  # Stoßleiste vorn
+    for x in (6, b - 9):  # Räder
+        d.rectangle((x, h - 2, x + 3, h - 1), fill=rand)
+    # Besen vorn, er dreht sich
+    for i, x in enumerate(range(b - 4, b)):
+        d.point((x, h - 1 - (i + phase) % 2), fill=(240, 200, 100, 255))
+    d.rectangle((b // 2 - 4, oben - 2, b // 2 + 3, oben), fill=tief, outline=rand)
+    licht = (255, 96, 80, 255) if phase else (120, 232, 120, 255)
+    d.rectangle((b // 2 - 1, oben - 2, b // 2, oben - 1), fill=licht)
+    return im
+
+
+def polster(b, h):
+    """Breit, weich und gestreift, mit Zipfeln an den Ecken."""
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    f, hell, tief = (240, 232, 222, 255), (255, 252, 246, 255), (146, 108, 150, 255)
+    ecken = [(1, 1), (8, 3), (b // 2, 1), (b - 9, 3), (b - 2, 1), (b - 4, h // 2), (b - 2, h - 2), (b - 9, h - 4),
+             (b // 2, h - 2), (8, h - 4), (1, h - 2), (3, h // 2)]
+    d.polygon(ecken, fill=f, outline=tief)
+    innen = neu(b, h)
+    s = ImageDraw.Draw(innen)
+    for x in range(6, b - 4, 7):
+        s.rectangle((x, 0, x + 2, h), fill=(168, 134, 196, 255))
+    maske = neu(b, h)
+    ImageDraw.Draw(maske).polygon(ecken, fill=(255, 255, 255, 255))
+    for x in range(b):
+        for y in range(h):
+            if innen.getpixel((x, y))[3] and maske.getpixel((x, y))[3] and im.getpixel((x, y)) == f:
+                im.putpixel((x, y), innen.getpixel((x, y)))
+    d.line((9, 4, b - 10, 4), fill=hell)
+    d.line((5, h // 2, 6, h // 2 - 3), fill=hell)
+    d.line((9, h - 5, b - 9, h - 5), fill=(188, 172, 190, 255))
     return im
 
 

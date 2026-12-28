@@ -50,6 +50,18 @@ export class Ding {
     Object.assign(this, { x, y, vx: seite * w.seite, vy: -hoch, sperre: w.sperre, lage: 'fliegt', zeit: 0 });
   }
 
+  /**
+   * Aus dem umgekippten Korb: Es fliegt so, dass es etwa `weit` Pixel daneben landet. Spielzeug hupft dabei nicht
+   * noch einmal, und zugeworfen ist es nicht mehr.
+   */
+  kippe(x: number, y: number, weit: number): void {
+    const { hoch, sperre } = WERTE.kippen;
+    const dauer = (hoch + Math.sqrt(hoch * hoch + 2 * F.schwerkraft * (zimmer.boden - y))) / F.schwerkraft;
+    this.werfer = undefined;
+    this.gehopst = true;
+    Object.assign(this, { x, y, vx: weit / dauer, vy: -hoch, sperre, lage: 'fliegt', zeit: 0 });
+  }
+
   /** Liefert true, wenn es gerade liegen geblieben ist. */
   schritt(): boolean {
     this.zeit++;

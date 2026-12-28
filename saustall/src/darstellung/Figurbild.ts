@@ -68,7 +68,9 @@ export class Figurbild {
     this.neigung += (-f.vx * A.schwankt - this.neigung) * 0.18;
     const x = Math.round(f.x);
     const y = Math.round(f.y) - (ende === 'jubelt' ? Math.round(Math.abs(Math.sin(zeit * 0.15)) * 7) : 0);
-    bild.setFrame(posenbild(ende === 'jubelt' ? 'popcornen' : ende === 'erschrickt' ? 'schreck' : this.pose())).setFlipX(f.blick < 0);
+    bild.setFrame(posenbild(ende === 'jubelt' ? 'popcornen' : ende === 'erschrickt' || f.schreck ? 'schreck' : this.pose())).setFlipX(f.blick < 0);
+    // Kurz nach dem Umkippen blinkt die Figur: Jetzt wirft sie nichts um.
+    bild.setAlpha(!ende && f.schutz > 0 && !f.schreck && zeit % (2 * ANSICHT.stoerer.blinkt) < ANSICHT.stoerer.blinkt ? 0.45 : 1);
     bild.setScale(this.breit, this.hoch).setPosition(x, y);
     // Nach einem Leckerli glänzt das Fell ab und zu.
     bild.setTint(f.flott > 0 && zeit % 14 < 5 ? 0xfff0a0 : 0xffffff);

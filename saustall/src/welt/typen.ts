@@ -42,7 +42,22 @@ export interface Leveldaten {
   gleiches: number;
   /** Welche Dinge fallen, und wie oft im Verhältnis */
   dinge: Record<string, number>;
+  /** Zwei werfen: So oft kommt mit einem Ding gleichzeitig ein zweites, als Anteil. Ohne das wirft nur ein Kind. */
+  zwei?: number;
+  /** Wer außer dem Regen noch kommt, und wann. Eigener Plan, der am Regen nichts verschiebt. */
+  stoerer?: Stoerplan[];
+  /** Nur die Kulisse ist finster, an den Regeln ändert das nichts. */
+  nacht?: boolean;
 }
+
+/** `ab`: Schritt, in dem er sich ankündigt */
+export type Stoerplan =
+  /** Kommt am Boden von dieser Seite. Gegeneinander immer von der Außenwand. */
+  | { art: 'sauger'; ab: number; von: 'links' | 'rechts' }
+  /** Ort zwischen 0 und 1 wie beim Regen */
+  | { art: 'polster'; ab: number; ort: number };
+
+export type Stoerart = Stoerplan['art'];
 
 export type Ereignis =
   | { art: 'springt' | 'landet'; wer: Wer; x: number; y: number }
@@ -63,5 +78,15 @@ export type Ereignis =
   | { art: 'wirft'; wer: Wer; x: number; y: number }
   /** Gegeneinander: So viel Mist fliegt auf die andere Seite. */
   | { art: 'schickt'; von: Wer; anzahl: number }
+  /** Ein Störenfried kündigt sich an. */
+  | { art: 'sauger'; x: number; richtung: 1 | -1 }
+  | { art: 'polster'; x: number }
+  | { art: 'schluckt'; was: string; x: number; y: number }
+  /** Sie ist über den Saugroboter gesprungen. */
+  | { art: 'drueber'; wer: Wer; x: number; y: number }
+  /** Der Polster löst sich in Federn auf. */
+  | { art: 'federn'; x: number; y: number }
+  /** Der Korb kippt um, alles liegt rundherum. */
+  | { art: 'kippt'; wer: Wer; durch: Stoerart; x: number; y: number }
   | { art: 'endspurt' }
   | { art: 'tuer' };

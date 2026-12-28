@@ -2,7 +2,7 @@
 import json
 from PIL import ImageDraw
 from figuren import draw
-from saustall_dinge import DINGE, ding, korb, stern, werfer
+from saustall_dinge import DINGE, ding, korb, polster, sauger, stern, werfer
 from saustall_zimmer import MOEBEL, menue, zimmer
 from stift import FARBEN as F, ORT, dunkler, neu, umrande
 
@@ -63,14 +63,21 @@ def bilder():
         fertig["dinge" if name == "ding" else name] = reihe([male(w, m["breite"], m["hoehe"]) for w in m["folge"]])
     s = DATEN["staub"]
     fertig["staub"] = reihe([stern(s["breite"], s["hoehe"], i) for i in s["folge"]])
+    m = DATEN["werfer"]
+    fertig["werfer2"] = reihe([werfer(w, m["breite"], m["hoehe"], 1) for w in m["folge"]])
+    m = DATEN["sauger"]
+    fertig["sauger"] = reihe([sauger(i, m["breite"], m["hoehe"]) for i in m["folge"]])
+    m = DATEN["polster"]
+    fertig["polster"] = polster(m["breite"], m["hoehe"])
     for plan in ("allein", "halb"):
         for art, (male, h) in MOEBEL.items():
             assert h == DATEN["moebelhoehe"][art], art
             fertig[f"{art}-{plan}"] = reihe([male(PLAN[plan][art]["b"], h, offen) for offen in (False, True)])
     bett = PLAN["allein"]["bett"]
     halb = PLAN["halb"]["bett"]
-    fertig["zimmer-allein"] = zimmer((bett["x"], bett["b"]), False)
-    fertig["zimmer-halb"] = zimmer((halb["x"], 320 - 2 * halb["x"]), True)
+    for nacht, zusatz in ((False, ""), (True, "-nacht")):
+        fertig[f"zimmer-allein{zusatz}"] = zimmer((bett["x"], bett["b"]), False, nacht)
+        fertig[f"zimmer-halb{zusatz}"] = zimmer((halb["x"], 320 - 2 * halb["x"]), True, nacht)
     fertig["menue"] = menue()
     fertig["titel"] = titel()
     return fertig

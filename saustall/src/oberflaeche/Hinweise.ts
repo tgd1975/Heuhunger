@@ -43,7 +43,9 @@ export class Hinweise {
   }
 
   hoere(e: Ereignis): void {
-    if (e.art in ANLASS && !this.ohne.includes(e.art) && !this.einwurf && !hinweisErledigt(e.art)) {
+    // Ein dringender Anlass drängt sich auch vor den, der gerade dasteht.
+    const platz = !this.einwurf || daten.dringend.includes(e.art);
+    if (e.art in ANLASS && !this.ohne.includes(e.art) && platz && !hinweisErledigt(e.art)) {
       merkeHinweis(e.art);
       this.einwurf = daten.anlassSchritte;
       this.zeige(ANLASS[e.art]);

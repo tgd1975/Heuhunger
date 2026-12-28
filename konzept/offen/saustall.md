@@ -227,6 +227,8 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 
 **Stufe 2 (Nachstellen)** ist erledigt: Nach dem Probespielen, auch zu zweit, passt es so (2026-12-28).
 
+**Stand Stufe 4a:** Mittwoch, Freitag und Freitagnacht sind gebaut. Zwei Abweichungen vom Plan: Getroffen wird man vom Saugroboter nur unter 9 Pixeln Höhe und auf 28 Pixeln Breite (gedacht waren etwa 12 und 32), weil Muffin mit 20 Pixeln Sprunghöhe aus dem Stand sonst kaum drüberkommt. Und was er beim Umrennen selbst verstreut, schluckt er in derselben Durchfahrt nicht, sonst wäre es weg, bevor man es aufheben kann.
+
 **Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander und Wochensieg sind seit Stufe 3 dabei. Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
 
 ## Geprüft und nicht genommen

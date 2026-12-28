@@ -2,10 +2,19 @@ import type { Ding } from '../src/welt/Ding';
 import type { Moebel } from '../src/welt/Moebel';
 import type { Seite } from '../src/welt/Seite';
 import type { Spielfigur } from '../src/welt/Spielfigur';
+import { Polster } from '../src/welt/stoerer/Polster';
+import { Sauger } from '../src/welt/stoerer/Sauger';
 import { NICHTS, type Eingabe } from '../src/welt/typen';
 import { sorteVon, WERTE } from '../src/welt/werte';
 
-const { figur: F, fall, zimmer } = WERTE;
+const { figur: F, fall, zimmer, korb, polster: P, sauger: S } = WERTE;
+
+/** So weit vor dem Saugroboter springt er ab: in diesen Schritten ist die Figur hoch genug. */
+const ABSPRUNG = S.halb + S.tempo * 9;
+/** So nah am Saugroboter bleibt er stehen und wartet, statt ihm davonzulaufen. */
+const WARTEN = 70;
+/** So breit ist links und rechts vom Polster Gefahr, mit etwas Luft. */
+const NEBEN = P.halb + P.figurHalb + 3;
 
 interface Vorhaben {
   x: number;
@@ -15,12 +24,15 @@ interface Vorhaben {
 
 /**
  * Spielt über dieselben Eingaben wie ein Mensch: fangen, aufheben, einräumen. `traege` sind Schritte zwischen zwei Entscheidungen.
- * Miteinander lässt er der anderen Figur, was näher bei ihr herunterkommt.
+ * Miteinander lässt er der anderen Figur, was näher bei ihr herunterkommt. Vor Störenfrieden weicht er jeden Schritt aus,
+ * die sieht man lang vorher.
  */
 export class Testspieler {
   private vorhaben: Vorhaben = { x: 0 };
   private uhr = 0;
   private gedrueckt = 0;
+  /** Ist er gerade über den Saugroboter unterwegs? */
+  private huepft = false;
 
   constructor(
     private readonly seite: Seite,
@@ -34,13 +46,48 @@ export class Testspieler {
       this.vorhaben = this.plane();
       this.uhr = this.traege;
     }
-    const { x, tu, bueck } = this.vorhaben;
+    const { tu, bueck } = this.vorhaben;
+    const x = this.weicheAus(this.vorhaben.x);
     const weg = x - figur.x;
     const da = Math.abs(weg) <= 3;
     this.gedrueckt = Math.max(0, this.gedrueckt - 1);
-    const druecke = !!tu && da && !this.gedrueckt;
+    const druecke = !!tu && da && x === this.vorhaben.x && !this.gedrueckt;
     if (druecke) this.gedrueckt = 12;
-    return { ...NICHTS, links: !da && weg < 0, rechts: !da && weg > 0, runter: !!bueck && Math.abs(weg) < 14, neu: { sprung: false, tun: druecke } };
+    const e = { ...NICHTS, links: !da && weg < 0, rechts: !da && weg > 0, runter: !!bueck && Math.abs(weg) < 14, neu: { sprung: false, tun: druecke } };
+    return this.huepfe(e);
+  }
+
+  /** Abstand zum Saugroboter in seiner Fahrtrichtung. Kommt er auf die Figur zu, ist er positiv. */
+  private sauger(): number[] {
+    return this.seite.stoerer.filter((s) => s instanceof Sauger && s.unterwegs).map((s) => (this.figur.x - s.x) * (s as Sauger).richtung);
+  }
+
+  /** Kommt der Saugroboter, bleibt er stehen und springt rechtzeitig. Gehalten wird bis zur Landung. */
+  private huepfe(e: Eingabe): Eingabe {
+    const { figur } = this;
+    const nah = this.sauger().filter((d) => d > -S.halb - 2 && d < WARTEN);
+    const ab = figur.amBoden && nah.some((d) => d <= ABSPRUNG);
+    if (figur.amBoden) this.huepft = ab;
+    if (!nah.length && !this.huepft) return e;
+    return { ...e, links: false, rechts: false, runter: false, sprung: this.huepft, neu: { ...e.neu, sprung: ab } };
+  }
+
+  /** Bleibt nicht unter einem Polster und läuft auch nicht unter einem tiefen durch. */
+  private weicheAus(ziel: number): number {
+    const { figur } = this;
+    let x = ziel;
+    for (const p of this.seite.stoerer.filter((s) => s instanceof Polster)) {
+      const [l, r] = [p.x - NEBEN, p.x + NEBEN];
+      /** Schritte, bis er auf Höhe des Korbs ist */
+      const zeit = Math.max(0, P.vorwarnung - p.zeit) + Math.max(0, figur.y - korb.hoehe - figur.korb.length * korb.jeDing - p.y) / P.tempo;
+      if (figur.x > l && figur.x < r) {
+        if (zeit > 60) continue;
+        const linksFrei = l >= figur.von;
+        if (linksFrei && (figur.x - l < r - figur.x || r > figur.bis)) x = l;
+        else x = r;
+      } else if (figur.x <= l ? x > l && this.laufzeit(figur.x, r) > zeit : x < r && this.laufzeit(figur.x, l) > zeit) x = figur.x <= l ? Math.min(x, l) : Math.max(x, r);
+    }
+    return x;
   }
 
   private plane(): Vorhaben {

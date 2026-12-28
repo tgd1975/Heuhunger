@@ -23,30 +23,48 @@ interface Stueck {
   fuer?: Pixeltext;
 }
 
-/** Kulisse, Möbel mit Schildern, und oben das Kind, das alles herunterwirft. */
+/** Ein Kind oben an der Kante */
+interface Kind {
+  bild: Phaser.GameObjects.Sprite;
+  /** Bilder, bis es geworfen hat, und bis es wieder weg ist */
+  wirft: number;
+  bleibt: number;
+}
+
+/** Kulisse, Möbel mit Schildern, und oben die Kinder, die alles herunterwerfen. */
 export class Zimmerbild {
   private readonly stuecke: Stueck[] = [];
   private readonly pfeile: Phaser.GameObjects.Graphics;
-  private readonly werfer: Phaser.GameObjects.Sprite;
-  private wirft = 0;
-  private bleibt = 0;
+  /** Eines, bei zwei Werfern auch der Übernachtungsbesuch */
+  private readonly kinder: Kind[];
+  /** Gegeneinander wirft jedes Kind auf seiner Seite. */
+  private readonly halb: boolean;
 
   constructor(
     private readonly szene: Phaser.Scene,
     welt: Welt,
   ) {
     const plan: Plan = welt.art === 'gegeneinander' ? 'halb' : 'allein';
-    szene.add.image(0, 0, `saustall-zimmer-${plan}`).setOrigin(0).setDepth(EBENE.kulisse);
+    this.halb = plan === 'halb';
+    szene.add.image(0, 0, `saustall-zimmer-${plan}${welt.level.nacht ? '-nacht' : ''}`).setOrigin(0).setDepth(EBENE.kulisse);
     this.pfeile = szene.add.graphics().setDepth(EBENE.effekte);
-    this.werfer = szene.add.sprite(160, ANSICHT.bettKante, 'saustall-werfer', 0).setOrigin(0.5, 1).setDepth(EBENE.werfer);
+    const bilder = welt.level.zwei ? ['saustall-werfer', 'saustall-werfer2'] : ['saustall-werfer'];
+    this.kinder = bilder.map((name) => ({ bild: szene.add.sprite(160, ANSICHT.bettKante, name, 0).setOrigin(0.5, 1).setDepth(EBENE.werfer), wirft: 0, bleibt: 0 }));
     for (const seite of welt.seiten) for (const moebel of seite.moebel) this.stelle(seite, moebel, plan);
   }
 
-  /** Oben schaut jemand über den Rand. */
+  /** Oben schaut jemand über den Rand. Zu zweit werfen sie nicht übereinander. */
   wirf(x: number): void {
-    this.werfer.setX(Math.max(16, Math.min(304, Math.round(x) + (x < 160 ? 1 : -1) * ANSICHT.werfer.abstand)));
-    this.wirft = WERTE.fall.wackelt;
-    this.bleibt = this.wirft + ANSICHT.werfer.bleibt;
+    const { abstand, bleibt, platz } = ANSICHT.werfer;
+    // Es wirft, wer am längsten nicht dran war. Gegeneinander bleibt jedes Kind auf seiner Seite.
+    const frei = [...this.kinder].sort((a, b) => a.bleibt - b.bleibt)[0];
+    const kind = this.halb && this.kinder.length > 1 ? this.kinder[x < 160 ? 0 : 1] : frei;
+    const andere = this.kinder.find((k) => k !== kind && k.bleibt > 0);
+    const innen = x < 160 ? 1 : -1;
+    const orte = [innen, -innen].map((seite) => Math.max(16, Math.min(304, Math.round(x) + seite * abstand)));
+    kind.bild.setX(orte.find((o) => !andere || Math.abs(o - andere.bild.x) >= platz) ?? orte[0]);
+    kind.wirft = WERTE.fall.wackelt;
+    kind.bleibt = kind.wirft + bleibt;
   }
 
   klappere(x: number): void {
@@ -56,9 +74,11 @@ export class Zimmerbild {
 
   zeichne(zeit: number): void {
     this.pfeile.clear();
-    if (this.bleibt > 0) this.bleibt--;
-    if (this.wirft > 0) this.wirft--;
-    this.werfer.setFrame(werferbild(!this.bleibt ? 'weg' : this.wirft > 0 && this.wirft < ANSICHT.werfer.wirftAb ? 'wirft' : 'schaut'));
+    for (const k of this.kinder) {
+      if (k.bleibt > 0) k.bleibt--;
+      if (k.wirft > 0) k.wirft--;
+      k.bild.setFrame(werferbild(!k.bleibt ? 'weg' : k.wirft > 0 && k.wirft < ANSICHT.werfer.wirftAb ? 'wirft' : 'schaut'));
+    }
     for (const s of this.stuecke) {
       const passen = s.seite.figuren.filter((f) => {
         const oben = f.korb.at(-1);
