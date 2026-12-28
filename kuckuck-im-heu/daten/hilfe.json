@@ -1,0 +1,37 @@
+{
+  "titel": "Kuckuck im Heu",
+  "einleitung": "Aus dem Heu schaut wer heraus. Drück die Taste, die beim Loch steht, dann gibt es Salat. Eine Runde dauert eine Minute.",
+  "abschnitte": [
+    {
+      "titel": "Wer da herausschaut",
+      "punkte": [
+        "Muffin und Brownie: Taste drücken, je schneller, desto mehr Punkte.",
+        "Brownie mit einem langen Blatt: Taste halten, bis es aufgefressen ist.",
+        "Der Saugroboter: Finger weg! Der kostet Punkte.",
+        "Danebendrücken kostet auch ein paar Punkte."
+      ]
+    },
+    {
+      "titel": "Die drei Stufen",
+      "punkte": [
+        "Mit Buchstaben: Bei jedem Loch steht die Taste.",
+        "Ohne Buchstaben: Sie verschwinden nach und nach. Liegst du daneben, kommt der richtige kurz wieder.",
+        "Zu zweit im Heu: Brownies Taste halten und dazu Muffins Taste tippen, ohne loszulassen."
+      ]
+    },
+    {
+      "titel": "Tasten",
+      "text": ["Es sind dieselben Tasten wie in Heuhunger. Die Finger bleiben auf ihren Plätzen liegen, dann musst du nicht hinunterschauen."],
+      "tasten": [
+        ["Stufe aussuchen", "Pfeil hoch und runter, dann Enter"],
+        ["Tastensatz wechseln", "Pfeil links und rechts"],
+        ["Pause in der Runde", "Esc"],
+        ["Zurück zu den Spielen", "Esc im Hauptmenü"]
+      ]
+    },
+    {
+      "titel": "Ohne Tastatur",
+      "text": ["Am Handy oder Tablet tippst du auf die Löcher. Üben für die Tastatur ist das halt nicht."]
+    }
+  ]
+}

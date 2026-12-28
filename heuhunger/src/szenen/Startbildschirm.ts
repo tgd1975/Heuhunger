@@ -13,7 +13,7 @@ import { beiTonwechsel, schalteTon } from '../oberflaeche/ton';
 import { Tastentafel } from '../oberflaeche/Tastentafel';
 import { istFrei, Schild } from '../oberflaeche/Schild';
 import { t } from '../oberflaeche/texte';
-import { zeigeSpieleknopf, zurAuswahl } from '../oberflaeche/Spieleknopf';
+import { zurAuswahl } from '../../../gemeinsam/rahmen/wege';
 import { beendeRunde } from '../runde';
 import { stand } from '../spielstand';
 import { klick, knabbere, starteMusik, weckeTon } from '../../../gemeinsam/ton';
@@ -63,8 +63,6 @@ export class Startbildschirm extends Phaser.Scene {
 
   create(): void {
     stelleAnsichtEin('menue');
-    zeigeSpieleknopf(true);
-    this.events.once('shutdown', () => zeigeSpieleknopf(false));
     starteMusik('start');
     steuerung.leere();
     this.add.image(0, 0, 'start-kulisse').setOrigin(0);

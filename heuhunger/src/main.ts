@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { BREITE, HOEHE, richteAnzeigeEin, vergroesserung } from './anzeige';
+import { richteHilfeknopfEin } from './oberflaeche/Hilfeknopf';
 import { richteMenueknopfEin } from './oberflaeche/Menueknopf';
 import { richteSpieleknopfEin } from './oberflaeche/Spieleknopf';
 import { richteTonknopfEin } from './oberflaeche/Tonknopf';
@@ -29,6 +30,7 @@ richteAnzeigeEin(spiel);
 richteTonknopfEin();
 richteMenueknopfEin();
 richteSpieleknopfEin();
+richteHilfeknopfEin(spiel);
 // Ton darf erst nach einer Eingabe beginnen, egal in welcher Szene sie kommt.
 for (const art of ['pointerdown', 'keydown']) window.addEventListener(art, weckeTon, { once: true });
 

@@ -9,9 +9,10 @@ Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, krie
 | `zehn-pfoten/` | Tippen lernen |
 | `hatschi/` | Seifenblasen gegen den Lurch, ein Bild je Level, Feld 8 Pixel. 20 Level in vier Zimmern. Zeichenlegende in `hatschi/src/welt/Karte.ts` |
 | `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
-| `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json` |
+| `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json`, Kachelbilder aus `werkzeuge/grafik/auswahl.py` |
+| `impressum/` | Impressum und Datenschutz, kein Spiel. Merkt sich ein Spiel etwas Neues oder lädt etwas von anderswo, gehört das dort hinein |
 
-Ein Ordner mit `index.html` ist ein eigenes Spiel und wird von selbst mitgebaut. Spiele greifen auf `gemeinsam/` zu, nie aufeinander. Alle haben eine gemeinsame Version.
+Ein Ordner mit `index.html` ist ein eigenes Spiel (außer `impressum/`) und wird von selbst mitgebaut. Es braucht eine Kachel in `start/spiele.json` samt Szene und eine Hilfe in `<spiel>/daten/hilfe.json`; das Hilfefenster (`gemeinsam/hilfe/`) und die Knöpfe am Rand (`gemeinsam/rahmen/`) sind für alle gleich. Spiele greifen auf `gemeinsam/` zu, nie aufeinander. Alle haben eine gemeinsame Version.
 
 ## Regeln
 
