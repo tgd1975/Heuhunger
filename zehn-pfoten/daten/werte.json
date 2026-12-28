@@ -17,17 +17,27 @@
   },
   "woerter": { "hinweisMs": 4000, "fehlerBisHinweis": 2, "anzahl": 10, "wiederholt": 4, "bonusNeu": 3, "folgenJeUebung": 3, "woerterJeFolge": 1, "folgeMal": 3 },
   "regen": {
-    "blaetter": 16,
-    "hoechstensZeichen": 9,
-    "fallzeitMs": 13000,
-    "kuerzestens": 6500,
-    "laengstens": 26000,
+    "blaetter": 10,
+    "hoechstensZeichen": 5,
+    "fallzeitMs": 20000,
+    "kuerzestens": 20000,
+    "laengstens": 36000,
     "gefangen": 0.95,
     "gelandet": 1.18,
-    "abstand": 0.36,
+    "abstand": 0.5,
     "bahnen": 3,
     "punkte": { "jeZeichen": 10, "fehlerfrei": 20, "frueh": 20, "gefressen": 5 }
   },
+  "sturm": {
+    "abLektion": 4,
+    "satt": 5,
+    "fallzeitMs": 16000,
+    "jeBlatt": 0.97,
+    "kuerzestens": 2000,
+    "abstand": 0.36,
+    "laenge": { "start": 4, "jeBlaetter": 4, "hoechstens": 15, "spanne": 6 },
+    "ohneWiederholung": 12
+  },
   "schnell": { "abLektion": 4, "anzahl": 8, "bekannte": 5 },
-  "ablauf": { "grossAbLektion": 10, "zeigtWoerter": 4, "zeigtTasten": 6 }
+  "ablauf": { "grossAbLektion": 11, "zeigtWoerter": 4, "zeigtTasten": 6 }
 }

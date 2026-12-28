@@ -8,7 +8,7 @@ export interface Lektionsdaten {
 
 /** Was die Ergebnisseite wissen muss. */
 export interface Ergebnisdaten {
-  art: Teil | 'schnell';
+  art: Teil | 'schnell' | 'sturm';
   nr: number;
   gleich?: number;
   zeichen?: number;

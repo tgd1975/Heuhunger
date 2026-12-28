@@ -16,7 +16,7 @@ import { schliesseAb } from '../uebung/stand';
 import { Woerter } from '../uebung/Woerter';
 import { tempo, type Wortergebnis } from '../uebung/Wortfolge';
 import { fortschritte, wortzeit } from '../uebung/wortzeiten';
-import { gross, klein } from '../uebung/zeichen';
+import { gross } from '../uebung/zeichen';
 import { hinweisZuFehler, tastenZu } from './hinweise';
 import { zumErgebnis, zurLektion, type Lektionsdaten } from './wege';
 
@@ -67,12 +67,12 @@ export class Woerterszene extends Phaser.Scene {
     const wartet = performance.now() - this.letzterTreffer > werte.woerter.hinweisMs || this.danebenSeither >= werte.woerter.fehlerBisHinweis;
     const zeigt = wartet && soll !== undefined;
     this.tastatur.zeigeHinweis(zeigt ? tastenZu(soll, this.woerter.genau) : []);
-    this.haende?.zeige(zeigt ? klein(soll) : undefined);
+    this.haende?.zeige(zeigt ? soll : undefined, this.woerter.genau);
   }
 
   private tippe(z: string, feststell: boolean): void {
     const { zeile } = this.woerter;
-    const { soll, text } = zeile;
+    const { soll, anzeige } = zeile;
     const antwort = this.woerter.tippe(z, performance.now());
     if (antwort === 'egal') return;
     if (antwort === 'falsch') {
@@ -88,7 +88,7 @@ export class Woerterszene extends Phaser.Scene {
     this.tastatur.leuchte(z, 'gut');
     klick();
     if (antwort === 'fertig') {
-      this.schild.flieg(text);
+      this.schild.flieg(anzeige);
       this.buehne.lobe();
       geraeusch('salat');
       this.meldeWort(this.woerter.letztes!);

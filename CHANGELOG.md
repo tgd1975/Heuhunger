@@ -6,15 +6,20 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Bruch
 
-- Zehn Pfoten: Im Salatregen gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Alte Bestwerte bleiben stehen, sind aber leichter zu schlagen.
+- Zehn Pfoten: Der Salatregen in den Lektionen ist gemütlicher: weniger Blätter, kurze Wörter, langsamer, und er wird nicht mehr schneller. Dazu gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Die Bestwerte im Salatregen beginnen deshalb neu, geschaffte Lektionen bleiben.
+- Zehn Pfoten: Groß und klein hat jetzt eine eigene Lektion 11. Wer den Brief noch nicht abgeschickt hat, macht sie vorher.
 
 ### Neu
 
 - Neues Spiel „Stibitzt!“ als Probe: mit der Maus Gemüse vom Küchentisch holen, in Runden zu einer Minute. Schnappen (zielen und klicken), Schleichen (genau fahren) und Tragen (ziehen und ablegen). Wer danebenklickt oder anstößt, macht Lärm, beim dritten Mal geht das Licht an.
 - Neues Spiel „Saustall!“ als Probe: Vom Stockbett regnet es Wäsche, Bastelzeug, Spielzeug und Mist. Auffangen, stapeln und ins richtige Möbel räumen, bevor jemand zur Kontrolle kommt. Montag, Dienstag und Donnerstag, mit Muffin oder Brownie allein oder zu zweit gegeneinander.
+- Zehn Pfoten: Salatsturm, ab Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
+- Zehn Pfoten: Beim Finden und beim Abtippen des Briefs zeigen die Hände immer, welcher Finger dran ist. Bei Großbuchstaben auch den für die Umschalttaste.
 
 ### Behoben
 
+- Zehn Pfoten: Lektion 8 und 9 verlangten die Leertaste, ohne dass sie je dran war. Jetzt lernt man sie in Lektion 10, vorher kommt sie nicht vor.
+- Zehn Pfoten: Beim Üben steht alles in Großbuchstaben da, wie auf den Tasten. Vorher sah es so aus, als bräuchte man die Umschalttaste.
 - Hatschi!: Der Pauseknopf liegt am Tablet nicht mehr auf dem Knopf zum Ducken.
 - Hatschi!: Hinweise verdecken kein Loch im Boden mehr. In Leveln mit offenem Boden stehen sie oben unter der Kopfzeile.
 

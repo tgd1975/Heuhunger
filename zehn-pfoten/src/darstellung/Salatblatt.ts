@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import buehne from '../../daten/buehne.json';
-import type { Blatt } from '../uebung/Regen';
+import type { Blatt } from '../uebung/Blattregen';
 import { Schriftbild } from './Schriftbild';
 import { faerbe } from './tippfarben';
 import { breite } from './tippschrift';
@@ -18,7 +18,7 @@ export class Salatblatt extends Phaser.GameObjects.Container {
   constructor(szene: Phaser.Scene, readonly blatt: Blatt) {
     super(szene, D.bahnen[blatt.bahn], D.oben);
     szene.add.existing(this);
-    const text = breite(blatt.wort) * MASS;
+    const text = breite(blatt.zeile.anzeige) * MASS;
     const gefunden = D.breiten.findIndex((b) => b - D.rand >= text);
     const nr = gefunden < 0 ? D.breiten.length - 1 : gefunden;
     this.breit = D.breiten[nr];
@@ -26,7 +26,7 @@ export class Salatblatt extends Phaser.GameObjects.Container {
     if (!textur.has(`b${nr}`)) textur.add(`b${nr}`, 0, 0, nr * HOEHE, this.breit, HOEHE);
     this.add(szene.add.image(-this.breit / 2, 0, TEXTUR, `b${nr}`).setOrigin(0));
     // Die helle Mitte liegt wegen des Strunks etwas links.
-    this.wort = new Schriftbild(szene, Math.round(-text / 2) - 4, 8, breite(blatt.wort) + 1).setScale(MASS);
+    this.wort = new Schriftbild(szene, Math.round(-text / 2) - 4, 8, breite(blatt.zeile.anzeige) + 1).setScale(MASS);
     this.add(this.wort);
     this.schreibe();
   }

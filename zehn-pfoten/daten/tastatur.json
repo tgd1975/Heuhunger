@@ -4,7 +4,7 @@
   "kappe": [15, 13],
   "rand": 4,
   "zustaende": ["zu", "frei", "kennt", "gut", "hinweis", "falsch"],
-  "beschriftung": { "umschalt": "▲", "umschalt_rechts": "▲", "rueck": "◀" },
+  "beschriftung": { "umschalt": "▲", "umschalt_rechts": "▲", "rueck": "◀", "leer": "␣" },
   "reihen": [
     { "x": 0, "tasten": ["^", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "ß", "´", ["rueck", 2]] },
     { "x": 0, "tasten": [["tab", 1.5], "q", "w", "e", "r", "t", "z", "u", "i", "o", "p", "ü", "+", ["enter", 1.5]] },
