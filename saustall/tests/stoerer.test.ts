@@ -292,9 +292,20 @@ describe('Die neuen Tage', () => {
 
   test('jeder bringt, was im Plan steht', () => {
     const wer = Object.fromEntries(LEVEL.map((l) => [l.id, [...new Set([...(l.stoerer ?? []).map((s) => s.art), ...(l.zwei ? ['zwei'] : []), ...(l.nacht ? ['nacht'] : [])])]]));
-    expect(wer).toEqual({ montag: [], dienstag: [], mittwoch: ['sauger'], donnerstag: [], freitag: ['sauger', 'zwei'], freitagnacht: ['polster', 'zwei', 'nacht'] });
+    expect(wer).toEqual({
+      montag: [],
+      dienstag: [],
+      mittwoch: ['sauger'],
+      donnerstag: [],
+      freitag: ['sauger', 'zwei'],
+      freitagnacht: ['polster', 'zwei', 'nacht'],
+      samstag: ['sauger'],
+      samstagabend: ['zwei'],
+      sonntag: ['zu', 'polster'],
+      sonntagmittag: ['sauger', 'zu', 'polster', 'zwei'],
+    });
     expect(tag('mittwoch').moebel).toEqual(tag('dienstag').moebel);
-    for (const id of ['freitag', 'freitagnacht']) expect([...tag(id).moebel].sort()).toEqual(['bett', 'kasten', 'kiste', 'kuebel', 'laden']);
+    for (const id of ['freitag', 'freitagnacht', 'samstag', 'samstagabend', 'sonntag', 'sonntagmittag']) expect([...tag(id).moebel].sort()).toEqual(['bett', 'kasten', 'kiste', 'kuebel', 'laden']);
   });
 
   test.each(LEVEL.map((l) => [l.tag, l] as const))('%s: Störenfriede kommen höchstens dreimal, nacheinander und solange es regnet', (_, level) => {

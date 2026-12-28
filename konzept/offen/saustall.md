@@ -1,6 +1,6 @@
 # Konzept: Saustall!
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4b)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4c)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
 
 Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
 
@@ -228,6 +228,8 @@ Der Ordner heißt `saustall/`. Regeln laufen als Simulation ohne Phaser, mit Zuf
 **Stufe 2 (Nachstellen)** ist erledigt: Nach dem Probespielen, auch zu zweit, passt es so (2026-12-28).
 
 **Stand Stufe 4a:** Mittwoch, Freitag und Freitagnacht sind gebaut. Zwei Abweichungen vom Plan: Getroffen wird man vom Saugroboter nur unter 9 Pixeln Höhe und auf 28 Pixeln Breite (gedacht waren etwa 12 und 32), weil Muffin mit 20 Pixeln Sprunghöhe aus dem Stand sonst kaum drüberkommt. Und was er beim Umrennen selbst verstreut, schluckt er in derselben Durchfahrt nicht, sonst wäre es weg, bevor man es aufheben kann.
+
+**Stand Stufe 4b:** Die zehn Tage sind da. Dazugekommen ist, was der Plan offen gelassen hat: Die Einzelsocke bleibt rund sechs Sekunden im Korb, die letzten anderthalb davon zappelt sie, und wer sie wieder aufhebt, stellt die Uhr neu. Wird sie im letzten Moment eingeräumt, ist sie weg. Den Saugroboter überlebt sie nicht, er schluckt sie wie alles, was liegt. Unter den letzten vier Dingen eines Tages ist kein Luftballon, sonst wartet man am Ende nur. Und am Sonntagmittag zählt die Einzelsocke nicht als Störenfried für „nie zwei zugleich“: Das gilt für Saugroboter, Polster und gesperrte Möbel.
 
 **Stand der Probe:** Gegeneinander sind schon alle drei Tage offen, nicht nur der Donnerstag, weil dafür nichts Eigenes zu bauen war. Miteinander und Wochensieg sind seit Stufe 3 dabei. Bestenlisten und Störenfriede fehlen noch. Musik ist das vorhandene Stück „kinderzimmer“.
 

@@ -5,7 +5,7 @@ import type { Spielfigur } from '../src/welt/Spielfigur';
 import { Polster } from '../src/welt/stoerer/Polster';
 import { Sauger } from '../src/welt/stoerer/Sauger';
 import { NICHTS, type Eingabe } from '../src/welt/typen';
-import { sorteVon, WERTE } from '../src/welt/werte';
+import { DINGE, sorteVon, WERTE } from '../src/welt/werte';
 
 const { figur: F, fall, zimmer, korb, polster: P, sauger: S } = WERTE;
 
@@ -121,7 +121,8 @@ export class Testspieler {
   /** Das Möbel für das oberste Ding im Korb */
   private passend(): Moebel | undefined {
     const oben = this.figur.korb.at(-1);
-    return oben ? this.seite.moebel.find((m) => m.nimmt === sorteVon(oben.was)) : undefined;
+    // Sitzt jemand darauf, lohnt der Weg nicht.
+    return oben ? this.seite.moebel.find((m) => m.nimmt === sorteVon(oben.was) && !this.seite.gesperrt(m.art)) : undefined;
   }
 
   private laufzeit(von: number, bis: number): number {
@@ -131,7 +132,8 @@ export class Testspieler {
   /** Schritte, bis es auf Korbhöhe ist */
   private dauertNoch(d: Ding): number {
     const warte = d.lage === 'wackelt' ? fall.wackelt - d.zeit : 0;
-    const tempo = d.lage === 'faellt' ? d.vy || 0.8 : 0.9;
+    // Einen Ballon sieht man an, dass er sich Zeit lässt.
+    const tempo = d.lage === 'faellt' ? d.vy || 0.8 : DINGE[d.was].fall === 'schwebt' ? fall.schwebt.tempo : 0.9;
     return warte + (Math.min(zimmer.boden, this.figur.fangY) - d.y) / tempo;
   }
 }

@@ -1,0 +1,23 @@
+{
+  "id": "sonntag",
+  "tag": "SONNTAG",
+  "name": "DIE OMA HAT ANGERUFEN",
+  "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
+  "saat": 81,
+  "anzahl": 32,
+  "abstand": [150, 112],
+  "gleiches": 0.45,
+  "dinge": { "socke": 1.5, "haube": 1.2, "leiberl": 1.3, "stift": 1.3, "kleber": 1, "ball": 1.3, "auto": 1.2, "sackerl": 1.3, "apfelputz": 1.2, "karottenstueck": 1.5 },
+  "stoerer": [
+    { "art": "zu", "ab": 420, "moebel": "kasten" },
+    { "art": "polster", "ab": 780, "ort": 0.6 },
+    { "art": "zu", "ab": 1120, "moebel": "kiste" },
+    { "art": "polster", "ab": 1500, "ort": 0.2 },
+    { "art": "zu", "ab": 1820, "moebel": "laden" },
+    { "art": "polster", "ab": 2200, "ort": 0.8 },
+    { "art": "zu", "ab": 2520, "moebel": "kuebel" },
+    { "art": "polster", "ab": 2900, "ort": 0.4 },
+    { "art": "zu", "ab": 3200, "moebel": "kasten" },
+    { "art": "polster", "ab": 3600, "ort": 0.65 }
+  ]
+}

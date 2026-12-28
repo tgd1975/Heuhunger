@@ -12,6 +12,8 @@
     "ball": { "sorte": "spielzeug", "fall": "springt" },
     "klotz": { "sorte": "spielzeug", "fall": "springt" },
     "auto": { "sorte": "spielzeug", "fall": "springt" },
+    "ballon": { "sorte": "spielzeug", "fall": "schwebt" },
+    "einzelsocke": { "sorte": "waesche", "fall": "pendelt", "lebt": true },
     "karottenstueck": { "sorte": "leckerli", "fall": "gerade" },
     "salatblatt": { "sorte": "leckerli", "fall": "gerade" },
     "gurkenschale": { "sorte": "leckerli", "fall": "gerade" }

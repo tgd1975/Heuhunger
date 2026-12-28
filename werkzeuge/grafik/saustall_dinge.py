@@ -69,6 +69,44 @@ def werfer(pose, b, h, kind=0):
     return im
 
 
+def sitzt(phase, b, h):
+    """Das Kind mit der Oma am Telefon, sitzend: Die Beine baumeln unter der Sitzfläche."""
+    im = neu(b, h)
+    d = ImageDraw.Draw(im)
+    haut, hautrand = (244, 196, 160, 255), (176, 116, 92, 255)
+    haar, straehne, hemd = KINDER[0]
+    hose, hosenrand, schuh = (80, 90, 128, 255), (46, 50, 80, 255), (170, 70, 60, 255)
+    m, sitz = b // 2, h - 10
+    # Beine, abwechselnd nach vorn gebaumelt
+    for x, weit in ((m - 5, phase), (m + 2, 1 - phase)):
+        d.rectangle((x, sitz, x + 3, h - 4 + weit), fill=hose, outline=hosenrand)
+        d.rectangle((x - 1, h - 3 + weit - 1, x + 3, h - 2 + weit), fill=schuh, outline=dunkler(schuh, 0.6))
+    d.rounded_rectangle((m - 7, sitz - 1, m + 6, sitz + 3), 2, fill=hose, outline=hosenrand)
+    d.rounded_rectangle((m - 5, 12, m + 4, sitz), 2, fill=hemd, outline=dunkler(hemd, 0.6))
+    d.ellipse((m - 7, 1, m + 5, 14), fill=haut, outline=hautrand)
+    d.pieslice((m - 8, 0, m + 6, 12), 180, 360, fill=haar)
+    for x, k in ((-5, 2), (-1, 3), (3, 2)):
+        d.polygon([(m + x - 2, 3), (m + x + 2, 3), (m + x + 1, 3 - k)], fill=haar)
+    d.line((m - 6, 3, m - 1, 2), fill=straehne)
+    for x in (-4, 0):
+        d.point((m + x, 8), fill=F["K"])
+    # Der Mund geht auf und zu
+    d.rectangle((m - 3, 11, m - 1, 11 + phase), fill=(150, 70, 70, 255))
+    # Arm mit Telefon am Ohr
+    d.line((m + 4, 16, m + 8, 14), fill=hemd, width=3)
+    d.line((m + 8, 14, m + 6, 10), fill=hemd, width=3)
+    d.rectangle((m + 4, 5, m + 7, 12), fill=(46, 40, 50, 255))
+    d.point((m + 5, 6), fill=(150, 200, 255, 255))
+    d.ellipse((m + 4, 9, m + 8, 13), fill=haut, outline=hautrand)
+    # Die andere Hand hält sich fest
+    d.line((m - 5, 15, m - 8, sitz - 2), fill=hemd, width=3)
+    d.ellipse((m - 10, sitz - 3, m - 6, sitz + 1), fill=haut, outline=hautrand)
+    if phase:  # und es redet und redet
+        for x, y in ((b - 2, 3), (b - 3, 1), (b - 1, 7)):
+            d.point((x, y), fill=(255, 250, 220, 255))
+    return im
+
+
 def sauger(phase, b, h):
     """Der Saugroboter von der Seite, fährt nach rechts. Flach, damit man ihm den Sprung darüber glaubt."""
     im = neu(b, h)

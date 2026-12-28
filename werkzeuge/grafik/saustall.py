@@ -2,7 +2,7 @@
 import json
 from PIL import ImageDraw
 from figuren import draw
-from saustall_dinge import DINGE, ding, korb, polster, sauger, stern, werfer
+from saustall_dinge import DINGE, ding, korb, polster, sauger, sitzt, stern, werfer
 from saustall_zimmer import MOEBEL, menue, zimmer
 from stift import FARBEN as F, ORT, dunkler, neu, umrande
 
@@ -65,6 +65,8 @@ def bilder():
     fertig["staub"] = reihe([stern(s["breite"], s["hoehe"], i) for i in s["folge"]])
     m = DATEN["werfer"]
     fertig["werfer2"] = reihe([werfer(w, m["breite"], m["hoehe"], 1) for w in m["folge"]])
+    m = DATEN["sitzt"]
+    fertig["sitzt"] = reihe([sitzt(i, m["breite"], m["hoehe"]) for i in m["folge"]])
     m = DATEN["sauger"]
     fertig["sauger"] = reihe([sauger(i, m["breite"], m["hoehe"]) for i in m["folge"]])
     m = DATEN["polster"]

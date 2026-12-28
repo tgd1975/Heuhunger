@@ -22,6 +22,8 @@ export class Ding {
   werfer?: Wer;
   /** Wurde schon einmal zugeworfen und gefangen */
   doppelt = false;
+  /** Am Boden: in welche Richtung es gerade davonläuft */
+  laeuft: -1 | 0 | 1 = 0;
   private mitte: number;
   private gehopst = false;
 
@@ -60,6 +62,29 @@ export class Ding {
     this.werfer = undefined;
     this.gehopst = true;
     Object.assign(this, { x, y, vx: weit / dauer, vy: -hoch, sperre, lage: 'fliegt', zeit: 0 });
+  }
+
+  get lebt(): boolean {
+    return !!DINGE[this.was].lebt;
+  }
+
+  /** Aus dem Korb gehupft, im Bogen zur Seite. */
+  hupf(x: number, y: number, seite: -1 | 1): void {
+    const { hopser, seite: weit, sperre } = WERTE.einzelsocke;
+    this.werfer = undefined;
+    Object.assign(this, { x, y, vx: seite * weit, vy: -hopser, sperre, lage: 'fliegt', zeit: 0 });
+  }
+
+  /** Liegt sie und kommt ihr jemand zu nah, läuft sie weg. An der Wand ist Schluss. */
+  fliehe(vor: number[]): void {
+    this.laeuft = 0;
+    if (this.lage !== 'liegt' || !vor.length) return;
+    const nah = vor.reduce((a, b) => (Math.abs(b - this.x) < Math.abs(a - this.x) ? b : a));
+    if (Math.abs(this.x - nah) >= WERTE.einzelsocke.scheu) return;
+    const weg = this.x > nah || (this.x === nah && this.x < (this.von + this.bis) / 2) ? 1 : -1;
+    const x = Math.max(this.von, Math.min(this.bis, this.x + weg * WERTE.einzelsocke.tempo));
+    if (x !== this.x) this.laeuft = weg;
+    this.x = x;
   }
 
   /** Liefert true, wenn es gerade liegen geblieben ist. */

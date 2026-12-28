@@ -17,7 +17,7 @@ export type Eingaben = Partial<Record<Wer, Eingabe>>;
 export const NICHTS: Eingabe = { links: false, rechts: false, runter: false, sprung: false, neu: { sprung: false, tun: false } };
 
 export type Sorte = 'waesche' | 'basteln' | 'mist' | 'spielzeug' | 'leckerli';
-export type Fallart = 'gerade' | 'schnell' | 'pendelt' | 'segelt' | 'springt';
+export type Fallart = 'gerade' | 'schnell' | 'pendelt' | 'segelt' | 'springt' | 'schwebt';
 export type Moebelart = 'kasten' | 'laden' | 'kuebel' | 'kiste' | 'bett';
 export type Spielart = 'allein' | 'miteinander' | 'gegeneinander';
 export type Urteil = 'saustall' | 'nagut' | 'blitzblank';
@@ -26,6 +26,8 @@ export type Urteil = 'saustall' | 'nagut' | 'blitzblank';
 export interface Korbding {
   was: string;
   doppelt: boolean;
+  /** Nur bei der Einzelsocke: Schritte, bis sie heraushupft */
+  uhr?: number;
 }
 
 export interface Leveldaten {
@@ -55,7 +57,9 @@ export type Stoerplan =
   /** Kommt am Boden von dieser Seite. Gegeneinander immer von der Außenwand. */
   | { art: 'sauger'; ab: number; von: 'links' | 'rechts' }
   /** Ort zwischen 0 und 1 wie beim Regen */
-  | { art: 'polster'; ab: number; ort: number };
+  | { art: 'polster'; ab: number; ort: number }
+  /** Das Kind setzt sich telefonierend auf dieses Möbel. Nie aufs Bett. */
+  | { art: 'zu'; ab: number; moebel: Moebelart };
 
 export type Stoerart = Stoerplan['art'];
 
@@ -84,6 +88,14 @@ export type Ereignis =
   | { art: 'schluckt'; was: string; x: number; y: number }
   /** Sie ist über den Saugroboter gesprungen. */
   | { art: 'drueber'; wer: Wer; x: number; y: number }
+  /** Die Oma ruft an: Gleich ist dieses Möbel besetzt. */
+  | { art: 'telefon'; moebel: Moebelart; x: number }
+  /** Das Kind sitzt, ab jetzt geht nichts hinein. */
+  | { art: 'setzt'; moebel: Moebelart; x: number }
+  /** Knopf an einem besetzten Möbel. Es klappert nur. */
+  | { art: 'besetzt'; moebel: Moebelart; x: number }
+  /** Die Einzelsocke zappelt im Korb, und dann ist sie heraußen. */
+  | { art: 'zappelt' | 'hupft'; wer: Wer; x: number; y: number }
   /** Der Polster löst sich in Federn auf. */
   | { art: 'federn'; x: number; y: number }
   /** Der Korb kippt um, alles liegt rundherum. */

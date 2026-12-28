@@ -6,16 +6,20 @@
       { "text": "WÄSCHE AUF WÄSCHE, MIST AUF MIST: DAS BRINGT VIEL MEHR", "bis": "stapel" }
     ],
     "dienstag": [{ "text": "NEU: STIFTE UND ZEICHNUNGEN KOMMEN IN DIE LADEN", "bis": "raeumtEin", "mal": 2 }],
-    "donnerstag": [{ "text": "SPIELZEUG HÜPFT AM BODEN NOCH EINMAL HOCH", "bis": "raeumtEin", "mal": 2 }],
+    "donnerstag": [{ "text": "SPIELZEUG HUPFT AM BODEN NOCH EINMAL HOCH", "bis": "raeumtEin", "mal": 2 }],
     "mittwoch": [{ "text": "SAUGROBOTER IM ANMARSCH! DRÜBER: {springen} HALTEN", "bis": "drueber" }],
     "freitag": [{ "text": "ZWEI WERFEN AUF EINMAL! SCHNAPP DIR, WAS GEHT", "bis": "faengt", "mal": 4 }],
-    "freitagnacht": [{ "text": "POLSTERSCHLACHT! NICHT DRUNTER STEHEN BLEIBEN", "bis": "federn", "mal": 2 }]
+    "freitagnacht": [{ "text": "POLSTERSCHLACHT! NICHT DRUNTER STEHEN BLEIBEN", "bis": "federn", "mal": 2 }],
+    "samstag": [{ "text": "LUFTBALLONS BRAUCHEN EWIG. FANG INZWISCHEN WAS ANDERES", "bis": "faengt", "mal": 4 }],
+    "samstagabend": [{ "text": "DIE EINZELSOCKE MAG DEN KORB NICHT. SCHNELL EINRÄUMEN!", "bis": "raeumtEin", "mal": 3 }],
+    "sonntag": [{ "text": "OMA-TAG! DIE RUFT HEUTE DAUERND AN", "bis": "raeumtEin", "mal": 3 }],
+    "sonntagmittag": [{ "text": "DIE OMA IST GLEICH DA! SCHNELL, ALLES WEG!", "bis": "raeumtEin", "mal": 3 }]
   },
   "duell": [{ "text": "DREI AUF EINMAL EINRÄUMEN: DRÜBEN REGNET ES MIST", "bis": "schickt" }],
   "miteinander": [{ "text": "{tun} WIRFT ZWISCHEN DEN MÖBELN. GEFANGEN ZÄHLT DOPPELT", "bis": "doppelt" }],
   "anlassSchritte": 320,
   "ohne": { "allein": ["polster"], "miteinander": ["wirft"] },
-  "dringend": ["kippt"],
+  "dringend": ["kippt", "besetzt"],
   "anlass": {
     "liegt": "WAS LIEGT, HEBST DU MIT {heben} WIEDER AUF",
     "klappert": "DAS GEHÖRT NICHT HIERHER. UNTERS BETT PASST ALLES",
@@ -26,6 +30,10 @@
     "sauger": "SAUGROBOTER! {springen} HALTEN UND DRÜBER",
     "polster": "POLSTER VON OBEN! WEG DA!",
     "schluckt": "SCHLÜRF! WAS ER SCHLUCKT, BRINGT NIX",
-    "kippt": "HOPPALA! AUFHEBEN MIT {heben}"
+    "kippt": "HOPPALA! AUFHEBEN MIT {heben}",
+    "zappelt": "ZAPPELALARM! SCHNELL IN DEN KASTEN",
+    "hupft": "DIE SOCKE HAUT AB! HINTERHER UND {heben}",
+    "telefon": "DIE OMA RUFT AN! WO DAS KIND SITZT, IST ZU",
+    "besetzt": "BESETZT! DIE OMA REDET NOCH"
   }
 }

@@ -1,7 +1,8 @@
-import type { Stoerplan } from '../typen';
+import type { Moebelart, Stoerplan } from '../typen';
 import { WERTE } from '../werte';
 import { Polster } from './Polster';
 import { Sauger } from './Sauger';
+import { Sperre } from './Sperre';
 import type { Stoerer } from './Stoerer';
 
 const { breite } = WERTE.zimmer;
@@ -13,10 +14,12 @@ export interface Revier {
   /** Die gespiegelte Hälfte gegeneinander */
   rechts: boolean;
   halb: boolean;
+  /** Wo auf dieser Seite die Mitte eines Möbels ist */
+  mitte: (moebel: Moebelart) => number;
 }
 
 /** Macht aus einem Eintrag im Plan den Störenfried. Rechts ist alles gespiegelt, wie beim Regen. */
-export function bestelle(p: Stoerplan, { von, bis, rechts, halb }: Revier): Stoerer {
+export function bestelle(p: Stoerplan, { von, bis, rechts, halb, mitte }: Revier): Stoerer {
   switch (p.art) {
     case 'sauger': {
       const [links, ganzRechts] = [-WERTE.sauger.draussen, breite + WERTE.sauger.draussen];
@@ -26,5 +29,7 @@ export function bestelle(p: Stoerplan, { von, bis, rechts, halb }: Revier): Stoe
     }
     case 'polster':
       return new Polster(rechts ? bis - p.ort * (bis - von) : von + p.ort * (bis - von));
+    case 'zu':
+      return new Sperre(mitte(p.moebel), p.moebel);
   }
 }
