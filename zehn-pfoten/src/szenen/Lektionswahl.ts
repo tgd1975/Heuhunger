@@ -20,7 +20,7 @@ import { zumMenue, zurLektion } from './wege';
 
 const { spalten, x: X, y: Y, breite: B, hoehe: H, luft: LUFT, unten: UNTEN } = buehne.lektionswahl;
 
-/** Alle Lektionen mit ihren neuen Tasten. Vier Punkte zeigen, welche Teile schon gemacht sind. */
+/** Alle zehn Lektionen mit ihren neuen Tasten. Vier Punkte zeigen, welche Teile schon gemacht sind. */
 export class Lektionswahl extends Phaser.Scene {
   private auswahl = 1;
   private rahmen!: Phaser.GameObjects.Graphics;
@@ -63,7 +63,7 @@ export class Lektionswahl extends Phaser.Scene {
       new Schriftbild(this, x + Math.round((B - breite(text)) / 2), y + (zeilen.length > 1 ? 13 : 19) + i * 13, B).einfarbig(text, frei ? buehne.farben.tinte : buehne.farben.aufZu);
     });
     TEILE.forEach((teil, i) => {
-      const px = x + B / 2 - 18 + i * 12;
+      const px = x + B / 2 - 21 + i * 14;
       if (hatTeil(stand, nr, teil)) neuesBild(this, px, y + H - 9, 'stern');
       else g.fillStyle(FARBE.tafel).fillRect(px - 1, y + H - 10, 3, 3);
     });

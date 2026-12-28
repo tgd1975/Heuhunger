@@ -4,7 +4,7 @@ import { Finden } from '../src/uebung/Finden';
 import { gelernt, lektion, lektionen, zaehltGross } from '../src/uebung/lektionen';
 import { Regen } from '../src/uebung/Regen';
 import {
-  allesGeschafft, bereinige, briefFrei, geschafftBis, istFrei, istGeschafft, naechsteLektion, neuerStand, offenerTeil, schliesseAb, schnellFrei, TEILE,
+  bereinige, briefFrei, geschafftBis, istFrei, istGeschafft, naechsteLektion, neuerStand, offenerTeil, schliesseAb, schnellFrei, TEILE,
   type Stand,
 } from '../src/uebung/stand';
 import { stufe } from '../src/uebung/tastenwerte';
@@ -17,7 +17,6 @@ describe('Brieflücken', () => {
     const anteile = lektionen.map((l) => lesbar(gelernt(l.nr)));
     expect(lesbar([])).toBe(0);
     expect(anteile).toEqual([...anteile].sort((a, b) => a - b));
-    // Die letzte Lektion bringt nur noch die Großbuchstaben.
     expect(new Set(anteile).size).toBe(10);
     expect(anteile[0]).toBeLessThan(0.1);
     expect(anteile[9]).toBe(1);
@@ -26,12 +25,12 @@ describe('Brieflücken', () => {
   it('Lücken stehen dort, wo Buchstaben fehlen, Groß gibt es erst mit der Umschalttaste', () => {
     const zeige = (tasten: string[]): string => mitLuecken('Das Heu', tasten).map((b) => (b.art === 'luecke' ? '_' : b.z)).join('');
     expect(zeige(['d', 'e'])).toBe('d__ _e_');
-    expect(zeige(gelernt(10))).toBe('das heu');
-    expect(zeige(gelernt(11))).toBe('Das Heu');
+    expect(zeige(gelernt(9))).toBe('das heu');
+    expect(zeige(gelernt(10))).toBe('Das Heu');
   });
 
   it('jede neue Taste bringt etwas zum Leuchten', () => {
-    for (const t of gelernt(11)) expect([...brieftext].some((z) => neuDurch(z, t)), t).toBe(true);
+    for (const t of gelernt(10)) expect([...brieftext].some((z) => neuDurch(z, t)), t).toBe(true);
   });
 });
 
@@ -78,10 +77,10 @@ describe('Alle Lektionen', () => {
       expect(schliesseAb(s, nr, 'brief')).toBe(true);
       expect(schliesseAb(s, nr, 'brief')).toBe(false);
     }
-    expect(geschafftBis(s)).toBe(11);
+    expect(geschafftBis(s)).toBe(10);
     expect(briefFrei(s)).toBe(true);
-    expect(naechsteLektion(s)).toBe(11);
-    const gut = gelernt(11).filter((t) => stufe(s.tasten[t]) === 'gut');
+    expect(naechsteLektion(s)).toBe(10);
+    const gut = gelernt(10).filter((t) => stufe(s.tasten[t]) === 'gut');
     expect(gut.length).toBeGreaterThan(20);
   });
 
@@ -105,14 +104,6 @@ describe('Stand', () => {
     expect(geschafftBis(s)).toBe(0);
   });
 
-  it('wer den Brief schon abgeschickt hat, darf das trotz neuer Lektion weiterhin', () => {
-    const s = neuerStand();
-    for (let nr = 1; nr <= 10; nr++) for (const t of TEILE) schliesseAb(s, nr, t);
-    expect([briefFrei(s), allesGeschafft(s), naechsteLektion(s)]).toEqual([false, false, 11]);
-    s.geliefert = true;
-    expect([briefFrei(s), allesGeschafft(s)]).toEqual([true, false]);
-  });
-
   it('es gibt keine Mindestgeschwindigkeit', () => {
     const s = neuerStand();
     const uhr = new Uhr();
@@ -131,7 +122,7 @@ describe('Stand', () => {
   });
 
   it('nur die letzte Lektion achtet auf Groß und Klein', () => {
-    expect(lektionen.filter((l) => zaehltGross(l.nr)).map((l) => l.nr)).toEqual([11]);
-    expect(lektion(11).neu).toEqual(['umschalt']);
+    expect(lektionen.filter((l) => zaehltGross(l.nr)).map((l) => l.nr)).toEqual([10]);
+    expect(lektion(10).neu).toContain('umschalt');
   });
 });

@@ -19,9 +19,9 @@ const kappen = tastatur.reihen.flatMap((r) => r.tasten.map((t) => (typeof t === 
 describe('Lektionen', () => {
   it('führen die Tasten in der vereinbarten Reihenfolge ein', () => {
     expect(lektionen.map((l) => l.neu.join(' '))).toEqual([
-      'f j d k', 's l a ö', 'e i', 'r u', 'g h', 't z', 'w o', 'c , v m', 'b n p q', 'x y ä ü ß .  ', 'umschalt',
+      'f j d k', 's l a ö', 'e i', 'r u', 'g h', 't z', 'w o q p ü', 'y x c v m', 'b n ä ß', '. ,   umschalt',
     ]);
-    expect(lektionen.map((l) => l.nr)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(lektionen.map((l) => l.nr)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
   it('decken das ganze Alphabet ab', () => {
@@ -65,7 +65,7 @@ it('Fantasielaute gibt es nur am Anfang, und jeder hat eine Übersetzung', () =>
 });
 
 it('häufige Folgen werden ab Lektion 8 geübt', () => {
-  for (const l of lektionen) expect(l.folgen.length > 0).toBe(l.nr >= 8 && l.nr <= 10);
+  for (const l of lektionen) expect(l.folgen.length > 0).toBe(l.nr >= 8);
   expect([...lektion(10).folgen].sort()).toEqual(['ch', 'ein', 'en', 'er', 'sch']);
 });
 
@@ -84,7 +84,7 @@ it('das Leerzeichen kommt erst dran, wenn es geübt wird', () => {
 
 it('jedes Wort im Salatsturm hat auf einem Blatt Platz', () => {
   const platz = Math.max(...buehne.blatt.breiten) - buehne.blatt.rand;
-  for (const w of sturmwoerter(11)) expect(breite([...w].map(gross).join('')) * 2, w).toBeLessThanOrEqual(platz);
+  for (const w of sturmwoerter(10)) expect(breite([...w].map(gross).join('')) * 2, w).toBeLessThanOrEqual(platz);
 });
 
 describe('Brief', () => {
@@ -115,7 +115,7 @@ describe('Schrift und Tastatur', () => {
 
   it('haben für jede gelernte Taste eine Kappe und einen Finger', () => {
     const mitFinger = [...finger.links, ...finger.rechts].join('');
-    for (const t of gelernt(11)) expect(kappen, t).toContain(kappenZu(t)[0]);
+    for (const t of gelernt(10)) expect(kappen, t).toContain(kappenZu(t)[0]);
     for (const z of zeichenBis(10)) expect(mitFinger.split(z).length, z).toBe(2);
   });
 
