@@ -13,7 +13,9 @@ import moebel from '../daten/moebel.json';
 import texte from '../daten/texte.json';
 import { LEVEL } from '../src/leveldaten';
 import { steuerungszeilen } from '../src/steuerungstext';
-import type { Wer } from '../src/welt/typen';
+import { mit } from '../src/texte';
+import type { Spielart, Wer } from '../src/welt/typen';
+import { wochenmasse } from '../src/wochenmasse';
 import { DINGE, WERTE } from '../src/welt/werte';
 
 /** Alle Zeichenketten aus einem beliebig verschachtelten Text-JSON. */
@@ -24,7 +26,7 @@ function sammle(wert: unknown): string[] {
 
 const namen: Record<string, string>[] = [...Object.values(belegung.namen), belegung.namenZuZweit];
 const mitNamen = (text: string): string[] => namen.map((n) => text.replace(/\{(\w+)\}/g, (_, was: string) => `[${n[was]}]`));
-const hinweistexte = [...Object.values(hinweise.tage).flat(), ...hinweise.duell].map((h) => h.text).concat(Object.values(hinweise.anlass)).flatMap(mitNamen);
+const hinweistexte = [...Object.values(hinweise.tage).flat(), ...hinweise.duell, ...hinweise.miteinander].map((h) => h.text).concat(Object.values(hinweise.anlass)).flatMap(mitNamen);
 const TAFEL = 176 - 24;
 
 describe('Texte', () => {
@@ -38,20 +40,38 @@ describe('Texte', () => {
   );
 
   test('was auf den Tafeln steht, passt darauf', () => {
-    const { muffin, brownie, duell, am_handy } = texte.menue;
-    for (const t of [muffin, brownie, duell].flatMap((z) => [z.titel, z.text]).concat(am_handy, LEVEL.map((l) => l.name))) expect(textbreite(t), t).toBeLessThanOrEqual(TAFEL);
+    const { muffin, brownie, miteinander, duell, woche, einzeln, am_handy, wie_lang } = texte.menue;
+    const zeilen = [muffin, brownie, miteinander, duell, woche, einzeln].flatMap((z) => [z.titel, mit(z.text, 10)]);
+    for (const t of zeilen.concat(am_handy, wie_lang, LEVEL.map((l) => l.name))) expect(textbreite(t), t).toBeLessThanOrEqual(TAFEL);
     for (const t of [...Object.values(texte.kommentar), texte.ergebnis.rekord]) expect(textbreite(t), t).toBeLessThanOrEqual(214 - 12);
     for (const t of Object.values(texte.urteil)) expect(textbreite(`99999 PUNKTE, ${t}`)).toBeLessThanOrEqual(TAFEL);
+  });
+
+  test('die Wochentafel passt ins Bild, auch mit zehn Tagen, und ihre Texte auf die Tafel', () => {
+    for (let tage = 1; tage <= 10; tage++) {
+      const { zeile, hoehe } = wochenmasse(tage);
+      expect(zeile, `${tage} Tage`).toBeGreaterThan(schrift.hoehe);
+      expect(hoehe, `${tage} Tage`).toBeLessThanOrEqual(180);
+    }
+    const { sieg, punkte_entscheiden } = texte.woche;
+    for (const t of [mit(sieg, texte.figuren.brownie), punkte_entscheiden, texte.duell.gleich_text]) expect(textbreite(t), t).toBeLessThanOrEqual(ansicht.wochentafel.breite - 12);
+    // Zwischen den Punkten links und rechts
+    for (const t of [texte.woche.tage, texte.ergebnis.doppelt, ...LEVEL.map((l) => l.tag)]) expect(textbreite(t), t).toBeLessThanOrEqual(100);
   });
 });
 
 describe('Steuerung vor dem ersten Tag', () => {
   const { breite, textX, spalten } = ansicht.steuerungstafel;
-  const runden: Wer[][] = [['muffin'], ['brownie'], ['muffin', 'brownie']];
-  const faelle = runden.flatMap((wer) => (['tastatur', 'gamepad', 'touch'] as const).map((geraet) => [wer.join(' und '), geraet, wer] as const));
+  const runden: [string, Wer[], Spielart?][] = [
+    ['muffin', ['muffin']],
+    ['brownie', ['brownie']],
+    ['gegeneinander', ['muffin', 'brownie']],
+    ['miteinander', ['brownie', 'muffin'], 'miteinander'],
+  ];
+  const faelle = runden.flatMap(([name, wer, art]) => (['tastatur', 'gamepad', 'touch'] as const).map((geraet) => [name, geraet, wer, art] as const));
 
-  test.each(faelle)('%s, %s: jede Tat hat Taste und Erklärung, und alles passt auf die Tafel', (_, geraet, wer) => {
-    const zeilen = steuerungszeilen(wer, geraet);
+  test.each(faelle)('%s, %s: jede Tat hat Taste und Erklärung, und alles passt auf die Tafel', (_, geraet, wer, art) => {
+    const zeilen = steuerungszeilen(wer, geraet, art);
     expect(zeilen.map((z) => z.name)).toEqual(['LAUFEN', 'SPRINGEN', 'WEG DAMIT', 'AUFHEBEN']);
     for (const z of zeilen) {
       expect(z.tasten).toHaveLength(wer.length > 1 && geraet === 'tastatur' ? 2 : 1);
@@ -62,6 +82,13 @@ describe('Steuerung vor dem ersten Tag', () => {
       });
       expect(textX + textbreite(z.wozu), z.wozu).toBeLessThan(breite - 4);
     }
+  });
+
+  test('miteinander kommt das Zuwerfen vor, gegeneinander nicht', () => {
+    const [m, g] = [steuerungszeilen(['muffin', 'brownie'], 'tastatur', 'miteinander'), steuerungszeilen(['muffin', 'brownie'], 'tastatur')];
+    expect(m[2].wozu).toContain('ZUWERFEN');
+    expect(g[2].wozu).toBe(texte.steuerung.wozu.tun);
+    expect(textbreite(texte.steuerung.miteinander.merke)).toBeLessThan(ansicht.steuerungstafel.breite - 8);
   });
 
   test('Muffin und Brownie bekommen ihre eigene Erklärung', () => {

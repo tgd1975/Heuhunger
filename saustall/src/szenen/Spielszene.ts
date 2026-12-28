@@ -13,15 +13,16 @@ import { Zimmerbild } from '../darstellung/Zimmerbild';
 import { beruehrung, plaetze, steuerung, TOUCH } from '../eingabe';
 import type { Steuerung } from '../eingabe/Steuerung';
 import { LEVEL } from '../leveldaten';
-import { zeigeErgebnis } from '../oberflaeche/Ergebnistafel';
+import { zeigeErgebnis, zeigeWochensieg } from '../oberflaeche/Ergebnistafel';
 import { Hinweise } from '../oberflaeche/Hinweise';
 import { Kopfzeile } from '../oberflaeche/Kopfzeile';
 import { zeigeSteuerung } from '../oberflaeche/Steuerungstafel';
-import { bestleistung, hinweisErledigt, merkeHinweis, merkeTag, offen, sitzordnung } from '../spielstand';
+import { bestleistung, hinweisErledigt, merkeHinweis, merkeTag, offen, sitzordnung, type Wertung } from '../spielstand';
 import { texte } from '../texte';
-import type { Eingaben, Wer } from '../welt/typen';
+import type { Eingaben, Spielart, Wer } from '../welt/typen';
 import { Welt } from '../welt/Welt';
 import { WERTE } from '../welt/werte';
+import { tagespunkte, wochensieger, type Tagespunkte } from '../welt/Woche';
 import { Reaktionen } from './reaktionen';
 import { blendeEin, starteSpiel, zuDenTagen, type Spieldaten } from './wege';
 
@@ -66,16 +67,17 @@ export class Spielszene extends Phaser.Scene {
   create(): void {
     const level = LEVEL[this.daten.tag];
     const { runde } = this.daten;
-    const wer: Wer[] = runde === 'duell' ? sitzordnung() : [runde];
+    const art: Spielart = runde === 'duell' ? 'gegeneinander' : runde === 'miteinander' ? 'miteinander' : 'allein';
+    const wer: Wer[] = runde === 'duell' || runde === 'miteinander' ? sitzordnung() : [runde];
     this.sitze = wer.map((w, i) => [w, wer.length > 1 ? plaetze[i] : steuerung]);
-    this.welt = new Welt(level, wer);
-    this.zimmer = new Zimmerbild(this, this.welt.seiten);
+    this.welt = new Welt(level, wer, art);
+    this.zimmer = new Zimmerbild(this, this.welt);
     this.dinge = new Dingbilder(this);
-    this.figuren = this.welt.seiten.map((s) => new Figurbild(this, s.figur));
+    this.figuren = this.welt.figuren.map((f, i) => new Figurbild(this, f, art === 'miteinander' ? i : 0));
     this.effekte = new Effekte(this);
     this.licht = new Tuerlicht(this);
     this.kopf = new Kopfzeile(this, this.welt, () => this.pausiere());
-    this.hinweise = new Hinweise(this, level.id, wer.length > 1);
+    this.hinweise = new Hinweise(this, level.id, art);
     this.reaktionen = new Reaktionen(this, this.figuren, this.zimmer, this.effekte, (n) => (this.halt = Math.max(this.halt, n)));
     this.effekte.verkuende([level.tag, level.name]);
     this.zeichne();
@@ -120,7 +122,7 @@ export class Spielszene extends Phaser.Scene {
     const { welt } = this;
     this.zimmer.zeichne(this.bilder);
     this.dinge.zeichne(welt.seiten.flatMap((s) => s.dinge));
-    this.figuren.forEach((f, i) => f.zeichne(this.bilder, this.vorbei > 45 ? (this.zufrieden(i) ? 'jubelt' : 'erschrickt') : undefined));
+    this.figuren.forEach((f) => f.zeichne(this.bilder, this.vorbei > 45 ? (this.zufrieden(f.figur.wer) ? 'jubelt' : 'erschrickt') : undefined));
     if (this.vorbei) this.licht.oeffne();
     this.reaktionen.zeichne();
     this.effekte.zeichne();
@@ -129,15 +131,15 @@ export class Spielszene extends Phaser.Scene {
   }
 
   /** Wer sich bei der Kontrolle freuen darf */
-  private zufrieden(platz: number): boolean {
-    const seite = this.welt.seiten[platz];
-    if (this.welt.seiten.length > 1) return !this.welt.sieger || this.welt.sieger === seite.wer;
-    return this.welt.urteil(seite) !== 'saustall';
+  private zufrieden(wer: Wer): boolean {
+    const { welt } = this;
+    if (welt.art === 'gegeneinander') return !welt.sieger || welt.sieger === wer;
+    return welt.urteil(welt.seiten[0]) !== 'saustall';
   }
 
   private urteile(): void {
     const { welt } = this;
-    if (welt.seiten.length > 1) {
+    if (welt.art === 'gegeneinander') {
       const { sieger } = welt;
       this.effekte.verkuende(sieger ? [texte.duell.sieg.replace('{n}', texte.figuren[sieger])] : [texte.duell.gleich, texte.duell.gleich_text], 0xffd860, 200);
       if (sieger) this.reaktionen.pfeif(sieger);
@@ -146,31 +148,64 @@ export class Spielszene extends Phaser.Scene {
     const u = welt.urteil(welt.seiten[0]);
     this.effekte.verkuende([texte.urteil[u]], URTEILFARBE[u], 200);
     geraeusch(u === 'saustall' ? 'mutlos' : 'fertig');
-    if (u === 'blitzblank') this.reaktionen.pfeif(welt.seiten[0].wer);
+    // Miteinander pfeifen beide, hintereinander.
+    if (u === 'blitzblank') welt.figuren.forEach((f, i) => this.time.delayedCall(i * 600, () => this.reaktionen.pfeif(f.wer)));
   }
 
   private schliesseAb(): void {
-    const { runde, tag } = this.daten;
-    const T = texte.ergebnis;
-    const nochmal = (): void => this.verlasse(() => starteSpiel(this, this.daten));
-    const menue = (): void => this.verlasse(() => zuDenTagen(this, runde));
-    const wahl: [string, () => void][] = [[T.menue, menue]];
-    let [best, rekord] = [0, false];
-    if (runde === 'duell') wahl.unshift([T.revanche, nochmal]);
-    else {
-      const [s] = this.welt.seiten;
-      const { id } = this.welt.level;
-      best = bestleistung(runde, id);
-      rekord = merkeTag(runde, id, s.punkte, this.welt.urteil(s));
-      wahl.unshift([T.nochmal, nochmal]);
-      if (LEVEL[tag + 1] && offen(runde, tag + 1)) {
-        const weiter: [string, () => void] = [T.weiter, () => this.verlasse(() => starteSpiel(this, { runde, tag: tag + 1 }))];
-        if (this.welt.urteil(s) === 'saustall') wahl.splice(1, 0, weiter);
-        else wahl.unshift(weiter);
-      }
-    }
     this.zeigeMenue();
-    this.tafel = zeigeErgebnis(this, { welt: this.welt, rekord, best, wahl });
+    if (this.daten.runde !== 'duell') this.schliesseTagAb(this.daten.runde);
+    else if (this.daten.woche) this.schliesseWochentagAb(this.daten.woche);
+    else {
+      const nochmal = (): void => this.verlasse(() => starteSpiel(this, this.daten));
+      const menue = (): void => this.verlasse(() => zuDenTagen(this, 'duell'));
+      const wahl: [string, () => void][] = [[texte.ergebnis.revanche, nochmal], [texte.ergebnis.menue, menue]];
+      this.tafel = zeigeErgebnis(this, { welt: this.welt, rekord: false, best: 0, wahl }).auswahl;
+    }
+  }
+
+  /** Allein und miteinander: merken, und weiter geht es mit dem nächsten Tag, wenn er offen ist. */
+  private schliesseTagAb(wertung: Wertung): void {
+    const { tag, runde } = this.daten;
+    const T = texte.ergebnis;
+    const [s] = this.welt.seiten;
+    const { id } = this.welt.level;
+    const best = bestleistung(wertung, id);
+    const rekord = merkeTag(wertung, id, s.punkte, this.welt.urteil(s));
+    const wahl: [string, () => void][] = [
+      [T.nochmal, () => this.verlasse(() => starteSpiel(this, this.daten))],
+      [T.menue, () => this.verlasse(() => zuDenTagen(this, runde))],
+    ];
+    if (LEVEL[tag + 1] && offen(wertung, tag + 1)) {
+      const weiter: [string, () => void] = [T.weiter, () => this.verlasse(() => starteSpiel(this, { runde, tag: tag + 1 }))];
+      if (this.welt.urteil(s) === 'saustall') wahl.splice(1, 0, weiter);
+      else wahl.unshift(weiter);
+    }
+    this.tafel = zeigeErgebnis(this, { welt: this.welt, rekord, best, wahl }).auswahl;
+  }
+
+  /** `vorher`: die Tage davor. Der heutige kommt erst jetzt dazu, so zählt ein neu begonnener Tag nur einmal. */
+  private schliesseWochentagAb(vorher: Tagespunkte[]): void {
+    const { tag } = this.daten;
+    const woche = [...vorher, tagespunkte(this.welt)];
+    const menue: [string, () => void] = [texte.ergebnis.menue, () => this.verlasse(() => zuDenTagen(this, 'duell', true))];
+    const abschluss = { welt: this.welt, rekord: false, best: 0, woche };
+    if (LEVEL[tag + 1]) {
+      const weiter = (): void => this.verlasse(() => starteSpiel(this, { runde: 'duell', tag: tag + 1, woche }));
+      this.tafel = zeigeErgebnis(this, { ...abschluss, wahl: [[texte.woche.weiter, weiter], menue] }).auswahl;
+      return;
+    }
+    const ende = (): void => {
+      tafel.destroy();
+      steuerung.leere();
+      const neu = (): void => this.verlasse(() => starteSpiel(this, { runde: 'duell', tag: 0, woche: [] }));
+      this.tafel = zeigeWochensieg(this, woche, this.welt.wer, [[texte.woche.neu, neu], menue]);
+      const sieger = wochensieger(woche);
+      if (sieger) this.reaktionen.pfeif(sieger);
+      geraeusch('fertig');
+    };
+    const { tafel, auswahl } = zeigeErgebnis(this, { ...abschluss, wahl: [[texte.woche.ende, ende]] });
+    this.tafel = auswahl;
   }
 
   private verlasse(tue: () => void): void {
@@ -195,16 +230,16 @@ export class Spielszene extends Phaser.Scene {
     this.tafel = zeigePause(this, texte.pause, legende, {
       weiter: () => this.spieleWeiter(),
       neu: () => this.verlasse(() => starteSpiel(this, this.daten)),
-      menue: () => this.verlasse(() => zuDenTagen(this, this.daten.runde)),
+      menue: () => this.verlasse(() => zuDenTagen(this, this.daten.runde, !!this.daten.woche)),
     });
   }
 
-  /** Beim ersten Mal mit dieser Figur, und beim ersten Mal gegeneinander. Das Zimmer wartet solange. */
+  /** Beim ersten Mal mit dieser Figur, und je beim ersten Mal miteinander und gegeneinander. Das Zimmer wartet solange. */
   private erklaereSteuerung(wer: Wer[]): void {
     const kennung = `steuerung-${this.daten.runde}`;
     if (hinweisErledigt(kennung)) return;
     this.zeigeMenue();
-    this.tafel = zeigeSteuerung(this, wer, steuerung.letztes, () => {
+    this.tafel = zeigeSteuerung(this, wer, this.welt.art, steuerung.letztes, () => {
       merkeHinweis(kennung);
       this.spieleWeiter();
     });

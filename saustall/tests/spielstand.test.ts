@@ -39,3 +39,15 @@ test('nach dem Neuladen ist alles noch da', async () => {
   expect(s.hinweisErledigt('liegt')).toBe(true);
   expect(s.sitzordnung()).toEqual(['brownie', 'muffin']);
 });
+
+test('Miteinander hat seinen eigenen Fortschritt, und ein alter Stand geht weiter', async () => {
+  const alt = { best: { muffin: { montag: 700 } }, urteile: { muffin: { montag: 'nagut' } }, hinweise: ['liegt'], links: 'brownie' };
+  const speicher = new Map([['saustall', JSON.stringify(alt)]]);
+  const s = await oeffne(speicher);
+  expect([s.bestleistung('muffin', 'montag'), s.offen('muffin', 1), s.offen('miteinander', 1)]).toEqual([700, true, false]);
+  expect(s.merkeTag('miteinander', 'montag', 900, 'nagut')).toBe(true);
+  expect([s.offen('miteinander', 1), s.offen('brownie', 1)]).toEqual([true, false]);
+  const neu = await oeffne(speicher);
+  expect([neu.bestleistung('miteinander', 'montag'), neu.bestesUrteil('miteinander', 'montag'), neu.bestleistung('muffin', 'montag')]).toEqual([900, 'nagut', 700]);
+  expect(neu.sitzordnung()).toEqual(['brownie', 'muffin']);
+});

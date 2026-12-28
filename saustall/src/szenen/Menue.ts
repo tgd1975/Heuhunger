@@ -13,15 +13,15 @@ import { beruehrung, HANDY, steuerung, TOUCH } from '../eingabe';
 import { LEVEL } from '../leveldaten';
 import { bestesUrteil, bestleistung, offen, sitzordnung, tauscheSeiten } from '../spielstand';
 import { mit, texte } from '../texte';
-import { blendeEin, starteSpiel, type Runde } from './wege';
+import { blendeEin, starteSpiel, type Runde, type Spieldaten } from './wege';
 
 const T = texte.menue;
-const RUNDEN: Runde[] = ['muffin', 'brownie', 'duell'];
+const RUNDEN: Runde[] = ['muffin', 'brownie', 'miteinander', 'duell'];
 const B = 176;
 const OBEN = 62;
 const ZEILE = 22;
 
-/** Titel, dann wer spielt, dann welcher Tag. */
+/** Titel, dann wer spielt, zu zweit wer wo sitzt, dann welcher Tag, gegeneinander auch: wie lang. */
 export class Menue extends Phaser.Scene {
   private tafel?: Holztafel;
   private auswahl!: Auswahl;
@@ -33,7 +33,7 @@ export class Menue extends Phaser.Scene {
     super('menue');
   }
 
-  create(daten: { runde?: Runde }): void {
+  create(daten: { runde?: Runde; woche?: boolean }): void {
     this.geht = false;
     imSpiel(false);
     beruehrung.zeigeFuer(0);
@@ -46,8 +46,9 @@ export class Menue extends Phaser.Scene {
     this.figuren = [figur('muffin', 38), figur('brownie', 282)];
     this.tafel = undefined;
     steuerung.leere();
-    if (daten.runde) this.zeigeTage(daten.runde);
-    else this.zeigeRunden(0);
+    if (!daten.runde) this.zeigeRunden(0);
+    else if (daten.woche) this.zeigeLaenge();
+    else this.zeigeTage(daten.runde);
   }
 
   update(_zeit: number, ms: number): void {
@@ -86,14 +87,27 @@ export class Menue extends Phaser.Scene {
   private zeigeRunden(start: number): void {
     const zeilen = RUNDEN.map((r) => ({
       titel: T[r].titel,
-      text: r === 'duell' && HANDY ? T.am_handy : T[r].text,
-      tue: () => (r === 'duell' ? this.zeigeSitze() : this.zeigeTage(r)),
+      text: (r === 'miteinander' || r === 'duell') && HANDY ? T.am_handy : T[r].text,
+      tue: () => (r === 'miteinander' || r === 'duell' ? this.zeigeSitze(r) : this.zeigeTage(r)),
     }));
     this.zeigeZeilen(undefined, zeilen, zurAuswahl, start);
   }
 
+  /** Gegeneinander: um die ganze Woche oder nur einen Tag */
+  private zeigeLaenge(start = 0): void {
+    const zeilen = [
+      { titel: T.woche.titel, text: mit(T.woche.text, LEVEL.length), tue: () => this.los({ runde: 'duell', tag: 0, woche: [] }) },
+      { titel: T.einzeln.titel, text: T.einzeln.text, tue: () => this.zeigeTage('duell') },
+    ];
+    this.zeigeZeilen(T.wie_lang, zeilen, () => this.zeigeSitze('duell'), start);
+  }
+
   private zeigeTage(runde: Runde): void {
-    const zurueck = (): void => (runde === 'duell' ? this.zeigeSitze() : this.zeigeRunden(RUNDEN.indexOf(runde)));
+    const zurueck = (): void => {
+      if (runde === 'duell') this.zeigeLaenge(1);
+      else if (runde === 'miteinander') this.zeigeSitze(runde);
+      else this.zeigeRunden(RUNDEN.indexOf(runde));
+    };
     const frei = (nr: number): boolean => runde === 'duell' || offen(runde, nr);
     const zeilen = LEVEL.map((l, nr) => {
       const best = runde === 'duell' ? 0 : bestleistung(runde, l.id);
@@ -103,7 +117,7 @@ export class Menue extends Phaser.Scene {
         titel: l.tag,
         text: frei(nr) ? stand : mit(T.gesperrt, LEVEL[nr - 1].tag),
         aus: !frei(nr),
-        tue: () => (frei(nr) ? this.los(runde, nr) : klick()),
+        tue: () => (frei(nr) ? this.los({ runde, tag: nr }) : klick()),
       };
     });
     // Gleich beim ersten Tag, der noch nicht geschafft ist
@@ -111,20 +125,20 @@ export class Menue extends Phaser.Scene {
     this.zeigeZeilen(T.welcher_tag, zeilen, zurueck, Math.max(0, naechster));
   }
 
-  private los(runde: Runde, tag: number): void {
+  private los(daten: Spieldaten): void {
     if (this.geht) return;
     this.geht = true;
-    starteSpiel(this, { runde, tag });
+    starteSpiel(this, daten);
   }
 
-  private zeigeSitze(start = 0): void {
+  private zeigeSitze(runde: 'miteinander' | 'duell', start = 0): void {
     const punkte: [string, () => void][] = [
-      [T.los, () => this.zeigeTage('duell')],
+      [T.los, () => (runde === 'duell' ? this.zeigeLaenge() : this.zeigeTage(runde))],
       [T.tauschen, () => {
         tauscheSeiten();
-        this.zeigeSitze(this.auswahl.gewaehlt);
+        this.zeigeSitze(runde, this.auswahl.gewaehlt);
       }],
-      [T.zurueck, () => this.zeigeRunden(2)],
+      [T.zurueck, () => this.zeigeRunden(RUNDEN.indexOf(runde))],
     ];
     const ab = 55;
     const tafel = this.neueTafel(ab + 5 + punkte.length * 13);

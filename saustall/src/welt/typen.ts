@@ -19,8 +19,14 @@ export const NICHTS: Eingabe = { links: false, rechts: false, runter: false, spr
 export type Sorte = 'waesche' | 'basteln' | 'mist' | 'spielzeug' | 'leckerli';
 export type Fallart = 'gerade' | 'schnell' | 'pendelt' | 'segelt' | 'springt';
 export type Moebelart = 'kasten' | 'laden' | 'kuebel' | 'kiste' | 'bett';
-export type Spielart = 'allein' | 'gegeneinander';
+export type Spielart = 'allein' | 'miteinander' | 'gegeneinander';
 export type Urteil = 'saustall' | 'nagut' | 'blitzblank';
+
+/** Ein Ding im Korb. `doppelt`: Es wurde zugeworfen und zählt beim Einräumen zweimal. */
+export interface Korbding {
+  was: string;
+  doppelt: boolean;
+}
 
 export interface Leveldaten {
   id: string;
@@ -47,8 +53,10 @@ export type Ereignis =
   /** Der Korb ist voll, das Ding springt daneben. */
   | { art: 'prallt'; x: number; y: number }
   | { art: 'liegt'; was: string; x: number; y: number }
-  /** `nr` zählt gleiche Dinge, die auf einmal hineinkommen, ab 1. */
-  | { art: 'raeumtEin'; wer: Wer; moebel: Moebelart; was: string; nr: number; punkte: number; x: number; y: number }
+  /** Miteinander: aus der Luft gefangen, was die andere Figur geworfen hat. `wer` hat gefangen. */
+  | { art: 'doppelt'; wer: Wer; x: number; y: number }
+  /** `nr` zählt gleiche Dinge, die auf einmal hineinkommen, ab 1. `doppelt` nur bei einem zugeworfenen Ding. */
+  | { art: 'raeumtEin'; wer: Wer; moebel: Moebelart; was: string; nr: number; punkte: number; x: number; y: number; doppelt?: true }
   | { art: 'stapel'; wer: Wer; anzahl: number; punkte: number; x: number; y: number }
   | { art: 'stopft'; wer: Wer; was: string; punkte: number; x: number; y: number }
   | { art: 'klappert'; moebel: Moebelart; x: number }

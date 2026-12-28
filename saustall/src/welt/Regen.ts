@@ -15,8 +15,11 @@ export interface Tropfen {
 
 const { bahnen, hoechstWeg, erstes, streuung } = WERTE.regen;
 
-/** Was wann wo fällt. Hängt nur vom Level ab, nie davon, wie jemand spielt. `breite` ist der Bereich in Pixeln. */
-export function plane(level: Leveldaten, breite: number): Tropfen[] {
+/**
+ * Was wann wo fällt. Hängt nur vom Level ab, nie davon, wie jemand spielt. `breite` ist der Bereich in Pixeln.
+ * `mehr` ist der Faktor, um den in derselben Zeit mehr fällt.
+ */
+export function plane(level: Leveldaten, breite: number, mehr = 1): Tropfen[] {
   const zufall = zufallAus(level.saat);
   const namen = Object.keys(level.dinge);
   const waehle = (auswahl: string[]): string => {
@@ -25,10 +28,12 @@ export function plane(level: Leveldaten, breite: number): Tropfen[] {
   };
   const weit = Math.max(2, Math.round((hoechstWeg / breite) * bahnen));
   const liste: Tropfen[] = [];
+  const anzahl = Math.round(level.anzahl * mehr);
+  const [anfang, ende] = level.abstand.map((a) => a / mehr);
   let ab = erstes;
   let bahn = Math.floor(bahnen / 2);
   let vorher = '';
-  for (let i = 0; i < level.anzahl; i++) {
+  for (let i = 0; i < anzahl; i++) {
     const sorte = vorher && DINGE[vorher].sorte;
     const nochEins = !!sorte && sorte !== 'leckerli' && zufall() < level.gleiches;
     const was = waehle(namen.filter((n) => (nochEins ? DINGE[n].sorte === sorte : !vorher || n !== vorher)));
@@ -36,8 +41,8 @@ export function plane(level: Leveldaten, breite: number): Tropfen[] {
     const moeglich = Array.from({ length: bahnen }, (_, b) => b).filter((b) => b !== bahn && Math.abs(b - bahn) <= weit);
     bahn = moeglich[Math.floor(zufall() * moeglich.length)];
     liste.push({ was, ab: Math.round(ab), ort: bahn / (bahnen - 1), seite: zufall() < 0.5 ? 1 : -1 });
-    const fortschritt = i / Math.max(1, level.anzahl - 1);
-    ab += level.abstand[0] + (level.abstand[1] - level.abstand[0]) * fortschritt + zwischen(zufall, streuung as [number, number]);
+    const fortschritt = i / Math.max(1, anzahl - 1);
+    ab += anfang + (ende - anfang) * fortschritt + zwischen(zufall, streuung as [number, number]);
     vorher = was;
   }
   return liste;

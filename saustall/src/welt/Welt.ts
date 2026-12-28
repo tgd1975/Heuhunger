@@ -1,6 +1,8 @@
 import { Seite } from './Seite';
+import type { Spielfigur } from './Spielfigur';
 import type { Eingaben, Ereignis, Leveldaten, Spielart, Urteil, Wer } from './typen';
 import { WERTE } from './werte';
+import { tagespunkte, vorne } from './Woche';
 
 const { ablauf, duell, urteil } = WERTE;
 
@@ -14,13 +16,19 @@ export class Welt {
   uhr = ablauf.rest;
   private ereignisse: Ereignis[] = [];
 
-  /** `wer`: eine Figur allein, oder links und rechts gegeneinander. */
+  /** `wer`: eine Figur allein, oder zwei, erst die links sitzt. Zu zweit gegeneinander, wenn nichts anderes gesagt ist. */
   constructor(
     readonly level: Leveldaten,
     readonly wer: Wer[],
+    readonly art: Spielart = wer.length > 1 ? 'gegeneinander' : 'allein',
   ) {
-    const art: Spielart = wer.length > 1 ? 'gegeneinander' : 'allein';
-    this.seiten = wer.map((w, i) => new Seite(level, art, w, i === 1, (e) => this.hoere(e)));
+    // Gegeneinander hat jede Figur ihre Seite, sonst teilen sich alle eine.
+    const reviere = art === 'gegeneinander' ? wer.map((w) => [w]) : [wer];
+    this.seiten = reviere.map((r, i) => new Seite(level, art, r, i === 1, (e) => this.hoere(e)));
+  }
+
+  get figuren(): Spielfigur[] {
+    return this.seiten.flatMap((s) => s.figuren);
   }
 
   /** Schritte bis zur Kontrolle, auch solange noch etwas herunterkommt */
@@ -37,7 +45,7 @@ export class Welt {
   schritt(eingaben: Eingaben): void {
     if (this.phase === 'tuer') return;
     this.zeit++;
-    for (const s of this.seiten) s.schritt(this.zeit, eingaben[s.wer]);
+    for (const s of this.seiten) s.schritt(this.zeit, eingaben);
     const leer = this.seiten.every((s) => s.leer);
     if (this.phase === 'regnet' && leer) {
       this.phase = 'rest';
@@ -52,11 +60,9 @@ export class Welt {
     return seite.rest <= seite.gefallen * urteil.naGut ? 'nagut' : 'saustall';
   }
 
-  /** Gegeneinander: wer gewonnen hat. Bei Gleichstand und allein niemand. */
+  /** Gegeneinander: wer gewonnen hat. Bei Gleichstand, allein und miteinander niemand. */
   get sieger(): Wer | undefined {
-    const [a, b] = this.seiten;
-    if (!b || a.punkte === b.punkte) return undefined;
-    return a.punkte > b.punkte ? a.wer : b.wer;
+    return this.art === 'gegeneinander' ? vorne(tagespunkte(this)) : undefined;
   }
 
   private kontrolliere(): void {
@@ -72,8 +78,8 @@ export class Welt {
   /** Ein großer Stapel schickt der anderen Seite Mist hinüber. Im Endspurt nicht mehr, sonst finge das Regnen von vorn an. */
   private hoere(e: Ereignis): void {
     this.melde(e);
-    if (e.art !== 'stapel' || e.anzahl < duell.ab || this.phase !== 'regnet') return;
-    const drueben = this.seiten.find((s) => s.wer !== e.wer);
+    if (this.art !== 'gegeneinander' || e.art !== 'stapel' || e.anzahl < duell.ab || this.phase !== 'regnet') return;
+    const drueben = this.seiten.find((s) => s.figuren[0].wer !== e.wer);
     if (!drueben) return;
     const anzahl = e.anzahl - duell.weniger;
     drueben.bekommt(anzahl, this.zeit);

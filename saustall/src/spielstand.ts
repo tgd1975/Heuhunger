@@ -5,35 +5,38 @@ import type { Urteil } from './welt/typen';
 
 const NAME = 'saustall';
 
+/** Wofür Punkte und Urteile gemerkt werden: je Figur allein und beide miteinander. */
+export type Wertung = Wer | 'miteinander';
+
 /** Felder und Kennungen der Tage nicht umbenennen, sonst ist der Fortschritt weg. */
 const stand = lade(NAME, {
-  /** Je Figur und Tag die meisten Punkte */
+  /** Je Wertung und Tag die meisten Punkte */
   best: {} as Record<string, Record<string, number>>,
-  /** Je Figur und Tag das beste Urteil */
+  /** Je Wertung und Tag das beste Urteil */
   urteile: {} as Record<string, Record<string, string>>,
   /** Tage und Anlässe, deren Hinweise schon erledigt sind. Dazu „steuerung-…“ je Runde, sobald die Steuerung erklärt ist */
   hinweise: [] as string[],
-  /** Gegeneinander: wer links sitzt */
+  /** Zu zweit: wer links sitzt */
   links: 'muffin' as string,
 });
 
 const RANG: Urteil[] = ['saustall', 'nagut', 'blitzblank'];
 
-export function bestleistung(wer: Wer, tag: string): number {
+export function bestleistung(wer: Wertung, tag: string): number {
   return Number(stand.best[wer]?.[tag]) || 0;
 }
 
-export function bestesUrteil(wer: Wer, tag: string): Urteil | undefined {
+export function bestesUrteil(wer: Wertung, tag: string): Urteil | undefined {
   return RANG.find((u) => u === stand.urteile[wer]?.[tag]);
 }
 
 /** Ab NA GUT geht der nächste Tag auf. */
-export function offen(wer: Wer, nr: number): boolean {
+export function offen(wer: Wertung, nr: number): boolean {
   return nr === 0 || (bestesUrteil(wer, LEVEL[nr - 1].id) ?? 'saustall') !== 'saustall';
 }
 
 /** Merkt Punkte und Urteil. Liefert, ob es mehr Punkte sind als je zuvor. */
-export function merkeTag(wer: Wer, tag: string, punkte: number, urteil: Urteil): boolean {
+export function merkeTag(wer: Wertung, tag: string, punkte: number, urteil: Urteil): boolean {
   const rekord = punkte > bestleistung(wer, tag);
   if (rekord) stand.best[wer] = { ...stand.best[wer], [tag]: punkte };
   if (RANG.indexOf(urteil) > RANG.indexOf(bestesUrteil(wer, tag) ?? 'saustall')) stand.urteile[wer] = { ...stand.urteile[wer], [tag]: urteil };
@@ -51,7 +54,7 @@ export function merkeHinweis(id: string): void {
   sichere(NAME, stand);
 }
 
-/** Gegeneinander: erst wer links sitzt, dann wer rechts. */
+/** Zu zweit: erst wer links sitzt, dann wer rechts. */
 export function sitzordnung(): [Wer, Wer] {
   return stand.links === 'brownie' ? ['brownie', 'muffin'] : ['muffin', 'brownie'];
 }

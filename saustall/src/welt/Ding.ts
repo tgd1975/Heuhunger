@@ -1,4 +1,4 @@
-import type { Sorte } from './typen';
+import type { Sorte, Wer } from './typen';
 import { DINGE, WERTE } from './werte';
 
 const { fall: F, wurf, abprall, zimmer } = WERTE;
@@ -18,6 +18,10 @@ export class Ding {
   zeit = 0;
   /** So lange fängt es niemand, etwa gleich nach dem Werfen. */
   sperre = 0;
+  /** Wer es geworfen hat, solange es seither nirgends angestoßen ist */
+  werfer?: Wer;
+  /** Wurde schon einmal zugeworfen und gefangen */
+  doppelt = false;
   private mitte: number;
   private gehopst = false;
 
@@ -39,6 +43,7 @@ export class Ding {
   /** Von einem Punkt aus in hohem Bogen. */
   wirf(x: number, y: number, seite: number, art: 'wurf' | 'abprall'): void {
     const w = art === 'wurf' ? wurf : abprall;
+    if (art === 'abprall') this.werfer = undefined;
     Object.assign(this, { x, y, vx: seite * w.seite, vy: -w.hoch, sperre: w.sperre, lage: 'fliegt', zeit: 0 });
   }
 
@@ -56,6 +61,7 @@ export class Ding {
     this.x = Math.max(this.von, Math.min(this.bis, this.x));
     if (this.y < zimmer.boden) return false;
     this.y = zimmer.boden;
+    this.werfer = undefined;
     if (DINGE[this.was].fall === 'springt' && !this.gehopst) {
       this.gehopst = true;
       this.wechsle('fliegt');

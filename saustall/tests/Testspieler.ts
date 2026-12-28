@@ -1,6 +1,7 @@
 import type { Ding } from '../src/welt/Ding';
 import type { Moebel } from '../src/welt/Moebel';
 import type { Seite } from '../src/welt/Seite';
+import type { Spielfigur } from '../src/welt/Spielfigur';
 import { NICHTS, type Eingabe } from '../src/welt/typen';
 import { sorteVon, WERTE } from '../src/welt/werte';
 
@@ -12,7 +13,10 @@ interface Vorhaben {
   bueck?: boolean;
 }
 
-/** Spielt über dieselben Eingaben wie ein Mensch: fangen, aufheben, einräumen. `traege` sind Schritte zwischen zwei Entscheidungen. */
+/**
+ * Spielt über dieselben Eingaben wie ein Mensch: fangen, aufheben, einräumen. `traege` sind Schritte zwischen zwei Entscheidungen.
+ * Miteinander lässt er der anderen Figur, was näher bei ihr herunterkommt.
+ */
 export class Testspieler {
   private vorhaben: Vorhaben = { x: 0 };
   private uhr = 0;
@@ -21,10 +25,11 @@ export class Testspieler {
   constructor(
     private readonly seite: Seite,
     private readonly traege = 1,
+    private readonly figur: Spielfigur = seite.figuren[0],
   ) {}
 
   eingabe(): Eingabe {
-    const { figur } = this.seite;
+    const { figur } = this;
     if (this.uhr-- <= 0) {
       this.vorhaben = this.plane();
       this.uhr = this.traege;
@@ -39,7 +44,8 @@ export class Testspieler {
   }
 
   private plane(): Vorhaben {
-    const { figur, dinge } = this.seite;
+    const { figur } = this;
+    const dinge = this.seite.dinge.filter((d) => this.meins(d));
     const naechstes = dinge
       .filter((d) => d.lage !== 'liegt' && (!figur.voll || d.sorte === 'leckerli'))
       .map((d) => ({ d, in: this.dauertNoch(d) }))
@@ -57,10 +63,18 @@ export class Testspieler {
     return { x: naechstes?.d.x ?? figur.x };
   }
 
+  /** Ob es an dieser Figur ist, sich darum zu kümmern */
+  private meins(d: Ding): boolean {
+    const andere = this.seite.figuren.find((f) => f !== this.figur);
+    if (!andere || (andere.voll && d.sorte !== 'leckerli')) return true;
+    const [ich, sie] = [Math.abs(d.x - this.figur.x), Math.abs(d.x - andere.x)];
+    return ich < sie || (ich === sie && this.figur === this.seite.figuren[0]);
+  }
+
   /** Das Möbel für das oberste Ding im Korb */
   private passend(): Moebel | undefined {
-    const oben = this.seite.figur.korb.at(-1);
-    return oben ? this.seite.moebel.find((m) => m.nimmt === sorteVon(oben)) : undefined;
+    const oben = this.figur.korb.at(-1);
+    return oben ? this.seite.moebel.find((m) => m.nimmt === sorteVon(oben.was)) : undefined;
   }
 
   private laufzeit(von: number, bis: number): number {
@@ -71,6 +85,6 @@ export class Testspieler {
   private dauertNoch(d: Ding): number {
     const warte = d.lage === 'wackelt' ? fall.wackelt - d.zeit : 0;
     const tempo = d.lage === 'faellt' ? d.vy || 0.8 : 0.9;
-    return warte + (Math.min(zimmer.boden, this.seite.figur.fangY) - d.y) / tempo;
+    return warte + (Math.min(zimmer.boden, this.figur.fangY) - d.y) / tempo;
   }
 }

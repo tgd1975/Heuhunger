@@ -3,15 +3,24 @@ import { ANSICHT, EBENE } from '../ansicht';
 import { dingbild } from '../grafik';
 import type { Ding } from '../welt/Ding';
 import { WERTE } from '../welt/werte';
+import { Doppelrand } from './Doppelt';
 
 /** Alles, was fällt, fliegt oder herumliegt. */
 export class Dingbilder {
   private readonly bilder = new Map<number, Phaser.GameObjects.Image>();
+  private readonly raender = new Map<number, Doppelrand>();
+  private uhr = 0;
 
   constructor(private readonly szene: Phaser.Scene) {}
 
   zeichne(dinge: Ding[]): void {
+    this.uhr++;
     const da = new Set(dinge.map((d) => d.nr));
+    for (const [nr, rand] of this.raender) {
+      if (da.has(nr)) continue;
+      rand.destroy();
+      this.raender.delete(nr);
+    }
     for (const [nr, bild] of this.bilder) {
       if (da.has(nr)) continue;
       bild.destroy();
@@ -27,6 +36,11 @@ export class Dingbilder {
       const dy = d.lage === 'liegt' ? (d.nr % 4) + 1 : 0;
       bild.setPosition(Math.round(d.x + dx), Math.round(d.y) + dy).setDepth(d.lage === 'liegt' ? EBENE.liegend + dy * 0.1 : EBENE.fallend);
       bild.setAngle(d.lage === 'fliegt' && d.vy < 1.5 ? Math.round(Math.sin(d.zeit * 0.2) * 2) * 10 : 0);
+      if (d.doppelt) {
+        const rand = this.raender.get(d.nr) ?? new Doppelrand(this.szene);
+        this.raender.set(d.nr, rand);
+        rand.zeichne(d.was, bild.x, bild.y, bild.depth, this.uhr);
+      }
     }
   }
 }

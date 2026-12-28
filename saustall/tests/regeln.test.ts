@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { Welt } from '../src/welt/Welt';
 import { WERTE } from '../src/welt/werte';
-import { halte, laufe, LEER, lege, mitte, stille, tipp } from './hilfen';
+import { halte, inhalt, laufe, LEER, lege, mitte, packe, stille, tipp } from './hilfen';
 
 const { punkte: P, zimmer } = WERTE;
 
@@ -9,17 +9,17 @@ describe('Fangen', () => {
   test('was über dem Korb herunterkommt, liegt danach obenauf', () => {
     const welt = stille();
     const [s] = welt.seiten;
-    s.figur.korb.push('stift');
-    lege(s, 'socke', s.figur.x);
+    packe(s.figuren[0], 'stift');
+    lege(s, 'socke', s.figuren[0].x);
     laufe(welt, 120);
-    expect(s.figur.korb).toEqual(['stift', 'socke']);
+    expect(inhalt(s.figuren[0])).toEqual(['stift', 'socke']);
     expect(s.dinge).toHaveLength(0);
   });
 
   test('daneben bleibt es liegen', () => {
     const welt = stille();
     const [s] = welt.seiten;
-    lege(s, 'kleber', s.figur.x + 40);
+    lege(s, 'kleber', s.figuren[0].x + 40);
     const e = laufe(welt, 200);
     expect(e.some((k) => k.art === 'liegt')).toBe(true);
     expect(s.dinge[0]).toMatchObject({ lage: 'liegt', y: zimmer.boden });
@@ -28,11 +28,11 @@ describe('Fangen', () => {
   test('ein voller Korb nimmt nichts mehr, das Ding springt daneben', () => {
     const welt = stille();
     const [s] = welt.seiten;
-    s.figur.korb.push('stift', 'stift', 'stift', 'stift', 'stift');
-    lege(s, 'kleber', s.figur.x, 'faellt', 60);
+    packe(s.figuren[0], 'stift', 'stift', 'stift', 'stift', 'stift');
+    lege(s, 'kleber', s.figuren[0].x, 'faellt', 60);
     const e = laufe(welt, 300);
     expect(e.filter((k) => k.art === 'prallt')).toHaveLength(1);
-    expect(s.figur.korb).toHaveLength(5);
+    expect(s.figuren[0].korb).toHaveLength(5);
     expect(s.dinge[0].lage).toBe('liegt');
   });
 
@@ -41,9 +41,9 @@ describe('Fangen', () => {
       const welt = stille([wer]);
       const [s] = welt.seiten;
       laufe(welt, 30);
-      lege(s, 'kleber', s.figur.x, 'faellt', 60);
+      lege(s, 'kleber', s.figuren[0].x, 'faellt', 60);
       let n = 0;
-      while (!s.figur.korb.length && n < 300) n += laufe(welt, 1).length + 1;
+      while (!s.figuren[0].korb.length && n < 300) n += laufe(welt, 1).length + 1;
       return n;
     });
     expect(dauer[1]).toBeLessThan(dauer[0]);
@@ -52,13 +52,13 @@ describe('Fangen', () => {
   test('Leckerlis werden gefressen, auch bei vollem Korb, und machen schneller', () => {
     const welt = stille();
     const [s] = welt.seiten;
-    s.figur.korb.push('stift', 'stift', 'stift', 'stift', 'stift');
-    lege(s, 'salatblatt', s.figur.x);
+    packe(s.figuren[0], 'stift', 'stift', 'stift', 'stift', 'stift');
+    lege(s, 'salatblatt', s.figuren[0].x);
     laufe(welt, 100);
-    expect(s.figur.korb).toHaveLength(5);
+    expect(s.figuren[0].korb).toHaveLength(5);
     expect(s.punkte).toBe(P.leckerli);
     laufe(welt, 20, halte('links'));
-    expect(Math.abs(s.figur.vx)).toBeGreaterThan(WERTE.figur.tempo);
+    expect(Math.abs(s.figuren[0].vx)).toBeGreaterThan(WERTE.figur.tempo);
   });
 });
 
@@ -69,11 +69,11 @@ describe('Kein Loch im Korb', () => {
         const welt = stille([wer]);
         const [s] = welt.seiten;
         laufe(welt, 30, vorher);
-        const d = lege(s, 'kleber', s.figur.x, 'faellt', y);
+        const d = lege(s, 'kleber', s.figuren[0].x, 'faellt', y);
         d.vy = WERTE.fall.gerade.tempo;
-        const ueberDemKorb = y < s.figur.fangY - 2;
+        const ueberDemKorb = y < s.figuren[0].fangY - 2;
         laufe(welt, 165);
-        if (ueberDemKorb) expect(s.figur.korb, `Höhe ${y}`).toEqual(['kleber']);
+        if (ueberDemKorb) expect(inhalt(s.figuren[0]), `Höhe ${y}`).toEqual(['kleber']);
       }
   });
 });
@@ -83,10 +83,10 @@ describe('Aufheben', () => {
     const weg = (['muffin', 'brownie'] as const).map((wer) => {
       const welt = stille([wer]);
       const [s] = welt.seiten;
-      const von = s.figur.x;
+      const von = s.figuren[0].x;
       for (const dx of [5, 30, 55]) lege(s, 'stift', von + dx, 'liegt');
       laufe(welt, 90, halte('runter', 'rechts'));
-      return { gelaufen: s.figur.x - von, korb: s.figur.korb.length };
+      return { gelaufen: s.figuren[0].x - von, korb: s.figuren[0].korb.length };
     });
     expect(weg[0].gelaufen).toBeGreaterThan(50);
     expect(weg[0].korb).toBe(3);
@@ -99,10 +99,10 @@ describe('Der eine Knopf', () => {
   test('das passende Möbel nimmt das Oberste und alles Gleiche direkt darunter', () => {
     const welt = stille();
     const [s] = welt.seiten;
-    s.figur.korb.push('socke', 'stift', 'leiberl', 'haube', 'socke');
-    s.figur.x = mitte(s, 'kasten');
+    packe(s.figuren[0], 'socke', 'stift', 'leiberl', 'haube', 'socke');
+    s.figuren[0].x = mitte(s, 'kasten');
     const e = laufe(welt, 1, tipp('tun'));
-    expect(s.figur.korb).toEqual(['socke', 'stift']);
+    expect(inhalt(s.figuren[0])).toEqual(['socke', 'stift']);
     expect(s.punkte).toBe(P.stapel[0] + P.stapel[1] + P.stapel[2]);
     expect(e.filter((k) => k.art === 'raeumtEin').map((k) => k.nr)).toEqual([1, 2, 3]);
   });
@@ -110,20 +110,20 @@ describe('Der eine Knopf', () => {
   test('das falsche Möbel klappert nur', () => {
     const welt = stille();
     const [s] = welt.seiten;
-    s.figur.korb.push('socke');
-    s.figur.x = mitte(s, 'laden');
+    packe(s.figuren[0], 'socke');
+    s.figuren[0].x = mitte(s, 'laden');
     expect(laufe(welt, 1, tipp('tun')).map((e) => e.art)).toEqual(['klappert']);
-    expect(s.figur.korb).toEqual(['socke']);
+    expect(inhalt(s.figuren[0])).toEqual(['socke']);
   });
 
   test('unters Bett passt alles, einzeln und gegen Abzug, aber nie unter null', () => {
     const welt = stille();
     const [s] = welt.seiten;
     s.punkte = P.bett + 10;
-    s.figur.korb.push('socke', 'stift');
-    s.figur.x = mitte(s, 'bett');
+    packe(s.figuren[0], 'socke', 'stift');
+    s.figuren[0].x = mitte(s, 'bett');
     laufe(welt, 1, tipp('tun'));
-    expect(s.figur.korb).toEqual(['socke']);
+    expect(inhalt(s.figuren[0])).toEqual(['socke']);
     expect(s.punkte).toBe(10);
     laufe(welt, 1, tipp('tun'));
     expect(s.punkte).toBe(0);
@@ -133,14 +133,14 @@ describe('Der eine Knopf', () => {
   test('sonst fliegt das Oberste nach vorn und lässt sich wieder fangen', () => {
     const welt = stille();
     const [s] = welt.seiten;
-    s.figur.korb.push('stift', 'socke');
-    s.figur.x = 56;
+    packe(s.figuren[0], 'stift', 'socke');
+    s.figuren[0].x = 56;
     laufe(welt, 1, tipp('tun'));
-    expect(s.figur.korb).toEqual(['stift']);
+    expect(inhalt(s.figuren[0])).toEqual(['stift']);
     lege(s, 'kleber', 56, 'faellt', 130);
     laufe(welt, 9);
     laufe(welt, 60, halte('rechts'));
-    expect([...s.figur.korb].sort()).toEqual(['kleber', 'socke', 'stift']);
+    expect(inhalt(s.figuren[0]).sort()).toEqual(['kleber', 'socke', 'stift']);
   });
 });
 
@@ -150,9 +150,9 @@ describe('Kontrolle', () => {
     const [s] = welt.seiten;
     s.punkte = 1000;
     s.gefallen = 9;
-    s.figur.korb.push('stift');
+    packe(s.figuren[0], 'stift');
     lege(s, 'ball', 300, 'liegt');
-    s.figur.x = 20;
+    s.figuren[0].x = 20;
     laufe(welt, 1500);
     expect(welt.phase).toBe('tuer');
     expect(s.gefallen).toBe(10);
@@ -176,7 +176,7 @@ describe('Gegeneinander', () => {
     const welt = new Welt({ ...LEER, anzahl: 12, dinge: { papier: 1, socke: 1, ball: 1 } }, ['muffin', 'brownie']);
     const [a, b] = welt.seiten;
     // Niemand fängt etwas, Brownie käme sonst früher dran.
-    a.figur.y = b.figur.y = 900;
+    a.figuren[0].y = b.figuren[0].y = 900;
     for (let i = 0; i < 900; i++) {
       welt.schritt({});
       const lage = (s: typeof a, x: (d: { x: number }) => number): unknown[] => s.dinge.map((d) => [d.was, x(d).toFixed(6), d.y, d.lage]);
@@ -187,8 +187,8 @@ describe('Gegeneinander', () => {
   test.each([[2, 0], [3, 1], [4, 2], [5, 3]])('%i gleiche schicken %i Stück Mist hinüber', (gleiche, mist) => {
     const welt = stille(['muffin', 'brownie']);
     const [a, b] = welt.seiten;
-    a.figur.korb.push(...Array<string>(gleiche).fill('socke'));
-    a.figur.x = mitte(a, 'kasten');
+    packe(a.figuren[0], ...Array<string>(gleiche).fill('socke'));
+    a.figuren[0].x = mitte(a, 'kasten');
     laufe(welt, 1, tipp('tun'));
     laufe(welt, 100);
     expect(b.dinge.map((d) => d.sorte)).toEqual(Array(mist).fill('mist'));
@@ -198,8 +198,8 @@ describe('Gegeneinander', () => {
   test('geschickter Mist fällt nicht auf einen Haufen', () => {
     const welt = stille(['muffin', 'brownie']);
     const [a, b] = welt.seiten;
-    a.figur.korb.push(...Array<string>(5).fill('socke'));
-    a.figur.x = mitte(a, 'kasten');
+    packe(a.figuren[0], ...Array<string>(5).fill('socke'));
+    a.figuren[0].x = mitte(a, 'kasten');
     laufe(welt, 1, tipp('tun'));
     laufe(welt, 100);
     const x = b.dinge.map((d) => d.x);
@@ -213,8 +213,8 @@ describe('Gegeneinander', () => {
     lege(b, 'ball', 300, 'liegt');
     laufe(welt, 5);
     expect(welt.phase).toBe('rest');
-    a.figur.korb.push('socke', 'socke', 'socke');
-    a.figur.x = mitte(a, 'kasten');
+    packe(a.figuren[0], 'socke', 'socke', 'socke');
+    a.figuren[0].x = mitte(a, 'kasten');
     expect(laufe(welt, 1, tipp('tun')).some((e) => e.art === 'schickt')).toBe(false);
     expect(b.leer).toBe(true);
   });
@@ -223,9 +223,9 @@ describe('Gegeneinander', () => {
     const welt = stille(['muffin', 'brownie']);
     const [a, b] = welt.seiten;
     for (let i = 0; i < 300; i++) welt.schritt({ muffin: halte('rechts'), brownie: halte('links') });
-    expect(a.figur.x).toBeLessThan(160);
-    expect(b.figur.x).toBeGreaterThan(160);
-    expect(a.figur.x).toBeCloseTo(320 - b.figur.x);
+    expect(a.figuren[0].x).toBeLessThan(160);
+    expect(b.figuren[0].x).toBeGreaterThan(160);
+    expect(a.figuren[0].x).toBeCloseTo(320 - b.figuren[0].x);
   });
 
   test('mehr Punkte gewinnen, gleich viele sind unentschieden', () => {

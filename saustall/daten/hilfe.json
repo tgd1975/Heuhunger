@@ -31,8 +31,19 @@
       ]
     },
     {
+      "titel": "Miteinander",
+      "punkte": [
+        "Ein Zimmer, zwei Körbe, und es fällt um die Hälfte mehr herunter. Punkte und Urteil gehören euch gemeinsam.",
+        "Was eine Figur wirft und die andere aus der Luft fängt, zählt beim Einräumen doppelt. Das geht einmal je Ding.",
+        "Wollen beide dasselbe fangen, bekommt es der Korb, den es zuerst erreicht."
+      ]
+    },
+    {
       "titel": "Gegeneinander",
-      "text": ["Ein Klebeband teilt das Zimmer, auf beiden Seiten fällt dasselbe. Wer drei oder mehr gleiche Dinge auf einmal einräumt, schickt Mist hinüber. Mehr Punkte gewinnen."]
+      "text": [
+        "Ein Klebeband teilt das Zimmer, auf beiden Seiten fällt dasselbe. Wer drei oder mehr gleiche Dinge auf einmal einräumt, schickt Mist hinüber. Mehr Punkte gewinnen.",
+        "Gespielt wird ein Tag oder die ganze Woche. Die Woche holt, wer mehr Tage gewinnt, bei gleich vielen, wer mehr Punkte hat. Gespeichert wird sie nicht."
+      ]
     },
     {
       "titel": "Allein",

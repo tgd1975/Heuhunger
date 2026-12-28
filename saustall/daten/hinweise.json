@@ -9,7 +9,9 @@
     "donnerstag": [{ "text": "SPIELZEUG HUPFT AM BODEN NOCH EINMAL HOCH", "bis": "raeumtEin", "mal": 2 }]
   },
   "duell": [{ "text": "DREI GLEICHE AUF EINMAL: DRÜBEN REGNET ES MIST", "bis": "schickt" }],
+  "miteinander": [{ "text": "{tun} WIRFT ES ZU. GEFANGEN ZÄHLT DOPPELT", "bis": "doppelt" }],
   "anlassSchritte": 260,
+  "ohne": { "miteinander": ["wirft"] },
   "anlass": {
     "liegt": "WAS LIEGT, HEBST DU MIT {heben} WIEDER AUF",
     "klappert": "DAS GEHÖRT NICHT HIERHER. UNTERS BETT PASST ALLES",
