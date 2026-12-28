@@ -6,8 +6,8 @@
 | `release` | veröffentlichte Stände | nur Merges aus `main` |
 | `gh-pages` | was GitHub Pages ausliefert | nur die Workflows |
 
-- Spiel: https://tgd1975.github.io/Heuhunger/ (letztes Release)
-- Vorschau: https://tgd1975.github.io/Heuhunger/vorschau/ (Stand von `main`)
+- Spiel: https://tgd1975.github.io/MuffinUndBrownie/ (letztes Release)
+- Vorschau: https://tgd1975.github.io/MuffinUndBrownie/vorschau/ (Stand von `main`)
 
 ## Von der Idee nach main
 
