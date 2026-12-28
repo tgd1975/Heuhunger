@@ -18,7 +18,7 @@ Ein Ordner mit `index.html` ist ein eigenes Spiel (außer `impressum/`) und wird
 
 ## Regeln
 
-- Sprache ist Deutsch: Namen im Code, Kommentare, Texte, Commits. Texte im Spiel österreichisch gefärbt, kurz und trocken, für ältere Kinder und Jugendliche. Wer Texte schreibt, nimmt den Skill `oesterreichisch`, fertige Texte prüft der Agent `lektor`.
+- Sprache ist Deutsch: Namen im Code, Kommentare, Texte, Commits. Texte im Spiel österreichisch gefärbt, kurz und trocken, für Kinder in der Unterstufe (etwa 10 bis 14): Es soll ihnen Spaß machen. Wer Texte schreibt, nimmt den Skill `oesterreichisch`, fertige Texte prüft der Agent `lektor`.
 - Code und Daten trennen: Zahlen, Texte, Karten und Belegungen nach `heuhunger/daten/`, nicht in den Code. Viele kleine Dateien statt einer großen.
 - `heuhunger/src/welt/` ist die Simulation: ohne Phaser, ohne Browser, ohne Zufall. Nur so laufen die Lösungstests. Was passiert, meldet sie als Ereignis, Bild und Ton reagieren darauf.
 - Jedes Level braucht einen Lösungstest in `heuhunger/tests/`, gespielt über dieselben Eingaben wie ein Mensch.

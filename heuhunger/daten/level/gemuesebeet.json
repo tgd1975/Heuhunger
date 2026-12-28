@@ -7,7 +7,7 @@
   "gefahr": {"art": "vogel", "von": 15, "bis": 78, "ruhe": 7, "warnung": 2, "aktiv": 0.8},
   "verbindungen": {"h": ["5"]},
   "texte": [
-    {"wer": "muffin", "x": 7, "text": "HOCHBEETE. JEMAND HAT DAS ESSEN VOR UNS IN SICHERHEIT GEBRACHT."},
+    {"wer": "muffin", "x": 7, "text": "HOCHBEETE. JEMAND HAT DAS FUTTER VOR UNS IN SICHERHEIT GEBRACHT."},
     {"wer": "brownie", "x": 7, "text": "NACH OBEN. WIE NAIV."},
     {"wer": "brownie", "x": 36, "text": "DA HÄNGT EIN KOHLRABI. ZUM DRAUFSTEIGEN. LEIDER."},
     {"wer": "muffin", "x": 54, "text": "WER BAUT EINEN HEBEL IN EIN BEET? EGAL. ZIEH."}

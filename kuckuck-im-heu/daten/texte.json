@@ -2,7 +2,7 @@
   "stufen": {
     "mit": { "name": "MIT BUCHSTABEN", "text": "GEMÜTLICH ZUM REINKOMMEN" },
     "ohne": { "name": "OHNE BUCHSTABEN", "text": "DIE FINGER WISSEN'S EH SCHON" },
-    "zuzweit": { "name": "ZU ZWEIT IM HEU", "text": "EINE HALTEN, EINE TIPPEN" }
+    "zuzweit": { "name": "BEIDE IM HEU", "text": "EINE HALTEN, EINE TIPPEN" }
   },
   "saetze": {
     "links": {
@@ -29,7 +29,7 @@
   "ohne_leertaste": "GESPRUNGEN WIRD HIER MIT PFEIL HOCH",
   "an": "AN",
   "aus_schalter": "AUS",
-  "best": "BEST {n}",
+  "best": "REKORD {n}",
   "noch_nichts": "NOCH NIX",
   "hinweis_tastatur": "◀ ▶ TASTEN WECHSELN, ENTER LOS",
   "hinweis_touch": "MIT TASTATUR BRINGT'S MEHR",
@@ -47,8 +47,8 @@
   "serie": "SERIE {n}",
   "halten": "HALTEN",
   "finger_weg": "FINGER WEG",
-  "aufgegessen": "PUTZ WEG",
-  "aus": "AUS! ALLE WEG.",
+  "aufgegessen": "WEGGEPUTZT",
+  "aus": "AUS! ALLE SATT.",
   "pause": "PAUSE",
   "weiter": "WEITER",
   "hilfe": "WIE GEHT DAS?",
@@ -56,8 +56,8 @@
   "aufhoeren": "AUFHÖREN",
   "ergebnis": {
     "punkte": "PUNKTE",
-    "neue_best": "NEUE BESTLEISTUNG",
-    "best": "BESTLEISTUNG {n}",
+    "neue_best": "NEUER REKORD",
+    "best": "REKORD {n}",
     "quote": "TREFFER",
     "reaktion": "REAKTION",
     "serie": "SERIE",
