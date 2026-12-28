@@ -11,12 +11,15 @@ const AUSBLICK_WEIT = 26 * KACHEL;
 /** So weit unten im Bild stehen die Füße. */
 export const HOEHE_IM_BILD = 0.62;
 
+/** So viel höher als das Bild darf ein Level sein und trotzdem still stehen: Oben fehlt dann nur leere Luft. */
+const UEBERSTAND = KACHEL;
+
 /** Niedrige Level sitzen am unteren Bildrand auf. */
 export function grenzen(szene: Phaser.Scene, welt: Welt): { rechts: number; oben: number; unten: number } {
   const { width, height } = szene.scale;
   const { breite, hoehe } = welt.karte;
   const u = hoehe * KACHEL - height;
-  return { rechts: Math.max(0, breite * KACHEL - width), oben: Math.min(0, u), unten: u };
+  return { rechts: Math.max(0, breite * KACHEL - width), oben: u <= UEBERSTAND ? u : 0, unten: u };
 }
 
 /** Wie weit Muffins Blick beim Schauen aus der Deckung vorausgewandert ist. */

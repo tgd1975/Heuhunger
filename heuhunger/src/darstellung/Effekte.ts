@@ -86,11 +86,14 @@ export class Effekte {
       case 'fertig':
         if (e.art === 'treffen') this.herzen(x, y);
         return this.sterne(x, y, 8);
+      case 'rastet':
+        return this.sterne(x, y, 3);
       case 'platsch':
         return this.tropfen(x, y);
       case 'pfiff':
         return this.noten(x, y, e.wer === 'brownie' ? 3 : 2);
       case 'mutlos':
+      case 'blick_noetig':
       case 'braucht_deckung':
       case 'erwischt':
       case 'fenchelnase':

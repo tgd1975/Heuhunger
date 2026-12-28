@@ -1,0 +1,41 @@
+{
+  "id": "z1-4",
+  "welt": "gehege",
+  "figuren": ["muffin", "brownie"],
+  "mut": 40,
+  "verbindungen": {"r": ["1"], "a": ["2"], "s": ["3"], "h": ["4"]},
+  "rastet": ["1", "2", "3", "4"],
+  "texte": [
+    {"wer": "muffin", "x": 9, "text": "ZWEI LÖCHER. ZWEIMAL STAUB. ICH FRAG NICHT GERN, ABER: WELCHES?"},
+    {"wer": "brownie", "x": 10, "text": "WARTE. MEINE NASE ARBEITET."},
+    {"wer": "brownie", "x": 28, "text": "BEI MIR IST ZU. BEI DIR AUCH?"},
+    {"wer": "brownie", "x": 34, "text": "KOPF WEG! KOHLRABI!"},
+    {"wer": "muffin", "x": 51, "text": "NOCH EINMAL ZWEI. WER GRÄBT SOWAS?"},
+    {"wer": "brownie", "x": 52, "text": "ICH RIECH WAS. FRISCH. GANZ WEIT HINTEN."},
+    {"wer": "muffin", "x": 72, "text": "BROWNIE? DU BIST SCHON SO LEISE."},
+    {"wer": "brownie", "x": 77, "text": "MUFFIN! DA IST EIN GARTEN! KOMM NACH!"}
+  ],
+  "hilfe": [
+    {"von": 2, "bis": 7, "text": "{wechseln} FIGUR WECHSELN", "zuZweit": ""},
+    {"von": 9, "bis": 22, "text": "{riechen} HALTEN: WELCHER GANG IST MUFFINS?", "wer": "brownie"},
+    {"von": 8, "bis": 14, "text": "{fressen} FRESSEN. ABER FRAG VORHER BROWNIE", "wer": "muffin"},
+    {"von": 34, "bis": 40, "text": "UNTERM KOHLRABI {maennchen} HALTEN", "wer": "brownie"},
+    {"von": 37, "bis": 44, "text": "KOHLRABI AUF DIE PLATTE SCHIEBEN", "wer": "muffin"},
+    {"von": 50, "bis": 70, "text": "{riechen} HALTEN: MUFFIN BRAUCHT DEINE NASE", "wer": "brownie"},
+    {"von": 50, "bis": 56, "text": "BROWNIE RIECHT DURCH DEN BODEN", "wer": "muffin"}
+  ],
+  "karte": [
+    "#...............................#..............#.......................#.............#",
+    "#.......................oL......#...###........#.......................#.............#",
+    "#.................oo....==......1...#K#........2.........o.......o.....3...h.........#",
+    "#.................##............1...===........2.......................3.............#",
+    "#H...B...o........##............1..............2..H....................3.........Z...#",
+    "#################################==========#############www#####www###########======##",
+    "#.............#############.....................#......#####...#####........#........#",
+    "#.............unndnnnndnnnd.....................2......unno#...undnn........4........#",
+    "#..........===#############.....................2....==#####.==#####........4........#",
+    "#H...M..o.....unn.L.#######..r.............a....2.H....unndn.d.unnL#..s.....4....Z...#",
+    "######################################################################################",
+    "######################################################################################"
+  ]
+}

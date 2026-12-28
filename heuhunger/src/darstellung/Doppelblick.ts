@@ -52,6 +52,8 @@ export class Doppelblick implements Blickfeld {
     this.teileZu();
     // Nach jedem Bild: Auch was gerade erst entstanden ist, etwa eine Tafel, kommt zur richtigen Kamera.
     szene.events.on('postupdate', this.verteile);
+    // Die Szene behält ihre Lauscher über einen Neustart hinweg, sonst mischt sich dieser hier ins nächste Level ein.
+    szene.events.once('shutdown', () => szene.events.off('postupdate', this.verteile));
   }
 
   fuer(f: Figurkoerper): Ausschnitt {
@@ -62,7 +64,7 @@ export class Doppelblick implements Blickfeld {
     const { width, height } = this.szene.scale;
     const halb = width / 2;
     const muffin = this.welt.hole('muffin');
-    if (muffin) this.ausblick.schaue(dt, muffin, this.einzeln(muffin, 0), this.letzte);
+    if (muffin && this.schautInDieFerne) this.ausblick.schaue(dt, muffin, this.einzeln(muffin, 0), this.letzte);
     this.entscheide();
     const ziele = this.ziele();
     this.haelften.forEach((h, i) => {
@@ -103,11 +105,18 @@ export class Doppelblick implements Blickfeld {
     if (mitteX(this.rechts) < mitteX(this.links) - (this.geteilt ? teilen.seitentausch : 0)) this.tausche();
     const [l, r] = [this.einzeln(this.links), this.einzeln(this.rechts)];
     const luecke = r - l - this.szene.scale.width / 2;
-    const hoch = Math.abs(unten(this.links) - unten(this.rechts));
+    const g = grenzen(this.szene, this.welt);
+    // Steht das Bild ohnehin still, ist die ganze Höhe immer zu sehen.
+    const hoch = g.oben === g.unten ? 0 : Math.abs(unten(this.links) - unten(this.rechts));
     const muffin = this.welt.hole('muffin');
-    const schautWeg = muffin !== undefined && muffin.deckung && muffin.sinnZeit > teilen.ausblickSekunden;
+    const schautWeg = this.schautInDieFerne && muffin !== undefined && muffin.deckung && muffin.sinnZeit > teilen.ausblickSekunden;
     if (schautWeg || luecke > teilen.abstand || hoch > teilen.hoehe) this.geteilt = true;
     else if (luecke < teilen.vereinen && hoch < teilen.hoeheVereinen && this.ausblick.ruht) this.geteilt = false;
+  }
+
+  /** Schaut Muffin für Brownie, bleibt das Bild bei ihr: Sie soll ja sehen, was da leuchtet. */
+  private get schautInDieFerne(): boolean {
+    return this.welt.level.blickNoetig === undefined;
   }
 
   private tausche(): void {

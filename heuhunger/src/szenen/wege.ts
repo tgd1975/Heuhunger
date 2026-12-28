@@ -1,5 +1,5 @@
 import type * as Phaser from 'phaser';
-import { alleLevel, gartenNach, istGarten, naechstes, reihenfolge } from '../leveldaten';
+import { alleLevel, gartenNach, istGarten, naechstes, nurZuZweit, reihenfolge } from '../leveldaten';
 import { aktuelleRunde } from '../runde';
 import { stand, type Listenart } from '../spielstand';
 
@@ -30,7 +30,7 @@ export function zumGarten(szene: Phaser.Scene): void {
 }
 
 export interface Geschichtsziel {
-  name: 'vorspann' | 'garten';
+  name: 'vorspann' | 'vorspann_zuzweit' | 'garten';
   /** Dieses Level folgt danach. */
   level: string;
 }
@@ -38,8 +38,15 @@ export interface Geschichtsziel {
 /** Wohin es nach dem Eintrag in die Bestenliste geht. */
 export type Danach = 'weiter' | 'nochmal' | 'karte' | 'garten';
 
+/** Was vor diesem Level erzählt wird, wenn man es noch nicht kennt. */
+function geschichteVor(id: string): Geschichtsziel['name'] | undefined {
+  if (id === reihenfolge.geschichte[0]) return 'vorspann';
+  if (id === nurZuZweit[0]) return 'vorspann_zuzweit';
+  return istGarten(id) ? 'garten' : undefined;
+}
+
 export function insLevel(szene: Phaser.Scene, id: string): void {
-  const name = id === reihenfolge.geschichte[0] ? 'vorspann' : istGarten(id) ? 'garten' : undefined;
+  const name = geschichteVor(id);
   if (name && !stand.gesehen.includes(name)) szene.scene.start(SZENE.geschichte, { name, level: id } satisfies Geschichtsziel);
   // Zu zweit wird vor jedem Garten gefragt, ob gemeinsam oder um die Wette.
   else if (aktuelleRunde() && istGarten(id)) szene.scene.start(SZENE.gartenwahl, { id });
@@ -52,7 +59,7 @@ export function zumRekord(szene: Phaser.Scene, level: string, punkte: number, da
 
 /** Nach einem geschafften Level der Geschichte: das nächste, am Schluss der Abspann. */
 export function weiterNach(szene: Phaser.Scene, id: string): void {
-  const folgt = naechstes(id);
+  const folgt = naechstes(id, aktuelleRunde() !== undefined);
   if (folgt === undefined) szene.scene.start(SZENE.abspann);
   else if (alleLevel.has(folgt)) insLevel(szene, folgt);
   else zurKarte(szene, id);

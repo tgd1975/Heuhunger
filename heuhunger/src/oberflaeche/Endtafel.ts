@@ -1,6 +1,6 @@
 import type * as Phaser from 'phaser';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
-import { leveltext } from '../leveldaten';
+import { leveltext, platzVon } from '../leveldaten';
 import type { Auszeichnungen } from '../spielstand';
 import { geraeusch } from '../../../gemeinsam/ton';
 import { Auswahlliste, type Listenpunkt } from './Auswahlliste';
@@ -25,7 +25,7 @@ export class Endtafel {
 
   constructor(szene: Phaser.Scene, id: string, geholt: Auszeichnungen, zahlen: Record<keyof Auszeichnungen, string>, zeilen: string[], wege: Listenpunkt[]) {
     this.tafel = new Holztafel(szene, B, OBEN + zeilen.length * 10 + 8 + Auswahlliste.hoehe(wege.length));
-    this.tafel.schreibe(6, `${id}  ${leveltext(id).name}`);
+    this.tafel.schreibe(6, `${platzVon(id)}  ${leveltext(id).name}`);
     ORDEN.forEach(({ art, bild }, i) => {
       const x = Math.round(B / 2 + (i - 1) * SPALTE);
       this.tafel.grund.fillStyle(FARBE.holzDunkel).fillRect(x - 15, 21, 30, 26);

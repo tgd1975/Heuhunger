@@ -4,6 +4,15 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Heuhunger zu zweit beginnt jetzt bei 1-1: vier eigene Level für Welt 1, in denen Muffin unten und Brownie oben geht und jeder dem anderen den Weg aufmacht. Das Alleinspiel bleibt, wie es war.
+
+### Behoben
+
+- Nach einem Level zu zweit fehlten im nächsten Level allein und nach „Allein weiter“ die Leiste oben und die Hinweise unten.
+- Wer in 1-3 in der Grube unter dem hohlen Boden herumhüpfte, konnte ganz selten darin eingeschlossen werden.
+
 ## 0.5.0 – 2026-12-27
 
 ### Neu

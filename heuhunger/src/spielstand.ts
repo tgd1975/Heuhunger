@@ -1,6 +1,6 @@
 import { richteTonEin } from '../../gemeinsam/ton';
 import garten from '../daten/garten.json';
-import { reihenfolge } from './leveldaten';
+import { fuerZwei, reihenfolge } from './leveldaten';
 import { gesamtliste, type Eintrag } from './rangliste';
 
 export interface Auszeichnungen {
@@ -75,7 +75,7 @@ export function istLevelFrei(id: string): boolean {
   if (allesFrei) return true;
   const beet = garten.level.find((l) => l.id === id);
   // Wer dort schon gespielt hat, behält den Zugang, auch wenn sich die Regel geändert hat.
-  if (beet) return stand.geschafft.includes(beet.nach) || rekorde(id).length > 0 || rekorde(id, 'zuzweit').length > 0;
+  if (beet) return stand.geschafft.includes(beet.nach) || stand.geschafft.includes(fuerZwei(beet.nach)) || rekorde(id).length > 0 || rekorde(id, 'zuzweit').length > 0;
   const platz = reihenfolge.geschichte.indexOf(id);
   return platz === 0 || stand.geschafft.includes(id) || stand.geschafft.includes(reihenfolge.geschichte[platz - 1]);
 }

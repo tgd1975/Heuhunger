@@ -28,7 +28,8 @@ Ein Ordner mit `index.html` ist ein eigenes Spiel und wird von selbst mitgebaut.
 - `heuhunger/src/welt/` Simulation · `heuhunger/src/szenen/` Bildschirme · `heuhunger/src/darstellung/` Welt zeichnen · `heuhunger/src/oberflaeche/` Tafeln und Schrift · `heuhunger/src/eingabe/` Geräte · `gemeinsam/ton/` Musik und Geräusche · `heuhunger/src/dev/` nur Entwicklung
 - `heuhunger/daten/level/` Karten und Reihenfolge, Zeichenlegende in [docs/levelkarten.md](docs/levelkarten.md) · `heuhunger/daten/texte/` Texte · `heuhunger/daten/*.json` Werte
 - Zu zweit: `heuhunger/src/runde.ts` (wer wo sitzt), `heuhunger/src/welt/ZuZweit.ts` (Regeln), `heuhunger/src/darstellung/Doppelblick.ts` (Kameras) · `heuhunger/daten/zuzweit.json`, `heuhunger/daten/texte/zuzweit.json`
-- `heuhunger/tests/Spieler.ts` spielt Level im Test, `heuhunger/tests/Paar.ts` zu zweit · `werkzeuge/` Grafik und Release
+- Welt 1 zu zweit: eigene Level `z1-1` bis `z1-4` in `heuhunger/daten/level-zuzweit/`, sie ersetzen 1-1 bis 1-4 (`statt` in `zuzweit.json`). Regeln für getrennte Wege in `heuhunger/src/welt/Getrennt.ts`
+- `heuhunger/tests/Spieler.ts` spielt Level im Test, `heuhunger/tests/Paar.ts` zu zweit, `heuhunger/tests/Loeser.ts` findet selbst einen Weg und prüft so auf Sackgassen · `werkzeuge/` Grafik und Release
 
 ## Befehle
 

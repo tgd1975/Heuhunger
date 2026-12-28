@@ -4,7 +4,7 @@ Browserspiele mit zwei Meerschweinchen. Teil 1 ist **Heuhunger**, dazu kommen **
 
 ## Heuhunger
 
-Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. Die Meerschweinchen Muffin und Brownie machen sich auf die Suche. Muffin ist vorsichtig und kriecht unter fast alles, Brownie ist neugierig und macht Männchen. Anfangs sind sie allein unterwegs, später kommen sie nur zu zweit weiter.
+Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. Die Meerschweinchen Muffin und Brownie machen sich auf die Suche. Muffin ist vorsichtig und kriecht unter fast alles, Brownie ist neugierig und macht Männchen. Anfangs sind sie allein unterwegs, später kommen sie nur zu zweit weiter. Spielen zwei Personen, sind beide von Anfang an dabei: In Welt 1 geht Muffin unten und Brownie oben.
 
 - **Spielen:** https://tgd1975.github.io/Heuhunger/
 - **Vorschau** auf den Stand in Arbeit: https://tgd1975.github.io/Heuhunger/vorschau/
@@ -24,7 +24,7 @@ Ein Jump-and-Run im Browser. Putztag: Das Gehege ist leer und das Heu ist weg. D
 | Menü | P oder Esc | Start | Pausezeichen |
 | Ton aus und an | M | in der Pause | Lautsprecher |
 
-Zu zweit an einem Gerät (ab 2-1, sobald man allein bis 4-4 durchgespielt hat) hat jede Person ihren eigenen Platz:
+Zu zweit an einem Gerät (sobald man allein bis 4-4 durchgespielt hat, dann von 1-1 an) hat jede Person ihren eigenen Platz:
 
 | | Linke Tasten | Rechte Tasten | Gamepad | Tablet |
 |---|---|---|---|---|

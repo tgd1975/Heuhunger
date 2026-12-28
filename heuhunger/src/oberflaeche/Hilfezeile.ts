@@ -63,6 +63,8 @@ export class Hilfezeile {
     if (this.erklaert) return '';
     this.erklaert = true;
     const { karte, level, roboter, funde } = this.welt;
+    // Hier schaut Muffin für Brownie, da zählt nur eines.
+    if (level.blickNoetig) return hinweise.gesehen_hohl;
     return [
       karte.enthaelt('f') && hinweise.gesehen_hohl,
       level.verbindungen && hinweise.gesehen_linien,

@@ -8,6 +8,8 @@ export interface Gatter {
   unten: number;
   /** 0 = zu, 1 = ganz oben. */
   offen: number;
+  /** Oben eingerastet: geht nicht mehr zu. */
+  rastet: boolean;
 }
 
 export interface Steg extends Rechteck {
