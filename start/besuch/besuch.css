@@ -1,0 +1,15 @@
+/* Liegt über der ganzen Seite, auch über dem, was man erst beim Scrollen sieht. */
+#besuch {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#besuch i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 100%;
+  image-rendering: pixelated;
+}

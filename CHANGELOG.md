@@ -15,6 +15,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 - Zehn Pfoten: Salatsturm, ab Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
 - Zehn Pfoten: Beim Finden und beim Abtippen des Briefs zeigen die Hände immer, welcher Finger dran ist. Bei Großbuchstaben auch den für die Umschalttaste.
 - Hatschi!: Vor dem Sockenkönig und dem Oberlurch gibt es einen kurzen Auftritt. Die eigene Figur macht vor, wie man sie besiegt und wie man ausweicht. Mit jeder Taste geht es weiter, Esc überspringt.
+- Hauptseite: Muffin und Brownie treiben sich zwischen den Kacheln herum. Sie laufen, kriechen, springen, machen Männchen und klettern an den Seiten hinauf. Einfach so.
 
 ### Behoben
 
