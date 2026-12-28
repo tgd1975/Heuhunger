@@ -6,7 +6,7 @@
   "verbindungen": {"t": ["1"], "h": ["5"]},
   "texte": [
     {"wer": "muffin", "x": 7, "text": "GURKE. ICH ZÄHLE EINE SCHEIBE. NOCH."},
-    {"wer": "brownie", "x": 12, "text": "DIE ROLLT JA! BLEIB STEHEN, ESSEN!"},
+    {"wer": "brownie", "x": 12, "text": "DIE ROLLT JA! BLEIB STEHEN, JAUSE!"},
     {"wer": "muffin", "x": 31, "text": "HOHL. ALLES HOHL. ICH ZEIG DIR, WO DU HINSTEIGEN KANNST."},
     {"wer": "brownie", "x": 54, "text": "EIN HEBEL FÜR MUFFIN. ALSO FÜR MICH, FÜR MUFFIN."}
   ],
