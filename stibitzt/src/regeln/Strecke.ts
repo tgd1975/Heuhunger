@@ -1,8 +1,9 @@
-import regeln from '../../daten/regeln.json';
+import schleichen from '../../daten/arten/schleichen.json';
+import { catmullRom, weglaengen } from './kurve';
 import { abstand, klemme, mische, zwischen } from './rechnen';
 import type { Ort, Zufall } from './typen';
 
-const S = regeln.schleichen;
+const S = schleichen;
 /** So viele Stützpunkte liegen zwischen zwei Bögen */
 const FEIN = 20;
 
@@ -14,12 +15,12 @@ export class Strecke {
   readonly halb: number;
   readonly laenge: number;
   /** Weglänge vom Anfang bis zu jedem Punkt */
-  private readonly bis: number[] = [0];
+  private readonly bis: number[];
 
   constructor(startY: number, nachRechts: boolean, schwierigkeit: number, zufall: Zufall) {
     this.halb = mische(S.halb, schwierigkeit);
     this.legeWeg(startY, nachRechts, mische(S.hub, schwierigkeit), zufall);
-    for (let i = 1; i < this.punkte.length; i++) this.bis.push(this.bis[i - 1] + abstand(this.punkte[i - 1], this.punkte[i]));
+    this.bis = weglaengen(this.punkte);
     this.laenge = this.bis[this.bis.length - 1];
     this.stelleGlaeser();
   }
@@ -64,7 +65,7 @@ export class Strecke {
       const i = Math.min(S.bogen - 2, Math.floor(n / FEIN));
       const t = n / FEIN - i;
       const [a, b, c, d] = [y(i - 1), y(i), y(i + 1), y(i + 2)];
-      const hoehe = b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
+      const hoehe = catmullRom(a, b, c, d, t);
       this.punkte.push({ x: von + ((bis - von) * n) / stuecke, y: klemme(hoehe, S.obenY, S.untenY) });
     }
   }

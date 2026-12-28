@@ -1,12 +1,19 @@
 import regeln from '../../daten/regeln.json';
+import { Leuchten } from './Leuchten';
 import { stueckpunkte } from './punkte';
 import { klemme } from './rechnen';
 import { Schleichen } from './Schleichen';
 import { Schnappen } from './Schnappen';
 import { Tragen } from './Tragen';
 import type { Ereignis, Griff, Griffart, Ort, Umfeld, Zufall } from './typen';
+import { WERTE } from './werte';
 
-const GRIFFE: Record<Griffart, new (umfeld: Umfeld) => Griff> = { schnappen: Schnappen, schleichen: Schleichen, tragen: Tragen };
+const GRIFFE: Record<Griffart, new (umfeld: Umfeld) => Griff> = {
+  schnappen: Schnappen,
+  schleichen: Schleichen,
+  tragen: Tragen,
+  leuchten: Leuchten,
+};
 const { laerm: L, schwierigkeit: S } = regeln;
 
 /** Eine Runde mit einem Griff: Zeit, Lärm, Punkte und wie knifflig es gerade ist. Ohne Bild und Ton. */
@@ -19,6 +26,8 @@ export class Runde implements Umfeld {
   geklirrt = 0;
   gefiept = 0;
   entwischt = 0;
+  /** Fiepen, die auch ein Fehlversuch waren */
+  vergeigt = 0;
   /** Wird es zu laut, geht das Licht an */
   laerm = 0;
   /** So lange ist es noch hell */
@@ -36,7 +45,10 @@ export class Runde implements Umfeld {
     readonly zufall: Zufall,
     /** Wo die letzte Runde aufgehört hat, 0 bis 1 */
     koennen = 0,
+    /** Wo die Maus gerade ist, falls man es schon weiß. Die Spielart richtet sich beim Anlegen danach. */
+    zeiger?: Ort,
   ) {
+    if (zeiger) this.zeiger = zeiger;
     this.schwierigkeit = klemme(koennen * S.mitnehmen, 0, 1);
     this.griff = new GRIFFE[art](this);
   }
@@ -61,6 +73,15 @@ export class Runde implements Umfeld {
   lasse(ort: Ort): void {
     this.bewege(ort);
     if (this.wach) this.griff.lasse(ort);
+  }
+
+  drueckeRechts(ort: Ort): void {
+    this.bewege(ort);
+    if (this.wach) this.griff.drueckeRechts?.(ort);
+  }
+
+  drehe(rasten: number): void {
+    if (this.wach) this.griff.drehe?.(rasten);
   }
 
   schritt(ms: number): void {
@@ -107,9 +128,13 @@ export class Runde implements Umfeld {
     this.horche();
   }
 
-  /** Lärm, aber kein Fehlgriff: Die Serie bleibt, und als Versuch zählt es nicht. */
+  /** Lärm. Meistens kein Fehlgriff: Die Serie bleibt, und als Versuch zählt es nicht. */
   fiepe(ort: Ort, wer: string): void {
     this.gefiept++;
+    if (WERTE[this.art].fiepZaehlt) {
+      this.vergeigt++;
+      this.serie = 0;
+    }
     this.passeAn(S.fiep);
     this.melde({ art: 'fiept', ort: { x: ort.x, y: ort.y }, wer, laerm: ++this.laerm });
     this.horche();

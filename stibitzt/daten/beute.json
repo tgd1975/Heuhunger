@@ -14,5 +14,6 @@
     { "bild": "gurke_0", "b": 12, "h": 12 },
     { "bild": "kohlrabi_0", "b": 14, "h": 23 }
   ],
-  "schleichen": ["paprika_0", "karotte_0", "gurke_0", "kohlrabi_0", "fenchel_0"]
+  "schleichen": ["paprika_0", "karotte_0", "gurke_0", "kohlrabi_0", "fenchel_0"],
+  "leuchten": ["paprika_0", "karotte_0", "gurke_0", "fenchel_0", "salat"]
 }

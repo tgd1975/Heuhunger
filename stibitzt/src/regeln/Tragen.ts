@@ -1,10 +1,10 @@
 import beute from '../../daten/beute.json';
-import regeln from '../../daten/regeln.json';
+import tragen from '../../daten/arten/tragen.json';
 import { Handweg } from './Handweg';
 import { abstand, eines, inEllipse, mische, schritte, zwischen } from './rechnen';
 import type { Beute, Griff, Ort, Umfeld } from './typen';
 
-const T = regeln.tragen;
+const T = tragen;
 
 export interface Stueck extends Ort {
   nr: number;
@@ -66,7 +66,7 @@ export class Tragen implements Griff {
     if (!stueck) return;
     this.getragen = undefined;
     // Wer nur klickt, weiß noch nicht, dass man halten muss. Das ist kein Lärm.
-    if (abstand(ort, this.von) <= T.tippPixel) return this.umfeld.melde({ art: 'nur_getippt', ort: stueck });
+    if (abstand(ort, this.von) <= T.tippPixel) return this.umfeld.melde({ art: 'hinweis', ort: stueck, text: 'halten' });
     const { breite, hoehe, rand } = T.schuessel;
     const s = this.schuesseln.find((k) => inEllipse(ort, k, breite + rand * 2, hoehe + rand * 2));
     if (!s) return this.umfeld.klirre(ort);

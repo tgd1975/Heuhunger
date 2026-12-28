@@ -3,6 +3,7 @@ import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { geraeusch } from '../../../gemeinsam/ton';
 import type { Effekte } from '../darstellung/Effekte';
 import type { Ereignis, Griffart } from '../regeln/typen';
+import { WERTE } from '../regeln/werte';
 import { texte } from '../texte';
 
 const GOLD = 0xfcd448;
@@ -15,10 +16,11 @@ export function reagiere(e: Ereignis, griff: Griffart, effekte: Effekte): void {
       break;
     case 'gelungen': {
       const feier = e.serie % ansicht.serieFeierAlle === 0;
+      const { frisst } = WERTE[griff];
       effekte.schreibe(e.ort, `+${e.punkte}`, feier ? GOLD : FARBE.hell);
-      if (feier || griff === 'tragen') effekte.herzen(e.ort, feier ? 4 : 1);
+      if (feier || frisst) effekte.herzen(e.ort, feier ? 4 : 1);
       geraeusch(feier ? 'ernte' : 'salat');
-      if (griff === 'tragen') geraeusch('knabbern');
+      if (frisst) geraeusch('knabbern');
       break;
     }
     case 'verpasst':
@@ -34,8 +36,8 @@ export function reagiere(e: Ereignis, griff: Griffart, effekte: Effekte): void {
     case 'genommen':
       geraeusch('blatt');
       break;
-    case 'nur_getippt':
-      effekte.schreibe(e.ort, texte.halten, GOLD, ansicht.hinweisMs);
+    case 'hinweis':
+      effekte.schreibe(e.ort, texte[e.text], GOLD, ansicht.hinweisMs);
       break;
     case 'mag_nicht':
       effekte.schreibe(e.ort, texte.mag_nicht, 0xf0946c);

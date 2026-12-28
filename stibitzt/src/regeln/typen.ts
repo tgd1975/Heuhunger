@@ -1,9 +1,11 @@
+import type texte from '../../daten/texte.json';
+
 export interface Ort {
   x: number;
   y: number;
 }
 /** Eine Kennung aus daten/griffe.json */
-export type Griffart = 'schnappen' | 'schleichen' | 'tragen';
+export type Griffart = 'schnappen' | 'schleichen' | 'tragen' | 'leuchten';
 /** Liefert Zahlen von 0 bis unter 1. Im Spiel Math.random, im Test ein wiederholbarer Würfel. */
 export type Zufall = () => number;
 
@@ -14,6 +16,9 @@ export interface Beute {
   h: number;
 }
 
+/** Die Kennung eines einzeiligen Textes aus daten/texte.json */
+export type Hinweis = { [K in keyof typeof texte]: (typeof texte)[K] extends string ? K : never }[keyof typeof texte];
+
 export type Ereignis =
   | { art: 'neu' }
   | { art: 'gelungen'; ort: Ort; punkte: number; serie: number }
@@ -22,7 +27,8 @@ export type Ereignis =
   | { art: 'fiept'; ort: Ort; wer: string; laerm: number }
   | { art: 'los'; ort: Ort }
   | { art: 'genommen'; ort: Ort }
-  | { art: 'nur_getippt'; ort: Ort }
+  /** Ein Irrtum über die Bedienung: kein Lärm, aber ein Wort dazu */
+  | { art: 'hinweis'; ort: Ort; text: Hinweis }
   | { art: 'mag_nicht'; ort: Ort; wer: string }
   | { art: 'licht_an' }
   | { art: 'licht_aus' }
@@ -38,16 +44,22 @@ export interface Umfeld {
   gelungen(ort: Ort, ms: number, ruhe: number): void;
   verpasst(ort: Ort): void;
   klirre(ort: Ort): void;
-  /** Wem es zu lange dauert, der macht auch Lärm */
+  /** Wem es zu lange dauert, der macht auch Lärm. Ob es auch als Fehlversuch zählt, steht bei der Spielart */
   fiepe(ort: Ort, wer: string): void;
   melde(e: Ereignis): void;
 }
 
-/** Eine Art, mit der Maus umzugehen. Bekommt nur Zeigerbewegung, Taste und Zeit. */
+/**
+ * Eine Art, mit der Maus umzugehen. Bekommt nur Zeigerbewegung, Tasten, Rad und Zeit.
+ * `druecke` und `lasse` sind die linke Taste. Was eine Spielart nicht braucht, lässt sie weg: Dann passiert nichts.
+ */
 export interface Griff {
   bewege(von: Ort, nach: Ort): void;
   druecke(ort: Ort): void;
   lasse(ort: Ort): void;
+  drueckeRechts?(ort: Ort): void;
+  /** Rad in Rasten, auch Bruchteile. Größer als 0 heißt zu sich, also hinunter */
+  drehe?(rasten: number): void;
   schritt(ms: number): void;
   /** Licht an oder Pause: Was gerade läuft, wird abgebrochen und kostet nichts. */
   unterbrich(): void;

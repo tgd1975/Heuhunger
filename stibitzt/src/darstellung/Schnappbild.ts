@@ -1,6 +1,6 @@
 import type * as Phaser from 'phaser';
 import ansicht from '../../daten/ansicht.json';
-import regeln from '../../daten/regeln.json';
+import schnappen from '../../daten/arten/schnappen.json';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import type { Schnappen } from '../regeln/Schnappen';
 import type { Ereignis } from '../regeln/typen';
@@ -30,7 +30,7 @@ export class Schnappbild implements Griffbild {
       this.nr = z?.nr ?? 0;
     }
     if (!z || !this.bild) return;
-    const rest = Math.max(0, 1 - Math.max(0, z.alter - z.bleibt) / regeln.schnappen.gehtMs);
+    const rest = Math.max(0, 1 - Math.max(0, z.alter - z.bleibt) / schnappen.gehtMs);
     const faellt = Math.max(0, 1 - z.alter / PLUMPS.ms) * PLUMPS.hoch;
     this.bild.setPosition(z.x, z.y - faellt).setAlpha(rest);
     // Rollt es, wackelt es dabei.

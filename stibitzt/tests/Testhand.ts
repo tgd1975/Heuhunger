@@ -1,3 +1,4 @@
+import { Leuchten } from '../src/regeln/Leuchten';
 import { abstand } from '../src/regeln/rechnen';
 import { Runde } from '../src/regeln/Runde';
 import { Schleichen } from '../src/regeln/Schleichen';
@@ -27,6 +28,9 @@ export interface Koennen {
   zittern: number;
 }
 
+/** Wer etwas Bewegtes verfolgt, schwankt weiter als beim Hinfahren. */
+const LAMPE_SCHWANKT = 3;
+
 export const GEUEBT: Koennen = { tempo: 420, schleichtempo: 95, reaktionMs: 230, zittern: 1.5 };
 export const ANFAENGER: Koennen = { tempo: 190, schleichtempo: 45, reaktionMs: 450, zittern: 5 };
 export const FAHRIG: Koennen = { tempo: 500, schleichtempo: 170, reaktionMs: 150, zittern: 22 };
@@ -39,6 +43,8 @@ export class Testhand {
   private wartet = 0;
   private fehler: Ort = { x: 0, y: 0 };
   private vorhaben = '';
+  /** Wo Muffin gerade erst war: Die Hand sieht ihn mit Verspätung */
+  private readonly gesehen: Ort[] = [];
   private readonly zufall: () => number;
 
   constructor(art: Griffart, private readonly kann: Koennen, saat = 1, koennen = 0) {
@@ -65,6 +71,17 @@ export class Testhand {
     if (griff instanceof Schnappen) this.schnappe(griff);
     else if (griff instanceof Schleichen) this.schleiche(griff);
     else if (griff instanceof Tragen) this.trage(griff);
+    else if (griff instanceof Leuchten) this.leuchte(griff);
+  }
+
+  /** Mit der Lampe hinterher: eine halbe Schrecksekunde zu spät und nie ganz ruhig. */
+  private leuchte(g: Leuchten): void {
+    this.gesehen.push(g.muffin);
+    if (this.gesehen.length > Math.round(this.kann.reaktionMs / 2 / SCHRITT) + 1) this.gesehen.shift();
+    const [damals] = this.gesehen;
+    const weit = this.kann.zittern * LAMPE_SCHWANKT;
+    const t = this.runde.zeit;
+    this.gehe({ x: damals.x + Math.sin(t / 410) * weit, y: damals.y + Math.sin(t / 290) * weit }, this.kann.tempo);
   }
 
   private schnappe({ ziel }: Schnappen): void {

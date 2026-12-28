@@ -1,0 +1,19 @@
+{
+  "vonX": 34,
+  "bisX": 286,
+  "obenY": 54,
+  "untenY": 144,
+  "bogen": 6,
+  "hub": [26, 50],
+  "halb": [16, 8],
+  "glas": 7,
+  "einstieg": 8,
+  "atemMs": 350,
+  "schnellMs": 2600,
+  "langsamMs": 9000,
+  "zeilen": ["geklirrt", "serie"],
+  "note": {
+    "ruhe": { "flott": 0.68, "ueben": 0.5 },
+    "tempoMs": { "flott": 4200, "ueben": 8000 }
+  }
+}

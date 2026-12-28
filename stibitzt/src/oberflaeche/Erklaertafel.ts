@@ -15,7 +15,8 @@ export function zeigeErklaerung(szene: Phaser.Scene, griff: Griffart, los: () =>
   tafel.schreibe(8, texte.griffe[griff].name, FARBE.tafel);
   tafel.schreibe(22, texte.erklaerung[griff]);
   tafel.add(szene.add.graphics().fillStyle(FARBE.holzDunkel).fillRect(12, 54, B - 24, 1));
-  tafel.schreibe(61, texte.laerm, FARBE.tafel);
+  const eigener = (texte.laerm_bei as Partial<Record<Griffart, string[]>>)[griff];
+  tafel.schreibe(61, eigener ?? texte.laerm, FARBE.tafel);
   const x = Math.round((B - KNOPF.b) / 2);
   const y = H - KNOPF.h - 6;
   const schliesse = (was: () => void) => () => {

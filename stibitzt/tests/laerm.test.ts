@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import regeln from '../daten/regeln.json';
+import tragen from '../daten/arten/tragen.json';
+import schnappen from '../daten/arten/schnappen.json';
 import { Runde } from '../src/regeln/Runde';
 import type { Schnappen } from '../src/regeln/Schnappen';
 import type { Tragen } from '../src/regeln/Tragen';
@@ -32,7 +34,7 @@ test('nach dem Licht ist es wieder still und dunkel, die Uhr ist weitergelaufen'
 
 test('die Beute bleibt, auch wenn es klirrt', () => {
   const runde = new Runde('schnappen', wuerfel(1));
-  runde.schritt(regeln.schnappen.ersterMs);
+  runde.schritt(schnappen.ersterMs);
   const { x, y } = (runde.griff as Schnappen).ziel!;
   runde.druecke({ x, y });
   const { punkte } = runde;
@@ -67,7 +69,7 @@ describe('mitten im Tragen', () => {
     griff.unterbrich();
     runde.lasse({ x: 160, y: 150 });
     expect(griff.getragen).toBeUndefined();
-    expect(griff.stuecke).toHaveLength(regeln.tragen.stuecke);
+    expect(griff.stuecke).toHaveLength(tragen.stuecke);
     expect(runde.nimmEreignisse()).toEqual([]);
   });
 
