@@ -21,7 +21,7 @@ export class Sturm extends Blattregen {
   private zuletzt: string[] = [];
 
   constructor(geschafftBis: number, tasten: Tastenwerte, zufall: Zufall) {
-    super(false, tasten, zufall, W.fallzeitMs, W.abstand);
+    super(tasten, zufall, W.fallzeitMs, W.abstand);
     this.alle = sturmwoerter(geschafftBis);
     this.laengstes = Math.min(W.laenge.hoechstens, Math.max(...this.alle.map((w) => w.length)));
   }

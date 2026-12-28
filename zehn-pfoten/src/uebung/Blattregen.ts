@@ -19,7 +19,10 @@ export type Regenereignis =
   | { art: 'blatt' | 'landet'; blatt: Blatt }
   | { art: 'gefangen'; blatt: Blatt; punkte: number };
 
-/** Salatblätter mit Wörtern. Gefangenes bringt mehr, Gelandetes frisst Muffin. Wort, Tempo und Ende regeln die Spielarten. */
+/**
+ * Salatblätter mit Wörtern. Gefangenes bringt mehr, Gelandetes frisst Muffin. Wort, Tempo und Ende regeln die Spielarten.
+ * Die Wörter stehen immer groß da, die Umschalttaste braucht man nie.
+ */
 export abstract class Blattregen {
   readonly blaetter: Blatt[] = [];
   ziel?: Blatt;
@@ -37,7 +40,6 @@ export abstract class Blattregen {
    * @param abstand So weit muss das letzte Blatt gefallen sein, bis das nächste kommt.
    */
   constructor(
-    protected readonly genau: boolean,
     protected readonly tasten: Tastenwerte,
     protected readonly zufall: Zufall,
     public fallzeit: number,
@@ -74,10 +76,10 @@ export abstract class Blattregen {
     if (!this.ziel) {
       if (z === ' ') return { antwort: 'egal' };
       this.ziel = this.blaetter
-        .filter((b) => b.zeile.soll !== undefined && passt(b.zeile.soll, z, this.genau))
+        .filter((b) => b.zeile.soll !== undefined && passt(b.zeile.soll, z, false))
         .sort((a, b) => b.weg - a.weg)[0];
       if (!this.ziel) return { antwort: this.blaetter.length ? 'falsch' : 'egal' };
-      if (this.ziel.zeile.stelle === 0) this.ziel.zeile = new Tippzeile(this.ziel.wort, this.genau, this.tasten, jetzt - this.schnitt());
+      if (this.ziel.zeile.stelle === 0) this.ziel.zeile = new Tippzeile(this.ziel.wort, false, this.tasten, jetzt - this.schnitt());
     }
     const blatt = this.ziel;
     const antwort = blatt.zeile.tippe(z, jetzt);
@@ -113,7 +115,7 @@ export abstract class Blattregen {
     const bahnen = [...Array(BAHNEN).keys()].filter((b) => b !== this.letzte);
     const bahn = bahnen[Math.floor(this.zufall() * bahnen.length)];
     this.letzte = bahn;
-    const blatt: Blatt = { nr: this.gefallen, wort, bahn, weg: 0, zeile: new Tippzeile(wort, this.genau, this.tasten, 0) };
+    const blatt: Blatt = { nr: this.gefallen, wort, bahn, weg: 0, zeile: new Tippzeile(wort, false, this.tasten, 0) };
     this.gefallen += 1;
     this.blaetter.push(blatt);
     this.beiBlatt();

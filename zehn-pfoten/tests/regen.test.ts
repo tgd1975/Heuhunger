@@ -4,7 +4,7 @@ import { lektionen } from '../src/uebung/lektionen';
 import type { Blattregen } from '../src/uebung/Blattregen';
 import { Regen } from '../src/uebung/Regen';
 import { Sturm } from '../src/uebung/Sturm';
-import { klein } from '../src/uebung/zeichen';
+import { gross, klein } from '../src/uebung/zeichen';
 import { zufallsfolge } from './hilfen';
 
 const BILD = 16;
@@ -76,6 +76,17 @@ describe('Salatregen', () => {
       expect(fange(2000).gefressen, String(nr)).toBe(0);
       const langsam = fange(3000);
       expect(langsam.gefangen, String(nr)).toBeGreaterThan(langsam.gefressen);
+    }
+  });
+
+  it('zeigt in jeder Lektion nur Großbuchstaben und verlangt nie die Umschalttaste', () => {
+    for (const { nr } of lektionen) {
+      const r = new Regen(nr, {}, zufallsfolge(nr));
+      r.aktualisiere(BILD);
+      const [blatt] = r.blaetter;
+      expect(blatt.zeile.anzeige).toBe([...blatt.wort].map(gross).join(''));
+      for (const z of klein(blatt.wort)) r.tippe(z, 1);
+      expect(r.gefangen, String(nr)).toBe(1);
     }
   });
 

@@ -1,6 +1,5 @@
 import werte from '../../daten/werte.json';
 import { Blattregen } from './Blattregen';
-import { zaehltGross } from './lektionen';
 import type { Tastenwerte } from './tastenwerte';
 import { vorrat, waehleEintraege } from './Woerter';
 import type { Zufall } from './zufall';
@@ -16,7 +15,7 @@ export class Regen extends Blattregen {
 
   /** @param fallzeit Startwert in Millisekunden, meist vom letzten Mal. */
   constructor(private readonly nr: number, tasten: Tastenwerte, zufall: Zufall, fallzeit: number = W.fallzeitMs) {
-    super(zaehltGross(nr), tasten, zufall, begrenzt(fallzeit), W.abstand);
+    super(tasten, zufall, begrenzt(fallzeit), W.abstand);
   }
 
   get fertig(): boolean {
