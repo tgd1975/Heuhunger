@@ -11,6 +11,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 - Stibitzt!: neue Spielart „Kurbeln“. Mit dem Mausrad fährt man einen Korb am Küchenregal auf und ab und hält ihn beim leuchtenden Streifen still, dann rollt das Gemüse hinein. Wer zu weit dreht, stößt ans Glas.
 - Stibitzt!: „Der große Coup“. Alle sechs Spielarten in einer Runde, immer nur kurz. Beim Wechsel steht groß da, was zu tun ist. Am Schluss gibt es ein Festessen und manchmal einen Tipp, was noch Übung braucht.
 
+### Behoben
+
+- Alle Spiele: Klicks und Tipper in der Hilfe und auf die Knöpfe am Rand treffen das Spiel darunter nicht mehr.
+
 ## 0.9.0 – 2026-12-28
 
 ### Bruch

@@ -4,6 +4,7 @@ import texte from '../../daten/texte/de.json';
 import { richteSpielhilfeEin } from '../../../gemeinsam/hilfe/spielhilfe';
 import hilfetexte from '../../../gemeinsam/hilfe/texte.json';
 import { maleKnopf } from '../eingabe/pixelbild';
+import { schirmeAb } from '../../../gemeinsam/eingabe/abschirmen';
 
 let oeffne: (() => void) | undefined;
 
@@ -28,5 +29,6 @@ export function richteHilfeknopfEin(spiel: Phaser.Game): void {
   document.body.append(knopf);
   // Den Fokus nicht nehmen, sonst löst die Leertaste den Knopf aus.
   knopf.addEventListener('mousedown', (e) => e.preventDefault());
+  schirmeAb(knopf);
   knopf.addEventListener('click', zeigeHilfe);
 }

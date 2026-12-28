@@ -1,5 +1,6 @@
 import '../seite/lesetext.css';
 import './hilfe.css';
+import { schirmeAb } from '../eingabe/abschirmen';
 import { lausche } from './padlauscher';
 import texte from './texte.json';
 import type { Hilfeabschnitt, Hilfetext } from './typen';
@@ -55,7 +56,7 @@ function verweis(text: string, ziel: string, fremd = false): HTMLAnchorElement {
 
 /**
  * Baut die Hilfetafel und gibt zurück, womit man sie öffnet. F1 geht überall.
- * Solange sie offen ist, bekommt das Spiel keine Tasten.
+ * Solange sie offen ist, bekommt das Spiel keine Tasten und keine Klicks.
  */
 export function richteHilfeEin(hilfe: Hilfetext, wege: Hilfewege): () => void {
   const tafel = neu('dialog');
@@ -74,6 +75,7 @@ export function richteHilfeEin(hilfe: Hilfetext, wege: Hilfewege): () => void {
   fuss.append(verweis(texte.impressum, `${wege.wurzel}impressum/`), verweis(texte.melden, texte.melden_adresse, true), zu);
   tafel.append(inhalt, fuss);
   document.body.append(tafel);
+  schirmeAb(tafel);
 
   let lauscher: (() => void) | undefined;
   const schliesse = (): void => tafel.close();
