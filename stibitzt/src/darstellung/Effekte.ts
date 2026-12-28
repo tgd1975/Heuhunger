@@ -11,6 +11,8 @@ const { zahlen } = ansicht.ebenen;
 /** Kurzlebiges: Zahlen, Herzen und Klirrstriche. */
 export class Effekte {
   private wort?: Phaser.GameObjects.Container;
+  /** Was länger stehen bleibt als eine Zahl */
+  private readonly lange = new Set<Phaser.GameObjects.Container>();
 
   constructor(private readonly szene: Phaser.Scene) {}
 
@@ -21,6 +23,10 @@ export class Effekte {
     const oben = Math.max(30, y - 18);
     const zahl = schreibeGross(this.szene, mitte, oben, text, 1, farbe).setDepth(zahlen + 1);
     this.szene.tweens.add({ targets: zahl, y: oben - 9, duration: dauer, ease: 'Quad.easeOut', onComplete: () => zahl.destroy() });
+    if (dauer > ansicht.zahlMs) {
+      this.lange.add(zahl);
+      zahl.once('destroy', () => this.lange.delete(zahl));
+    }
     return zahl;
   }
 
@@ -28,6 +34,14 @@ export class Effekte {
   hinweise(ort: Ort, text: string, farbe: number, dauer: number): void {
     if (this.wort?.active) this.wort.destroy();
     this.wort = this.schreibe(ort, text, farbe, dauer);
+  }
+
+  /** Beim Wechsel: Wörter zur alten Spielart gehen weg. Punkte und Herzen steigen noch fertig auf. */
+  wechsle(): void {
+    for (const wort of this.lange) {
+      this.szene.tweens.killTweensOf(wort);
+      wort.destroy();
+    }
   }
 
   herzen({ x, y }: Ort, anzahl: number): void {

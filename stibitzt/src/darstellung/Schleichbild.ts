@@ -4,6 +4,7 @@ import schleichen from '../../daten/arten/schleichen.json';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import type { Schleichen } from '../regeln/Schleichen';
 import type { Ereignis } from '../regeln/typen';
+import { Ablage } from './Ablage';
 import { Geschirr } from './Geschirr';
 import type { Griffbild } from './Griffbild';
 
@@ -18,15 +19,17 @@ export class Schleichbild implements Griffbild {
   private readonly boden: Phaser.GameObjects.Graphics;
   private readonly spur: Phaser.GameObjects.Graphics;
   private readonly geschirr: Geschirr;
+  private readonly ablage: Ablage;
   private beute?: Phaser.GameObjects.Image;
 
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly griff: Schleichen,
   ) {
-    this.boden = szene.add.graphics().setDepth(ansicht.ebenen.gasse);
-    this.spur = szene.add.graphics().setDepth(ansicht.ebenen.gasse + 1);
-    this.geschirr = new Geschirr(szene);
+    this.ablage = new Ablage(szene);
+    this.boden = this.ablage.lege(szene.add.graphics()).setDepth(ansicht.ebenen.gasse);
+    this.spur = this.ablage.lege(szene.add.graphics()).setDepth(ansicht.ebenen.gasse + 1);
+    this.geschirr = new Geschirr(szene, this.ablage);
   }
 
   aktualisiere(ms: number): void {
@@ -48,6 +51,10 @@ export class Schleichbild implements Griffbild {
     if (e.art === 'klirr') this.geschirr.wackle({ x: Math.round(e.ort.x), y: Math.round(e.ort.y) });
   }
 
+  raeume(): void {
+    this.ablage.raeume();
+  }
+
   private deckeAuf(): void {
     const { strecke, bild, nr } = this.griff;
     this.nr = nr;
@@ -55,6 +62,6 @@ export class Schleichbild implements Griffbild {
     this.boden.clear().fillStyle(GASSE);
     for (const p of strecke.punkte) this.boden.fillCircle(p.x, p.y, strecke.halb);
     this.beute?.destroy();
-    this.beute = neuesBild(this.szene, strecke.ende.x, strecke.ende.y, bild).setDepth(ansicht.ebenen.beute);
+    this.beute = this.ablage.lege(neuesBild(this.szene, strecke.ende.x, strecke.ende.y, bild)).setDepth(ansicht.ebenen.beute);
   }
 }

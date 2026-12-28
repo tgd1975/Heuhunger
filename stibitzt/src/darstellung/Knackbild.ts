@@ -6,6 +6,7 @@ import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import { geraeusch } from '../../../gemeinsam/ton';
 import type { Behaelter, Knacken } from '../regeln/Knacken';
 import type { Ereignis } from '../regeln/typen';
+import { Ablage } from './Ablage';
 import type { Griffbild } from './Griffbild';
 
 const E = ansicht.ebenen;
@@ -23,6 +24,7 @@ export class Knackbild implements Griffbild {
   private bild?: Phaser.GameObjects.Image;
   private readonly maus: Phaser.GameObjects.Image;
   private readonly schatten: Phaser.GameObjects.Graphics;
+  private readonly ablage: Ablage;
   private zeit = 0;
   /** Nach dem ersten Klick gibt die Dose kurz nach */
   private gedrueckt = 0;
@@ -31,8 +33,9 @@ export class Knackbild implements Griffbild {
     private readonly szene: Phaser.Scene,
     private readonly griff: Knacken,
   ) {
-    this.schatten = szene.add.graphics().setDepth(E.gasse);
-    this.maus = szene.add.image(0, 0, 'stibitzt-hilfsmaus').setDepth(E.gaeste).setVisible(false);
+    this.ablage = new Ablage(szene);
+    this.schatten = this.ablage.lege(szene.add.graphics()).setDepth(E.gasse);
+    this.maus = this.ablage.lege(szene.add.image(0, 0, 'stibitzt-hilfsmaus')).setDepth(E.gaeste).setVisible(false);
   }
 
   aktualisiere(ms: number): void {
@@ -56,9 +59,13 @@ export class Knackbild implements Griffbild {
     if (e.art === 'gelungen') this.springAuf();
   }
 
+  raeume(): void {
+    this.ablage.raeume();
+  }
+
   private stelleHin(z: Behaelter | undefined): void {
     this.bild?.destroy();
-    this.bild = z && this.szene.add.image(z.x, z.y, `stibitzt-${z.art}`, bildnr(z.klein, false)).setDepth(E.beute);
+    this.bild = z && this.ablage.lege(this.szene.add.image(z.x, z.y, `stibitzt-${z.art}`, bildnr(z.klein, false))).setDepth(E.beute);
     this.stand = z;
   }
 
@@ -84,7 +91,7 @@ export class Knackbild implements Griffbild {
     bild.setFrame(bildnr(z.klein, true)).setPosition(z.x, z.y).setAlpha(1);
     // Im Bogen zur Seite, zur Bildmitte hin: Oben steigen gerade die Punkte auf.
     const daneben = z.x + (z.x < szene.scale.width / 2 ? 1 : -1) * (z.b / 2 + B.hupfWeit);
-    const gemuese = neuesBild(szene, z.x, z.y, z.bild).setDepth(E.getragen);
+    const gemuese = this.ablage.lege(neuesBild(szene, z.x, z.y, z.bild)).setDepth(E.getragen);
     szene.tweens.add({ targets: gemuese, x: daneben, duration: B.hupfMs * 2 });
     szene.tweens.add({ targets: gemuese, y: z.y - B.hupf, duration: B.hupfMs, ease: 'Quad.easeOut', yoyo: true });
     const weg = { targets: [bild, gemuese], alpha: 0, delay: B.hupfMs * 2, duration: B.wegMs };

@@ -13,6 +13,7 @@ import { Leuchtbild } from '../darstellung/Leuchtbild';
 import { Tragbild } from '../darstellung/Tragbild';
 import { hoereRad, tasteVon } from '../eingabe/maus';
 import { ladeBilder } from '../grafik';
+import { sageAn } from '../oberflaeche/Ansage';
 import { zaehleAn } from '../oberflaeche/Anzaehltafel';
 import { zeigeErklaerung } from '../oberflaeche/Erklaertafel';
 import { schreibeGross } from '../oberflaeche/grossschrift';
@@ -26,7 +27,7 @@ import { Runde } from '../regeln/Runde';
 import type { Schleichen } from '../regeln/Schleichen';
 import type { Schnappen } from '../regeln/Schnappen';
 import type { Tragen } from '../regeln/Tragen';
-import type { Ereignis, Griff, Griffart, Ort } from '../regeln/typen';
+import type { Ereignis, Griff, Griffart, Ort, Rundenart } from '../regeln/typen';
 import { istErklaert, koennen, merkeErklaerung, merkeRunde } from '../spielstand';
 import { texte } from '../texte';
 import { reagiere } from './reaktionen';
@@ -50,10 +51,13 @@ const BILDER: Record<Griffart, (szene: Phaser.Scene, griff: Griff) => Griffbild>
 /** Eine Runde am Bildschirm: Erklärung, Anzählen, sechzig Sekunden, Schluss. */
 export class Rundenszene extends Phaser.Scene {
   runde!: Runde;
-  private art!: Griffart;
+  private art!: Rundenart;
+  /** Was gerade am Tisch liegt. Im Coup zieht das der Runde erst nach, wenn die Meldung da ist */
+  private spielart!: Griffart;
   private zustand: Zustand = 'wartet';
   private tisch!: Tisch;
-  private bild!: Griffbild;
+  private bild?: Griffbild;
+  private ansage?: Phaser.GameObjects.Container;
   private leiste!: Leiste;
   private effekte!: Effekte;
   private ruf?: Phaser.GameObjects.Container;
@@ -62,10 +66,12 @@ export class Rundenszene extends Phaser.Scene {
     super('runde');
   }
 
-  init(daten: { griff: Griffart }): void {
+  init(daten: { griff: Rundenart }): void {
     this.art = daten.griff;
     this.werde('wartet');
     this.ruf = undefined;
+    this.bild = undefined;
+    this.ansage = undefined;
   }
 
   preload(): void {
@@ -76,7 +82,9 @@ export class Rundenszene extends Phaser.Scene {
     starteMusik('auslauf');
     this.tisch = new Tisch(this);
     this.runde = new Runde(this.art, Math.random, koennen(this.art), this.zeigerort());
-    this.bild = BILDER[this.art](this, this.runde.griff);
+    this.spielart = this.runde.spielart;
+    // Im Coup kommt das erste Bild wie jedes weitere: mit seiner Ansage.
+    if (this.art !== 'coup') this.stelleAuf(this.spielart);
     this.leiste = new Leiste(this, () => this.pausiere());
     this.effekte = new Effekte(this);
     this.richteEingabeEin();
@@ -94,7 +102,30 @@ export class Rundenszene extends Phaser.Scene {
     for (const e of this.runde.nimmEreignisse()) this.verarbeite(e);
     this.leiste.zeige(this.runde);
     this.tisch.aktualisiere();
-    if (this.zustand !== 'pause') this.bild.aktualisiere(ms);
+    if (this.zustand !== 'pause') this.bild?.aktualisiere(ms);
+    this.zeigeAnsage();
+  }
+
+  private stelleAuf(spielart: Griffart): void {
+    this.spielart = spielart;
+    this.bild = BILDER[spielart](this, this.runde.griff);
+  }
+
+  private wechsle(spielart: Griffart): void {
+    this.bild?.raeume();
+    this.effekte.wechsle();
+    this.stelleAuf(spielart);
+    this.ansage?.destroy();
+    this.ansage = sageAn(this, spielart);
+  }
+
+  /** Beim Anzählen und in der Pause steht sie nicht im Weg. */
+  private zeigeAnsage(): void {
+    if (!this.ansage) return;
+    this.ansage.setVisible(this.zustand === 'laeuft');
+    if (this.runde.ansageMs > 0) return;
+    this.ansage.destroy();
+    this.ansage = undefined;
   }
 
   /** Wo die Maus gerade steht. Fehlt, solange sie sich noch nie gerührt hat. */
@@ -133,8 +164,10 @@ export class Rundenszene extends Phaser.Scene {
   }
 
   private verarbeite(e: Ereignis): void {
-    this.bild.reagiere(e);
-    reagiere(e, this.art, this.effekte);
+    // Alles davor gehört noch zum alten Bild, alles danach zum neuen.
+    if (e.art === 'wechsel') this.wechsle(e.spielart);
+    this.bild?.reagiere(e);
+    reagiere(e, this.spielart, this.effekte);
     if (e.art === 'licht_an') {
       this.tisch.beleuchte(true);
       this.ruf = schreibeGross(this, 160, 84, eines(texte.licht, Math.random), 2).setDepth(ansicht.ebenen.zahlen);

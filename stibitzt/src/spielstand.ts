@@ -1,32 +1,32 @@
 import { lade, sichere } from '../../gemeinsam/speicher';
 import type { Ergebnis, Note } from './regeln/auswertung';
-import type { Griffart } from './regeln/typen';
+import type { Rundenart } from './regeln/typen';
 
 const NAME = 'stibitzt';
 
 const stand = lade(NAME, {
-  /** Meiste Punkte je Griff */
+  /** Meiste Punkte je Rundenart: die Griffe und der große Coup */
   best: {} as Record<string, number>,
-  /** Note der letzten Runde je Griff */
+  /** Note der letzten Runde je Rundenart */
   noten: {} as Record<string, string>,
-  /** Schwierigkeit am Ende der letzten Runde je Griff, 0 bis 1 */
+  /** Schwierigkeit am Ende der letzten Runde je Rundenart, 0 bis 1 */
   koennen: {} as Record<string, number>,
-  /** Griffe, deren Erklärung schon zu sehen war */
+  /** Rundenarten, deren Erklärung schon zu sehen war */
   erklaert: [] as string[],
   /** Die Geschichte war schon zu sehen */
   vorspann: false,
 });
 
-export function bestleistung(griff: Griffart): number {
+export function bestleistung(griff: Rundenart): number {
   return Number(stand.best[griff]) || 0;
 }
 
-export function letzteNote(griff: Griffart): Note | undefined {
+export function letzteNote(griff: Rundenart): Note | undefined {
   const note = stand.noten[griff];
   return note === 'flott' || note === 'gehtso' || note === 'ueben' ? note : undefined;
 }
 
-export function koennen(griff: Griffart): number {
+export function koennen(griff: Rundenart): number {
   return Number(stand.koennen[griff]) || 0;
 }
 
@@ -40,11 +40,11 @@ export function merkeRunde(e: Ergebnis): boolean {
   return rekord;
 }
 
-export function istErklaert(griff: Griffart): boolean {
+export function istErklaert(griff: Rundenart): boolean {
   return stand.erklaert.includes(griff);
 }
 
-export function merkeErklaerung(griff: Griffart): void {
+export function merkeErklaerung(griff: Rundenart): void {
   if (istErklaert(griff)) return;
   stand.erklaert.push(griff);
   sichere(NAME, stand);

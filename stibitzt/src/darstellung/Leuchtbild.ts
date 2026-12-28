@@ -5,6 +5,7 @@ import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import type { Leuchten } from '../regeln/Leuchten';
 import { abstand, klemme } from '../regeln/rechnen';
 import type { Ereignis, Ort } from '../regeln/typen';
+import { Ablage } from './Ablage';
 import type { Griffbild } from './Griffbild';
 
 const E = ansicht.ebenen;
@@ -20,6 +21,7 @@ export class Leuchtbild implements Griffbild {
   private readonly muffin: Figur;
   private readonly finster: Phaser.GameObjects.Graphics;
   private readonly augen: Phaser.GameObjects.Graphics;
+  private readonly ablage: Ablage;
   private gemuese?: Phaser.GameObjects.Image;
   private schimmer?: Phaser.GameObjects.Image;
   private nr = 0;
@@ -35,9 +37,10 @@ export class Leuchtbild implements Griffbild {
     private readonly szene: Phaser.Scene,
     private readonly griff: Leuchten,
   ) {
-    this.muffin = new Figur(szene, 'muffin', 0, 0).setDepth(E.gaeste);
-    this.finster = szene.add.graphics().setDepth(E.finster);
-    this.augen = szene.add.graphics().setDepth(E.finster + 2);
+    this.ablage = new Ablage(szene);
+    this.muffin = this.ablage.lege(new Figur(szene, 'muffin', 0, 0)).setDepth(E.gaeste);
+    this.finster = this.ablage.lege(szene.add.graphics()).setDepth(E.finster);
+    this.augen = this.ablage.lege(szene.add.graphics()).setDepth(E.finster + 2);
     this.vorher = griff.muffin;
     this.blick = (griff.ziel?.x ?? 0) < griff.muffin.x ? -1 : 1;
   }
@@ -57,6 +60,10 @@ export class Leuchtbild implements Griffbild {
     if (e.art === 'licht_aus' || e.art === 'ende') this.hell = false;
   }
 
+  raeume(): void {
+    this.ablage.raeume();
+  }
+
   private zeigeGemuese(): void {
     const { ziel } = this.griff;
     if ((ziel?.nr ?? 0) === this.nr) return;
@@ -65,7 +72,7 @@ export class Leuchtbild implements Griffbild {
     this.schimmer?.destroy();
     this.gemuese = this.schimmer = undefined;
     if (!ziel) return;
-    const lege = (ebene: number): Phaser.GameObjects.Image => neuesBild(this.szene, ziel.x, ziel.y, ziel.bild).setDepth(ebene);
+    const lege = (ebene: number): Phaser.GameObjects.Image => this.ablage.lege(neuesBild(this.szene, ziel.x, ziel.y, ziel.bild)).setDepth(ebene);
     this.gemuese = lege(E.gaeste + 1);
     // Dasselbe noch einmal schwach über dem Dunkel: Im Licht sieht man keinen Unterschied.
     this.schimmer = lege(E.finster + 1).setAlpha(L.schimmer);

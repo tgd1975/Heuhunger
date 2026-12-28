@@ -6,6 +6,8 @@ export interface Ort {
 }
 /** Eine Kennung aus daten/griffe.json */
 export type Griffart = 'schnappen' | 'schleichen' | 'tragen' | 'leuchten' | 'knacken' | 'kurbeln';
+/** Was man im Menü aussuchen kann: eine Spielart allein oder der große Coup mit allen durcheinander */
+export type Rundenart = Griffart | 'coup';
 /** Liefert Zahlen von 0 bis unter 1. Im Spiel Math.random, im Test ein wiederholbarer Würfel. */
 export type Zufall = () => number;
 
@@ -30,6 +32,8 @@ export type Ereignis =
   /** Ein Irrtum über die Bedienung: kein Lärm, aber ein Wort dazu */
   | { art: 'hinweis'; ort: Ort; text: Hinweis }
   | { art: 'mag_nicht'; ort: Ort; wer: string }
+  /** Im großen Coup: ab jetzt ist eine andere Spielart dran */
+  | { art: 'wechsel'; spielart: Griffart }
   | { art: 'licht_an' }
   | { art: 'licht_aus' }
   | { art: 'ende' };
