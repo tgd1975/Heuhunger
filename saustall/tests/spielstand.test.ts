@@ -64,6 +64,11 @@ test('wer den Donnerstag geschafft hat, behält ihn, der Mittwoch ist neu und of
   expect([s.bestleistung('muffin', 'donnerstag'), s.bestesUrteil('muffin', 'mittwoch')]).toEqual([700, undefined]);
 });
 
+test('wer am Donnerstag alles unters Bett gestopft hat, hat 0 Punkte, aber geschafft ist geschafft', async () => {
+  const s = await oeffne(version090({ montag: 'nagut', dienstag: 'nagut', donnerstag: 'blitzblank' }, { montag: 900, dienstag: 800 }));
+  expect([MITTWOCH, DONNERSTAG, FREITAG].map((nr) => s.offen('muffin', nr))).toEqual([true, true, true]);
+});
+
 test('wer den Donnerstag nur mit Punkten gespielt hat, behält ihn, der Freitag bleibt zu', async () => {
   const s = await oeffne(version090({ montag: 'nagut', dienstag: 'nagut' }, { montag: 900, dienstag: 800, donnerstag: 150 }));
   expect([MITTWOCH, DONNERSTAG, FREITAG].map((nr) => s.offen('muffin', nr))).toEqual([true, true, false]);

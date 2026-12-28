@@ -1,6 +1,6 @@
 # Konzept: Saustall!
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4a)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
+Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 4 von 4, Teil 4b)** · betrifft `saustall/`, `gemeinsam/`, `hatschi/`, `start/`, `werkzeuge/grafik/`
 
 Sechstes Spiel der Reihe. Im Kinderzimmer räumt jemand das Stockbett auf, und zwar so, dass alles hinunterfliegt. Dann fällt auch noch das Wort „Saustall“. Muffin und Brownie nehmen das persönlich, holen einen Korb und fangen an.
 
@@ -168,7 +168,7 @@ Werktags ein Level, ab Freitag zwei. Jedes bringt genau eine Neuigkeit.
 
 Mittwoch hat die Möbel vom Dienstag, ab Freitag stehen alle da.
 
-- **Auswahl:** Alle Tage stehen auf einem Bildschirm (E-8), noch nicht gebaute gar nicht. Ein Tag ist offen, wenn der Tag davor geschafft ist oder wenn man ihn selbst schon einmal mit Punkten gespielt hat. So verliert niemand den Donnerstag, wenn der Mittwoch dazukommt.
+- **Auswahl:** Alle Tage stehen auf einem Bildschirm (E-8), noch nicht gebaute gar nicht. Ein Tag ist offen, wenn der Tag davor geschafft ist oder wenn man ihn selbst schon geschafft oder mit Punkten gespielt hat. So verliert niemand den Donnerstag, wenn der Mittwoch dazukommt.
 - **Zwei werfen gleichzeitig:** Oben stehen zwei Kinder, und immer wieder fallen zwei Dinge zur selben Zeit. Etwa jedes vierte Ding kommt so zu zweit, mindestens 60 Pixel auseinander. Beide zu fangen ist nicht immer möglich, dann liegt eben etwas.
 - **Nacht:** Nur die Kulisse ist finster, bis auf das Licht aus den Fenstern. Figuren, Dinge, Möbel, Schilder, Pfeile und Warnungen bleiben hell. Schwer macht es der Polster, nicht das Suchen.
 - **Luftballon:** Gehört zum Spielzeug und sinkt so langsam, dass man ihn einplanen muss.

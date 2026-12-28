@@ -4,7 +4,8 @@ import { textbreite } from '../../gemeinsam/schrift/schrift';
 import ansicht from '../daten/ansicht.json';
 import texte from '../daten/texte.json';
 import { LEVEL } from '../src/leveldaten';
-import { nachbar, plane, type Richtung } from '../src/oberflaeche/tageplan';
+import type { Richtung } from '../../gemeinsam/oberflaeche/Auswahl';
+import { nachbar, plane } from '../src/oberflaeche/tageplan';
 import { mit } from '../src/texte';
 
 /** Die ganze Woche aus dem Konzept: Dafür muss die Auswahl schon reichen. */

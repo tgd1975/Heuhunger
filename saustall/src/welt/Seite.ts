@@ -95,7 +95,7 @@ export class Seite {
       if (d.sorte === 'leckerli') this.friss(f, d);
       else this.fange(f, d);
     }
-    for (const f of this.figuren) if (f.tief && !f.bueckt) this.hebeAuf(f);
+    for (const f of this.figuren) if (f.tief && !f.bueckt && !f.schreck) this.hebeAuf(f);
     for (const f of this.figuren) if (eingaben[f.wer]?.neu.tun && !f.schreck) this.tu(f);
   }
 

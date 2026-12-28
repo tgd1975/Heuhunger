@@ -1,8 +1,7 @@
+import type { Richtung } from '../../../gemeinsam/oberflaeche/Auswahl';
 import ansicht from '../../daten/ansicht.json';
 
 const M = ansicht.tageauswahl;
-
-export type Richtung = 'hoch' | 'runter' | 'links' | 'rechts';
 
 export interface Feld {
   /** 0 links, 1 rechts, -1 über die ganze Breite */

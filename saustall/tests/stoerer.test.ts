@@ -208,6 +208,23 @@ describe('Umkippen', () => {
     expect(nur(e, 'federn')).toHaveLength(1);
     expect([inhalt(f), s.stoerer.length]).toEqual([['socke'], 0]);
   });
+
+  test.each(BEIDE)('%s wird geduckt erwischt: solange der Schreck sitzt, hebt sie nichts auf', (wer) => {
+    const welt = stille([wer], undefined, SAUGER);
+    const [f] = welt.figuren;
+    f.x = 100;
+    packe(f, 'socke');
+    const e: Ereignis[] = [];
+    while (!nur(e, 'kippt').length) {
+      // Hinter ihr, wo der Roboter noch nicht hinkommt, liegt immer etwas in Reichweite.
+      if (!welt.seiten[0].dinge.length) lege(welt.seiten[0], 'ball', f.x - 6, 'liegt');
+      f.korb.splice(1);
+      e.splice(0, e.length, ...laufe(welt, 1, halte('runter')));
+    }
+    expect(nur(e, 'hebtAuf')).toHaveLength(0);
+    expect(f.korb).toHaveLength(0);
+    expect(nur(laufe(welt, kippen.schreck - 1, halte('runter')), 'hebtAuf')).toHaveLength(0);
+  });
 });
 
 describe('Der Polster', () => {
