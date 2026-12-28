@@ -3,10 +3,9 @@ import garten from '../../daten/garten.json';
 import daten from '../../daten/welten.json';
 import { BREITE } from '../anzeige';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
-import { alleLevel, istGarten, leveltext } from '../leveldaten';
+import { alleLevel, istGarten, leveltext, platzVon } from '../leveldaten';
 import { aktuelleRunde } from '../runde';
 import { KEINE, rekorde, stand, type Listenart } from '../spielstand';
-import { istNurAllein } from '../zugang';
 import zuZweit from '../../daten/texte/zuzweit.json';
 import type { Station } from '../szenen/kartenstationen';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
@@ -40,9 +39,8 @@ export class Levelinfo {
     this.inhalt = [];
     if (station.tor) return this.schreibe(t('zur_karte'), t('karte_text'));
     const { name, einleitung } = leveltext(station.id);
-    const titel = istGarten(station.id) ? name : `${station.id}  ${name}`;
+    const titel = istGarten(station.id) ? name : `${platzVon(station.id)}  ${name}`;
     if (!station.frei) {
-      if (aktuelleRunde() && istNurAllein(station.id)) return this.schreibe(titel, zuZweit.nur_allein);
       const beet = garten.level.find((l) => l.id === station.id);
       return this.schreibe(titel, beet ? t('beet_gesperrt', beet.nach) : t('level_gesperrt'));
     }

@@ -55,6 +55,22 @@
     "name": "DER HEUSACK",
     "einleitung": "ALLES, WAS SIE GELERNT HABEN, UND DANN HEU."
   },
+  "z1-1": {
+    "name": "OBEN UND UNTEN",
+    "einleitung": "ZWEI WEGE, EIN HUNGER. DAZWISCHEN IST EIN BRETT."
+  },
+  "z1-2": {
+    "name": "SITZENBLEIBEN",
+    "einleitung": "MUFFIN DARF SICH NICHT RÜHREN. ER IST DAFÜR WIE GEMACHT."
+  },
+  "z1-3": {
+    "name": "ICH SCHAU, DU GEHST",
+    "einleitung": "UNTEN SIEHT MAN, WAS OBEN BRICHT. MAN MUSS ES NUR SAGEN."
+  },
+  "z1-4": {
+    "name": "LEIHNASE",
+    "einleitung": "BROWNIE RIECHT DEN WEG. LEIDER IST ES MUFFINS WEG."
+  },
   "wiese": {
     "name": "DIE WIESE",
     "einleitung": "GÄNSEBLÜMCHEN, SO WEIT DIE NASE REICHT."

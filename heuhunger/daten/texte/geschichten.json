@@ -13,6 +13,19 @@
       { "wer": "muffin", "text": "WARTE! ICH NEHM DEN WEG UNTEN DURCH.", "ab": "muffin" }
     ]
   },
+  "vorspann_zuzweit": {
+    "welt": "gehege",
+    "musik": "start",
+    "raufe": true,
+    "zeilen": [
+      { "text": "PUTZTAG. DAS GEHEGE IST AUSGERÄUMT, DIE HEURAUFE LEER." },
+      { "wer": "brownie", "text": "IN DER KÜCHE STEHT EIN GANZER SACK FRISCHES HEU! WIR GEHEN GEMEINSAM!" },
+      { "wer": "muffin", "text": "GEMEINSAM. ALSO ICH UNTEN DURCH." },
+      { "wer": "brownie", "text": "UND ICH OBEN DRÜBER! WIR RUFEN UNS EINFACH ZU!", "ab": "brownie" },
+      { "wer": "muffin", "text": "SIE RUFT IMMER. OB MAN DA IST ODER NICHT.", "ab": "muffin" },
+      { "text": "REDET MITEINANDER: WAS EINER VON EUCH TUT, HILFT OFT NUR DEM ANDEREN." }
+    ]
+  },
   "garten": {
     "welt": "garten",
     "musik": "garten",

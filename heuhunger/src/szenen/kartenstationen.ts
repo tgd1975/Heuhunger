@@ -1,7 +1,7 @@
 import garten from '../../daten/garten.json';
 import daten from '../../daten/welten.json';
 import { reihenfolge } from '../leveldaten';
-import { istZugaenglich } from '../zugang';
+import { imModus, istZugaenglich } from '../zugang';
 
 export interface Station {
   id: string;
@@ -29,9 +29,10 @@ export function weltkarte(): { stationen: Station[]; felder: Feld[] } {
   const stationen: Station[] = [];
   const felder = daten.welten.map((w, i): Feld => {
     const x = feld.x + i * (feld.b + feld.luecke);
-    const ids = reihenfolge.geschichte.filter((id) => id.startsWith(`${w.nr}-`));
+    const orteDerWelt = reihenfolge.geschichte.filter((id) => id.startsWith(`${w.nr}-`));
     // Jede Welt endet bei ihrem eigenen Garten.
-    ids.push(...garten.level.filter((l) => ids.includes(l.nach)).map((l) => l.id));
+    orteDerWelt.push(...garten.level.filter((l) => orteDerWelt.includes(l.nach)).map((l) => l.id));
+    const ids = orteDerWelt.map(imModus);
     const orte = PLAETZE[ids.length] ?? PLAETZE['5'];
     ids.forEach((id, n) => {
       const [dx, dy] = orte[Math.min(n, orte.length - 1)];

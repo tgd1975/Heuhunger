@@ -1,6 +1,6 @@
 import type * as Phaser from 'phaser';
 import daten from '../../daten/gespraech.json';
-import { leveltext } from '../leveldaten';
+import { istGarten, leveltext, platzVon } from '../leveldaten';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { umbrich } from '../../../gemeinsam/schrift/schrift';
@@ -17,7 +17,7 @@ export class Levelschild {
     this.rest = daten.schild.grundSekunden + einleitung.length * daten.schild.sekundenJeZeichen;
     const zeilen = einleitung ? umbrich(einleitung, B - 24) : [];
     this.tafel = new Holztafel(szene, B, 26 + zeilen.length * 9 + (zeilen.length ? 8 : 0));
-    this.tafel.schreibe(8, /^\d/.test(id) ? `${id}  ${name}` : name);
+    this.tafel.schreibe(8, istGarten(id) ? name : `${platzVon(id)}  ${name}`);
     this.tafel.grund.fillStyle(FARBE.holzDunkel).fillRect(20, 20, B - 40, 1);
     if (zeilen.length) this.tafel.schreibe(25, zeilen, FARBE.tafel);
   }

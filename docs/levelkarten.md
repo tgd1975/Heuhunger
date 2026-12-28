@@ -4,6 +4,8 @@ Jedes Level ist eine Datei `heuhunger/daten/level/<id>.json`, Form `Leveldaten` 
 
 Was hier steht, lesen `heuhunger/src/welt/Karte.ts` (Gelände) und `heuhunger/src/welt/Welt.ts` (`richteEin`, Dinge) sowie `heuhunger/daten/futter.json` und `heuhunger/daten/pflanzen.json`. Ändert sich dort etwas, diese Seite mitziehen.
 
+Level, die es nur zu zweit gibt, liegen in `heuhunger/daten/level-zuzweit/` und heißen `z1-1` und so weiter. Welches Level der Geschichte sie ersetzen, steht unter `statt` in `heuhunger/daten/zuzweit.json`. Sie haben 12 Zeilen: Brownie steht in Zeile 5, Muffin in Zeile 10. Der Boden dazwischen darf nur dort aus `=` sein, wo Muffin nichts zum Hinaufsteigen hat, sonst kommt er auf den falschen Weg.
+
 ## Gelände
 
 | Zeichen | Bedeutung |
@@ -23,7 +25,7 @@ Links, rechts und unten ist die Welt zu, auch ohne `#`. Oben ist sie offen, auß
 |---|---|
 | `M` `B` | Muffin, Brownie (müssen zu `figuren` passen, die erste dort ist anfangs aktiv) |
 | `H` | Häuschen: Deckung und Rückkehrpunkt. Linke Spalte, 3 Kacheln breit |
-| `Z` | Ziel: erreicht, wenn alle Figuren zugleich dort sind |
+| `Z` | Ziel: erreicht, wenn alle Figuren zugleich dort sind. Bei mehreren `Z` genügt es, dass jede Figur bei einem davon ist |
 
 ## Fundstücke und Pflanzen
 
@@ -76,6 +78,8 @@ Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen
 - `treffen`: `true`, wenn die beiden getrennt beginnen und nur die erste Figur steuerbar ist.
 - `gefahr`: Riesenfüße (`fuesse`) oder Raubvogel (`vogel`) zwischen zwei Spalten, mit Dauer von Ruhe, Warnung und Gefahr in Sekunden.
 - `erstSchauen`: Spalte, die Muffin erst überschreitet, wenn er in diesem Level einmal geschaut hat. Nur für das Einführungslevel, davor muss ein Dach sein.
+- `blickNoetig`: Spalten, über die Brownie nur geht, solange Muffins Markierungen leuchten. Er braucht davor ein Dach, zu dem er immer zurückkann.
+- `rastet`: Gatter, die offen bleiben, sobald eine Figur hindurch ist. Nötig, wenn die Wege getrennt sind, sonst sperrt eine Person die andere aus.
 - `zeit`: macht daraus ein Gartenlevel mit Punkten.
 - `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`. Ein Hinweis mit `zuZweit` zeigt diesen Text statt `text`, wenn zwei Personen spielen, mit einem leeren gar keinen. Nötig, sobald `{wechseln}` oder Folgen vorkommt.
 

@@ -3,12 +3,13 @@ import daten from '../../daten/welten.json';
 import { stelleAnsichtEin } from '../anzeige';
 import { bild, hintergrundtextur, kacheltextur, ladeGrundbilder, ladeWelt, neuesBild, richteBilderEin } from '../../../gemeinsam/grafik/bilder';
 import { steuerung } from '../eingabe';
-import { alleLevel, istGarten } from '../leveldaten';
+import { alleLevel, istGarten, platzVon } from '../leveldaten';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Levelinfo } from '../oberflaeche/Levelinfo';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { t } from '../oberflaeche/texte';
 import { KEINE, stand } from '../spielstand';
+import { imModus, naechstesOffeneZuZweit } from '../zugang';
 import { klick, starteMusik } from '../../../gemeinsam/ton';
 import { gartenkarte, weltkarte, type Feld, type Station } from './kartenstationen';
 import { insLevel, zumStart, zurKarte, type Kartenziel } from './wege';
@@ -32,7 +33,8 @@ export class Karte extends Phaser.Scene {
   init(ziel: Kartenziel): void {
     this.gartenansicht = ziel.garten ?? false;
     ({ stationen: this.stationen, felder: this.felder } = this.gartenansicht ? gartenkarte() : weltkarte());
-    const gewollt = this.stationen.findIndex((s) => s.id === ziel.level);
+    const wunsch = ziel.level === undefined ? naechstesOffeneZuZweit() : imModus(ziel.level);
+    const gewollt = this.stationen.findIndex((s) => s.id === wunsch);
     // Sonst steht der Zeiger im Garten beim ersten Beet, auf der Heuspur beim neuesten freien Level.
     const letztes = this.stationen.reduce((n, s, i) => (s.frei && !istGarten(s.id) ? i : n), 0);
     this.auswahl = gewollt >= 0 ? gewollt : this.gartenansicht ? 1 : letztes;
@@ -163,7 +165,7 @@ export class Karte extends Phaser.Scene {
 
   private beschrifte(g: Phaser.GameObjects.Graphics, s: Station): void {
     g.fillStyle(FARBE.dunkel, 0.85).fillRect(s.x - 8, s.y + 7, 16, 14);
-    new Pixeltext(this, 0, s.y + 7, s.id, s.frei ? FARBE.hell : FARBE.gesperrt).zentriere(s.x + 0.5).setDepth(7);
+    new Pixeltext(this, 0, s.y + 7, platzVon(s.id), s.frei ? FARBE.hell : FARBE.gesperrt).zentriere(s.x + 0.5).setDepth(7);
     const hat = stand.auszeichnungen[s.id] ?? KEINE;
     [hat.leckerli, hat.teller, hat.unerwischt].forEach((da, n) => {
       g.fillStyle(da ? FARBE.gold : FARBE.gesperrt, da ? 1 : 0.6).fillRect(s.x - 6 + n * 5, s.y + 16, 3, 3);

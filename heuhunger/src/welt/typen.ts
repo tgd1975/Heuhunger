@@ -78,6 +78,10 @@ export interface Leveldaten {
   mut: number;
   /** Über diese Spalte geht Muffin erst, wenn er in diesem Level einmal geschaut hat. */
   erstSchauen?: number;
+  /** Über diese Spalten geht Brownie nur, solange Muffins Markierungen leuchten. */
+  blickNoetig?: number[];
+  /** Gatter, die offen bleiben, sobald eine Figur hindurch ist. */
+  rastet?: string[];
   treffen?: boolean;
   gefahr?: Blickgefahr;
   /** Gartenlevel: Spielzeit in Sekunden. */
