@@ -1,6 +1,6 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import eingabe from '../daten/eingabe.json';
-import { rasten, tasteVon } from '../src/eingabe/maus';
+import { hoereRad, rasten, tasteVon } from '../src/eingabe/maus';
 import { Runde } from '../src/regeln/Runde';
 import type { Griffart } from '../src/regeln/typen';
 import { wuerfel } from './Testhand';
@@ -22,6 +22,47 @@ test('das Rad kommt in Rasten an, auch in Bruchteilen, höchstens drei auf einma
   expect(rasten(-90, 1)).toBe(-rastenHoechstens);
   expect(rasten(1, 2)).toBe(rastenHoechstens);
   expect(rasten(-1, 2)).toBe(-rastenHoechstens);
+});
+
+/**
+ * Ein Rad-Ereignis, wie Firefox es liefert: Wer zuerst nach der Einheit fragt, bekommt Zeilen,
+ * wer zuerst nach dem Weg fragt, bekommt Pixel, auch bei der Einheit.
+ */
+function wieFirefox(zeilen: number, pixel: number, ctrlKey = false) {
+  let zuerst: 'einheit' | 'weg' | undefined;
+  return {
+    ctrlKey,
+    preventDefault: vi.fn(),
+    get deltaMode(): number {
+      zuerst ??= 'einheit';
+      return zuerst === 'einheit' ? 1 : 0;
+    },
+    get deltaY(): number {
+      zuerst ??= 'weg';
+      return zuerst === 'einheit' ? zeilen : pixel;
+    },
+  };
+}
+
+test('das Rad fragt zuerst nach der Einheit, hält die Seite fest und meldet sich wieder ab', () => {
+  let hoerer: ((e: object) => void) | undefined;
+  const flaeche = {
+    addEventListener: (_: string, h: (e: object) => void) => (hoerer = h),
+    removeEventListener: vi.fn(),
+  };
+  const gedreht: number[] = [];
+  const ab = hoereRad(flaeche as unknown as HTMLElement, (n) => gedreht.push(n));
+  const einmal = wieFirefox(eingabe.zeilenJeRaste, 48);
+  hoerer!(einmal);
+  expect(gedreht).toEqual([1]);
+  expect(einmal.preventDefault).toHaveBeenCalled();
+  // Mit Ctrl ist es Zoomen: festhalten, aber nicht drehen.
+  const zoom = wieFirefox(eingabe.zeilenJeRaste, 48, true);
+  hoerer!(zoom);
+  expect(gedreht).toEqual([1]);
+  expect(zoom.preventDefault).toHaveBeenCalled();
+  ab();
+  expect(flaeche.removeEventListener).toHaveBeenCalledWith('wheel', hoerer);
 });
 
 /** Die kennen nur die linke Taste. Knacken und Kurbeln gehören nicht hierher. */

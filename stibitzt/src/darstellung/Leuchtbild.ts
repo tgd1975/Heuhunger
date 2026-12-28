@@ -53,7 +53,8 @@ export class Leuchtbild implements Griffbild {
   reagiere(e: Ereignis): void {
     if (e.art === 'fiept') this.muffin.pfeif(1);
     if (e.art === 'licht_an') this.hell = true;
-    if (e.art === 'licht_aus') this.hell = false;
+    // Endet die Runde bei Licht, kommt kein licht_aus mehr.
+    if (e.art === 'licht_aus' || e.art === 'ende') this.hell = false;
   }
 
   private zeigeGemuese(): void {

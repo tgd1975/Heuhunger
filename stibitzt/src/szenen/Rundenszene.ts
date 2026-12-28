@@ -22,7 +22,7 @@ import { Runde } from '../regeln/Runde';
 import type { Schleichen } from '../regeln/Schleichen';
 import type { Schnappen } from '../regeln/Schnappen';
 import type { Tragen } from '../regeln/Tragen';
-import type { Ereignis, Griff, Griffart } from '../regeln/typen';
+import type { Ereignis, Griff, Griffart, Ort } from '../regeln/typen';
 import { istErklaert, koennen, merkeErklaerung, merkeRunde } from '../spielstand';
 import { texte } from '../texte';
 import { reagiere } from './reaktionen';
@@ -69,7 +69,7 @@ export class Rundenszene extends Phaser.Scene {
   create(): void {
     starteMusik('auslauf');
     this.tisch = new Tisch(this);
-    this.runde = new Runde(this.art, Math.random, koennen(this.art));
+    this.runde = new Runde(this.art, Math.random, koennen(this.art), this.zeigerort());
     this.bild = BILDER[this.art](this, this.runde.griff);
     this.leiste = new Leiste(this, () => this.pausiere());
     this.effekte = new Effekte(this);
@@ -89,6 +89,12 @@ export class Rundenszene extends Phaser.Scene {
     this.leiste.zeige(this.runde);
     this.tisch.aktualisiere();
     if (this.zustand !== 'pause') this.bild.aktualisiere(ms);
+  }
+
+  /** Wo die Maus gerade steht. Fehlt, solange sie sich noch nie gerührt hat. */
+  private zeigerort(): Ort | undefined {
+    const p = this.input.activePointer;
+    return !p.wasTouch && (p.moveTime || p.downTime) ? { x: p.x, y: p.y } : undefined;
   }
 
   private richteEingabeEin(): void {

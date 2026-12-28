@@ -1,3 +1,5 @@
+import type texte from '../../daten/texte.json';
+
 export interface Ort {
   x: number;
   y: number;
@@ -14,6 +16,9 @@ export interface Beute {
   h: number;
 }
 
+/** Die Kennung eines einzeiligen Textes aus daten/texte.json */
+export type Hinweis = { [K in keyof typeof texte]: (typeof texte)[K] extends string ? K : never }[keyof typeof texte];
+
 export type Ereignis =
   | { art: 'neu' }
   | { art: 'gelungen'; ort: Ort; punkte: number; serie: number }
@@ -22,7 +27,8 @@ export type Ereignis =
   | { art: 'fiept'; ort: Ort; wer: string; laerm: number }
   | { art: 'los'; ort: Ort }
   | { art: 'genommen'; ort: Ort }
-  | { art: 'nur_getippt'; ort: Ort }
+  /** Ein Irrtum über die Bedienung: kein Lärm, aber ein Wort dazu */
+  | { art: 'hinweis'; ort: Ort; text: Hinweis }
   | { art: 'mag_nicht'; ort: Ort; wer: string }
   | { art: 'licht_an' }
   | { art: 'licht_aus' }

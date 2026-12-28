@@ -30,7 +30,10 @@ export function rasten(deltaY: number, einheit: number): number {
 export function hoereRad(flaeche: HTMLElement, drehe: (rasten: number) => void): () => void {
   const beiRad = (e: WheelEvent): void => {
     e.preventDefault();
-    if (!e.ctrlKey && e.deltaY) drehe(rasten(e.deltaY, e.deltaMode));
+    // Die Reihenfolge zählt: Firefox rechnet in Pixel um, wenn deltaY vor deltaMode gelesen wird.
+    const einheit = e.deltaMode;
+    const weit = e.deltaY;
+    if (!e.ctrlKey && weit) drehe(rasten(weit, einheit));
   };
   flaeche.addEventListener('wheel', beiRad, { passive: false });
   return () => flaeche.removeEventListener('wheel', beiRad);

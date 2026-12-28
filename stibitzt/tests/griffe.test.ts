@@ -111,7 +111,7 @@ describe('Tragen', () => {
     const { x, y } = griff.stuecke[0];
     runde.druecke({ x, y });
     runde.lasse({ x: x + 2, y });
-    expect(arten(runde)).toEqual(['genommen', 'nur_getippt']);
+    expect(arten(runde)).toEqual(['genommen', 'hinweis']);
     expect(runde.laerm).toBe(0);
   });
 

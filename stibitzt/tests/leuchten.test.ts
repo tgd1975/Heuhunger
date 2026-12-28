@@ -212,6 +212,29 @@ describe('der Weg', () => {
     expect(griff.halbmesser).toBe(leuchten.licht[1]);
   });
 
+  test('die ruhige Hand zählt nach Zeit, nicht nach Bildern', () => {
+    // Erst eine Weile daneben, dann drauf. Ob die Weile in einem Schritt oder in hundert vergeht, ist gleich.
+    const ruhe = (schritte: number): number => {
+      const { runde, griff } = neu(2);
+      finster(runde, griff);
+      for (let i = 0; i < schritte; i++) runde.schritt(1000 / schritte);
+      folge(runde, griff);
+      return runde.ruhe[0];
+    };
+    expect(ruhe(1)).toBeCloseTo(ruhe(100), 5);
+    expect(ruhe(1)).toBeLessThan(0.95);
+  });
+
+  test('wo die Maus beim Start steht, sitzt nicht gleich Muffin', () => {
+    for (let saat = 1; saat <= 40; saat++) {
+      const zeiger = { x: (saat * 37) % 320, y: (saat * 53) % 180 };
+      const runde = new Runde('leuchten', wuerfel(saat), 0, zeiger);
+      const griff = runde.griff as Leuchten;
+      expect(griff.lampe).toEqual(zeiger);
+      expect(abstand(griff.muffin, zeiger)).toBeGreaterThanOrEqual(leuchten.startAbstand);
+    }
+  });
+
   test('wer nah dranbleibt, hat die ruhigere Hand', () => {
     const ruhe = (daneben: number): number => {
       const { runde, griff } = neu(2);

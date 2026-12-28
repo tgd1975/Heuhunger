@@ -36,8 +36,8 @@ export function reagiere(e: Ereignis, griff: Griffart, effekte: Effekte): void {
     case 'genommen':
       geraeusch('blatt');
       break;
-    case 'nur_getippt':
-      effekte.schreibe(e.ort, texte.halten, GOLD, ansicht.hinweisMs);
+    case 'hinweis':
+      effekte.schreibe(e.ort, texte[e.text], GOLD, ansicht.hinweisMs);
       break;
     case 'mag_nicht':
       effekte.schreibe(e.ort, texte.mag_nicht, 0xf0946c);

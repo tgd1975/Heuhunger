@@ -1,3 +1,4 @@
+import { catmullRom, weglaengen } from './kurve';
 import { abstand, klemme, zwischen } from './rechnen';
 import type { Ort, Zufall } from './typen';
 
@@ -24,12 +25,12 @@ export class Kriechweg {
   readonly punkte: Ort[] = [];
   readonly laenge: number;
   /** Weglänge vom Anfang bis zu jedem Punkt */
-  private readonly bis: number[] = [0];
+  private readonly bis: number[];
 
   /** `kurven`: so oft schwingt er zur Seite aus, abwechselnd links und rechts und höchstens `bogen` weit */
   constructor(von: Ort, nach: Ort, kurven: number, bogen: number, raum: Raum, zufall: Zufall) {
     this.legeWeg(this.stationen(von, nach, kurven, bogen, raum, zufall), raum);
-    for (let i = 1; i < this.punkte.length; i++) this.bis.push(this.bis[i - 1] + abstand(this.punkte[i - 1], this.punkte[i]));
+    this.bis = weglaengen(this.punkte);
     this.laenge = this.bis[this.bis.length - 1];
   }
 
@@ -66,10 +67,8 @@ export class Kriechweg {
     for (let n = 0; n <= letzte * FEIN; n++) {
       const i = Math.min(letzte - 1, Math.floor(n / FEIN));
       const t = n / FEIN - i;
-      const weich = (a: number, b: number, c: number, d: number): number =>
-        b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
       const [a, b, c, d] = [s(i - 1), s(i), s(i + 1), s(i + 2)];
-      this.punkte.push(imRaum({ x: weich(a.x, b.x, c.x, d.x), y: weich(a.y, b.y, c.y, d.y) }, raum));
+      this.punkte.push(imRaum({ x: catmullRom(a.x, b.x, c.x, d.x, t), y: catmullRom(a.y, b.y, c.y, d.y, t) }, raum));
     }
   }
 }

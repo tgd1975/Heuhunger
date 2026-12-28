@@ -3,5 +3,6 @@
   "rechts": ["leuchten", "knacken", "kurbeln"],
   "breit": "coup",
   "masse": { "x": 4, "breite": 312, "rand": 4, "eintrag": 30, "abstand": 1, "trenner": 2, "breit": 23, "hoechstensY": 72, "bisY": 160 },
+  "zeilen": { "spalte": { "name": 3, "text": 12, "note": 21 }, "breit": { "name": 4, "text": 13, "note": 13 } },
   "richtungen": { "ArrowUp": "hoch", "ArrowDown": "runter", "ArrowLeft": "links", "ArrowRight": "rechts" }
 }

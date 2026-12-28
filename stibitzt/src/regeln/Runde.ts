@@ -45,7 +45,10 @@ export class Runde implements Umfeld {
     readonly zufall: Zufall,
     /** Wo die letzte Runde aufgehört hat, 0 bis 1 */
     koennen = 0,
+    /** Wo die Maus gerade ist, falls man es schon weiß. Die Spielart richtet sich beim Anlegen danach. */
+    zeiger?: Ort,
   ) {
+    if (zeiger) this.zeiger = zeiger;
     this.schwierigkeit = klemme(koennen * S.mitnehmen, 0, 1);
     this.griff = new GRIFFE[art](this);
   }

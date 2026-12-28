@@ -29,8 +29,8 @@ export class Leuchten implements Griff {
   private nr = 0;
   private ms = 0;
   private unterwegs = 0;
+  /** Wie nah die Lampe war, mal die Millisekunden, die sie es war */
   private nahe = 0;
-  private gemessen = 0;
 
   constructor(private readonly umfeld: Umfeld) {
     this.muffin = fern(umfeld.zeiger, L.startAbstand, L.raum, umfeld.zufall);
@@ -70,8 +70,7 @@ export class Leuchten implements Griff {
       return this.umfeld.melde({ art: 'neu' });
     }
     this.ms += ms;
-    this.nahe += 1 - Math.min(abstand(this.lampe, this.muffin), L.ruheWeit) / L.ruheWeit;
-    this.gemessen++;
+    this.nahe += (1 - Math.min(abstand(this.lampe, this.muffin), L.ruheWeit) / L.ruheWeit) * ms;
     this.kriecht = this.imLicht;
     if (!this.kriecht) return this.warte(ms);
     this.dunkelMs = 0;
@@ -102,7 +101,7 @@ export class Leuchten implements Griff {
     this.ziel = undefined;
     this.kriecht = false;
     this.schmaus = L.schmausMs;
-    this.umfeld.gelungen(ziel, this.ms, this.nahe / this.gemessen);
+    this.umfeld.gelungen(ziel, this.ms, this.nahe / this.ms);
   }
 
   /** Das nächste Gemüse liegt ein gutes Stück vom letzten weg. */
@@ -113,7 +112,7 @@ export class Leuchten implements Griff {
     this.ziel = { ...ort, nr: ++this.nr, bild: eines(beute.leuchten, zufall) };
     const kurven = Math.round(klemme(mische(L.kurven, schwierigkeit) + zwischen(-0.4, 0.4, zufall), 1, L.kurven[1]));
     this.weg = new Kriechweg(this.muffin, ort, kurven, mische(L.bogen, schwierigkeit), L.raum, zufall);
-    this.s = this.ms = this.nahe = this.gemessen = 0;
+    this.s = this.ms = this.nahe = 0;
   }
 }
 

@@ -74,6 +74,8 @@ export class Menue extends Phaser.Scene {
 
   private schreibeGriff(tafel: Holztafel, { griff, spalte, x, y, b }: Feld & { griff: Griffart }): void {
     const { name, text } = texte.griffe[griff];
+    // In den schmalen Spalten ginge sich die Note neben dem Text nicht aus, dort steht sie eine Zeile tiefer.
+    const zeile = spalte < 0 ? menue.zeilen.breit : menue.zeilen.spalte;
     const best = bestleistung(griff);
     const note = letzteNote(griff);
     const links = x + 6;
@@ -81,14 +83,12 @@ export class Menue extends Phaser.Scene {
       const t = new Pixeltext(this, 0, y + dy, inhalt, farbe);
       return t.setX(x + b - 6 - t.breite);
     };
-    tafel.add([new Pixeltext(this, links, y + 4, name, FARBE.schrift), new Pixeltext(this, links, y + 13, text, FARBE.tafel)]);
-    tafel.add(rechts(4, best ? mit(texte.best, best) : texte.noch_nichts, best ? FARBE.schrift : FARBE.gesperrt));
+    tafel.add([new Pixeltext(this, links, y + zeile.name, name, FARBE.schrift), new Pixeltext(this, links, y + zeile.text, text, FARBE.tafel)]);
+    tafel.add(rechts(zeile.name, best ? mit(texte.best, best) : texte.noch_nichts, best ? FARBE.schrift : FARBE.gesperrt));
     if (!note) return;
-    // In den schmalen Spalten ginge sich die Note neben dem Text nicht aus, dort steht sie eine Zeile tiefer.
-    const dy = spalte < 0 ? 13 : 21;
-    const wort = rechts(dy, texte.noten[note], FARBE.tafel);
-    const punkt = this.add.graphics().fillStyle(FARBE.schrift).fillRect(wort.x - 11, y + dy, 7, 7);
-    punkt.fillStyle(Number(farben.noten[note])).fillRect(wort.x - 10, y + dy + 1, 5, 5);
+    const wort = rechts(zeile.note, texte.noten[note], FARBE.tafel);
+    const punkt = this.add.graphics().fillStyle(FARBE.schrift).fillRect(wort.x - 11, y + zeile.note, 7, 7);
+    punkt.fillStyle(Number(farben.noten[note])).fillRect(wort.x - 10, y + zeile.note + 1, 5, 5);
     tafel.add([wort, punkt]);
   }
 }
