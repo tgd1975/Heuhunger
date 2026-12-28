@@ -169,7 +169,7 @@ export class Reaktionen {
         geraeusch('federt');
         return true;
       case 'umschwung':
-        if (!e.jetzt) effekte.verkuende('kette', [texte.spiel.umschwung], 0xffb0a0, 20, 80);
+        if (!e.jetzt) effekte.schreibe(160, 54, texte.spiel.umschwung, 0xffb0a0, 1, 90);
         geraeusch(e.jetzt ? 'umschwung' : 'warnt');
         return true;
       case 'heimweh':
