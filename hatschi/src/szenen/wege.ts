@@ -1,5 +1,7 @@
 import type * as Phaser from 'phaser';
 import type { Wer } from '../../../gemeinsam/figuren/wer';
+import { auftrittVon } from '../auftritte';
+import { LEVEL } from '../leveldaten';
 import { buchstabenBisher, merkeGeschafft, punkteBisher, weiterBei, type Durchgang, type Punkte } from '../spielstand';
 import { Vorhang } from './Vorhang';
 
@@ -28,11 +30,11 @@ export interface Ergebnisdaten {
 
 export const summeVon = (p: Punkte): number => (p.muffin ?? 0) + (p.brownie ?? 0);
 
-/** Beim nächsten Level des angefangenen Laufs geht es mit den Punkten weiter, sonst von null. */
+/** Vor den Bossen kommt zuerst ihr Auftritt. Beim nächsten Level des angefangenen Laufs geht es mit den Punkten weiter, sonst von null. */
 export function starteSpiel(szene: Phaser.Scene, durchgang: Durchgang, level: number, lauf?: Ergebnisdaten['lauf']): void {
   const gemerkt = level > 0 && level === weiterBei(durchgang) ? { punkte: punkteBisher(durchgang), buchstaben: buchstabenBisher(durchgang) } : { punkte: {}, buchstaben: '' };
   const daten: Spieldaten = { durchgang, level, ...(lauf ?? gemerkt) };
-  Vorhang.wechsle(szene, () => szene.scene.start('spiel', daten));
+  Vorhang.wechsle(szene, () => szene.scene.start(auftrittVon(LEVEL[level].id) ? 'auftritt' : 'spiel', daten));
 }
 
 /** Nach einem geschafften Level: bei HEU zuerst ins Heu-Zimmer, dann die Tafel mit dem Ergebnis. */

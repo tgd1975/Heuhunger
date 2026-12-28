@@ -112,10 +112,14 @@ export abstract class Grosser extends Gegner {
     for (let i = 0; i < this.gemuese; i++) welt.beute.streue(this.x + (i - this.gemuese / 2) * 3, this.y - this.hoehe / 2, i % W.gemueseSorten, kette);
   }
 
-  /** Plätze im Bogen von der einen Seite über den Kopf zur anderen. */
   private platz(i: number, r: number): { x: number; y: number } {
-    const { anzahl, von, bis } = W.plaetze;
-    const w = ((von + ((bis - von) * i) / (anzahl - 1)) * Math.PI) / 180;
-    return { x: this.x + Math.cos(w) * (this.halb + r * W.steht), y: this.y - this.hoehe / 2 - Math.sin(w) * (this.hoehe / 2 + r * W.steht) };
+    return klebeplatz(this, i, r);
   }
+}
+
+/** Plätze im Bogen von der einen Seite über den Kopf zur anderen. */
+export function klebeplatz(g: { x: number; y: number; halb: number; hoehe: number }, i: number, r: number): { x: number; y: number } {
+  const { anzahl, von, bis } = W.plaetze;
+  const w = ((von + ((bis - von) * i) / (anzahl - 1)) * Math.PI) / 180;
+  return { x: g.x + Math.cos(w) * (g.halb + r * W.steht), y: g.y - g.hoehe / 2 - Math.sin(w) * (g.hoehe / 2 + r * W.steht) };
 }
