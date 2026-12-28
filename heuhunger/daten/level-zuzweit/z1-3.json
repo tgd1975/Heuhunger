@@ -1,0 +1,40 @@
+{
+  "id": "z1-3",
+  "welt": "gehege",
+  "figuren": ["muffin", "brownie"],
+  "mut": 40,
+  "blickNoetig": [19, 54],
+  "verbindungen": {"h": ["1"], "r": ["2"], "i": ["3"]},
+  "rastet": ["1", "2", "3"],
+  "texte": [
+    {"wer": "muffin", "x": 9, "text": "EIN DACH. ZWISCHEN DIR UND MIR. SO GEHÖRT DAS."},
+    {"wer": "brownie", "x": 16, "text": "DA SIND SPRÜNGE IM BODEN. MUFFIN? WAS SAGST DU?"},
+    {"wer": "muffin", "x": 16, "text": "WARTE. ICH SCHAU. NICHT HÜPFEN."},
+    {"wer": "brownie", "x": 35, "text": "DRÜBEN! ICH WAR FAST NICHT DRIN!"},
+    {"wer": "muffin", "x": 41, "text": "JETZT IST ER BEI MIR AUCH HOHL. DANKE."},
+    {"wer": "brownie", "x": 52, "text": "SCHON WIEDER. SCHAU, MUFFIN! SCHAU FÜR MICH!"},
+    {"wer": "muffin", "x": 76, "text": "ICH HAB DICH HINÜBERGESCHAUT. DAS SAG ICH NOCH ÖFTER."}
+  ],
+  "hilfe": [
+    {"von": 2, "bis": 7, "text": "{wechseln} FIGUR WECHSELN", "zuZweit": ""},
+    {"von": 13, "bis": 19, "text": "WARTEN, BIS MUFFIN SCHAUT", "wer": "brownie"},
+    {"von": 13, "bis": 37, "text": "{schauen} HALTEN: SCHAU FÜR BROWNIE", "wer": "muffin"},
+    {"von": 39, "bis": 43, "text": "AUCH HOHL. {schauen} HALTEN, DANN SPRINGEN", "wer": "muffin"},
+    {"von": 49, "bis": 54, "text": "WARTEN, BIS MUFFIN SCHAUT", "wer": "brownie"},
+    {"von": 56, "bis": 72, "text": "{schauen} HALTEN: SCHAU FÜR BROWNIE", "wer": "muffin"}
+  ],
+  "karte": [
+    "#..............................................#.................................#",
+    "#..............................................#...........................oL....#",
+    "#....................................h.........2.........................i.==....#",
+    "#.......................o....o.................2...........o.....oo..............#",
+    "#H...B...oo..H.................................2.H............................Z..#",
+    "#####################ff###ff###fff#######ff#############ff###fff####fff###########",
+    "#...................#wwwwwwwwwwwww#.....#L.#...........#wwwwwwwwwwwwwww#.........#",
+    "#.........##################################.....L....####################.......#",
+    "#.........###.........................1.........===......................3.......#",
+    "#H...M....nnn.....o.......oo..........1.H..............r....o.....o......3....Z..#",
+    "##############################################ff###ff#############################",
+    "#############################################wwwwwwwww############################"
+  ]
+}

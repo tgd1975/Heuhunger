@@ -1,0 +1,40 @@
+{
+  "id": "z1-1",
+  "welt": "gehege",
+  "figuren": ["muffin", "brownie"],
+  "mut": 40,
+  "verbindungen": {"r": ["1"], "h": ["2"]},
+  "rastet": ["1", "2"],
+  "texte": [
+    {"wer": "brownie", "x": 3, "text": "MUFFIN! BIST DU DA UNTEN? ICH BIN DA OBEN!"},
+    {"wer": "muffin", "x": 3, "text": "ICH HÖR DICH. ALLE HÖREN DICH."},
+    {"wer": "brownie", "x": 27, "text": "ZU. MUFFIN! BEI MIR IST ZU!"},
+    {"wer": "muffin", "x": 27, "text": "EIN RIEGEL. MIR BRINGT DER GAR NICHTS. DIR VIELLEICHT."},
+    {"wer": "brownie", "x": 35, "text": "EIN HEBEL! WENN WAS PASSIERT, WAR ICH ES."},
+    {"wer": "brownie", "x": 48, "text": "ICH SEH DEIN DACH. ES IST MEIN BODEN."},
+    {"wer": "muffin", "x": 51, "text": "DANN GEH BITTE LEISER."}
+  ],
+  "hilfe": [
+    {"von": 2, "bis": 7, "text": "{wechseln} FIGUR WECHSELN", "zuZweit": ""},
+    {"von": 2, "bis": 7, "text": "{laufen} LAUFEN   {springen} SPRINGEN"},
+    {"von": 15, "bis": 20, "text": "{springen} LANG HALTEN: DREI KACHELN HOCH", "wer": "brownie"},
+    {"von": 14, "bis": 19, "text": "{kriechen} KRIECHEN: MUFFIN PASST DRUNTER", "wer": "muffin"},
+    {"von": 26, "bis": 31, "text": "ZU. DAS KANN NUR MUFFIN AUFMACHEN", "wer": "brownie"},
+    {"von": 34, "bis": 39, "text": "{maennchen} HALTEN: MÄNNCHEN, HEBEL ZIEHEN", "wer": "brownie"},
+    {"von": 36, "bis": 41, "text": "ZU. DAS KANN NUR BROWNIE AUFMACHEN", "wer": "muffin"}
+  ],
+  "karte": [
+    "#..............................#...........................#",
+    "#........................oL....#...........................#",
+    "#............oo.....##...==....1......h......oo............#",
+    "#............##.....##.........1.............##............#",
+    "#H...B..o..####.....##.........1.............##...o....Z...#",
+    "##===========########################################=====##",
+    "#..................#######...............#...#####.........#",
+    "#..................#######........oL.....2...#####.........#",
+    "#...........oo.....#######........==.....2...#####.........#",
+    "#H...M..o...##.....nnnonnn...r...........2...nnLnn..o..Z...#",
+    "############################################################",
+    "############################################################"
+  ]
+}

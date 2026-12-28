@@ -1,0 +1,41 @@
+{
+  "id": "z1-2",
+  "welt": "gehege",
+  "figuren": ["muffin", "brownie"],
+  "mut": 40,
+  "verbindungen": {"a": ["1"], "b": ["2"], "c": ["3"], "h": ["4"]},
+  "rastet": ["1", "2", "3", "4"],
+  "texte": [
+    {"wer": "muffin", "x": 9, "text": "EINE PLATTE. SIE WILL, DASS ICH SITZEN BLEIB. DAS KANN ICH."},
+    {"wer": "brownie", "x": 12, "text": "NICHT AUFSTEHEN! SITZ! ICH MEIN, BITTE!"},
+    {"wer": "brownie", "x": 17, "text": "KLACK. EINGERASTET. DU DARFST AUFSTEHEN!"},
+    {"wer": "brownie", "x": 20, "text": "KOHLRABI IM KASTL. DER IST FÜR DICH. LEIDER."},
+    {"wer": "muffin", "x": 20, "text": "OBEN LIEGT WAS. OBEN IST LEIDER OBEN."},
+    {"wer": "muffin", "x": 33, "text": "ER BLEIBT LIEGEN. ICH GEH. SCHWERER ABSCHIED."},
+    {"wer": "muffin", "x": 45, "text": "SCHON WIEDER SITZEN. ICH WERD BEFÖRDERT."},
+    {"wer": "brownie", "x": 50, "text": "GEZOGEN! DU KANNST AUFHÖREN, SCHWER ZU SEIN."}
+  ],
+  "hilfe": [
+    {"von": 2, "bis": 7, "text": "{wechseln} FIGUR WECHSELN", "zuZweit": ""},
+    {"von": 8, "bis": 14, "text": "SITZEN BLEIBEN: SO BLEIBT BROWNIES GITTER OFFEN", "wer": "muffin"},
+    {"von": 10, "bis": 15, "text": "OFFEN IST NUR, SOLANGE MUFFIN SITZT", "wer": "brownie"},
+    {"von": 20, "bis": 26, "text": "UNTERM KOHLRABI {maennchen} HALTEN", "wer": "brownie"},
+    {"von": 20, "bis": 28, "text": "FUTTER SCHIEBEN: EINFACH DAGEGENLAUFEN", "wer": "muffin"},
+    {"von": 29, "bis": 34, "text": "LIEGEN LASSEN UND DARÜBERSPRINGEN", "wer": "muffin"},
+    {"von": 44, "bis": 49, "text": "MUFFIN IST AUCH EIN GEWICHT", "wer": "muffin"}
+  ],
+  "karte": [
+    "#..............#...............................#.................#",
+    "#..............#......###..........oL..........#.................#",
+    "#..............1......#K#..........==....oo....3...h.............#",
+    "#..............1......===................##....3.................#",
+    "#H...B...o.....1..o..........H...........##....3.........oo..Z...#",
+    "##===========#####===========#####wwww#####################=====##",
+    "#................................######..............#.###.......#",
+    "#.................................#..................4.###.......#",
+    "#...............oo................2.......L..........4.###.......#",
+    "#H...M..o...a...##...........b....2.H.........c......4.nLn...Z...#",
+    "#########################################www######################",
+    "##################################################################"
+  ]
+}

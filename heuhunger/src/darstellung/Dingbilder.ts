@@ -34,15 +34,13 @@ export class Dingbilder {
   }
 
   private umgebung(): void {
-    const { haeuser, ziel, stege, level } = this.welt;
+    const { haeuser, ziele, stege, level } = this.welt;
     haeuser.forEach((h, i) => {
       this.stempel.setze(`haus-${i}`, 'haus', mitteX(h), unten(h), { ebene: EBENE.hausHinten });
       this.stempel.setze(`vorne-${i}`, 'haus_vorne', mitteX(h), unten(h), { ebene: EBENE.hausVorne });
     });
-    if (ziel) {
-      const art = level.id === '4-4' ? 'heusack' : 'ziel_heu';
-      this.stempel.setze('ziel', art, mitteX(ziel), unten(ziel), { ebene: EBENE.hausHinten });
-    }
+    const heu = level.id === '4-4' ? 'heusack' : 'ziel_heu';
+    ziele.forEach((z, i) => this.stempel.setze(`ziel-${i}`, heu, mitteX(z), unten(z), { ebene: EBENE.hausHinten }));
     stege.forEach((s, i) => {
       if (s.da) this.stempel.setze(`steg-${i}`, `kachel:${level.welt}:14`, mitteX(s), s.y + 16, { ebene: EBENE.schalter });
     });

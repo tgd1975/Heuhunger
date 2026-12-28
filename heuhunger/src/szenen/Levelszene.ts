@@ -7,7 +7,7 @@ import type { Blickfeld } from '../darstellung/Blickfeld';
 import { Gespraech } from '../darstellung/Gespraech';
 import { Weltbild } from '../darstellung/Weltbild';
 import { beruehrung, steuerung } from '../eingabe';
-import { alleLevel, gartenNach, istGarten, leveltext, spieldaten } from '../leveldaten';
+import { alleLevel, gartenNach, istGarten, leveltext, nurZuZweit, spieldaten } from '../leveldaten';
 import { Anzeige } from '../oberflaeche/Anzeige';
 import { Endtafel } from '../oberflaeche/Endtafel';
 import { Hilfezeile } from '../oberflaeche/Hilfezeile';
@@ -46,7 +46,7 @@ export class Levelszene extends Phaser.Scene {
   private ende?: Endtafel | Wetttafel;
   /** Nur zu zweit. Fällt weg, wenn jemand allein weiterspielt. */
   private runde?: Runde;
-  /** Was zu zweit begonnen hat, zählt auch für die Liste zu zweit. */
+  /** Was zu zweit begonnen hat, zählt auch für die Liste zu zweit. Die eigenen Level zu zweit stehen nur dort. */
   private liste: Listenart = 'allein';
   private rest = 0;
   private jubel = 0;
@@ -73,7 +73,7 @@ export class Levelszene extends Phaser.Scene {
   create(): void {
     const level = alleLevel.get(this.id)!;
     this.runde = level.figuren.length > 1 ? aktuelleRunde() : undefined;
-    this.liste = this.runde ? 'zuzweit' : 'allein';
+    this.liste = this.runde || nurZuZweit.includes(this.id) ? 'zuzweit' : 'allein';
     this.zeigeKnoepfe();
     richteBilderEin(this);
     this.welt = new Welt(level, spieldaten, this.runde !== undefined);
@@ -216,6 +216,7 @@ export class Levelszene extends Phaser.Scene {
     this.setzeFort();
     this.zeigeFigur();
     this.hilfe.ordne();
+    this.hilfe.bei({ art: 'allein', x: 0, y: 0 });
   }
 
   private schliesseTasten(): void {

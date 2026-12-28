@@ -6,10 +6,13 @@ import { KACHEL, mitteX, trifft, unten } from './geometrie';
 import { Karte } from './Karte';
 import { Physik } from './Physik';
 import { RUHE, type Eingabe, type Haltung, type Leveldaten, type Paareingabe, type Rechteck, type Spieldaten, type Wer } from './typen';
+import { alleAmZiel, rastetEin, wartetAufBlick } from './Getrennt';
 import { istPaar, nurWarten, wartetAmUfer } from './ZuZweit';
 
 export const DT = 1 / 60;
 const SINN_DAUER = 0.5;
+/** Schon ein Haar unter der Kante zählt als darunter, sonst geht der Boden mitten im Sprung über jemandem zu. */
+const EPS = 0.01;
 /** Sekunden zum Öffnen und Schließen. Zu geht es schnell, damit niemand von der Platte durchs Gatter sprintet. */
 const GATTER_AUF = 0.35;
 const GATTER_ZU = 0.18;
@@ -42,7 +45,8 @@ export class Welt {
   readonly loecher: Rechteck[] = [];
   readonly duftmarken: { x: number; y: number }[] = [];
   readonly gefahren: Gefahren;
-  ziel?: Rechteck;
+  /** Meist eines. Gehen beide getrennte Wege, hat jede Figur ihr eigenes. */
+  readonly ziele: Rechteck[] = [];
 
   aktiv = 0;
   getrennt: boolean;
@@ -115,7 +119,7 @@ export class Welt {
       else if (futterart) this.legeHin(futterart[0], spalte, zeile);
       else if (pflanze) this.pflanzen.push({ art: pflanze[0], x: x + 2, y: boden - 10, b: 12, h: 10, nach: 0 });
       else if (c === 'H') this.haeuser.push({ x, y: boden - HAUS.h, ...HAUS });
-      else if (c === 'Z') this.ziel = { x: x - 12, y: boden - 24, b: 40, h: 24 };
+      else if (c === 'Z') this.ziele.push({ x: x - 12, y: boden - 24, b: 40, h: 24 });
       else if (c === 'o') this.funde.push({ art: 'salat', x: x + 3, y: boden - 10, b: 10, h: 9, weg: false });
       else if (c === 'L') this.funde.push({ art: 'leckerli', x: x + 4, y: boden - 11, b: 8, h: 8, weg: false });
       else if (c === 'O') this.legeBlatt({ x: x - 4, y: boden - 7 });
@@ -157,7 +161,7 @@ export class Welt {
     if (altes) altes.unten = (zeile + 1) * KACHEL - luft;
     else {
       this.gatter.push({
-        ziffer, spalte, x: spalte * KACHEL + 3, oben: zeile * KACHEL, unten: (zeile + 1) * KACHEL - luft, offen: 0,
+        ziffer, spalte, x: spalte * KACHEL + 3, oben: zeile * KACHEL, unten: (zeile + 1) * KACHEL - luft, offen: 0, rastet: false,
       });
     }
   }
@@ -346,11 +350,20 @@ export class Welt {
 
   /** Im Einführungslevel: Muffin betritt den hohlen Boden nicht, bevor er geschaut hat. */
   private zoegere(f: Figurkoerper): void {
+    if (f.wer === 'brownie') return this.warteAufBlick(f);
     const grenze = this.level.erstSchauen;
     if (grenze === undefined || f.wer !== 'muffin') return;
     const davor = mitteX(f) <= grenze * KACHEL;
     const halt = !this.geschaut && davor && mitteX(f) + f.vx * DT > grenze * KACHEL;
     if (halt && !f.zoegert) this.melde('erst_schauen', f, { wer: f.wer });
+    if (halt) f.vx = 0;
+    f.zoegert = halt;
+  }
+
+  private warteAufBlick(f: Figurkoerper): void {
+    const halt = wartetAufBlick(this, f, f.vx * DT);
+    // Ohne Namen, denn das geht beide an.
+    if (halt && !f.zoegert) this.melde('blick_noetig', f);
     if (halt) f.vx = 0;
     f.zoegert = halt;
   }
@@ -600,7 +613,11 @@ export class Welt {
       }
     }
     for (const g of this.gatter) {
-      const auf = this.istAn(g.ziffer);
+      if (rastetEin(this, g)) {
+        g.rastet = true;
+        this.melde('rastet', this.gatterRechteck(g, 0));
+      }
+      const auf = g.rastet || this.istAn(g.ziffer);
       const r = this.gatterRechteck(g, 0);
       if (!auf && g.offen > 0 && [...this.figuren, ...this.brocken.filter((b) => !b.weg)].some((k) => trifft(k, r))) continue;
       const neu = Math.max(0, Math.min(1, g.offen + (auf ? DT / GATTER_AUF : -DT / GATTER_ZU)));
@@ -641,7 +658,7 @@ export class Welt {
 
   /** Ist eine Figur in der Grube unter diesem Boden? Der Umkreis deckt auch breitere Gruben ab. */
   private sitztUnter(spalte: number, zeile: number): boolean {
-    return this.figuren.some((f) => Math.abs(mitteX(f) / KACHEL - spalte - 0.5) < 4 && unten(f) > zeile * KACHEL + 1);
+    return this.figuren.some((f) => Math.abs(mitteX(f) / KACHEL - spalte - 0.5) < 4 && unten(f) > zeile * KACHEL + EPS);
   }
 
   private sammle(): void {
@@ -685,12 +702,12 @@ export class Welt {
   private pruefeZiel(): void {
     if (this.level.zeit) {
       if (this.zeit >= this.level.zeit) this.beende();
-    } else if (this.ziel && this.figuren.every((f) => f.gefangen === 0 && trifft(f, this.ziel!))) this.beende();
+    } else if (alleAmZiel(this)) this.beende();
   }
 
   private beende(): void {
     this.fertig = true;
-    this.melde('fertig', this.ziel ?? this.figur);
+    this.melde('fertig', this.ziele[0] ?? this.figur);
   }
 
   zaehle(art: 'salat' | 'leckerli'): { da: number; alle: number } {

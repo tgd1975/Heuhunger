@@ -55,7 +55,7 @@ export class Sinnzeichen {
   private lohntSich(wer: Wer): boolean {
     const { karte, level, roboter, duftmarken } = this.welt;
     if (wer === 'brownie') return duftmarken.length > 0 || level.zeit === undefined;
-    return level.erstSchauen !== undefined || level.verbindungen !== undefined || roboter.length > 0 || karte.enthaelt('f');
+    return level.erstSchauen !== undefined || level.blickNoetig !== undefined || level.verbindungen !== undefined || roboter.length > 0 || karte.enthaelt('f');
   }
 
   private male(x: number, y: number, muster: string[], verboten: boolean, fortschritt: number): void {

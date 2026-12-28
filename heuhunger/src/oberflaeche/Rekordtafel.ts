@@ -1,10 +1,9 @@
 import * as Phaser from 'phaser';
 import garten from '../../daten/garten.json';
 import { BREITE } from '../anzeige';
-import { leveltext, reihenfolge } from '../leveldaten';
+import { fuerZwei, leveltext, platzVon, reihenfolge } from '../leveldaten';
 import type { Eintrag } from '../rangliste';
 import { gesamtrekorde, rekorde, type Listenart } from '../spielstand';
-import { istNurAllein } from '../zugang';
 import zuZweit from '../../daten/texte/zuzweit.json';
 import { klick } from '../../../gemeinsam/ton';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
@@ -20,7 +19,7 @@ const GESAMT = 'gesamt';
 
 /** Zuerst alles zusammen, dann Welt für Welt mit ihrem Garten. */
 const ALLE = [GESAMT, ...reihenfolge.geschichte.flatMap((id) => [id, ...garten.level.filter((l) => l.nach === id).map((l) => l.id)])];
-const SPALTEN: Record<Listenart, string[]> = { allein: ALLE, zuzweit: ALLE.filter((id) => id === GESAMT || !istNurAllein(id)) };
+const SPALTEN: Record<Listenart, string[]> = { allein: ALLE, zuzweit: ALLE.map(fuerZwei) };
 
 /** Bestenlisten zum Blättern, eine Spalte pro Level. Allein und zu zweit sind zwei getrennte Hefte. */
 export class Rekordtafel extends Phaser.GameObjects.Container {
@@ -62,11 +61,9 @@ export class Rekordtafel extends Phaser.GameObjects.Container {
     return Math.ceil(this.spalten.length / JE_SEITE);
   }
 
-  /** Wechselt zwischen den Listen für eine Person und für zwei, möglichst beim selben Level. */
+  /** Wechselt zwischen den Listen für eine Person und für zwei. Die Seite bleibt: Beide Hefte haben dieselben Plätze. */
   wechsleListe(): void {
-    const erstes = this.spalten[this.seite * JE_SEITE];
     this.art = this.art === 'allein' ? 'zuzweit' : 'allein';
-    this.seite = Math.max(0, Math.floor(this.spalten.indexOf(erstes) / JE_SEITE));
     klick();
     this.zeichne();
   }
@@ -93,7 +90,7 @@ export class Rekordtafel extends Phaser.GameObjects.Container {
   private spalte(g: Phaser.GameObjects.Graphics, id: string, i: number): void {
     const mitte = SPALTE * (i + 0.5);
     const liste: Eintrag[] = id === GESAMT ? gesamtrekorde(this.art) : rekorde(id, this.art);
-    this.text(0, 18, id === GESAMT ? t(GESAMT) : garten.level.some((l) => l.id === id) ? leveltext(id).name : `LEVEL ${id}`).zentriere(mitte);
+    this.text(0, 18, id === GESAMT ? t(GESAMT) : garten.level.some((l) => l.id === id) ? leveltext(id).name : `LEVEL ${platzVon(id)}`).zentriere(mitte);
     g.fillStyle(FARBE.holzDunkel).fillRect(mitte - 40, 28, 80, 1);
     if (liste.length === 0) this.text(0, 42, t('rekorde_leer'), FARBE.gesperrt).zentriere(mitte);
     liste.forEach((e, platz) => {
