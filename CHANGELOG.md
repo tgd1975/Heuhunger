@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.9.0 – 2026-12-28
+
 ### Bruch
 
 - Zehn Pfoten: Der Salatregen in den Lektionen ist gemütlicher: weniger Blätter, kurze Wörter, langsamer, und er wird nicht mehr schneller. Dazu gibt es bis zu 20 Punkte extra, je weiter oben man ein Blatt fängt. Die Bestwerte im Salatregen beginnen deshalb neu, geschaffte Lektionen bleiben.
