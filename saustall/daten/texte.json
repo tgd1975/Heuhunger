@@ -20,6 +20,18 @@
     "touch_links": ["KNÖPFE", "LINKS UNTEN"],
     "touch_rechts": ["KNÖPFE", "RECHTS UNTEN"]
   },
+  "steuerung": {
+    "titel": "SO GEHT ES",
+    "los": "LOS",
+    "wozu": {
+      "laufen": "STELL DICH UNTER DAS, WAS HERUNTERFÄLLT",
+      "springen": "SO FÄNGST DU ES FRÜHER",
+      "tun": "VOR DEM MÖBEL EINRÄUMEN, SONST WERFEN",
+      "heben": "WAS LIEGT, KOMMT WIEDER IN DEN KORB"
+    },
+    "muffin": { "heben": "MUFFIN HEBT AUCH IM KRIECHEN AUF" },
+    "brownie": { "springen": "BROWNIE SPRINGT HÖHER ALS MUFFIN", "heben": "BROWNIE MUSS DAFÜR STEHEN BLEIBEN" }
+  },
   "spiel": {
     "endspurt": "OBEN IST LEER. SCHNELL NOCH!",
     "schickt": "{n}X MIST HINÜBER!",

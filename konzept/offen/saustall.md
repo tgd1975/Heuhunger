@@ -77,6 +77,8 @@ Laufen, springen, ducken und ein Knopf, gleich belegt wie in Hatschi!. Der Knopf
 
 Jedes Level geht mit beiden.
 
+Vor dem ersten Tag erklärt eine Tafel die Steuerung, passend zum Gerät: je einmal für Muffin, für Brownie und fürs Gegeneinander. Danach steht sie in der Pause und in der Hilfe.
+
 ## Punkte und Urteil
 
 | Was | Punkte |

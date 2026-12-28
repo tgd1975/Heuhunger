@@ -11,7 +11,7 @@ const stand = lade(NAME, {
   best: {} as Record<string, Record<string, number>>,
   /** Je Figur und Tag das beste Urteil */
   urteile: {} as Record<string, Record<string, string>>,
-  /** Tage und Anlässe, deren Hinweise schon erledigt sind */
+  /** Tage und Anlässe, deren Hinweise schon erledigt sind. Dazu „steuerung-…“ je Runde, sobald die Steuerung erklärt ist */
   hinweise: [] as string[],
   /** Gegeneinander: wer links sitzt */
   links: 'muffin' as string,

@@ -12,6 +12,8 @@ import knoepfe from '../daten/knoepfe.json';
 import moebel from '../daten/moebel.json';
 import texte from '../daten/texte.json';
 import { LEVEL } from '../src/leveldaten';
+import { steuerungszeilen } from '../src/steuerungstext';
+import type { Wer } from '../src/welt/typen';
 import { DINGE, WERTE } from '../src/welt/werte';
 
 /** Alle Zeichenketten aus einem beliebig verschachtelten Text-JSON. */
@@ -40,6 +42,31 @@ describe('Texte', () => {
     for (const t of [muffin, brownie, duell].flatMap((z) => [z.titel, z.text]).concat(am_handy, LEVEL.map((l) => l.name))) expect(textbreite(t), t).toBeLessThanOrEqual(TAFEL);
     for (const t of [...Object.values(texte.kommentar), texte.ergebnis.rekord]) expect(textbreite(t), t).toBeLessThanOrEqual(214 - 12);
     for (const t of Object.values(texte.urteil)) expect(textbreite(`99999 PUNKTE, ${t}`)).toBeLessThanOrEqual(TAFEL);
+  });
+});
+
+describe('Steuerung vor dem ersten Tag', () => {
+  const { breite, textX, spalten } = ansicht.steuerungstafel;
+  const runden: Wer[][] = [['muffin'], ['brownie'], ['muffin', 'brownie']];
+  const faelle = runden.flatMap((wer) => (['tastatur', 'gamepad', 'touch'] as const).map((geraet) => [wer.join(' und '), geraet, wer] as const));
+
+  test.each(faelle)('%s, %s: jede Tat hat Taste und Erklärung, und alles passt auf die Tafel', (_, geraet, wer) => {
+    const zeilen = steuerungszeilen(wer, geraet);
+    expect(zeilen.map((z) => z.name)).toEqual(['LAUFEN', 'SPRINGEN', 'WEG DAMIT', 'AUFHEBEN']);
+    for (const z of zeilen) {
+      expect(z.tasten).toHaveLength(wer.length > 1 && geraet === 'tastatur' ? 2 : 1);
+      expect(textX + textbreite(z.name)).toBeLessThan(spalten[0]);
+      z.tasten.forEach((t, i) => {
+        expect(t).toBeTruthy();
+        expect(spalten[i] + textbreite(t), t).toBeLessThan(z.tasten[i + 1] ? spalten[i + 1] : breite - 4);
+      });
+      expect(textX + textbreite(z.wozu), z.wozu).toBeLessThan(breite - 4);
+    }
+  });
+
+  test('Muffin und Brownie bekommen ihre eigene Erklärung', () => {
+    const [m, b] = [steuerungszeilen(['muffin'], 'tastatur'), steuerungszeilen(['brownie'], 'tastatur')];
+    expect(m[3].wozu).not.toBe(b[3].wozu);
   });
 });
 
