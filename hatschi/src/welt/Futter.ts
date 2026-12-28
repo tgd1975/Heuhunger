@@ -4,7 +4,7 @@ import type { Kette } from './blasen/Kette';
 import { bewegeX, bewegeY, laufeUm, type Koerper } from './koerper';
 import type { Fundstueck, Gegnerart, Zufall } from './typen';
 import { BREIT, FELD, WERTE } from './werte';
-import { zwischen } from './zufall';
+import { zwischen } from '../../../gemeinsam/zufall';
 
 /** Ein sauberer Lurch im hohen Bogen. Wo er landet, liegt gleich sein Gemüse. */
 export class Fliegender implements Koerper {

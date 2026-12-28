@@ -3,5 +3,6 @@
   { "id": "kuckuck-im-heu", "titel": "KUCKUCK IM HEU", "text": ["WER SCHAUT DA RAUS?", "FLINKE FINGER AN DIE TASTEN"] },
   { "id": "zehn-pfoten", "titel": "ZEHN PFOTEN", "text": ["TIPPEN LERNEN", "UND HEU BESTELLEN"] },
   { "id": "hatschi", "titel": "HATSCHI!", "text": ["SEIFENBLASEN GEGEN DEN LURCH", "ALLEIN ODER ZU ZWEIT"] },
-  { "id": "stibitzt", "titel": "STIBITZT!", "text": ["GEMÜSE HOLEN MIT DER MAUS", "LEISE, BITTE"] }
+  { "id": "stibitzt", "titel": "STIBITZT!", "text": ["GEMÜSE HOLEN MIT DER MAUS", "LEISE, BITTE"] },
+  { "id": "saustall", "titel": "SAUSTALL!", "text": ["KINDERZIMMER AUFRÄUMEN.", "UNTERS BETT ZÄHLT AUCH"] }
 ]

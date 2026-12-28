@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { LEVEL } from '../src/leveldaten';
 import type { Eingaben } from '../src/welt/typen';
-import { zufallAus } from '../src/welt/zufall';
+import { zufallAus } from '../../gemeinsam/zufall';
 import { druck, neueWelt, tipp } from './hilfen';
 
 const DATEI = new URL('./probe.json', import.meta.url);

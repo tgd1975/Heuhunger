@@ -1,0 +1,50 @@
+{
+  "figuren": { "muffin": "MUFFIN", "brownie": "BROWNIE" },
+  "menue": {
+    "spruch": ["WER HAT HIER SAUSTALL GESAGT?", "UNTERM BETT IST AUCH AUFGERÄUMT."],
+    "muffin": { "titel": "MUFFIN ALLEIN", "text": "KRIECHT UND HEBT DABEI AUF" },
+    "brownie": { "titel": "BROWNIE ALLEIN", "text": "MACHT MÄNNCHEN, FÄNGT FRÜHER" },
+    "duell": { "titel": "GEGENEINANDER", "text": "ZU ZWEIT, MIT KLEBEBAND" },
+    "am_handy": "AM HANDY ZU ENG, AM TABLET GEHT ES",
+    "welcher_tag": "WELCHER TAG?",
+    "gesperrt": "ZUERST {n} AUFRÄUMEN",
+    "best": "{n} PUNKTE",
+    "zurueck": "ZURÜCK",
+    "tauschen": "SEITEN TAUSCHEN",
+    "wer_wo": "WER SITZT WO?",
+    "los": "PASST",
+    "links": "LINKS",
+    "rechts": "RECHTS",
+    "tasten_links": ["A D  W  S", "WEG DAMIT: Q", "ODER GAMEPAD 1"],
+    "tasten_rechts": ["◀ ▶  ▲  ▼", "WEG DAMIT: STRICH", "ODER GAMEPAD 2"],
+    "touch_links": ["KNÖPFE", "LINKS UNTEN"],
+    "touch_rechts": ["KNÖPFE", "RECHTS UNTEN"]
+  },
+  "spiel": {
+    "endspurt": "OBEN IST LEER. SCHNELL NOCH!",
+    "schickt": "{n}X MIST HINÜBER!",
+    "stapel": { "3": "DREI AUF EINMAL!", "4": "VIER AUF EINMAL!", "5": "DER GANZE KORB!" }
+  },
+  "urteil": { "saustall": "SAUSTALL!", "nagut": "NA GUT.", "blitzblank": "BLITZBLANK!" },
+  "kommentar": {
+    "saustall": "NOCH EINMAL, BITTE. MIT BODEN.",
+    "nagut": "MAN KANN WIEDER GEHEN.",
+    "blitzblank": "WER SEID IHR, UND WO IST DER BODEN HER?",
+    "gestopft": "UNTERS BETT SCHAUT ZUM GLÜCK NIEMAND."
+  },
+  "duell": { "sieg": "{n} GEWINNT!", "gleich": "UNENTSCHIEDEN", "gleich_text": "BEIDE HABEN ANGEFANGEN." },
+  "ergebnis": {
+    "eingeraeumt": "EINGERÄUMT",
+    "gefressen": "GEFRESSEN",
+    "unterm": "UNTERM BETT",
+    "rest": "LIEGT NOCH DA",
+    "punkte": "PUNKTE",
+    "best": "BISHER {n}",
+    "rekord": "SO VIEL WAR ES NOCH NIE",
+    "weiter": "NÄCHSTER TAG",
+    "nochmal": "NOCH EINMAL",
+    "revanche": "REVANCHE",
+    "menue": "TAGE"
+  },
+  "pause": { "titel": "PAUSE", "weiter": "WEITER", "neu": "TAG NEU", "menue": "TAGE" }
+}

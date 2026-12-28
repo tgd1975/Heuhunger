@@ -1,19 +1,19 @@
 import belegung from '../../daten/belegung.json';
 import knoepfe from '../../daten/knoepfe.json';
-import { Beruehrung } from './Beruehrung';
-import { Spielpad } from './Spielpad';
+import { Spielpad } from '../../../gemeinsam/eingabe/Spielpad';
+import { Tastatur } from '../../../gemeinsam/eingabe/Tastatur';
+import { Knopffeld } from './Knopffeld';
 import { Steuerung } from './Steuerung';
-import { Tastatur } from './Tastatur';
 
-export const beruehrung = new Beruehrung();
+export const beruehrung = new Knopffeld();
 
 /** Alle Geräte zusammen: allein und in Menüs. */
-export const steuerung = new Steuerung([new Tastatur(belegung.allein), new Spielpad(), beruehrung.allein]);
+export const steuerung = new Steuerung([new Tastatur(belegung.allein), new Spielpad(belegung.gamepad), beruehrung.allein]);
 
 /** Zu zweit: links und rechts am selben Gerät, dazu je ein Gamepad. */
 export const plaetze = [
-  new Steuerung([new Tastatur(belegung.links), new Spielpad(0), beruehrung.haelften.links]),
-  new Steuerung([new Tastatur(belegung.rechts), new Spielpad(1), beruehrung.haelften.rechts]),
+  new Steuerung([new Tastatur(belegung.links), new Spielpad(belegung.gamepad, 0), beruehrung.haelften.links]),
+  new Steuerung([new Tastatur(belegung.rechts), new Spielpad(belegung.gamepad, 1), beruehrung.haelften.rechts]),
 ];
 
 export const TOUCH = window.matchMedia('(pointer: coarse)').matches;

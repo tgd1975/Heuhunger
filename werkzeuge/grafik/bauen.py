@@ -12,6 +12,7 @@ import hintergruende
 import kacheln
 import kuckuck
 import pfoten
+import saustall
 import startbildschirm as start
 import stibitzt
 
@@ -64,6 +65,7 @@ def main():
         im.save(ZIEL / f"kuckuck-{name}.png")
     pfoten.baue(ZIEL)
     hatschi.baue(ZIEL)
+    saustall.baue(ZIEL)
     stibitzt.baue(ZIEL, bogen)
     auswahl.baue(ZIEL)
 

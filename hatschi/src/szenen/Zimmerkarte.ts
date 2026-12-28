@@ -5,7 +5,7 @@ import { geraeusch, klick, starteMusik } from '../../../gemeinsam/ton';
 import { beruehrung, steuerung } from '../eingabe';
 import { figurbild, tuerbild } from '../grafik';
 import { LEVEL } from '../leveldaten';
-import { schreibeGross } from '../oberflaeche/grossschrift';
+import { schreibeGross } from '../../../gemeinsam/oberflaeche/grossschrift';
 import { geschafftBis, liste, offenBis, punkteBisher, sitzordnung, weiterBei, type Durchgang } from '../spielstand';
 import { mit, texte } from '../texte';
 import { TUEREN, ZIMMER, type Tuerort } from '../zimmer';

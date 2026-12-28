@@ -1,7 +1,7 @@
 import type { Wer } from '../../../gemeinsam/figuren/wer';
 
 export type { Wer } from '../../../gemeinsam/figuren/wer';
-export type Zufall = () => number;
+export type { Zufall } from '../../../gemeinsam/zufall';
 
 /** Was eine Person in einem Schritt drückt. `neu` nur im ersten Schritt nach dem Druck. */
 export interface Eingabe {

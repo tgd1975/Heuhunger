@@ -1,0 +1,113 @@
+import type * as Phaser from 'phaser';
+import figuren from '../../../gemeinsam/daten/figuren.json';
+import { geraeusch, pfeife } from '../../../gemeinsam/ton';
+import { ANSICHT } from '../ansicht';
+import type { Effekte } from '../darstellung/Effekte';
+import type { Figurbild } from '../darstellung/Figurbild';
+import type { Zimmerbild } from '../darstellung/Zimmerbild';
+import { mit, texte } from '../texte';
+import type { Ereignis, Wer } from '../welt/typen';
+
+const GOLD = 0xffd860;
+const ROT = 0xffa080;
+const ZAHLFARBE: Record<Wer, number> = { muffin: 0xffc09a, brownie: 0xfff0c0 };
+const FUNKEN = [0xffffff, 0xffe9a8, 0xf0a83c];
+const BROESEL = [0xa8d460, 0xf49838, 0x6ea842];
+const STAUB = [0x4a3c4c, 0x786880];
+
+/** Bild und Ton zu allem, was die Welt meldet. */
+export class Reaktionen {
+  /** Zahlen beim Einräumen kommen eine nach der anderen. */
+  private spaeter: { in: number; tue: () => void }[] = [];
+
+  constructor(
+    private readonly szene: Phaser.Scene,
+    private readonly figuren: Figurbild[],
+    private readonly zimmer: Zimmerbild,
+    private readonly effekte: Effekte,
+    /** Lässt das Spiel ein paar Bilder stehen */
+    private readonly halte: (bilder: number) => void,
+  ) {}
+
+  /** Einmal je Bild */
+  zeichne(): void {
+    for (const s of this.spaeter) if (--s.in <= 0) s.tue();
+    this.spaeter = this.spaeter.filter((s) => s.in > 0);
+  }
+
+  auf(e: Ereignis): void {
+    const { effekte } = this;
+    switch (e.art) {
+      case 'springt':
+        this.figur(e.wer).strecke('springen');
+        return geraeusch('sprung');
+      case 'landet':
+        this.figur(e.wer).strecke('landen');
+        return geraeusch('landet');
+      case 'wackelt':
+        return this.zimmer.wirf(e.x);
+      case 'faengt':
+      case 'hebtAuf':
+        this.figur(e.wer).strecke('fangen');
+        return geraeusch('korb');
+      case 'frisst':
+        this.figur(e.wer).friss();
+        effekte.spritze(e.x, e.y - 4, 7, BROESEL);
+        effekte.schreibe(e.x, e.y - 24, `+${e.punkte}`, ZAHLFARBE[e.wer]);
+        return geraeusch('leckerli');
+      case 'prallt':
+        return geraeusch('plumps');
+      case 'liegt':
+        effekte.staub(e.x, e.y);
+        return geraeusch('landet');
+      case 'raeumtEin':
+        this.spaeter.push({
+          in: 1 + (e.nr - 1) * ANSICHT.raeumtAbstand,
+          tue: () => {
+            effekte.schreibe(e.x, e.y - 4, `+${e.punkte}`, e.nr > 2 ? GOLD : ZAHLFARBE[e.wer]);
+            effekte.spritze(e.x, e.y, 3 + e.nr, FUNKEN);
+            geraeusch(`blase_${e.nr}`);
+          },
+        });
+        return;
+      case 'stapel':
+        return this.feiere(e.anzahl);
+      case 'stopft':
+        effekte.schreibe(e.x, e.y - 40, String(e.punkte), ROT);
+        effekte.spritze(e.x, e.y - 14, 8, STAUB);
+        return geraeusch('stopft');
+      case 'klappert':
+        this.zimmer.klappere(e.x);
+        return geraeusch('klappert');
+      case 'wirft':
+        return geraeusch('schwupp');
+      case 'schickt':
+        effekte.verkuende([mit(texte.spiel.schickt, e.anzahl)], ZAHLFARBE[e.von], 70, 1);
+        return geraeusch('ente');
+      case 'endspurt':
+        effekte.verkuende([texte.spiel.endspurt], ROT, 90, 1);
+        return geraeusch('warnt');
+      case 'tuer':
+        return geraeusch('tuer');
+    }
+  }
+
+  pfeif(wer: Wer): void {
+    pfeife(figuren[wer].pfiff);
+  }
+
+  private feiere(anzahl: number): void {
+    this.halte(ANSICHT.haltemoment[anzahl] ?? 0);
+    const wort = (texte.spiel.stapel as Record<string, string>)[anzahl];
+    if (!wort) return;
+    this.effekte.verkuende([wort], GOLD, 60, 1);
+    if (anzahl >= 5) {
+      this.szene.cameras.main.shake(140, 0.005);
+      geraeusch('fertig');
+    }
+  }
+
+  private figur(wer: Wer): Figurbild {
+    return this.figuren.find((f) => f.figur.wer === wer)!;
+  }
+}

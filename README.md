@@ -1,6 +1,6 @@
 # Muffin und Brownie
 
-Browserspiele mit zwei Meerschweinchen. Teil 1 ist **Heuhunger**, dazu kommen **Kuckuck im Heu** (flinke Finger an den Spieltasten), **Zehn Pfoten** (tippen lernen), **Hatschi!** (Seifenblasen gegen den Lurch) und **Stibitzt!** (Gemüse holen mit der Maus).
+Browserspiele mit zwei Meerschweinchen. Teil 1 ist **Heuhunger**, dazu kommen **Kuckuck im Heu** (flinke Finger an den Spieltasten), **Zehn Pfoten** (tippen lernen), **Hatschi!** (Seifenblasen gegen den Lurch), **Stibitzt!** (Gemüse holen mit der Maus) und **Saustall!** (Kinderzimmer aufräumen, noch eine Probe mit drei Tagen).
 
 ## Heuhunger
 

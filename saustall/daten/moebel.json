@@ -1,0 +1,18 @@
+{
+  "hinweis": "x ist der linke Rand. Zu zweit gegeneinander steht das hier links, rechts gespiegelt. Das Bett steht in der Mitte.",
+  "nimmt": { "kasten": "waesche", "laden": "basteln", "kuebel": "mist", "kiste": "spielzeug", "bett": null },
+  "allein": {
+    "kasten": { "x": 10, "b": 40 },
+    "kuebel": { "x": 74, "b": 20 },
+    "kiste": { "x": 114, "b": 32 },
+    "bett": { "x": 164, "b": 84 },
+    "laden": { "x": 268, "b": 40 }
+  },
+  "halb": {
+    "kasten": { "x": 4, "b": 32 },
+    "kuebel": { "x": 40, "b": 18 },
+    "kiste": { "x": 62, "b": 26 },
+    "laden": { "x": 92, "b": 30 },
+    "bett": { "x": 126, "b": 34 }
+  }
+}
