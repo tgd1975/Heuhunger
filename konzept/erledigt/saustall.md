@@ -182,7 +182,7 @@ Mittwoch hat die Möbel vom Dienstag, ab Freitag stehen alle da.
 - **Möbel gehen zu:** Immer nur eines auf einmal, etwa vier Sekunden lang und mit Vorwarnung (E-9). Der Knopf klappert dann nur. Das Bett bleibt offen.
 - **Sonntag, Mittag:** Alles kommt noch einmal, aber nacheinander und nie zwei Störenfriede zugleich.
 
-Nach dem Sonntagmittag kommt ab NA GUT jedes Mal der Abspann, allein und miteinander, nach Abrechnung und Bestenliste. Der erste Druck springt zum Schluss, der zweite führt zur Auswahl. Darin schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt noch ein Zuckerlpapier dazu.
+Nach dem Sonntagmittag kommt ab NA GUT jedes Mal der Abspann, allein und miteinander, nach Abrechnung und Bestenliste. Jeder Druck führt eine Zeile weiter, Esc gleich zum Schluss, von dort geht es zur Auswahl. Darin schaut die Oma als Einzige unters Bett. Sie sagt nichts und schiebt noch ein Zuckerlpapier dazu.
 
 ## Wer stört
 

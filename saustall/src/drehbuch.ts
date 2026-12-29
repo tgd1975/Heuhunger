@@ -19,6 +19,11 @@ export interface Augenblick {
 
 export const SCHLUSS = plan.schluss;
 
+/** Wohin ein Druck führt: zur nächsten Zeile, nach der letzten zum Papier, dann zum Schluss */
+export function naechsterHalt(zeit: number): number {
+  return [...plan.zeilen, plan.stumm].find((ab) => ab > zeit) ?? SCHLUSS;
+}
+
 /** Das letzte Stück, das zu dieser Zeit schon begonnen hat */
 const letztes = <T extends { ab: number }>(liste: T[], zeit: number): number => liste.filter((e) => e.ab <= zeit).length - 1;
 

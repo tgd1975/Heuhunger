@@ -9,7 +9,7 @@ import daten from '../../daten/abspann.json';
 import moebel from '../../daten/moebel.json';
 import { ANSICHT, EBENE } from '../ansicht';
 import { Tuerlicht } from '../darstellung/Tuerlicht';
-import { augenblick, SCHLUSS, type Augenblick, type Stimmung } from '../drehbuch';
+import { augenblick, naechsterHalt, SCHLUSS, type Augenblick, type Stimmung } from '../drehbuch';
 import { beruehrung, steuerung } from '../eingabe';
 import { omabild } from '../grafik';
 import { wochensumme } from '../spielstand';
@@ -75,9 +75,10 @@ export class Abspann extends Phaser.Scene {
     this.uhr += schritte;
     this.zeichne(schritte);
     steuerung.lies();
-    const gedrueckt = steuerung.nimmIrgendeine();
+    const ganz = steuerung.nimm('pause');
+    const gedrueckt = steuerung.nimmIrgendeine() || ganz;
     if (this.sperre > 0) this.sperre -= ms;
-    else if (gedrueckt) this.weiter();
+    else if (gedrueckt) this.weiter(ganz);
   }
 
   private zeichne(schritte: number): void {
@@ -128,12 +129,12 @@ export class Abspann extends Phaser.Scene {
     } else if (zeile !== undefined) setze(32, T.zeilen[zeile]);
   }
 
-  /** Der erste Druck springt zum Schluss, der zweite führt zu den Tagen. */
-  private weiter(): void {
+  /** Jeder Druck führt eine Zeile weiter, Esc gleich zum Schluss. Von dort geht es zu den Tagen. */
+  private weiter(ganz = false): void {
     if (this.geht || this.sperre > 0) return;
     if (this.uhr < SCHLUSS) {
-      this.uhr = SCHLUSS;
-      this.sperre = ANSICHT.siegertafelSperreMs;
+      this.uhr = ganz ? SCHLUSS : naechsterHalt(this.uhr);
+      if (this.uhr >= SCHLUSS) this.sperre = ANSICHT.siegertafelSperreMs;
       return;
     }
     this.geht = true;
