@@ -6,7 +6,6 @@ body {
   color: #f5e9cf;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;

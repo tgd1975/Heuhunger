@@ -1,8 +1,12 @@
 # Offene Punkte
 
-Nächste Kennung: TD-17
+Nächste Kennung: TD-18
 
 Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum. *(Chat)*`. Kennungen zählen hinauf und werden nie wiederverwendet, beim Anlegen die nächste freie oben nachziehen. Erledigtes abhaken, Datum in eckigen Klammern ans Ende, dann unter „Erledigt“, das Neueste oben. Nichts löschen.
+
+## Für dich
+
+- [ ] TD-17 - **Zoom am iPhone probieren:** [Saustall! in der Vorschau](https://tgd1975.github.io/MuffinUndBrownie/vorschau/saustall/), schnell auf die Knöpfe tippen, auch daneben und mit zwei Daumen – das Verhalten von Safari lässt sich am Computer nicht nachstellen. *(Zoom)*
 
 ## Erledigt
 

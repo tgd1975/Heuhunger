@@ -12,7 +12,10 @@ import { Karte } from './szenen/Karte';
 import { Levelszene } from './szenen/Levelszene';
 import { Rekord } from './szenen/Rekord';
 import { Startbildschirm } from './szenen/Startbildschirm';
+import { sperreZoom } from '../../gemeinsam/rahmen/zoom';
 import { weckeTon } from '../../gemeinsam/ton';
+
+sperreZoom();
 
 const spiel = new Phaser.Game({
   type: Phaser.AUTO,

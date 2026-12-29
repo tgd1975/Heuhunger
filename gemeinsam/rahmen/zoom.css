@@ -1,0 +1,10 @@
+html,
+body {
+  touch-action: none;
+}
+
+/* Ist doch einmal gezoomt, muss man überall mit zwei Fingern wieder herausfinden. */
+.gezoomt,
+.gezoomt * {
+  touch-action: pan-x pan-y pinch-zoom !important;
+}
