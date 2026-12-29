@@ -1,0 +1,1 @@
+function e(e){return 2200+(typeof e==`string`?e:e.join(` `)).length*110}function t(t){return Math.ceil(e(t)*60/1e3)}export{t as n,e as t};
