@@ -1,0 +1,23 @@
+{
+  "id": "freitagnacht",
+  "tag": "FREITAGNACHT",
+  "name": "POLSTERSCHLACHT IM FINSTERN",
+  "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
+  "saat": 91,
+  "anzahl": 30,
+  "abstand": [174, 130],
+  "gleiches": 0.45,
+  "zwei": 0.25,
+  "nacht": true,
+  "dinge": { "socke": 2, "haube": 1.5, "leiberl": 1.5, "stift": 1.3, "papier": 1.3, "auto": 1.5, "klotz": 1.5, "taschentuch": 1.5, "apfelputz": 1.2, "karottenstueck": 1.6 },
+  "stoerer": [
+    { "art": "polster", "ab": 420, "ort": 0.7 },
+    { "art": "polster", "ab": 800, "ort": 0.25 },
+    { "art": "polster", "ab": 1190, "ort": 0.55 },
+    { "art": "polster", "ab": 1580, "ort": 0.85 },
+    { "art": "polster", "ab": 1900, "ort": 0.12 },
+    { "art": "polster", "ab": 2240, "ort": 0.45 },
+    { "art": "polster", "ab": 2580, "ort": 0.75 },
+    { "art": "polster", "ab": 2900, "ort": 0.3 }
+  ]
+}

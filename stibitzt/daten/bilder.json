@@ -1,5 +1,11 @@
 {
   "maus": { "breite": 15, "hoehe": 15, "bilder": ["frei", "gedrueckt"], "nase": { "x": 0, "y": 0 }, "schwanz": { "x": 12, "y": 12 } },
   "geschirr": { "breite": 15, "hoehe": 15, "bilder": ["glas", "milch", "kakao"] },
-  "schuessel": { "breite": 48, "hoehe": 30 }
+  "schuessel": { "breite": 48, "hoehe": 30 },
+  "dose": { "breite": 44, "hoehe": 58, "bilder": ["gross_zu", "gross_offen", "klein_zu", "klein_offen"], "groessen": [{ "b": 30, "h": 30 }, { "b": 22, "h": 22 }] },
+  "lade": { "breite": 44, "hoehe": 48, "bilder": ["gross_zu", "gross_offen", "klein_zu", "klein_offen"], "groessen": [{ "b": 38, "h": 30 }, { "b": 28, "h": 22 }] },
+  "hilfsmaus": { "breite": 17, "hoehe": 21, "bilder": ["aus", "links", "rechts"] },
+  "korb": { "breite": 26, "hoehe": 20, "bilder": ["hinten", "vorn"], "mitte": 14 },
+  "glas": { "breite": 11, "hoehe": 13 },
+  "brett": { "breite": 48, "hoehe": 8 }
 }

@@ -1,4 +1,5 @@
 import type * as Phaser from 'phaser';
+import { schirmeAb } from '../eingabe/abschirmen';
 import { richteSpielhilfeEin } from '../hilfe/spielhilfe';
 import hilfetexte from '../hilfe/texte.json';
 import type { Hilfetext } from '../hilfe/typen';
@@ -29,7 +30,10 @@ export function richteEckeEin(spiel: Phaser.Game, hilfe: Hilfetext): void {
   frage.element.addEventListener('click', richteSpielhilfeEin(spiel, hilfe));
 
   const ton = baue('button', 'Ton', '');
-  const male = (): void => maleText(ton.bild, stand.ton ? 'TON AN' : 'TON AUS', HELL);
+  const male = (): void => {
+    maleText(ton.bild, stand.ton ? 'TON AN' : 'TON AUS', HELL);
+    benenne(ton.element, stand.ton ? 'Ton ausschalten' : 'Ton einschalten');
+  };
   ton.element.addEventListener('click', () => {
     stand.ton = !stand.ton;
     sichere(NAME, stand);
@@ -48,15 +52,21 @@ export function richteEckeEin(spiel: Phaser.Game, hilfe: Hilfetext): void {
   document.body.append(zurueck.element, ecke);
 }
 
+/** Was der Knopf tut, als Tooltip und zum Vorlesen */
+function benenne(element: HTMLElement, name: string): void {
+  element.title = name;
+  element.setAttribute('aria-label', name);
+}
+
 function baue<K extends 'a' | 'button'>(art: K, name: string, text: string): { element: HTMLElementTagNameMap[K]; bild: HTMLCanvasElement } {
   const element = document.createElement(art);
   element.tabIndex = -1;
-  element.title = name;
-  element.setAttribute('aria-label', name);
+  benenne(element, name);
   const bild = document.createElement('canvas');
   maleText(bild, text, HELL);
   element.append(bild);
   // Den Fokus nicht nehmen, sonst löst die Leertaste den Knopf aus.
   element.addEventListener('mousedown', (e) => e.preventDefault());
+  schirmeAb(element);
   return { element, bild };
 }

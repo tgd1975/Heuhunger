@@ -2,7 +2,7 @@
   "stufen": {
     "mit": { "name": "MIT BUCHSTABEN", "text": "GEMÜTLICH ZUM REINKOMMEN" },
     "ohne": { "name": "OHNE BUCHSTABEN", "text": "DIE FINGER WISSEN'S EH SCHON" },
-    "zuzweit": { "name": "ZU ZWEIT IM HEU", "text": "EINE HALTEN, EINE TIPPEN" }
+    "zuzweit": { "name": "BEIDE IM HEU", "text": "EINE HALTEN, EINE TIPPEN" }
   },
   "saetze": {
     "links": {
@@ -19,7 +19,7 @@
     },
     "rechts": {
       "name": "PFEILE, PUNKT, STRICH, UMSCHALT",
-      "zweck": "HEUHUNGER ZU ZWEIT, RECHTS",
+      "zweck": "WIE IN HEUHUNGER, ZU ZWEIT RECHTS",
       "hand": "LINKE HAND AUF PUNKT, STRICH, UMSCHALT, RECHTE AUF DIE PFEILE:",
       "bereit": "FINGER AUF DIE TASTEN"
     }
@@ -29,7 +29,7 @@
   "ohne_leertaste": "GESPRUNGEN WIRD HIER MIT PFEIL HOCH",
   "an": "AN",
   "aus_schalter": "AUS",
-  "best": "BEST {n}",
+  "best": "REKORD {n}",
   "noch_nichts": "NOCH NIX",
   "hinweis_tastatur": "◀ ▶ TASTEN WECHSELN, ENTER LOS",
   "hinweis_touch": "MIT TASTATUR BRINGT'S MEHR",
@@ -47,7 +47,7 @@
   "serie": "SERIE {n}",
   "halten": "HALTEN",
   "finger_weg": "FINGER WEG",
-  "aufgegessen": "PUTZ WEG",
+  "aufgegessen": "WEGGEPUTZT",
   "aus": "AUS! ALLE SATT.",
   "pause": "PAUSE",
   "weiter": "WEITER",
@@ -56,12 +56,12 @@
   "aufhoeren": "AUFHÖREN",
   "ergebnis": {
     "punkte": "PUNKTE",
-    "neue_best": "NEUE BESTLEISTUNG",
-    "best": "BESTLEISTUNG {n}",
+    "neue_best": "NEUER REKORD",
+    "best": "REKORD {n}",
     "quote": "TREFFER",
     "reaktion": "REAKTION",
     "serie": "SERIE",
-    "nochmal": "NOCHMAL",
+    "nochmal": "NOCH EINMAL",
     "menue": "ANDERE STUFE",
     "sekunden": "{n} S",
     "prozent": "{n} %"

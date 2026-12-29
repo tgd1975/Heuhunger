@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import figuren from '../../../gemeinsam/daten/figuren.json';
-import { geraeusch, pfeife } from '../../../gemeinsam/ton';
+import { geraeusch, pfeife, starteMusik } from '../../../gemeinsam/ton';
+import { musikFuer } from '../ablauf';
 import { ANSICHT } from '../ansicht';
 import type { Effekte } from '../darstellung/Effekte';
 import type { Figurbild } from '../darstellung/Figurbild';
@@ -14,6 +15,7 @@ const ZAHLFARBE: Record<Wer, number> = { muffin: 0xffc09a, brownie: 0xfff0c0 };
 const FUNKEN = [0xffffff, 0xffe9a8, 0xf0a83c];
 const BROESEL = [0xa8d460, 0xf49838, 0x6ea842];
 const STAUB = [0x4a3c4c, 0x786880];
+const FEDERN = [0xffffff, 0xf0e8de, 0xa886c4];
 
 /** Bild und Ton zu allem, was die Welt meldet. */
 export class Reaktionen {
@@ -86,13 +88,44 @@ export class Reaktionen {
         return geraeusch('klappert');
       case 'wirft':
         return geraeusch('schwupp');
+      case 'sauger':
+        return geraeusch('roboter');
+      case 'polster':
+        return geraeusch('fuesse_warnung');
+      case 'schluckt':
+        effekte.spritze(e.x, e.y - 4, 5, STAUB);
+        return geraeusch('saugt');
+      case 'drueber':
+        effekte.spritze(e.x, e.y, 6, FUNKEN);
+        return geraeusch('blase_hupf');
+      case 'telefon':
+        return geraeusch('telefon');
+      case 'setzt':
+        return geraeusch('plumps');
+      case 'besetzt':
+        this.zimmer.klappere(e.x);
+        return geraeusch('klappert');
+      case 'zappelt':
+        return geraeusch('geschnuppert');
+      case 'hupft':
+        effekte.spritze(e.x, e.y - 4, 5, FUNKEN);
+        return geraeusch('federt');
+      case 'federn':
+        effekte.spritze(e.x, e.y - 8, ANSICHT.stoerer.federn, FEDERN);
+        return geraeusch('stopft');
+      case 'kippt':
+        this.szene.cameras.main.shake(180, 0.008);
+        effekte.spritze(e.x, e.y - 22, 8, FUNKEN);
+        return geraeusch('stampft');
       case 'schickt':
         effekte.verkuende([mit(texte.spiel.schickt, e.anzahl)], ZAHLFARBE[e.von], 70, 1);
         return geraeusch('ente');
       case 'endspurt':
+        starteMusik(musikFuer('rest', false));
         effekte.verkuende([texte.spiel.endspurt], ROT, 90, 1);
         return geraeusch('warnt');
       case 'tuer':
+        starteMusik(musikFuer('tuer', false));
         return geraeusch('tuer');
     }
   }

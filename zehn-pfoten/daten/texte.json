@@ -1,5 +1,5 @@
 {
-  "keine_tastatur": ["HIER BRAUCHT MAN EINE TASTATUR.", "", "STECK EINE AN ODER KLAPP SIE AUF", "UND DRÜCK IRGENDEINE TASTE.", "", "MUFFIN UND BROWNIE WARTEN SO LANGE."],
+  "keine_tastatur": ["HIER BRAUCHT MAN EINE TASTATUR.", "", "STECK EINE AN ODER KLAPP SIE AUF", "UND DRÜCK IRGENDEINE TASTE.", "", "MUFFIN UND BROWNIE WARTEN SOLANGE."],
   "zurueck": "ESC",
   "enter": "ENTER: WEITER",
 
@@ -10,7 +10,7 @@
   "menue_sturm": "SALATSTURM",
   "menue_sturm_zu": "SALATSTURM (NACH LEKTION 4)",
   "menue_brief": "DER BRIEF",
-  "menue_brief_tippen": "DEN BRIEF ABSCHICKEN",
+  "menue_brief_tippen": "DEN BRIEF ABTIPPEN",
   "menue_tasten": "MEINE TASTEN",
   "menue_finger": "FINGERZEIGER: {an}",
   "an": "AN",
@@ -29,8 +29,8 @@
   "finden_such": "WO IST DIE TASTE?",
   "finden_gross": "GROSS: UMSCHALTTASTE HALTEN UND TIPPEN.",
   "finden_leer": "DIE LANGE TASTE, MIT DEM DAUMEN.",
-  "nur_klein": "RICHTIGE TASTE, ABER KLEIN.",
-  "nur_gross": "RICHTIGE TASTE, ABER GROSS.",
+  "nur_klein": "RICHTIGE TASTE, ABER OHNE UMSCHALTTASTE.",
+  "nur_gross": "RICHTIGE TASTE, ABER MIT UMSCHALTTASTE.",
   "feststell": "DIE FESTSTELLTASTE IST AN. EINMAL DRÜCKEN.",
 
   "laut": "MEERSCHWEINISCH FÜR: {heisst}",
@@ -47,7 +47,7 @@
   "regen_muffin": "MUFFIN NIMMT ES AUCH VOM BODEN.",
   "regen_ende": "DER SALAT IST AUS.",
 
-  "sturm_start": "NACH {satt} BLÄTTERN IST MUFFIN SATT.",
+  "sturm_start": "FRISST MUFFIN {satt} BLÄTTER, IST SCHLUSS.",
   "sturm_schneller": "ES WIRD IMMER SCHNELLER.",
   "sturm_ende": "MUFFIN IST SATT.",
 
@@ -74,7 +74,7 @@
   "vergleich_jetzt": "JETZT",
   "regen_punkte": "{punkte} PUNKTE",
   "regen_rekord": "SO VIELE WAREN ES NOCH NIE.",
-  "regen_best": "DEIN BESTES MAL: {punkte}",
+  "regen_best": "DEIN REKORD: {punkte}",
   "regen_verteilung": "BROWNIE HAT {gefangen} GEFANGEN, MUFFIN {gefressen} GEFRESSEN.",
   "schnell_rekorde": "{anzahl} NEUE BESTZEITEN",
   "schnell_rekord_eins": "EINE NEUE BESTZEIT",
@@ -83,7 +83,7 @@
   "lektion_frei": "LEKTION {nr} IST JETZT FREI.",
   "weiter_teil": "WEITER: {teil}",
   "weiter_lektion": "WEITER: LEKTION {nr}",
-  "weiter_tippen": "DEN GANZEN BRIEF TIPPEN",
+  "weiter_tippen": "DEN BRIEF ABTIPPEN",
   "nochmal_spielen": "NOCH EINMAL",
   "aufhoeren": "GENUG FÜR JETZT",
 

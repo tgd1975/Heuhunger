@@ -1,6 +1,7 @@
 import texte from '../../daten/texte/de.json';
 import { auswahladresse } from '../../../gemeinsam/rahmen/wege';
 import { maleKnopf } from '../eingabe/pixelbild';
+import { schirmeAb } from '../../../gemeinsam/eingabe/abschirmen';
 
 /** Zurück zur Auswahl aller Spiele, im Stil des Lautsprechers. Zu sehen ist er in allen Menüs. */
 export function richteSpieleknopfEin(): void {
@@ -17,4 +18,5 @@ export function richteSpieleknopfEin(): void {
   document.body.append(knopf);
   // Den Fokus nicht nehmen, sonst löst Enter den Knopf aus.
   knopf.addEventListener('mousedown', (e) => e.preventDefault());
+  schirmeAb(knopf);
 }

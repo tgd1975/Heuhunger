@@ -4,6 +4,7 @@ import { posenbild, type Pose } from '../../../gemeinsam/figuren/posen';
 import { ANSICHT, EBENE } from '../ansicht';
 import { Doppelrand } from './Doppelt';
 import { dingbild } from '../grafik';
+import { zappeltSchon } from '../welt/Einzelsocke';
 import type { Spielfigur } from '../welt/Spielfigur';
 import { WERTE } from '../welt/werte';
 
@@ -68,7 +69,9 @@ export class Figurbild {
     this.neigung += (-f.vx * A.schwankt - this.neigung) * 0.18;
     const x = Math.round(f.x);
     const y = Math.round(f.y) - (ende === 'jubelt' ? Math.round(Math.abs(Math.sin(zeit * 0.15)) * 7) : 0);
-    bild.setFrame(posenbild(ende === 'jubelt' ? 'popcornen' : ende === 'erschrickt' ? 'schreck' : this.pose())).setFlipX(f.blick < 0);
+    bild.setFrame(posenbild(ende === 'jubelt' ? 'popcornen' : ende === 'erschrickt' || f.schreck ? 'schreck' : this.pose())).setFlipX(f.blick < 0);
+    // Kurz nach dem Umkippen blinkt die Figur: Jetzt wirft sie nichts um.
+    bild.setAlpha(!ende && f.schutz > 0 && !f.schreck && zeit % (2 * ANSICHT.stoerer.blinkt) < ANSICHT.stoerer.blinkt ? 0.45 : 1);
     bild.setScale(this.breit, this.hoch).setPosition(x, y);
     // Nach einem Leckerli glänzt das Fell ab und zu.
     bild.setTint(f.flott > 0 && zeit % 14 < 5 ? 0xfff0a0 : 0xffffff);
@@ -79,7 +82,10 @@ export class Figurbild {
     this.vorne.setPosition(x, rand);
     this.stapel.forEach((d, i) => {
       const drin = f.korb[i];
-      const [dx, dy] = [Math.round(x + this.neigung * i), y - A.erstes - i * K.jeDing + oben + wippt];
+      // Gleich hupft sie: Die Einzelsocke strampelt, auch mitten im Stapel.
+      const { weite, takt } = ANSICHT.zappelt;
+      const strampelt = drin && zappeltSchon(drin) ? (zeit % takt < takt / 2 ? weite : -weite) : 0;
+      const [dx, dy] = [Math.round(x + this.neigung * i) + strampelt, y - A.erstes - i * K.jeDing + oben + wippt - (strampelt > 0 ? 1 : 0)];
       d.setVisible(!!drin);
       if (drin) d.setFrame(dingbild(drin.was)).setPosition(dx, dy);
       this.markiere(this.marken[i], drin?.doppelt ? drin.was : undefined, dx, dy, this.tiefe + 2 + i * 0.1, zeit);

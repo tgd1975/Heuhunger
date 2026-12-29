@@ -1,10 +1,11 @@
 import beute from '../../daten/beute.json';
 import regeln from '../../daten/regeln.json';
+import schnappen from '../../daten/arten/schnappen.json';
 import { Handweg } from './Handweg';
 import { abstand, inEllipse, klemme, mische, zwischen } from './rechnen';
 import type { Beute, Griff, Ort, Umfeld } from './typen';
 
-const S = regeln.schnappen;
+const S = schnappen;
 const F = regeln.feld;
 
 export interface Ziel extends Ort {

@@ -6,12 +6,12 @@
   "zeit": 80,
   "gefahr": {"art": "vogel", "von": 14, "bis": 74, "ruhe": 7, "warnung": 2, "aktiv": 0.8},
   "texte": [
-    {"wer": "brownie", "x": 7, "text": "EINS VON DEN BLATTLN IST FALSCH. ICH RIECH, WELCHES."},
+    {"wer": "brownie", "x": 7, "text": "EINS VON DEN BLÄTTERN IST FALSCH. ICH RIECH, WELCHES."},
     {"wer": "muffin", "x": 7, "text": "ICH SEH ES VON UNTEN. WENN ICH WILL. UND EIN DACH HAB."},
     {"wer": "muffin", "x": 40, "text": "DER SCHATTEN HAT FLÜGEL. ICH HAB EINEN PLAN: WEG."}
   ],
   "hilfe": [
-    {"von": 2, "bis": 18, "text": "LORBEER IST GIFTIG: VORHER {riechen}"}
+    {"von": 2, "bis": 18, "text": "LORBEER IST GIFTIG: VORHER {riechen} HALTEN"}
   ],
   "karte": [
     "#..........................................................................#",

@@ -1,0 +1,23 @@
+{
+  "id": "sonntagmittag",
+  "tag": "SONNTAGMITTAG",
+  "name": "DIE OMA STEHT VOR DER TÜR",
+  "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
+  "saat": 167,
+  "anzahl": 42,
+  "abstand": [150, 108],
+  "gleiches": 0.45,
+  "zwei": 0.25,
+  "dinge": { "einzelsocke": 1.2, "socke": 1.2, "haube": 1, "stift": 1.2, "papier": 1.2, "ballon": 2, "ball": 1, "klotz": 1, "taschentuch": 1.2, "sackerl": 1, "karottenstueck": 1.5 },
+  "stoerer": [
+    { "art": "sauger", "ab": 500, "von": "rechts" },
+    { "art": "zu", "ab": 940, "moebel": "kasten" },
+    { "art": "polster", "ab": 1380, "ort": 0.3 },
+    { "art": "sauger", "ab": 1760, "von": "links" },
+    { "art": "zu", "ab": 2200, "moebel": "kiste" },
+    { "art": "polster", "ab": 2640, "ort": 0.75 },
+    { "art": "sauger", "ab": 3020, "von": "rechts" },
+    { "art": "zu", "ab": 3460, "moebel": "laden" },
+    { "art": "polster", "ab": 3900, "ort": 0.5 }
+  ]
+}

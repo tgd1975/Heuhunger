@@ -127,7 +127,7 @@ describe('Bausteine', () => {
   });
 
   test('alle Klänge gibt es', () => {
-    for (const k of ['korb', 'klappert', 'stopft', 'tuer', 'sprung', 'landet', 'leckerli', 'plumps', 'schwupp', 'ente', 'warnt', 'fertig', 'mutlos', 'blase_1', 'blase_5']) expect(k in geraeusche, k).toBe(true);
+    for (const k of ['korb', 'klappert', 'stopft', 'tuer', 'sprung', 'landet', 'leckerli', 'plumps', 'schwupp', 'ente', 'warnt', 'fertig', 'mutlos', 'blase_1', 'blase_5', 'roboter', 'saugt', 'fuesse_warnung', 'stampft', 'blase_hupf', 'telefon', 'geschnuppert', 'federt']) expect(k in geraeusche, k).toBe(true);
   });
 
   test('zu zweit kommen sich die Tastenhälften nicht in die Quere', () => {

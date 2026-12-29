@@ -16,22 +16,22 @@
       "punkte": [
         "Mit Buchstaben: Bei jedem Loch steht die Taste.",
         "Ohne Buchstaben: Sie verschwinden nach und nach. Liegst du daneben, kommt der richtige kurz wieder.",
-        "Zu zweit im Heu: Brownies Taste halten und dazu Muffins Taste tippen, ohne loszulassen."
+        "Beide im Heu: Brownies Taste halten und dazu Muffins Taste tippen, ohne loszulassen."
       ]
     },
     {
       "titel": "Tasten",
-      "text": ["Es sind dieselben Tasten wie in Heuhunger. Die Finger bleiben auf ihren Plätzen liegen, dann musst du nicht hinunterschauen."],
+      "text": ["Es gibt drei Tastensätze, alle aus Heuhunger. Die Finger bleiben auf ihren Plätzen liegen, dann musst du nicht hinunterschauen."],
       "tasten": [
         ["Stufe aussuchen", "Pfeil hoch und runter, dann Enter"],
         ["Tastensatz wechseln", "Pfeil links und rechts"],
-        ["Pause in der Runde", "Esc"],
+        ["Pause in der Runde", "Esc oder ein Klick auf die Uhr"],
         ["Zurück zu den Spielen", "Esc im Hauptmenü"]
       ]
     },
     {
       "titel": "Ohne Tastatur",
-      "text": ["Am Handy oder Tablet tippst du auf die Löcher. Üben für die Tastatur ist das halt nicht."]
+      "text": ["Am Handy oder Tablet tippst du auf die Löcher, für eine Pause auf die Uhr. Üben für die Tastatur ist das halt nicht."]
     }
   ]
 }

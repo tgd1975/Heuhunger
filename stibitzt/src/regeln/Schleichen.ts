@@ -1,10 +1,10 @@
 import beute from '../../daten/beute.json';
-import regeln from '../../daten/regeln.json';
+import schleichen from '../../daten/arten/schleichen.json';
 import { abstand, eines, schritte } from './rechnen';
 import { Strecke } from './Strecke';
 import type { Griff, Ort, Umfeld } from './typen';
 
-const S = regeln.schleichen;
+const S = schleichen;
 /** Am Anfang der Gasse steht hinten kein Glas, dort darf man wieder hinaus. */
 const TUER = 10;
 
@@ -79,7 +79,7 @@ export class Schleichen implements Griff {
     this.gemessen++;
     if (this.strecke.laenge - this.s > 3) return true;
     this.umfeld.gelungen(this.strecke.ende, this.ms, 1 - this.schwankt / this.gemessen);
-    this.neueStrecke();
+    if (!this.umfeld.ausklingt) this.neueStrecke();
     return false;
   }
 

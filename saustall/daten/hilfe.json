@@ -10,16 +10,16 @@
         "Liegt direkt übereinander, was ins selbe Möbel gehört, wird es auf einmal eingeräumt. Das bringt viel mehr Punkte.",
         "Was danebenfällt, kannst du wieder aufheben.",
         "Leckerli werden gleich gefressen und machen ein paar Sekunden lang flott.",
-        "Ist das Bett oben leer, bleiben noch zehn Sekunden. Dann geht die Tür auf. Liegt höchstens ein Fünftel noch da, ist der nächste Tag offen."
+        "Ist das Bett oben leer, bleiben noch zehn Sekunden. Dann geht die Tür auf. Liegt höchstens noch ein Fünftel da, ist der nächste Tag offen. Was im Korb ist, zählt mit."
       ]
     },
     {
       "titel": "Was gehört wohin?",
       "punkte": [
-        "Socken, Leiberl und Hauben in den Wäschekasten.",
+        "Socken, Leiberl und Hauben in den Wäschekasten. Die Einzelsocke gehört auch dorthin.",
         "Stifte, Kleber und Zeichnungen in die Laden.",
         "Taschentücher, Sackerl und Apfelputzen in den Mistkübel.",
-        "Bälle, Bauklötze und Autos in die Spielzeugkiste.",
+        "Bälle, Bauklötze, Autos und Luftballons in die Spielzeugkiste.",
         "Unters Bett passt alles, das kostet aber 50 Punkte je Ding. Liegen lassen kostet 100."
       ]
     },
@@ -28,6 +28,19 @@
       "punkte": [
         "Muffin kriecht und hebt dabei alles auf, ohne stehen zu bleiben.",
         "Brownie springt höher und macht im Stehen Männchen. So fängt sie früher."
+      ]
+    },
+    {
+      "titel": "Wer stört?",
+      "punkte": [
+        "Der Saugroboter wartet kurz am Rand, dann fährt er los. Lauf ihm entgegen, halt die Sprungtaste und hupf drüber, sonst kippt dein Korb um.",
+        "Was am Boden liegt, schluckt er, bis zu vier Dinge pro Fahrt. Die sind weg: Sie bringen keine Punkte und kosten auch keine.",
+        "Am Freitag kommt Besuch: Dann werfen zwei Kinder, und manchmal fliegen zwei Dinge auf einmal.",
+        "In der Freitagnacht fliegen Pölster. Sie wackeln zuerst an der Bettkante. Fangen kann man sie nicht, also weg da!",
+        "Kippt der Korb um, liegt alles rundherum. Kurz erschrecken, dann aufheben. Gleich noch einmal passiert dir das nicht, mit einem frischen Leckerli im Bauch auch nicht.",
+        "Am Samstag kommen Luftballons. Die sinken so langsam, dass du vorher noch was anderes fangen kannst.",
+        "Die Einzelsocke bleibt nicht lang im Korb. Zappelt sie, dann schnell einräumen, sonst hupft sie raus und rennt dir davon. Aufheben kannst du sie trotzdem.",
+        "Am Sonntag ruft die Oma an. Das Kind telefoniert auf einem der Möbel, und dort geht ein paar Sekunden lang nichts hinein. Unters Bett geht immer."
       ]
     },
     {
@@ -43,6 +56,14 @@
       "text": [
         "Ein Klebeband teilt das Zimmer, auf beiden Seiten fällt dasselbe. Wer drei oder mehr Dinge auf einmal einräumt, schickt Mist hinüber. Wer am Ende mehr Punkte hat, gewinnt.",
         "Gespielt wird ein Tag oder die ganze Woche. Die Woche holt, wer mehr Tage gewonnen hat. Sind es gleich viele, zählen die Punkte. Eine angefangene Woche wird nicht gespeichert."
+      ]
+    },
+    {
+      "titel": "Bestenlisten und Schluss",
+      "punkte": [
+        "Jeder Tag hat fünf Plätze, eigene für Muffin, für Brownie und fürs Miteinander. Dazu kommt je eine Liste über alle Tage. Gegeneinander gibt es keine, da seht ihr eh, wer gewonnen hat.",
+        "Kommst du hinein, kannst du deinen Namen eintragen. Beim nächsten Mal steht er schon da. Spielt wer anderer, dann NAME ÄNDERN. Die Listen stehen im Hauptmenü unter BESTENLISTEN und bleiben auf diesem Gerät.",
+        "Schaffst du den Sonntagmittag, allein oder miteinander, kommt noch wer nachschauen."
       ]
     },
     {

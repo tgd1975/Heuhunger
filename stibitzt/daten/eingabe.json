@@ -1,0 +1,7 @@
+{
+  "pixelJeRaste": 100,
+  "zeilenJeRaste": 3,
+  "rastenJeSeite": 1,
+  "rastenHoechstens": 3,
+  "mac": { "pauseMs": 40, "abPixel": 3 }
+}

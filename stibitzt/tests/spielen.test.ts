@@ -6,18 +6,23 @@ import type { Griffart } from '../src/regeln/typen';
 import { ANFAENGER, FAHRIG, GEUEBT, Testhand } from './Testhand';
 
 const SAATEN = [1, 2, 3, 4, 5, 6];
+/**
+ * So viele Stücke holt eine geübte und eine Anfängerhand mindestens. Schleichen dauert je Stück länger,
+ * beim Leuchten gibt Muffin das Tempo vor.
+ */
+const MINDEST: Partial<Record<Griffart, [number, number]>> = { schleichen: [10, 4], leuchten: [13, 9] };
 
 describe.each(griffe as Griffart[])('%s', (art) => {
   test.each(SAATEN)('eine geübte Hand kommt weit, es wird knifflig (Saat %i)', (saat) => {
     const { runde } = new Testhand(art, GEUEBT, saat).spiele();
-    expect(runde.stuecke).toBeGreaterThanOrEqual(art === 'schleichen' ? 10 : 20);
+    expect(runde.stuecke).toBeGreaterThanOrEqual(MINDEST[art]?.[0] ?? 20);
     expect(runde.schwierigkeit).toBeGreaterThan(0.3);
     expect(werteAus(runde).quote).toBeGreaterThan(0.7);
   });
 
   test.each(SAATEN)('eine Anfängerhand hat Erfolg und sitzt nicht dauernd im Licht (Saat %i)', (saat) => {
     const hand = new Testhand(art, ANFAENGER, saat).spiele();
-    expect(hand.runde.stuecke).toBeGreaterThanOrEqual(art === 'schleichen' ? 4 : 10);
+    expect(hand.runde.stuecke).toBeGreaterThanOrEqual(MINDEST[art]?.[1] ?? 10);
     expect(hand.zaehle('licht_an')).toBeLessThanOrEqual(4);
   });
 

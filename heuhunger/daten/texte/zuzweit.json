@@ -11,7 +11,7 @@
   "gemeinsam": "GEMEINSAM ERNTEN",
   "gemeinsam_text": "ALLES ZÄHLT ZUSAMMEN",
   "wettfressen": "WETTFRESSEN",
-  "wettfressen_text": "JEDER BISS ZÄHLT FÜR EUCH SELBST. WEGSCHNAPPEN ERLAUBT.",
+  "wettfressen_text": "JEDER FRISST FÜR SICH. WEGSCHNAPPEN ERLAUBT.",
   "allein_weiter": "ALLEIN WEITER",
   "wer_wart_ihr": "WER WART IHR?",
   "liste_allein": "REKORDE ALLEIN ▲▼",
@@ -39,14 +39,14 @@
   "legende": [
     ["laufen", "LAUFEN"],
     ["springen", "SPRINGEN"],
-    ["koerper", "DUCKEN, MÄNNCHEN"],
-    ["sinn", "SCHAUEN, RIECHEN"],
+    ["koerper", "KRIECHEN, MÄNNCHEN"],
+    ["sinn", "SCHAUEN, SCHNUPPERN"],
     ["fressen", "FRESSEN"],
     ["pfeifen", "PFEIFEN"]
   ],
   "eigen": {
-    "koerper": { "muffin": "DUCKEN", "brownie": "MÄNNCHEN" },
-    "sinn": { "muffin": "SCHAUEN (HALTEN)", "brownie": "RIECHEN (HALTEN)" }
+    "koerper": { "muffin": "KRIECHEN", "brownie": "MÄNNCHEN" },
+    "sinn": { "muffin": "SCHAUEN (HALTEN)", "brownie": "SCHNUPPERN (HALTEN)" }
   },
   "legende_menue": "MENÜ: ESC, START ODER PAUSEZEICHEN",
   "hinweise": {

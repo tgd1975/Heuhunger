@@ -36,7 +36,7 @@
     "doppelplatzer": "DOPPELPLATZER!",
     "summe": "ZUSAMMEN {n}",
     "noch": "NOCH {n}",
-    "heu": "HEU! GLEICH GEHT ES INS HEU-ZIMMER.",
+    "heu": "HEU! NACH DEM LEVEL GEHT ES INS HEU-ZIMMER.",
     "besiegt": "ALLES EINGEWEICHT!",
     "besiegt_ober": "HERR OBER, ZAHLEN BITTE!",
     "umschwung": "GLEICH DREHT ES SICH UM!",
@@ -45,7 +45,7 @@
     "ente": "DIE ENTE WAR SCHNELLER.",
     "bonus": ["HEU-ZIMMER", "NUR EINSAMMELN"],
     "wartet": "WARTET AUF EIN LECKERLI",
-    "kette": { "2": "ZWEI AUF EINEN STREICH", "3": "DREI AUF EINEN STREICH!", "4": "VIER AUF EINEN STREICH!", "5": "ALLE FÜNFE!", "6": "SECHS! DER BODEN GLÄNZT." }
+    "kette": { "2": "ZWEI AUF EINEN STREICH", "3": "DREI AUF EINEN STREICH!", "4": "VIER AUF EINEN STREICH!", "5": "ALLE FÜNFE!", "6": "SO VIELE! DER BODEN GLÄNZT." }
   },
   "pause": { "titel": "PAUSE", "weiter": "WEITER", "neu": "LEVEL NEU", "menue": "KARTE" },
   "karte": {

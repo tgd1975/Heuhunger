@@ -1,8 +1,8 @@
 import type { Ding } from './Ding';
-import type { Eingabe, Korbding, Wer } from './typen';
+import { NICHTS, type Eingabe, type Korbding, type Wer } from './typen';
 import { WERTE } from './werte';
 
-const { figur: F, korb: K, maennchen, zimmer } = WERTE;
+const { figur: F, korb: K, kippen, maennchen, zimmer } = WERTE;
 
 /** Muffin oder Brownie mit Korb am Rücken. x ist die Mitte, y die Fußlinie. */
 export class Spielfigur {
@@ -20,6 +20,10 @@ export class Spielfigur {
   readonly korb: Korbding[] = [];
   /** Schritte, bis sie wieder etwas aufheben kann */
   bueckt = 0;
+  /** So lange sitzt der Schreck, und nichts lässt sich steuern. */
+  schreck = 0;
+  /** So lange wirft sie nach dem Umkippen nichts mehr um. */
+  schutz = 0;
   private gedrueckt = 0;
   /** Höhe der Korböffnung vor diesem Schritt */
   private fangVorher = zimmer.boden;
@@ -28,12 +32,24 @@ export class Spielfigur {
     readonly wer: Wer,
     public x: number,
     public blick: 1 | -1,
-    private readonly von: number,
-    private readonly bis: number,
+    readonly von: number,
+    readonly bis: number,
   ) {}
 
   get voll(): boolean {
     return this.korb.length >= K.platz;
+  }
+
+  /** Nach einem Leckerli und kurz nach dem Umkippen wirft sie nichts um. */
+  get sicher(): boolean {
+    return this.schutz > 0 || this.flott > 0;
+  }
+
+  /** Der Korb ist umgekippt. */
+  erschrick(): void {
+    this.schreck = kippen.schreck;
+    this.schutz = kippen.schreck + kippen.schutz;
+    this.vx = this.gedrueckt = this.bueckt = this.steht = 0;
   }
 
   get maennchen(): boolean {
@@ -59,8 +75,11 @@ export class Spielfigur {
   }
 
   /** Liefert, ob sie gerade abspringt oder landet. */
-  schritt(e: Eingabe): 'springt' | 'landet' | undefined {
+  schritt(eingabe: Eingabe): 'springt' | 'landet' | undefined {
     this.fangVorher = this.fangY;
+    const e = this.schreck > 0 ? NICHTS : eingabe;
+    if (this.schreck > 0) this.schreck--;
+    if (this.schutz > 0) this.schutz--;
     if (this.flott > 0) this.flott--;
     if (this.bueckt > 0) this.bueckt--;
     this.gedrueckt = e.neu.sprung ? F.sprungPuffer : Math.max(0, this.gedrueckt - 1);
@@ -84,7 +103,7 @@ export class Spielfigur {
         was = 'landet';
       }
     }
-    this.steht = this.amBoden && !this.tief && Math.abs(this.vx) < 0.05 ? this.steht + 1 : 0;
+    this.steht = this.amBoden && !this.tief && !this.schreck && Math.abs(this.vx) < 0.05 ? this.steht + 1 : 0;
     return was;
   }
 

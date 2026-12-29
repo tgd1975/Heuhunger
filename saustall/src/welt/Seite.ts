@@ -1,11 +1,16 @@
 import { Ding } from './Ding';
+import { insKorb, ticke } from './Einzelsocke';
 import { moebelBei, stelleAuf, type Moebel } from './Moebel';
 import { plane, type Tropfen } from './Regen';
 import { Spielfigur } from './Spielfigur';
-import { NICHTS, type Eingaben, type Ereignis, type Leveldaten, type Moebelart, type Spielart, type Wer } from './typen';
+import { bestelle, type Revier } from './stoerer/bestelle';
+import { Sauger } from './stoerer/Sauger';
+import { Sperre } from './stoerer/Sperre';
+import type { Stoerer } from './stoerer/Stoerer';
+import { NICHTS, type Eingaben, type Ereignis, type Leveldaten, type Moebelart, type Spielart, type Stoerplan, type Wer } from './typen';
 import { DINGE, sorteVon, WERTE } from './werte';
 
-const { punkte: P, zimmer, korb } = WERTE;
+const { punkte: P, zimmer, korb, kippen } = WERTE;
 
 /**
  * Ein Teil des Zimmers mit allem, was zusammengehört: Möbel, Dinge, Punkte und wer darin aufräumt.
@@ -20,8 +25,13 @@ export class Seite {
   /** Alles, was hier heruntergekommen ist */
   gefallen = 0;
   /** Für die Abrechnung am Ende. `doppelt` sind die zugeworfenen unter den eingeräumten Dingen. */
-  readonly bilanz = { eingeraeumt: 0, doppelt: 0, gefressen: 0, unterm: 0, stapel: 0 };
+  readonly bilanz = { eingeraeumt: 0, doppelt: 0, gefressen: 0, unterm: 0, stapel: 0, geschluckt: 0 };
+  /** Störenfriede, die gerade da sind oder sich angekündigt haben */
+  readonly stoerer: Stoerer[] = [];
   private readonly regen: Tropfen[];
+  /** Wer noch kommt. Neben dem Regen, damit er daran nichts verschiebt. */
+  private readonly besuch: Stoerplan[];
+  private readonly revier: Revier;
   private readonly von: number;
   private readonly bis: number;
   private readonly wurfart: 'wurf' | 'zuwurf';
@@ -44,6 +54,12 @@ export class Seite {
       return new Spielfigur(w, x, rechts || i ? -1 : 1, this.von, this.bis);
     });
     this.regen = plane(level, this.bis - this.von, art === 'miteinander' ? WERTE.miteinander.mehr : 1);
+    this.besuch = [...(level.stoerer ?? [])].sort((a, b) => a.ab - b.ab);
+    const mitte = (art: Moebelart): number => {
+      const m = this.moebel.find((k) => k.art === art)!;
+      return m.x + m.b / 2;
+    };
+    this.revier = { von: this.von, bis: this.bis, rechts, halb: art === 'gegeneinander', mitte };
   }
 
   /** Kommt noch etwas herunter? */
@@ -59,6 +75,11 @@ export class Seite {
   /** Was noch nicht aufgeräumt ist, auch in den Körben und in der Luft. */
   get rest(): number {
     return this.figuren.reduce((n, f) => n + f.korb.length, this.dinge.length);
+  }
+
+  /** Sitzt gerade jemand darauf? */
+  gesperrt(moebel: Moebelart): boolean {
+    return this.stoerer.some((s) => s instanceof Sperre && s.unterwegs && s.moebel === moebel);
   }
 
   /** Gegeneinander: Mist von drüben. Die Stücke fallen weit auseinander, damit man laufen muss. */
@@ -77,15 +98,19 @@ export class Seite {
       const was = f.schritt(eingaben[f.wer] ?? NICHTS);
       if (was) this.melde({ art: was, wer: f.wer, x: f.x, y: f.y });
     }
+    this.stoere(zeit);
     for (const d of [...this.dinge]) {
       if (d.schritt()) this.melde({ art: 'liegt', was: d.was, x: d.x, y: d.y });
+      if (d.lebt) d.fliehe(this.figuren.map((f) => f.x));
       const f = this.faenger(d);
       if (!f) continue;
       if (d.sorte === 'leckerli') this.friss(f, d);
       else this.fange(f, d);
     }
-    for (const f of this.figuren) if (f.tief && !f.bueckt) this.hebeAuf(f);
-    for (const f of this.figuren) if (eingaben[f.wer]?.neu.tun) this.tu(f);
+    for (const f of this.figuren) if (f.tief && !f.bueckt && !f.schreck) this.hebeAuf(f);
+    for (const f of this.figuren) if (eingaben[f.wer]?.neu.tun && !f.schreck) this.tu(f);
+    // Erst jetzt: Wer im letzten Moment einräumt, erwischt die Einzelsocke noch.
+    for (const f of this.figuren) this.zapple(f);
   }
 
   /** Das Zimmer zählt bei der Kontrolle, wie es dann ist. */
@@ -103,6 +128,60 @@ export class Seite {
     this.dinge.push(new Ding(was, x, this.rechts ? (seite === 1 ? -1 : 1) : seite, this.von - 4, this.bis + 4));
     this.gefallen++;
     this.melde({ art: 'wackelt', was, x });
+  }
+
+  private stoere(zeit: number): void {
+    while (this.besuch.length && this.besuch[0].ab <= zeit) this.kuendige(bestelle(this.besuch.shift()!, this.revier));
+    for (const s of [...this.stoerer]) {
+      s.schritt();
+      if (s instanceof Sauger) this.sauge(s);
+      if (s instanceof Sperre && s.zeit === WERTE.besetzt.vorwarnung + 1) this.melde({ art: 'setzt', moebel: s.moebel, x: s.x });
+      const getroffen = this.figuren.filter((f) => s.trifft(f));
+      for (const f of getroffen) if (!f.sicher) this.kippe(f, s);
+      // Der Polster zerplatzt auch an einer Figur, die nichts umwirft.
+      const federn = s.art === 'polster' && (s.weg || getroffen.length > 0);
+      if (federn) this.melde({ art: 'federn', x: s.x, y: s.y });
+      if (federn || s.weg) this.stoerer.splice(this.stoerer.indexOf(s), 1);
+    }
+  }
+
+  private kuendige(s: Stoerer): void {
+    this.stoerer.push(s);
+    if (s instanceof Sauger) this.melde({ art: 'sauger', x: s.x, richtung: s.richtung });
+    else if (s instanceof Sperre) this.melde({ art: 'telefon', moebel: s.moebel, x: s.x });
+    else this.melde({ art: 'polster', x: s.x });
+  }
+
+  private sauge(s: Sauger): void {
+    for (const d of [...this.dinge]) {
+      if (!s.schluckt(d)) continue;
+      this.nimmWeg(d);
+      this.bilanz.geschluckt++;
+      this.melde({ art: 'schluckt', was: d.was, x: d.x, y: d.y });
+    }
+    for (const f of this.figuren) {
+      if (s.drueber.has(f) || !s.unter(f) || f.sicher || s.trifft(f) || f.amBoden) continue;
+      s.drueber.add(f);
+      this.melde({ art: 'drueber', wer: f.wer, x: f.x, y: f.y });
+    }
+  }
+
+  /** Alles aus dem Korb liegt danach rundherum. Verloren geht nichts, Doppeltes bleibt doppelt. */
+  private kippe(figur: Spielfigur, durch: Stoerer): void {
+    const [links, rechts] = [this.von - 4, this.bis + 4];
+    // An der Wand rückt die ganze Streuung ins Zimmer, sonst läge alles auf einem Haufen.
+    const platz = Math.max(...kippen.weit.map(Math.abs));
+    const mitte = Math.max(links + platz, Math.min(rechts - platz, figur.x));
+    figur.korb.splice(0).forEach(({ was, doppelt }, i) => {
+      const weit = mitte - figur.x + kippen.weit[i % kippen.weit.length] * (this.rechts ? -1 : 1);
+      const d = new Ding(was, figur.x, weit < 0 ? -1 : 1, links, rechts);
+      d.doppelt = doppelt;
+      d.kippe(figur.x, figur.y - korb.hoehe - i * korb.jeDing, weit);
+      this.dinge.push(d);
+      if (durch instanceof Sauger) durch.verschont.add(d);
+    });
+    figur.erschrick();
+    this.melde({ art: 'kippt', wer: figur.wer, durch: durch.art, x: figur.x, y: figur.y });
   }
 
   private nimmWeg(d: Ding): void {
@@ -136,7 +215,7 @@ export class Seite {
     }
     this.nimmWeg(d);
     const zugeworfen = !d.doppelt && !!d.werfer && d.werfer !== figur.wer;
-    figur.korb.push({ was: d.was, doppelt: d.doppelt || zugeworfen });
+    figur.korb.push(insKorb(d.was, d.doppelt || zugeworfen));
     this.melde({ art: 'faengt', wer: figur.wer, was: d.was, x: d.x, y: d.y, voll: figur.voll });
     if (zugeworfen) this.melde({ art: 'doppelt', wer: figur.wer, x: d.x, y: d.y });
   }
@@ -147,7 +226,7 @@ export class Seite {
     const [d] = this.dinge.filter((k) => k.lage === 'liegt' && k.sorte !== 'leckerli' && weg(k) <= WERTE.aufheben.weite).sort((a, b) => weg(a) - weg(b));
     if (!d) return;
     this.nimmWeg(d);
-    figur.korb.push({ was: d.was, doppelt: d.doppelt });
+    figur.korb.push(insKorb(d.was, d.doppelt));
     figur.bueckt = WERTE.figur[figur.wer].aufhebenAlle;
     this.melde({ art: 'hebtAuf', wer: figur.wer, was: d.was, x: d.x, y: d.y, voll: figur.voll });
   }
@@ -159,8 +238,27 @@ export class Seite {
     const m = moebelBei(this.moebel, figur.x);
     if (!m) this.wirf(figur);
     else if (m.nimmt === null) this.stopfe(figur);
+    else if (this.gesperrt(m.art)) this.melde({ art: 'besetzt', moebel: m.art, x: m.x + m.b / 2 });
     else if (m.nimmt === sorteVon(oben.was)) this.raeumeEin(figur, m.art);
     else this.melde({ art: 'klappert', moebel: m.art, x: m.x + m.b / 2 });
+  }
+
+  /** Die Einzelsocke bleibt nicht im Korb. Hupft sie aus der Mitte, rutscht der Rest nach. */
+  private zapple(figur: Spielfigur): void {
+    const { beginnt, hupfen } = ticke(figur.korb);
+    if (beginnt) this.melde({ art: 'zappelt', wer: figur.wer, x: figur.x, y: figur.y });
+    for (const i of hupfen) {
+      const y = figur.y - korb.hoehe - i * korb.jeDing;
+      const [{ was, doppelt }] = figur.korb.splice(i, 1);
+      // Dorthin, wo mehr Platz ist. Genau in der Mitte ist das auf beiden Seiten gespiegelt.
+      const zurMitte = (this.von + this.bis) / 2 - figur.x;
+      const seite = zurMitte > 0 || (zurMitte === 0 && !this.rechts) ? 1 : -1;
+      const d = new Ding(was, figur.x, seite, this.von - 4, this.bis + 4);
+      d.doppelt = doppelt;
+      d.hupf(figur.x, y, seite);
+      this.dinge.push(d);
+      this.melde({ art: 'hupft', wer: figur.wer, x: figur.x, y });
+    }
   }
 
   private raeumeEin(figur: Spielfigur, moebel: Moebelart): void {

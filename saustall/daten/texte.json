@@ -67,14 +67,36 @@
     "doppelt": "DAVON DOPPELT",
     "gefressen": "GEFRESSEN",
     "unterm": "UNTERM BETT",
+    "geschluckt": "IM SAUGROBOTER",
     "rest": "LIEGT NOCH DA",
     "punkte": "PUNKTE",
-    "best": "BISHER HÖCHSTENS {n}",
+    "best": "REKORD BISHER: {n}",
     "rekord": "SO VIEL WAR ES NOCH NIE",
     "weiter": "NÄCHSTER TAG",
     "nochmal": "NOCH EINMAL",
     "revanche": "REVANCHE",
-    "menue": "TAGE"
+    "menue": "TAGE",
+    "schluss": "WEITER"
+  },
+  "listen": {
+    "titel": "BESTENLISTEN",
+    "alle": "ALLE TAGE",
+    "miteinander": "MITEINANDER",
+    "leer": "NOCH LEER",
+    "platz": "PLATZ {n}! WIE HEISST DU?",
+    "platz_zwei": "PLATZ {n}! WIE HEISST IHR?",
+    "punkte": "{n} PUNKTE",
+    "fertig": "FERTIG",
+    "weiter": "WEITER",
+    "name": "NAME ÄNDERN",
+    "zurueck": "ZURÜCK"
+  },
+  "abspann": {
+    "zeilen": ["DAS ZIMMER IST AUFGERÄUMT.", "DIE OMA IST DA.", "SIE SAGT NIX. VERDÄCHTIG.", "UNTERS BETT SCHAUT EH NIEMAND.", "NIEMAND AUSSER DER OMA."],
+    "punkte": "DEINE WOCHE: {n} PUNKTE",
+    "punkte_zwei": "EURE WOCHE: {n} PUNKTE",
+    "schluss": "VON DER OMA KANN MAN NOCH WAS LERNEN.",
+    "weiter": "ZU DEN TAGEN"
   },
   "pause": { "titel": "PAUSE", "weiter": "WEITER", "neu": "TAG NEU", "menue": "TAGE" }
 }

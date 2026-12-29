@@ -8,8 +8,8 @@ Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, krie
 | `kuckuck-im-heu/` | Tastentrainer für Q W E R A S D |
 | `zehn-pfoten/` | Tippen lernen |
 | `hatschi/` | Seifenblasen gegen den Lurch, ein Bild je Level, Feld 8 Pixel. 20 Level in vier Zimmern. Zeichenlegende in `hatschi/src/welt/Karte.ts` |
-| `stibitzt/` | Maustrainer in Runden zu 60 Sekunden, bisher drei Griffe. `src/regeln/` ohne Phaser, je Griff eine Klasse; `tests/Testhand.ts` spielt sie mit menschlichem Tempo |
-| `saustall/` | Aufräumspiel: fangen und in der richtigen Reihenfolge einräumen. Probe mit drei Tagen, allein, miteinander und gegeneinander. `src/welt/` ohne Phaser, Regen aus fester Saat; `tests/Testspieler.ts` löst jeden Tag |
+| `stibitzt/` | Maustrainer in Runden zu 60 Sekunden, sechs Spielarten und der große Coup (alle gemischt). `src/regeln/` ohne Phaser, je Spielart eine Klasse; `tests/Testhand.ts` spielt sie mit menschlichem Tempo |
+| `saustall/` | Aufräumspiel: fangen und in der richtigen Reihenfolge einräumen. Zehn Tage, allein, miteinander und gegeneinander. `src/welt/` ohne Phaser, Regen aus fester Saat; Störenfriede (Saugroboter, Pölster, besetzte Möbel) in `src/welt/stoerer/`; `tests/Testspieler.ts` löst jeden Tag |
 | `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
 | `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json`, Kachelbilder aus `werkzeuge/grafik/auswahl.py`. Muffin und Brownie klettern dort herum: `start/besuch/`, Werte in `start/besuch.json` |
 | `impressum/` | Impressum und Datenschutz, kein Spiel. Merkt sich ein Spiel etwas Neues oder lädt etwas von anderswo, gehört das dort hinein |
@@ -18,7 +18,7 @@ Ein Ordner mit `index.html` ist ein eigenes Spiel (außer `impressum/`) und wird
 
 ## Regeln
 
-- Sprache ist Deutsch: Namen im Code, Kommentare, Texte, Commits. Texte im Spiel österreichisch gefärbt, kurz und trocken, für ältere Kinder und Jugendliche. Wer Texte schreibt, nimmt den Skill `oesterreichisch`, fertige Texte prüft der Agent `lektor`.
+- Sprache ist Deutsch: Namen im Code, Kommentare, Texte, Commits. Texte im Spiel österreichisch gefärbt, kurz und trocken, für Kinder in der Unterstufe (etwa 10 bis 14): Es soll ihnen Spaß machen. Wer Texte schreibt, nimmt den Skill `oesterreichisch`, fertige Texte prüft der Agent `lektor`.
 - Code und Daten trennen: Zahlen, Texte, Karten und Belegungen nach `heuhunger/daten/`, nicht in den Code. Viele kleine Dateien statt einer großen.
 - `heuhunger/src/welt/` ist die Simulation: ohne Phaser, ohne Browser, ohne Zufall. Nur so laufen die Lösungstests. Was passiert, meldet sie als Ereignis, Bild und Ton reagieren darauf.
 - Jedes Level braucht einen Lösungstest in `heuhunger/tests/`, gespielt über dieselben Eingaben wie ein Mensch.

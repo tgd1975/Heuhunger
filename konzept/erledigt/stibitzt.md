@@ -1,6 +1,12 @@
 # Konzept: Stibitzt!, die übrigen Spielarten
 
-Stand: 2026-12-28 · Status: **in Umsetzung (Stufe 1 von 4)** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
+Stand: 2026-12-28 · Status: **umgesetzt** · betrifft `stibitzt/`, `werkzeuge/grafik/`, `gemeinsam/daten/`
+
+Umgesetzt am 2026-12-28 in vier Stufen (PR #53, #55, #54 und der große Coup). Wo beim Bauen etwas anders geworden ist als zuerst geplant, steht unten schon der neue Stand. Das Wichtigste davon:
+
+- **Knacken:** Ein Doppelklick am falschen Ort klirrt nur einmal. Knapp zu spät geklickt ist kein Lärm.
+- **Kurbeln:** Der Abstand zum Glas gilt für die Korbmitte. Am Mac zählt eine einzelne langsame Bewegung am Rad als ganze Raste.
+- **Der große Coup:** Gewechselt wird nach 9,5 statt 12 Sekunden, bei Schleichen und Leuchten nach einem Stück. Die Ansage steht länger da und auf einem Brett.
 
 ## Ziel
 
@@ -41,8 +47,8 @@ Es ist finster. Die Maus hat eine Taschenlampe, rund um den Zeiger ist es hell. 
 - **Klicken** muss man nicht, es macht auch keinen Lärm.
 - **Bild:** der Tisch bei Nacht, noch einmal deutlich abgedunkelt, mit einem runden Loch aus ganzen Pixeln. Das Gemüse sieht man schwach auch im Finstern, damit man ahnt, wohin es geht.
 
-> LEUCHTEN · AN MUFFIN DRANBLEIBEN
-> MUFFIN HAT HUNGER, ABER ES IST FINSTER. / BLEIB MIT DEM LICHT AUF IHM, DANN KRIECHT ER WEITER. / SITZT ER ZU LANGE IM FINSTERN, FIEPT ER.
+> LEUCHTEN · MIT DEM LICHT BEI MUFFIN BLEIBEN
+> ES IST FINSTER. DEINE MAUS IST DIE TASCHENLAMPE. / BLEIB MIT DEM LICHT AUF MUFFIN, DANN KRIECHT ER ZUM GEMÜSE. / SITZT ER ZU LANGE IM FINSTERN, FIEPT ER.
 
 ## Knacken: beide Tasten
 
@@ -53,42 +59,46 @@ Das Gemüse ist eingesperrt. Am Tisch taucht immer genau ein Behälter auf:
 | **Dose** | Doppelklick |
 | **Lade** (ein kleines Kasterl mit einer Lade) | Klick mit der rechten Taste |
 
-- **Falsche Taste oder daneben:** klirrt.
-- **Doppelklick:** Der zweite Klick muss binnen 520 → 340 ms kommen. Zu langsam ist kein Lärm: Es erscheint „SCHNELLER: KLICK-KLICK!“, und der verspätete Klick zählt schon wieder als erster.
+- **Falsche Taste oder daneben:** klirrt. Ein ganzer Doppelklick am falschen Ort klirrt nur einmal.
+- **Doppelklick:** Der zweite Klick muss binnen 520 → 340 ms kommen. Zu langsam ist kein Lärm: Ist die Zeit um, erscheint „SCHNELLER: KLICK-KLICK!“, auch nach einem einzelnen Klick. Der verspätete Klick zählt schon wieder als erster. Wer noch mitten im Doppelklick ist, darf ihn fertig machen.
 - **Am Mac** zählt Klick mit gedrückter Ctrl-Taste als rechte Taste.
 - **Zeit:** Der Behälter bleibt 6 → 2,6 Sekunden, dann ist er weg und zählt als entwischt.
 - **Kniffliger:** kleiner (Dose und Lade in je zwei Größen), kürzer da, engerer Takt.
 - **Abwechslung:** nie öfter als dreimal hintereinander dasselbe.
 - **Hilfe im Bild:** Bis zur Schwierigkeit 0,35 schwebt darüber eine kleine Maus, auf der die richtige Taste leuchtet, bei der Dose blinkt sie doppelt.
-- **Geht auf:** Deckel oder Lade springt auf, das Gemüse hüpft heraus.
+- **Geht auf:** Deckel oder Lade springt auf, das Gemüse hüpft heraus. Ein Klick zu viel auf den gerade geöffneten oder gerade entwischten Behälter tut 400 ms lang nichts.
 
-> KNACKEN · DOPPELKLICK UND RECHTE TASTE
-> DOSEN GEHEN MIT EINEM DOPPELKLICK AUF, / LADEN MIT DER RECHTEN MAUSTASTE. / DIE FALSCHE TASTE KLIRRT.
+> KNACKEN · DOSE: DOPPELKLICK, LADE: RECHTS
+> DAS GEMÜSE IST EINGESPERRT. / DIE DOSE GEHT MIT EINEM DOPPELKLICK AUF, DIE LADE / MIT DER RECHTEN MAUSTASTE. DIE FALSCHE TASTE KLIRRT.
+> Ergebnis: „GEKNACKT“. Spruch, wenn viel entwischt: „DIE DOSE WAR FLOTTER. DAS WIRD SCHON.“
 
 ## Kurbeln: das Rad
 
 Von der Seite: ein hohes Küchenregal bei Nacht. Oben sitzt Brownie an der Kurbel, am Seil hängt ein Korb. Das Mausrad lässt ihn hinunter und zieht ihn herauf.
 
-- **Ziel:** Auf einem Brett liegt Gemüse, daneben leuchtet ein Streifen. Der Korb muss im Streifen 450 ms stillhalten, dann rollt das Gemüse hinein: ein Stück. Das nächste Ziel liegt mindestens 7 Rasten weiter oben oder unten.
-- **Zu weit:** Kurz hinter dem Streifen steht ein Glas. Stößt der Korb an, klirrt es, und er schwingt dorthin zurück, wo er losgefahren ist.
-- **Kniffliger:** Der Streifen reicht 10 → 5 Pixel nach oben und unten, das Glas steht 14 → 6 Pixel dahinter.
-- **Rad:** Eine Raste sind 4 Pixel. Rad zu sich drehen heißt hinunter. Ein Touchpad liefert Bruchteile einer Raste, die zählen genauso. Ein einzelnes Ereignis bewegt höchstens drei Rasten. Die Seite selbst darf dabei nicht rollen oder zoomen.
+- **Ziel:** Auf einem Brett liegt Gemüse, daneben leuchtet ein Streifen. Der Korb muss im Streifen 450 ms stillhalten (1 Pixel Wackeln ist verziehen), dann rollt das Gemüse hinein: ein Stück. Das nächste Ziel kommt nach 500 ms und liegt mindestens 7 Rasten weiter oben oder unten.
+- **Zu weit:** Kurz hinter dem Streifen steht ein Glas. Stößt der Korb an, klirrt es, und er schwingt dorthin zurück, wo er beim Auftauchen des Ziels gehangen ist.
+- **Kniffliger:** Der Streifen reicht 10 → 5 Pixel nach oben und unten, die Korbmitte darf 14 → 6 Pixel darüber hinaus, dann stößt der Korb an. Im Bild steht das Glas deshalb 20 → 12 Pixel dahinter.
+- **Rad:** Eine Raste sind 4 Pixel. Rad zu sich drehen heißt hinunter. Ein Touchpad liefert Bruchteile einer Raste, die zählen genauso. Ein einzelnes Ereignis bewegt höchstens drei Rasten. Am Mac meldet ein gerastetes Rad langsam gedreht fast nichts, dort zählt eine einzelne Bewegung mindestens als ganze Raste. Die Seite selbst darf dabei nicht rollen oder zoomen.
 - **Ruhige Hand:** wie wenig man hin und her korrigiert.
-- **Klicken** macht keinen Lärm, sondern gibt den Hinweis „AM RAD DREHEN!“. Wo der Zeiger steht, ist egal.
+- **Klicken** macht keinen Lärm, sondern gibt den Hinweis „AM MAUSRAD DREHEN!“. Wo der Zeiger steht, ist egal.
 
-> KURBELN · MIT DEM RAD GENAU STOPPEN
-> DREH AM MAUSRAD: BROWNIE LÄSST DEN KORB HINUNTER / ODER ZIEHT IHN HERAUF. HALT IM HELLEN STREIFEN STILL. / DAHINTER STEHT EIN GLAS.
+> KURBELN · KORB MIT DEM MAUSRAD STOPPEN
+> DREH AM MAUSRAD, DANN FÄHRT DER KORB AUF UND AB. / HALT IHN BEIM LEUCHTENDEN STREIFEN KURZ STILL, BIS / DAS GEMÜSE DRIN IST. DAHINTER STEHT EIN GLAS.
+> Lärm: „STÖSST DER KORB AN, KLIRRT ES. BEIM DRITTEN MAL“. Ergebnis: „IM KORB“.
 
 ## Der große Coup: alles durcheinander
 
-- Alle sechs Spielarten in einer Runde. Gewechselt wird nach zwei Stück, spätestens nach 12 Sekunden. Jede kommt einmal dran, bevor sich eine wiederholt, und nie zweimal hintereinander dieselbe.
-- **Beim Wechsel** steht 1,2 Sekunden groß der Name da und darunter der kurze Text aus dem Menü. So lange steht die Uhr, und nichts zählt.
+- Alle sechs Spielarten in einer Runde. Gewechselt wird nach zwei Stück, beim Schleichen und Leuchten nach einem, denn die dauern länger. Spätestens nach 9,5 Sekunden geht es weiter, so gehen sich alle sechs in einer Runde aus. Ein angefangenes Stück kostet dabei nichts. Jede kommt einmal dran, bevor sich eine wiederholt, und nie zweimal hintereinander dieselbe. Solange das Licht an ist, wird nicht gewechselt.
+- **Beim Wechsel** steht 1,5 Sekunden auf einem Brett groß der Name da und darunter der kurze Text aus dem Menü. So lange steht die Uhr, und nichts zählt. Vorher bleibt nach dem letzten Stück 0,4 Sekunden Zeit zum Zuschauen, auch da steht die Uhr.
+- **Kurz vor Schluss**, unter 3 Sekunden, wird nicht mehr gewechselt.
 - Lärm, Serie und Punkte laufen über den Wechsel weiter.
-- **Am Ende** gibt es ein Festessen: Muffin und Brownie sitzen rund neben der Beute. Die Noten vergleichen jedes Stück mit den Werten seiner eigenen Spielart. Dazu steht da, was am wenigsten geklappt hat: „ÜB NOCH: KURBELN“. Ist nichts auffallend schlecht, steht nichts da.
+- **Am Ende** gibt es ein Festessen: Muffin und Brownie sitzen rund neben der Beute. Die Noten vergleichen jedes Stück mit den Werten seiner eigenen Spielart. Dazu steht da, was am wenigsten geklappt hat: „ÜB NOCH: KURBELN“. Ist nichts auffallend schlecht oder war eine Spielart zu kurz dran, um etwas zu sagen, steht nichts da.
 - Er ist von Anfang an offen.
 
 > DER GROSSE COUP · ALLES DURCHEINANDER
-> ALLES DURCHEINANDER, IMMER NUR KURZ. / WAS DRAN IST, STEHT GROSS DA.
+> ALLE SECHS SPIELARTEN, IMMER NUR KURZ. / BEI JEDEM WECHSEL STEHT GROSS DA, WAS ZU TUN IST. / WAS DU NOCH NICHT KENNST, ÜB VORHER EINZELN.
+> Lärm: „DER LÄRM ZÄHLT ÜBERALL MIT. BEIM DRITTEN MAL“. Ergebnis: „BEUTE“.
 
 ## Spielstand
 

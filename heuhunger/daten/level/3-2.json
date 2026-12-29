@@ -17,7 +17,7 @@
       "zuZweit": "DIE SÜSSKARTOFFEL BEWEGT SICH NUR, WENN BEIDE SCHIEBEN"
     },
     {
-      "von": 17, "bis": 25, "text": "BROWNIE BLEIBT IM MÄNNCHEN, WENN DU BEI GEHALTENER TASTE WECHSELST",
+      "von": 17, "bis": 25, "text": "{maennchen} HALTEN UND {wechseln}: BROWNIE BLEIBT IM MÄNNCHEN",
       "zuZweit": "{maennchen} HALTEN: SO KOMMT MUFFIN ÜBER BROWNIE HINAUF"
     }
   ],

@@ -8,7 +8,7 @@
   "spalt": ["1"],
   "texte": [
     {"wer": "brownie", "x": 4, "text": "DIE DECKE IST BLAU. SCHMECKT ABER NICHT BLAU."},
-    {"wer": "brownie", "x": 15, "text": "DA SITZT WER. DER KENNT MICH. ICH TU SO, ALS WÄR ICH AUS ABSICHT HIER."},
+    {"wer": "brownie", "x": 15, "text": "DA SITZT WER. DER KENNT MICH. ICH TU SO, ALS WÄR ICH MIT ABSICHT HIER."},
     {"wer": "muffin", "x": 0, "text": "BROWNIE! ICH HAB DICH GAR NICHT GESUCHT. SEHR LANGE NICHT.", "bei": "treffen"},
     {"wer": "muffin", "x": 27, "text": "EIN RIEGEL. AUF DER FALSCHEN SEITE."},
     {"wer": "brownie", "x": 36, "text": "KOMM, ICH MACH DIR DIE LEITER."}

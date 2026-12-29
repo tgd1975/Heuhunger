@@ -16,7 +16,7 @@
       { "zeigt": "kommt", "text": ["DER HAT DAS GANZE GEMÜSE VERSCHLUCKT.", "MAN SIEHT ES IHM AN."] },
       { "zeigt": "klebt", "text": ["ES GEHT WIE BEIM KÖNIG:", "VOLLKLEBEN, DANN HINEINSPRINGEN."] },
       { "zeigt": "zerfaellt", "text": ["TRIFFST DU IHN, FALLEN KLEINE HERAUS.", "FANG SIE BALD, SONST WÄCHST ER WIEDER."] },
-      { "zeigt": "rollt", "text": ["WIRD ER ROT, ROLLT ER GLEICH LOS.", "DANN HINAUF AUF EIN BRETT!"] }
+      { "zeigt": "rollt", "text": ["BLÄST ER SICH AUF, ROLLT ER GLEICH LOS.", "DANN HINAUF AUF EIN BRETT!"] }
     ]
   }
 }

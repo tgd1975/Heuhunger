@@ -1,0 +1,24 @@
+{
+  "raum": { "links": 36, "rechts": 284, "oben": 44, "unten": 154 },
+  "startAbstand": 80,
+  "abstandMin": 110,
+  "licht": [30, 17],
+  "tempo": [34, 72],
+  "schwankung": 0.3,
+  "wellenMs": 2200,
+  "kurven": [1, 3],
+  "bogen": [20, 34],
+  "maulweit": 14,
+  "schmausMs": 450,
+  "geduldMs": [1500, 900],
+  "ruheWeit": 30,
+  "schnellMs": 2600,
+  "langsamMs": 8000,
+  "frisst": true,
+  "fiepZaehlt": true,
+  "zeilen": ["gefiept", "serie"],
+  "note": {
+    "ruhe": { "flott": 0.7, "ueben": 0.45 },
+    "tempoMs": { "flott": 4000, "ueben": 6000 }
+  }
+}

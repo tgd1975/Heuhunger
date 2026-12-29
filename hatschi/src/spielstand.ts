@@ -1,7 +1,7 @@
 import type { Wer } from '../../gemeinsam/figuren/wer';
 import { lade, sichere } from '../../gemeinsam/speicher';
 import { LEVEL } from './leveldaten';
-import { gesamtliste, platzFuer, trageEin, type Eintrag } from './rangliste';
+import { gesamtliste, platzFuer, trageEin, type Eintrag } from '../../gemeinsam/rangliste';
 
 const NAME = 'hatschi';
 export const PLAETZE = 5;

@@ -4,6 +4,25 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.10.0 – 2026-12-29
+
+### Neu
+
+- Saustall!: Bestenlisten mit Namen. Jeder Tag hat fünf Plätze für Muffin, für Brownie und fürs Miteinander, dazu kommt je eine Liste über alle Tage. Wer den Sonntagmittag schafft, bekommt am Schluss noch Besuch. Und in den letzten Sekunden jedes Tages wird die Musik hektisch.
+- Saustall!: das Wochenende, damit ist die Woche voll. Am Samstag sinken Luftballons im Schneckentempo. Am Abend hupft die Einzelsocke wieder aus dem Korb und rennt davon. Am Sonntag ruft die Oma an, und wo das Kind mit dem Telefon sitzt, geht nichts hinein. Am Sonntagmittag steht sie vor der Tür, und alles kommt auf einmal. Na gut, schön nacheinander.
+- Saustall!: drei neue Tage. Am Mittwoch kommt der Saugroboter: drüberhupfen, sonst kippt der Korb um, und was am Boden liegt, schluckt er. Am Freitag ist Übernachtungsbesuch da, und zwei werfen gleichzeitig. In der Freitagnacht fliegen im Finstern die Pölster. Alle drei gehen allein, miteinander und gegeneinander.
+- Saustall!: Die Tage stehen jetzt in zwei Spalten. Suchst du einen aus, steht darunter, was dort los ist. Wer den Donnerstag schon geschafft oder mit Punkten gespielt hat, behält ihn.
+- Stibitzt!: neue Spielart „Leuchten“. Es ist finster, die Maus hat eine Taschenlampe, und Muffin kriecht nur im Licht zu seinem Gemüse. Sitzt er zu lange im Finstern, fiept er, und das ist Lärm. Das Menü steht jetzt in zwei Spalten.
+- Stibitzt!: neue Spielart „Knacken“. Das Gemüse ist eingesperrt: Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Wer die falsche Taste nimmt, macht Lärm.
+- Stibitzt!: neue Spielart „Kurbeln“. Mit dem Mausrad fährt man einen Korb am Küchenregal auf und ab und hält ihn beim leuchtenden Streifen still, dann rollt das Gemüse hinein. Wer zu weit dreht, stößt ans Glas.
+- Stibitzt!: „Der große Coup“. Alle sechs Spielarten in einer Runde, immer nur kurz. Beim Wechsel steht groß da, was zu tun ist. Am Schluss gibt es ein Festessen und manchmal einen Tipp, was noch Übung braucht.
+
+### Behoben
+
+- Alle Spiele: Klicks und Tipper in der Hilfe und auf die Knöpfe am Rand treffen das Spiel darunter nicht mehr.
+- Alle Spiele: Texte durchgelesen. Hilfen und Hinweise sagen wieder, was das Spiel wirklich tut, etwa dass bei Stibitzt! die Uhr weiterläuft, wenn das Licht angeht. In Heuhunger steht am Levelende „Erwischt: nie“ statt „Unerwischt: nie“. Bestpunkte heißen überall Rekord, und die dritte Stufe von Kuckuck im Heu heißt „Beide im Heu“, weil man sie allein spielt.
+- Heuhunger und Hatschi!: Wer mit der Leertaste zur Namenseingabe kommt und sie zu lang hält oder zweimal drückt, löscht damit nicht mehr den Namen vom letzten Mal.
+
 ## 0.9.0 – 2026-12-28
 
 ### Bruch
@@ -12,16 +31,16 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Neu
 
-- Neues Spiel „Stibitzt!“ als Probe: mit der Maus Gemüse vom Küchentisch holen, in Runden zu einer Minute. Schnappen (zielen und klicken), Schleichen (genau fahren) und Tragen (ziehen und ablegen). Wer danebenklickt oder anstößt, macht Lärm, beim dritten Mal geht das Licht an. Beim Tragen fiept auch, wer zu lange auf sein Gemüse wartet, und das ist genauso laut.
+- Neues Spiel „Stibitzt!“ als Probe: mit der Maus Gemüse vom Küchentisch holen, in Runden zu einer Minute. Schnappen (zielen und klicken), Schleichen (genau fahren) und Tragen (ziehen und ablegen). Wer danebenklickt oder anstößt, macht Lärm, beim dritten Mal geht das Licht an. Beim Tragen fiepen auch Muffin und Brownie, wenn sie zu lange auf ihr Gemüse warten, und das ist genauso laut.
 - Neues Spiel „Saustall!“ als Probe: Vom Stockbett regnet es Wäsche, Bastelzeug, Spielzeug und Mist. Auffangen, stapeln und ins richtige Möbel räumen, bevor jemand zur Kontrolle kommt. Drei Tage gibt es schon: Montag, Dienstag und Donnerstag. Allein mit Muffin oder Brownie, zu zweit miteinander oder gegeneinander. Miteinander zählt doppelt, was man einander zuwirft und fängt. Gegeneinander geht es um einen Tag oder um den Wochensieg. Vor dem ersten Tag erklärt eine Tafel die Steuerung.
-- Zehn Pfoten: Salatsturm, ab Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
+- Zehn Pfoten: Salatsturm, nach Lektion 4 im Hauptmenü. Die Blätter fallen immer schneller, die Wörter werden länger, und wenn Muffin satt ist, ist Schluss.
 - Zehn Pfoten: Beim Finden und beim Abtippen des Briefs zeigen die Hände immer, welcher Finger dran ist. Bei Großbuchstaben auch den für die Umschalttaste.
 - Hatschi!: Vor dem Sockenkönig und dem Oberlurch gibt es einen kurzen Auftritt. Die eigene Figur macht vor, wie man sie besiegt und wie man ausweicht. Mit jeder Taste geht es weiter, Esc überspringt.
 - Hauptseite: Muffin und Brownie treiben sich zwischen den Kacheln herum. Sie laufen, kriechen, springen, machen Männchen und klettern an den Seiten hinauf. Einfach so.
 
 ### Behoben
 
-- Zehn Pfoten: Lektion 8 und 9 verlangten die Leertaste, ohne dass sie je dran war. Lektion 10 bringt jetzt Leertaste, Punkt, Komma und Umschalttaste, die Buchstaben sind alle vorher dran.
+- Zehn Pfoten: Lektion 8 und 9 verlangten die Leertaste, ohne dass sie je dran war. Lektion 10 bringt jetzt Leertaste, Punkt, Beistrich und Umschalttaste, die Buchstaben sind alle vorher dran.
 - Zehn Pfoten: Vor Lektion 10 steht alles in Großbuchstaben da, wie auf den Tasten, und Groß und Klein ist egal. Vorher sah es so aus, als bräuchte man die Umschalttaste.
 - Hatschi!: Der Pauseknopf liegt am Tablet nicht mehr auf dem Knopf zum Ducken.
 - Hatschi!: Hinweise verdecken kein Loch im Boden mehr. In Leveln mit offenem Boden stehen sie oben unter der Kopfzeile.

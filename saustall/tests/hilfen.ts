@@ -1,7 +1,7 @@
 import { Ding } from '../src/welt/Ding';
 import type { Seite } from '../src/welt/Seite';
 import type { Spielfigur } from '../src/welt/Spielfigur';
-import { NICHTS, type Eingabe, type Eingaben, type Ereignis, type Leveldaten, type Spielart, type Wer } from '../src/welt/typen';
+import { NICHTS, type Eingabe, type Eingaben, type Ereignis, type Leveldaten, type Spielart, type Stoerplan, type Wer } from '../src/welt/typen';
 import { Welt } from '../src/welt/Welt';
 import { Testspieler } from './Testspieler';
 
@@ -50,9 +50,9 @@ export function packe(figur: Spielfigur, ...was: string[]): void {
 
 export const inhalt = (figur: Spielfigur): string[] => figur.korb.map((k) => k.was);
 
-/** Eine Seite, auf der von selbst nichts mehr fällt. */
-export function stille(wer: Wer[] = ['muffin'], art?: Spielart): Welt {
-  const welt = new Welt(LEER, wer, art);
+/** Eine Seite, auf der von selbst nichts mehr fällt. `stoerer` kommen trotzdem. */
+export function stille(wer: Wer[] = ['muffin'], art?: Spielart, stoerer?: Stoerplan[]): Welt {
+  const welt = new Welt({ ...LEER, stoerer }, wer, art);
   // Die eine Socke kommt nie dran, sonst ginge gleich die Tür auf.
   for (const s of welt.seiten) Object.assign(s, { regen: [{ was: 'socke', ab: 1e9, ort: 0.5, seite: 1 }] });
   return welt;
