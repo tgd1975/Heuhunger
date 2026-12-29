@@ -7,16 +7,16 @@
       "punkte": [
         "Schnappen: hinfahren und klicken, bevor das Gemüse wegrollt.",
         "Schleichen: vom leuchtenden Kreis durch die Gasse bis zum Gemüse, ohne ein Glas anzustoßen. Klicken musst du nicht.",
-        "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Was Muffin und Brownie wollen, steht in der Blase. Mit Gemüse musst du um die Gläser herum. Wer zu lange warten muss, wird zappelig und fiept dann einmal.",
+        "Tragen: Gemüse nehmen, Taste gedrückt halten, über der richtigen Schüssel loslassen. Die Blase zeigt, wer was will. Fahr um die Gläser herum. Wer zu lange wartet, zappelt und fiept.",
         "Leuchten: Es ist finster, und die Maus hat eine Taschenlampe. Muffin kriecht nur im Licht zum Gemüse, also bleib an ihm dran. Verlierst du ihn, such seine Augen. Sitzt er zu lange im Finstern, fiept er. Klicken musst du nicht.",
         "Knacken: Das Gemüse ist eingesperrt. Die Dose geht mit einem Doppelklick auf, die Lade mit der rechten Maustaste. Die falsche Taste klirrt. Dose und Lade bleiben nicht ewig stehen.",
         "Kurbeln: Dreh am Mausrad, dann kurbelt Brownie den Korb auf und ab. Halt ihn beim leuchtenden Streifen kurz still, bis das Gemüse drin ist. Drehst du zu weit, stößt er ans Glas und schwingt zurück.",
-        "Der große Coup: alle sechs Spielarten in einer Runde, immer nur kurz. Beim Wechsel liest du groß, was zu tun ist, und die Uhr wartet. Punkte, Serie und Lärm nimmst du mit. Fällt eine Spielart deutlich ab, steht am Schluss, welche du noch üben kannst."
+        "Der große Coup: alle sechs Spielarten in einer Runde, immer nur kurz. Beim Wechsel steht groß da, was zu tun ist, und die Uhr wartet. Am Schluss steht manchmal dabei, was du noch üben kannst."
       ]
     },
     {
       "titel": "Lärm",
-      "text": ["Danebenklicken, die falsche Taste, Anstoßen, Fallenlassen und die falsche Schüssel machen Lärm, das Fiepen auch. Beim dritten Mal geht das Licht an, und du musst kurz warten. Die Uhr läuft weiter, die Punkte bleiben dir. Beim Leuchten zählt das Fiepen auch als Fehlversuch.", "Läuft es gut, wird es kniffliger, sonst wieder leichter. Kniffliges bringt mehr Punkte, Flottes auch."]
+      "text": ["Danebenklicken, die falsche Taste, Anstoßen, Fallenlassen und die falsche Schüssel machen Lärm, das Fiepen auch. Beim dritten Mal geht das Licht an, und du musst kurz warten. Die Uhr läuft weiter, die Punkte bleiben dir.", "Läuft es gut, wird es kniffliger, sonst wieder leichter. Kniffliges bringt mehr Punkte, Flottes auch."]
     },
     {
       "titel": "Was am Schluss dasteht",

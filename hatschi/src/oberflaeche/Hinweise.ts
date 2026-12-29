@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { BREITE, HOEHE } from '../../../gemeinsam/rahmen/spiel';
+import { lesezeitSchritte } from '../../../gemeinsam/schrift/lesezeit';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import daten from '../../daten/hinweise.json';
 import { ANSICHT, EBENE } from '../ansicht';
@@ -37,7 +38,7 @@ export class Hinweise {
   private readonly level: string;
   private readonly oben: boolean;
   private gezaehlt = 0;
-  /** Ein Einwurf, der sich kurz vordrängt */
+  /** Ein Einwurf, der sich vordrängt, bis man ihn gelesen hat */
   private einwurf = 0;
 
   constructor(
@@ -57,7 +58,7 @@ export class Hinweise {
     const anlass = anlassVon(e);
     if (anlass in ANLASS && !this.einwurf && !hinweisErledigt(anlass)) {
       merkeHinweis(anlass);
-      this.einwurf = daten.anlassSchritte;
+      this.einwurf = lesezeitSchritte(mitTasten(ANLASS[anlass], this.zuZweit));
       this.zeige(ANLASS[anlass]);
     }
     const jetzt = this.liste[0];

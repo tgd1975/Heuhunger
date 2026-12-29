@@ -64,6 +64,8 @@ export class Runde implements Umfeld {
   private readonly coup?: Coup;
   /** Die erste Ansage kommt mit dem ersten Schritt, so wie jede weitere */
   private anzusagen = false;
+  /** Was in dieser Runde schon angesagt war */
+  private readonly angesagt = new Set<Griffart>();
   private ereignisse: Ereignis[] = [];
 
   constructor(
@@ -73,15 +75,17 @@ export class Runde implements Umfeld {
     koennen = 0,
     /** Wo die Maus gerade ist, falls man es schon weiß. Die Spielart richtet sich beim Anlegen danach. */
     zeiger?: Ort,
+    /** Im Coup: So lange steht die erste Ansage einer Spielart, die man noch nicht kennt. Die anderen erkennt man gleich. */
+    private readonly lesezeiten: Partial<Record<Griffart, number>> = {},
   ) {
     if (zeiger) this.zeiger = zeiger;
     this.schwierigkeit = klemme(koennen * S.mitnehmen, 0, 1);
     if (art === 'coup') {
       this.coup = new Coup(zufall);
-      this.ansageMs = C.wechselMs;
       this.anzusagen = true;
     }
     this.spielart = art === 'coup' ? this.coup!.spielart : art;
+    if (this.coup) this.ansageMs = this.ansagedauer();
     this.griff = new GRIFFE[this.spielart](this);
   }
 
@@ -219,9 +223,15 @@ export class Runde implements Umfeld {
   private wechsle(coup: Coup): void {
     this.griff.unterbrich();
     this.spielart = coup.weiter();
-    this.ansageMs = C.wechselMs;
+    this.ansageMs = this.ansagedauer();
     this.sageAn();
     this.griff = new GRIFFE[this.spielart](this);
+  }
+
+  private ansagedauer(): number {
+    if (this.angesagt.has(this.spielart)) return C.wechselMs;
+    this.angesagt.add(this.spielart);
+    return Math.max(C.wechselMs, this.lesezeiten[this.spielart] ?? 0);
   }
 
   private sageAn(): void {

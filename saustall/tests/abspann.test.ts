@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import schrift from '../../gemeinsam/daten/schrift.json';
+import { lesezeitMs } from '../../gemeinsam/schrift/lesezeit';
 import { schriftform, textbreite } from '../../gemeinsam/schrift/schrift';
 import plan from '../daten/abspann.json';
 import ansicht from '../daten/ansicht.json';
@@ -66,7 +67,7 @@ describe('Der Schluss', () => {
     expect(plan.zeilen).toHaveLength(texte.abspann.zeilen.length);
     texte.abspann.zeilen.forEach((text, i) => {
       const dauer = zeiten.filter((z) => augenblick(z).zeile === i).length / 60;
-      expect(dauer, text).toBeGreaterThanOrEqual(2.2 + 0.085 * text.length);
+      expect(dauer, text).toBeGreaterThanOrEqual(lesezeitMs(text) / 1000);
     });
   });
 });

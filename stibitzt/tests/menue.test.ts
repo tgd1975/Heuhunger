@@ -24,11 +24,11 @@ test.each([['was gebaut ist', griffe], ['allen sieben', ALLE]])('mit %s bleibt d
   }
 });
 
-test('Name, Text und Bestleistung passen in ihre Spalte', () => {
+test('Name, Text und Rekord passen in ihre Spalte', () => {
   const { felder } = plane(ALLE);
   for (const [kennung, { name, text }] of Object.entries(texte.griffe)) {
     const platz = felder.find((f) => f.kennung === kennung)!.b - 12;
-    expect(textbreite(name) + 6 + textbreite('BEST 99999')).toBeLessThanOrEqual(platz);
+    expect(textbreite(name) + 6 + textbreite('REKORD 99999')).toBeLessThanOrEqual(platz);
     expect(textbreite(text)).toBeLessThanOrEqual(platz);
   }
 });

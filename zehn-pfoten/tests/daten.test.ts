@@ -5,6 +5,8 @@ import schrift from '../daten/schrift.json';
 import tastatur from '../daten/tastatur.json';
 import werte from '../daten/werte.json';
 import { kappenZu } from '../src/darstellung/tastenlage';
+import { textbreite, umbrich } from '../../gemeinsam/schrift/schrift';
+import texte from '../daten/texte.json';
 import { breite } from '../src/darstellung/tippschrift';
 import { absaetze, brieftext } from '../src/uebung/brief';
 import { gelernt, laute, lektion, lektionen, tippbar, woerter, zeichenBis } from '../src/uebung/lektionen';
@@ -85,6 +87,28 @@ it('das Leerzeichen kommt erst dran, wenn es geübt wird', () => {
 it('jedes Wort im Salatsturm hat auf einem Blatt Platz', () => {
   const platz = Math.max(...buehne.blatt.breiten) - buehne.blatt.rand;
   for (const w of sturmwoerter(10)) expect(breite([...w].map(gross).join('')) * 2, w).toBeLessThanOrEqual(platz);
+});
+
+describe('Platz für die Texte', () => {
+  it('jeder Tipp zu einer Lektion passt in zwei Zeilen', () => {
+    for (const l of lektionen) {
+      const zeilen = umbrich(l.tipp, 194);
+      expect(zeilen.length, l.tipp).toBeLessThanOrEqual(2);
+      for (const z of zeilen) expect(textbreite(z), z).toBeLessThanOrEqual(194);
+    }
+  });
+
+  it('die Überschriften passen auf die Ergebnistafel, die Hinweise zwischen Punkte und Halm', () => {
+    for (const [name, text] of Object.entries(texte)) {
+      if (typeof text !== 'string') continue;
+      if (name.startsWith('ergebnis_')) expect(textbreite(text), text).toBeLessThanOrEqual(190);
+      if (/^(regen_(start|wahl|los|frueh|muffin|ende)|sturm_)/.test(name)) expect(textbreite(text), text).toBeLessThanOrEqual(166);
+    }
+  });
+
+  it('die Übersetzung eines Lauts passt unter das Wort', () => {
+    for (let nr = 1; nr <= 3; nr++) for (const l of laute(nr)) expect(textbreite(`${l.laut}: ${l.heisst}`), l.heisst).toBeLessThanOrEqual(300);
+  });
 });
 
 describe('Brief', () => {

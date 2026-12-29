@@ -17,6 +17,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Behoben
 
+- Zehn Pfoten, Stibitzt!, Hatschi! und Saustall!: Hinweise bleiben so lange stehen, bis man sie auch wirklich gelesen hat. Im großen Coup gilt das für jede Spielart, die du noch nicht kennst.
+- Zehn Pfoten: Beim Heu am Schluss springt nichts mehr davon, mit Enter geht es schneller weiter. Was ein Laut auf Meerschweinisch heißt, bleibt unter dem Wort stehen. Der Salatregen sagt gleich, was zu tun ist, und die Tipps vor den Lektionen verraten den Finger.
 - Alle Spiele: Klicks und Tipper in der Hilfe und auf die Knöpfe am Rand treffen das Spiel darunter nicht mehr.
 
 ## 0.9.0 – 2026-12-28
