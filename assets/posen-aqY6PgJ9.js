@@ -1,1 +1,0 @@
-import{t}from"./figuren-CPI1T46y.js";var e={laufen2:`stehen`,kriechen2:`kriechen`,springen:`popcornen`,fressen:`schnuppern`,schreck:`maennchen`,rund:`stehen`};function n(n){let r=t.posen.indexOf(n);return r>=0?r:t.posen.indexOf(e[n]??`stehen`)}export{n as t};
