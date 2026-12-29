@@ -82,7 +82,8 @@ a:focus .bild {
   margin-top: 5px;
 }
 
-#hilfe {
+#hilfe,
+#vollbild {
   position: absolute;
   top: calc(12px + env(safe-area-inset-top));
   right: calc(12px + env(safe-area-inset-right));
@@ -95,7 +96,16 @@ a:focus .bild {
   cursor: pointer;
 }
 
-#hilfe:hover {
+#vollbild {
+  right: calc(68px + env(safe-area-inset-right));
+}
+
+#vollbild canvas {
+  zoom: 2;
+}
+
+#hilfe:hover,
+#vollbild:hover {
   background: #94683e;
 }
 
@@ -126,5 +136,45 @@ a:focus .bild {
 @media (max-width: 480px) {
   .titel {
     zoom: 3;
+  }
+}
+
+/* Handy quer: Bild und Schrift kleiner, damit drei Kacheln nebeneinander ganz zu sehen sind. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #auswahl {
+    gap: 14px;
+    max-width: 640px;
+    padding: 24px 12px 28px;
+  }
+
+  h1 {
+    margin-bottom: 14px;
+  }
+
+  .titel {
+    zoom: 3;
+  }
+
+  #auswahl a {
+    width: 192px;
+    padding-bottom: 14px;
+  }
+
+  .bild {
+    height: 128px;
+    background-size: 384px 128px;
+  }
+
+  a:hover .bild,
+  a:focus .bild {
+    background-position-x: -192px;
+  }
+
+  .name {
+    zoom: 2;
+  }
+
+  .text {
+    zoom: 1.33;
   }
 }

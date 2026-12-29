@@ -3,10 +3,11 @@ import { schirmeAb } from '../eingabe/abschirmen';
 import { richteSpielhilfeEin } from '../hilfe/spielhilfe';
 import hilfetexte from '../hilfe/texte.json';
 import type { Hilfetext } from '../hilfe/typen';
-import { maleText } from '../schrift/textbild';
+import { maleMuster, maleText } from '../schrift/textbild';
 import { lade, sichere } from '../speicher';
 import { aktualisiereTon, richteTonEin, weckeTon } from '../ton';
 import './rahmen.css';
+import { baueVollbildknopf } from './vollbild';
 import { auswahladresse } from './wege';
 
 const NAME = 'muffin-und-brownie';
@@ -14,7 +15,7 @@ const stand = lade(NAME, { ton: true });
 const HELL = '#fffadc';
 
 /**
- * Knöpfe am Bildrand für die kleinen Spiele: links zurück zur Auswahl, rechts Hilfe und Ton.
+ * Knöpfe am Bildrand für die kleinen Spiele: links zurück zur Auswahl, rechts Hilfe, Ton und am Handy Vollbild.
  * Der Tonschalter gilt für alle kleinen Spiele gemeinsam. Heuhunger hat seine eigenen Knöpfe am selben Platz.
  */
 export function richteEckeEin(spiel: Phaser.Game, hilfe: Hilfetext): void {
@@ -48,6 +49,11 @@ export function richteEckeEin(spiel: Phaser.Game, hilfe: Hilfetext): void {
     k.element.type = 'button';
     k.element.className = 'eckknopf';
     ecke.append(k.element);
+  }
+  const vollbild = baueVollbildknopf((bild, muster) => maleMuster(bild, muster, HELL));
+  if (vollbild) {
+    vollbild.className = 'eckknopf';
+    ecke.prepend(vollbild);
   }
   document.body.append(zurueck.element, ecke);
 }

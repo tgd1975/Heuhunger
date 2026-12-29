@@ -4,6 +4,7 @@ import { richteHilfeknopfEin } from './oberflaeche/Hilfeknopf';
 import { richteMenueknopfEin } from './oberflaeche/Menueknopf';
 import { richteSpieleknopfEin } from './oberflaeche/Spieleknopf';
 import { richteTonknopfEin } from './oberflaeche/Tonknopf';
+import { richteVollbildknopfEin } from './oberflaeche/Vollbildknopf';
 import { Abspann } from './szenen/Abspann';
 import { Beitritt } from './szenen/Beitritt';
 import { Gartenwahl } from './szenen/Gartenwahl';
@@ -33,6 +34,7 @@ richteAnzeigeEin(spiel);
 richteTonknopfEin();
 richteMenueknopfEin();
 richteSpieleknopfEin();
+richteVollbildknopfEin();
 richteHilfeknopfEin(spiel);
 // Ton darf erst nach einer Eingabe beginnen, egal in welcher Szene sie kommt.
 for (const art of ['pointerdown', 'keydown']) window.addEventListener(art, weckeTon, { once: true });
