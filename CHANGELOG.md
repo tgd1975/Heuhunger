@@ -18,6 +18,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 ### Behoben
 
 - Alle Spiele: Klicks und Tipper in der Hilfe und auf die Knöpfe am Rand treffen das Spiel darunter nicht mehr.
+- Alle Spiele: Texte durchgelesen. Hilfen und Hinweise sagen wieder, was das Spiel wirklich tut, etwa dass bei Stibitzt! die Uhr weiterläuft, wenn das Licht angeht. In Heuhunger steht am Levelende „Erwischt: nie“ statt „Unerwischt: nie“. Bestpunkte heißen überall Rekord, und die dritte Stufe von Kuckuck im Heu heißt „Beide im Heu“, weil man sie allein spielt.
+- Heuhunger und Hatschi!: Wer beim Eintippen des Namens die Leertaste zweimal drückt oder hält, löscht damit keine Buchstaben mehr.
 
 ## 0.9.0 – 2026-12-28
 
@@ -40,7 +42,6 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 - Zehn Pfoten: Vor Lektion 10 steht alles in Großbuchstaben da, wie auf den Tasten, und Groß und Klein ist egal. Vorher sah es so aus, als bräuchte man die Umschalttaste.
 - Hatschi!: Der Pauseknopf liegt am Tablet nicht mehr auf dem Knopf zum Ducken.
 - Hatschi!: Hinweise verdecken kein Loch im Boden mehr. In Leveln mit offenem Boden stehen sie oben unter der Kopfzeile.
-- Alle Spiele: Texte durchgelesen. Hilfen und Hinweise sagen wieder, was das Spiel wirklich tut, etwa dass bei Stibitzt! die Uhr weiterläuft, wenn das Licht angeht. In Heuhunger steht am Levelende „Erwischt: nie“ statt „Unerwischt: nie“. Bestpunkte heißen überall Rekord, und die dritte Stufe von Kuckuck im Heu heißt „Beide im Heu“, weil man sie allein spielt.
 
 ## 0.8.0 – 2026-12-28
 

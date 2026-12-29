@@ -6,7 +6,7 @@ import ansicht from '../daten/ansicht.json';
 import bilder from '../daten/bilder.json';
 import texte from '../daten/texte.json';
 import { kommtAbspann, listenseiten, musikFuer } from '../src/ablauf';
-import { augenblick, SCHLUSS } from '../src/drehbuch';
+import { augenblick, naechsterHalt, SCHLUSS } from '../src/drehbuch';
 import { LEVEL } from '../src/leveldaten';
 import { mit } from '../src/texte';
 
@@ -60,6 +60,16 @@ describe('Der Schluss', () => {
     expect(a.papier).toEqual({ x: plan.papier.ziel[0], y: plan.papier.ziel[1] });
     expect(a.oma!.x - bilder.oma.breite / 2).toBeGreaterThan(a.papier!.x + bilder.papier.breite / 2);
     expect(augenblick(SCHLUSS + 5000)).toEqual(a);
+  });
+
+  test('mit jedem Druck kommt die nächste Zeile, dann das Papier, dann der Schluss', () => {
+    const halte = [0];
+    while (halte.at(-1)! < SCHLUSS && halte.length < 20) halte.push(naechsterHalt(halte.at(-1)!));
+    expect(halte.map((z) => augenblick(z).zeile)).toEqual([0, 1, 2, 3, 4, undefined, undefined]);
+    expect(halte.map((z) => !!augenblick(z).papier)).toEqual([false, false, false, false, false, true, true]);
+    expect(halte.at(-1)).toBe(SCHLUSS);
+    // Mitten in einer Zeile geht es zur nächsten, nicht an ihren Anfang.
+    for (const z of zeiten.slice(0, -1)) expect(naechsterHalt(z)).toBeGreaterThan(z);
   });
 
   test('jede Zeile bleibt lang genug stehen', () => {
