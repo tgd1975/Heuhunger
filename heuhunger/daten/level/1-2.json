@@ -11,10 +11,10 @@
     {"wer": "brownie", "x": 58, "text": "HIER WAR MUFFIN. ICH RIECHE VORSICHT."}
   ],
   "hilfe": [
-    {"von": 6, "bis": 12, "text": "{springen} LANG HALTEN: BROWNIE SPRINGT DREI KACHELN HOCH"},
-    {"von": 24, "bis": 29, "text": "{maennchen} HALTEN: MÄNNCHEN MACHEN"},
-    {"von": 34, "bis": 40, "text": "FUTTER SCHIEBEN: EINFACH DAGEGENLAUFEN"},
-    {"von": 41, "bis": 46, "text": "AUF DER PLATTE LIEGEN LASSEN UND DARÜBERSPRINGEN"}
+    {"von": 6, "bis": 12, "text": "{springen} LANG HALTEN: BROWNIE SPRINGT NOCH HÖHER"},
+    {"von": 24, "bis": 29, "text": "{maennchen} HALTEN: MÄNNCHEN MACHEN, HEBEL ZIEHEN"},
+    {"von": 34, "bis": 38, "text": "UNTERM KOHLRABI {maennchen} HALTEN"},
+    {"von": 39, "bis": 46, "text": "KOHLRABI AUF DIE PLATTE SCHIEBEN UND DRÜBERSPRINGEN"}
   ],
   "karte": [
     "#..............................#..............#..........................#",

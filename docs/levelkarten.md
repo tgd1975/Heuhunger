@@ -81,6 +81,6 @@ Futter mit `"nachschub": true` ist nie endgültig weg: Wird es ganz aufgefressen
 - `blickNoetig`: Spalten, über die Brownie nur geht, solange Muffins Markierungen leuchten. Er braucht davor ein Dach, zu dem er immer zurückkann.
 - `rastet`: Gatter, die schon offen bleiben, sobald eine Figur hindurch ist. Jedes andere Gatter bleibt offen, sobald alle Figuren hindurch sind. Nötig, wenn die Wege getrennt sind, sonst sperrt eine Person die andere aus.
 - `zeit`: macht daraus ein Gartenlevel mit Punkten.
-- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`. Ein Hinweis mit `zuZweit` zeigt diesen Text statt `text`, wenn zwei Personen spielen, mit einem leeren gar keinen. Nötig, sobald `{wechseln}` oder Folgen vorkommt.
+- `texte`: was wer ab welcher Spalte sagt. `hilfe`: Hinweise zwischen zwei Spalten. Geht ein Level in die Höhe, gilt beides mit `zeilen: [von, bis]` nur zwischen diesen Zeilen der Karte. Tasten als `{springen}`, `{kriechen}`, `{maennchen}`, `{schauen}`, `{riechen}`, `{fressen}`, `{wechseln}`, `{pfeifen}`, `{laufen}`. Ein Hinweis mit `zuZweit` zeigt diesen Text statt `text`, wenn zwei Personen spielen, mit einem leeren gar keinen. Nötig, sobald `{wechseln}` oder Folgen vorkommt.
 
 Texte nur in Großbuchstaben und mit Zeichen aus `gemeinsam/daten/schrift.json`. Name und Einleitung stehen in `heuhunger/daten/texte/level.json`, die Reihenfolge in `heuhunger/daten/level/reihenfolge.json`.

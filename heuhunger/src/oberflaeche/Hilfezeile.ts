@@ -4,13 +4,17 @@ import type { Blickfeld } from '../darstellung/Blickfeld';
 import { mitTasten } from '../eingabe';
 import type { Ereignis } from '../welt/Dinge';
 import type { Figurkoerper } from '../welt/Figurkoerper';
-import { KACHEL, mitteX } from '../welt/geometrie';
+import { inZeilen, KACHEL, mitteX } from '../welt/geometrie';
 import type { Hilfetext } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
 import daten from '../../daten/gespraech.json';
 import hinweise from '../../daten/texte/hinweise.json';
 import zuZweit from '../../daten/texte/zuzweit.json';
+import { lesezeitMs } from '../../../gemeinsam/schrift/lesezeit';
 import { Hinweisfeld } from './Hinweisfeld';
+
+/** Lange Sätze brauchen länger. */
+const standzeit = (text: string, mindestens: number): number => Math.max(mindestens, lesezeitMs(text) / 1000);
 
 /** Was für eine Person gerade unten stehen soll. */
 class Merkzettel {
@@ -54,7 +58,7 @@ export class Hilfezeile {
       if (this.welt.zuZweit && e.art !== 'sondiert' && e.wer && e.wer !== f.wer) continue;
       const z = this.zettelVon(f);
       z.hinweis = text;
-      z.hinweisBis = this.welt.zeit + daten.hinweis.sekunden;
+      z.hinweisBis = this.welt.zeit + standzeit(text, daten.hinweis.sekunden);
     }
   }
 
@@ -97,11 +101,11 @@ export class Hilfezeile {
     const z = this.zettelVon(f);
     const spalte = mitteX(f) / KACHEL;
     const hier = (level.hilfe ?? [])
-      .filter((h) => spalte >= h.von && spalte <= h.bis + 1 && (!h.wer || h.wer === f.wer))
+      .filter((h) => spalte >= h.von && spalte <= h.bis + 1 && inZeilen(f, h.zeilen) && (!h.wer || h.wer === f.wer))
       .map((h) => this.text(h))
       .filter(Boolean)
       .join('\n');
-    if (hier && hier !== z.satz) z.satzBis = zeit + daten.hinweis.mindestens;
+    if (hier && hier !== z.satz) z.satzBis = zeit + standzeit(hier, daten.hinweis.mindestens);
     if (hier || zeit >= z.satzBis) z.satz = hier;
     const saetze = (zeit < z.hinweisBis ? z.hinweis : z.satz).split('\n').filter(Boolean);
     // Im gemeinsamen Bild lesen beide dieselbe Zeile, dann stehen die Tasten von beiden dort.

@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { endtafelRuheSekunden } from '../../daten/gespraech.json';
 import figuren from '../../../gemeinsam/daten/figuren.json';
 import { stelleAnsichtEin } from '../anzeige';
 import { ladeGrundbilder, ladeWelt, richteBilderEin } from '../../../gemeinsam/grafik/bilder';
@@ -51,6 +52,8 @@ export class Levelszene extends Phaser.Scene {
   private liste: Listenart = 'allein';
   private rest = 0;
   private jubel = 0;
+  /** Wer im Ziel noch vor Freude hüpft, soll die Tafel nicht gleich wegdrücken. */
+  private endeRuhe = 0;
   private getippt = false;
   private tutWas = false;
 
@@ -62,6 +65,7 @@ export class Levelszene extends Phaser.Scene {
     this.id = daten.id;
     this.schild = this.pause = this.tasten = this.ende = undefined;
     this.rest = this.jubel = 0;
+    this.endeRuhe = endtafelRuheSekunden;
     this.tutWas = false;
     this.getippt = false;
   }
@@ -109,7 +113,8 @@ export class Levelszene extends Phaser.Scene {
     const dt = Math.min(delta / 1000, 0.1);
     if (this.tasten) return void (steuerung.nimmIrgendeine() && this.schliesseTasten());
     if (this.pause) return this.pause.aktualisiere(), this.pruefePausenende();
-    if (this.ende) this.ende.aktualisiere();
+    if (this.ende && (this.endeRuhe -= dt) > 0) this.leere();
+    else if (this.ende) this.ende.aktualisiere();
     else if (steuerung.nimm('pause')) return this.halteAn();
     if (!this.scene.isActive()) return;
 

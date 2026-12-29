@@ -8,4 +8,9 @@ export function trifft(a: Rechteck, b: Rechteck): boolean {
 }
 
 export const mitteX = (r: Rechteck): number => r.x + r.b / 2;
+/** Steht etwas in diesen Zeilen der Karte? Ohne Angabe überall. */
+export const inZeilen = (r: Rechteck, zeilen?: number[]): boolean => {
+  const zeile = Math.floor((r.y + r.h - 1) / KACHEL);
+  return !zeilen || (zeile >= zeilen[0] && zeile <= zeilen[1]);
+};
 export const unten = (r: Rechteck): number => r.y + r.h;

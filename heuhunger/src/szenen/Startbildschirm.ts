@@ -16,6 +16,7 @@ import { t } from '../oberflaeche/texte';
 import { zurAuswahl } from '../../../gemeinsam/rahmen/wege';
 import { beendeRunde } from '../runde';
 import { stand } from '../spielstand';
+import { lesezeitMs } from '../../../gemeinsam/schrift/lesezeit';
 import { klick, knabbere, starteMusik, weckeTon } from '../../../gemeinsam/ton';
 import { insLevel, zumBeitritt, zumGarten, zurKarte } from './wege';
 import { GRAFIK } from '../../../gemeinsam/grafik/pfad';
@@ -129,7 +130,10 @@ export class Startbildschirm extends Phaser.Scene {
 
   private waehle(punkt: { id: string; gesperrt?: string }): void {
     if (this.tafel || this.tasten) return;
-    if (!istFrei(punkt.id) && punkt.gesperrt) return this.meldung.zeige(t(punkt.gesperrt), 4500);
+    if (!istFrei(punkt.id) && punkt.gesperrt) {
+      const grund = t(punkt.gesperrt);
+      return this.meldung.zeige(grund, lesezeitMs(grund));
+    }
     if (['spielen', 'garten'].includes(punkt.id)) beendeRunde();
     switch (punkt.id) {
       case 'spielen':
