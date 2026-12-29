@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import figuren from '../../../gemeinsam/daten/figuren.json';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
+import { lesezeitSchritte } from '../../../gemeinsam/schrift/lesezeit';
 import { geraeusch, pfeife } from '../../../gemeinsam/ton';
 import { ANSICHT } from '../ansicht';
 import type { Effekte } from '../darstellung/Effekte';
@@ -86,7 +87,7 @@ export class Reaktionen {
         this.szene.cameras.main.shake(140, 0.005);
         break;
       case 'draussen':
-        if (this.welt.figuren.some((f) => f.spielt)) effekte.schreibe(160, 30, `${texte.figuren[e.wer]} ${texte.spiel.wartet}`, FARBE.hell, 1, 150);
+        if (this.welt.figuren.some((f) => f.spielt)) this.erklaere(30, `${texte.figuren[e.wer]} ${texte.spiel.wartet}`, FARBE.hell);
         break;
       case 'zurueck':
         effekte.spritze(e.x, e.y - 8, 10, 6);
@@ -110,7 +111,7 @@ export class Reaktionen {
         if (e.zeichen) effekte.schreibe(e.x, e.y - 14, e.zeichen, GOLD, 2, 70);
         return true;
       case 'heu':
-        effekte.verkuende('banner', [texte.spiel.heu], GOLD, 60, 120, 1);
+        effekte.verkuende('banner', [texte.spiel.heu], GOLD, 60, lesezeitSchritte(texte.spiel.heu), 1);
         geraeusch('fertig');
         return true;
       case 'weggetragen':
@@ -196,7 +197,7 @@ export class Reaktionen {
         geraeusch('fuesse_warnung');
         break;
       case 'roboter':
-        if (e.kommt) this.effekte.schreibe(160, 34, this.welt.karte.daten.roboterDaheim ? T.roboter_daheim : T.roboter, 0xffb0a0, 1, 130);
+        if (e.kommt) this.erklaere(34, this.welt.karte.daten.roboterDaheim ? T.roboter_daheim : T.roboter, 0xffb0a0);
         geraeusch(e.kommt ? 'roboter' : 'roboter_aus');
         break;
       case 'schluckt':
@@ -212,6 +213,11 @@ export class Reaktionen {
         geraeusch('mutlos');
         break;
     }
+  }
+
+  /** Ein Satz oben in der Mitte, der bleibt, bis man ihn gelesen hat. */
+  private erklaere(y: number, text: string, farbe: number): void {
+    this.effekte.schreibe(160, y, text, farbe, 1, lesezeitSchritte(text));
   }
 
   private figur(wer: Wer): Figurbild {

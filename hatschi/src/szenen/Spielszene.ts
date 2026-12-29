@@ -78,7 +78,7 @@ export class Spielszene extends Phaser.Scene {
     this.kopf = new Kopfzeile(this, this.welt, level, () => this.pausiere());
     this.hinweise = new Hinweise(this, this.welt.karte, zuZweit);
     this.reaktionen = new Reaktionen(this, this.welt, this.weltbild, this.effekte, (bilder) => (this.halt = Math.max(this.halt, bilder)));
-    this.effekte.verkuende('banner', karte.bonus ? texte.spiel.bonus : [mit(texte.spiel.level, level + 1), karte.name]);
+    this.effekte.verkuende('banner', karte.bonus ? texte.spiel.bonus : [mit(texte.spiel.level, level + 1), karte.name], undefined, undefined, ANSICHT.levelname);
     this.zeichne();
     this.richteUmgebungEin(wer);
   }

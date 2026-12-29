@@ -1,5 +1,5 @@
 {
-  "hinweis": "Vorführung vor einem Bosslevel, nach Kennung des Levels. `zeigt`: was in darstellung/Vorfuehrung.ts gespielt wird, dazu höchstens zwei Zeilen Text. Der letzte Schritt läuft, bis jemand drückt.",
+  "hinweis": "Vorführung vor einem Bosslevel, nach Kennung des Levels. `zeigt`: was in darstellung/Vorfuehrung.ts gespielt wird, dazu höchstens zwei Zeilen Text. Jeder Schritt läuft im Kreis, bis jemand drückt, `dauer` ist die Länge einer Vorführung in Bildern.",
   "weiter": "WEITER",
   "los": "LOS GEHT ES",
   "ueberspringen": "ÜBERSPRINGEN",
