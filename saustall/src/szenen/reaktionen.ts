@@ -8,6 +8,7 @@ import type { Figurbild } from '../darstellung/Figurbild';
 import type { Zimmerbild } from '../darstellung/Zimmerbild';
 import { mit, texte } from '../texte';
 import type { Ereignis, Wer } from '../welt/typen';
+import { WERTE } from '../welt/werte';
 
 const GOLD = 0xffd860;
 const ROT = 0xffa080;
@@ -122,7 +123,7 @@ export class Reaktionen {
         return geraeusch('ente');
       case 'endspurt':
         starteMusik(musikFuer('rest', false));
-        effekte.verkuende([texte.spiel.endspurt], ROT, 90, 1);
+        effekte.verkuende([mit(texte.spiel.endspurt, WERTE.ablauf.rest / 60)], ROT, 180, 1);
         return geraeusch('warnt');
       case 'tuer':
         starteMusik(musikFuer('tuer', false));

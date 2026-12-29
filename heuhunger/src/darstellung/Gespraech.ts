@@ -8,6 +8,7 @@ import type { Sprechtext, Wer } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
 import type { Blickfeld } from './Blickfeld';
 import { Sprechblase } from './Sprechblase';
+import { naechsterSatz, type Satz } from './warteschlange';
 
 const SPRUECHE = sprueche as Record<Wer, Record<string, string[]>>;
 const CHANCE = daten.chance as Record<string, number>;
@@ -16,7 +17,11 @@ const CHANCE = daten.chance as Record<string, number>;
 export class Gespraech {
   private readonly blase: Sprechblase;
   private readonly offen: Sprechtext[];
-  private schlange: { wer: Wer; text: string }[] = [];
+  private schlange: Satz[] = [];
+  /** Was gerade oder zuletzt gesagt wurde */
+  private eben?: Satz;
+  /** Texte des Levels, die noch nicht fertig gesagt sind */
+  private readonly erzaehlung = new Set<Satz>();
   private pause = 0;
   private uhr = 0;
   private letzterSpruch = -Infinity;
@@ -62,8 +67,13 @@ export class Gespraech {
     this.gesagt.set(schluessel, nr + 1);
     this.zuletzt.set(schluessel, this.uhr);
     this.letzterSpruch = this.uhr;
-    this.schlange.push({ wer, text: auswahl[nr % auswahl.length] });
+    this.schlange.push({ wer, text: auswahl[nr % auswahl.length], seit: this.uhr });
     return true;
+  }
+
+  /** Redet noch jemand über das Level? Sprüche zwischendurch zählen nicht. */
+  get erzaehlt(): boolean {
+    return this.schlange.some((s) => this.erzaehlung.has(s)) || (!this.blase.frei && !!this.eben && this.erzaehlung.has(this.eben));
   }
 
   verstecke(): void {
@@ -83,9 +93,9 @@ export class Gespraech {
     }
     this.pause -= dt;
     if (this.blase.frei && this.schlange.length && this.pause <= 0) {
-      const { wer, text } = this.schlange.shift()!;
-      const f = this.hole(wer);
-      if (f) this.blase.sage(f, text);
+      this.eben = naechsterSatz(this.schlange, this.uhr, this.eben)!;
+      const f = this.hole(this.eben.wer);
+      if (f) this.blase.sage(f, this.eben.text);
       this.pause = daten.blase.pauseSekunden;
     }
     if (!this.blase.frei) this.pause = daten.blase.pauseSekunden;
@@ -94,7 +104,9 @@ export class Gespraech {
 
   private nimm(s: Sprechtext): void {
     this.offen.splice(this.offen.indexOf(s), 1);
-    this.schlange.push({ wer: s.wer, text: s.text });
+    const satz: Satz = { wer: s.wer, text: s.text, seit: this.uhr, spalte: s.bei ? undefined : s.x };
+    this.erzaehlung.add(satz);
+    this.schlange.push(satz);
     this.letzterSpruch = this.uhr;
   }
 
