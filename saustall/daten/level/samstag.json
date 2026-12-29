@@ -1,7 +1,7 @@
 {
   "id": "samstag",
   "tag": "SAMSTAG",
-  "name": "DAS FEST WIRD VORBEREITET",
+  "name": "DREI GÄSTE, HUNDERT LUFTBALLONS",
   "moebel": ["kasten", "kuebel", "kiste", "bett", "laden"],
   "saat": 10,
   "anzahl": 32,

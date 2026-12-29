@@ -16,8 +16,8 @@
       "gemuetlich": ["FÜR EINE JAUSE REICHT ES. FÜR ZWEI NICHT.", "MUFFIN HAT DAZWISCHEN EIN NICKERL GEMACHT."]
     },
     "knacken": {
-      "entwischt": ["DIE DOSE WAR FLOTTER. DAS WIRD SCHON."],
-      "gemuetlich": ["FÜR EINE JAUSE REICHT ES. FÜR ZWEI NICHT."]
+      "entwischt": ["DIE DOSE WAR FLOTTER. DAS WIRD SCHON.", "DIE DOSE BLEIBT ZU. MUFFIN SCHREIBT SICH DAS AUF."],
+      "gemuetlich": ["FÜR EINE JAUSE REICHT ES. FÜR ZWEI NICHT.", "EIN PAAR LADEN HABEN SICH GEWEHRT."]
     }
   }
 }

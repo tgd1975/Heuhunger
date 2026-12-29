@@ -1,7 +1,7 @@
 {
   "id": "dienstag",
   "tag": "DIENSTAG",
-  "name": "BASTELN FÜR DIE SCHULE",
+  "name": "DER KLEBER WAR OFFEN",
   "moebel": ["kasten", "kuebel", "bett", "laden"],
   "saat": 45,
   "anzahl": 28,

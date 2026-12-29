@@ -7,19 +7,19 @@
   "saetze": {
     "links": {
       "name": "Q W E R UND A S D",
-      "zweck": "WIE IN HEUHUNGER, ZU ZWEIT LINKS",
+      "zweck": "LINKE HAND, SONST NIX",
       "hand": "LINKE HAND, FINGER BLEIBEN LIEGEN:",
       "bereit": "FINGER AUF A, S UND D"
     },
     "pfeile": {
       "name": "PFEILE UND Q E R",
-      "zweck": "WIE IN HEUHUNGER, BEIDE HÄNDE",
+      "zweck": "BEIDE HÄNDE, KEINE AUSREDEN",
       "hand": "LINKE HAND AUF Q E R, RECHTE AUF DIE PFEILE:",
       "bereit": "FINGER AUF Q E R UND PFEILE"
     },
     "rechts": {
       "name": "PFEILE, PUNKT, STRICH, UMSCHALT",
-      "zweck": "WIE IN HEUHUNGER, ZU ZWEIT RECHTS",
+      "zweck": "GANZ RECHTS AUF DER TASTATUR",
       "hand": "LINKE HAND AUF PUNKT, STRICH, UMSCHALT, RECHTE AUF DIE PFEILE:",
       "bereit": "FINGER AUF DIE TASTEN"
     }

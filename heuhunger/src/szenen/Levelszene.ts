@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { endtafelRuheSekunden } from '../../daten/gespraech.json';
+import { ziel } from '../../daten/gespraech.json';
 import figuren from '../../../gemeinsam/daten/figuren.json';
 import { stelleAnsichtEin } from '../anzeige';
 import { ladeGrundbilder, ladeWelt, richteBilderEin } from '../../../gemeinsam/grafik/bilder';
@@ -28,8 +28,6 @@ import type { Eingabe } from '../welt/typen';
 import { geheDanach, insLevel, zumRekord, zurKarte, type Danach } from './wege';
 
 const HOECHSTENS_SCHRITTE = 5;
-/** So lange feiern die beiden im Ziel, bevor die Tafel kommt. */
-const JUBEL_S = 1.3;
 
 const tutEtwas = (e: Eingabe): boolean => e.links || e.rechts || e.hoch || e.runter || e.sprung || e.sinn || e.fressen;
 
@@ -65,7 +63,7 @@ export class Levelszene extends Phaser.Scene {
     this.id = daten.id;
     this.schild = this.pause = this.tasten = this.ende = undefined;
     this.rest = this.jubel = 0;
-    this.endeRuhe = endtafelRuheSekunden;
+    this.endeRuhe = ziel.ruheSekunden;
     this.tutWas = false;
     this.getippt = false;
   }
@@ -118,6 +116,8 @@ export class Levelszene extends Phaser.Scene {
     else if (steuerung.nimm('pause')) return this.halteAn();
     if (!this.scene.isActive()) return;
 
+    // Vor dem Rechnen, denn das verbraucht den Tastendruck.
+    const eilig = this.welt.fertig && !this.ende && this.nimmIrgendeine();
     if (this.schild) {
       if (!this.schild.zeichne(dt, this.nimmIrgendeine() || this.getippt)) this.schild = undefined;
     } else if (!this.ende) this.rechne(dt);
@@ -127,7 +127,7 @@ export class Levelszene extends Phaser.Scene {
     if (!this.schild) this.gespraech.zeichne(dt);
     this.anzeige.zeichne();
     this.hilfe.zeichne();
-    if (this.welt.fertig && !this.ende) this.feiere(dt);
+    if (this.welt.fertig && !this.ende) this.feiere(dt, eilig);
     // Zu zweit holt sich die Runde ihre Eingaben selbst, hier darf nichts für später liegen bleiben.
     if (this.runde) steuerung.nimmIrgendeine();
   }
@@ -244,9 +244,11 @@ export class Levelszene extends Phaser.Scene {
     this.leere();
   }
 
-  private feiere(dt: number): void {
+  private feiere(dt: number, eilig: boolean): void {
     this.jubel += dt;
-    if (this.jubel < JUBEL_S) return;
+    if (this.jubel < ziel.jubelSekunden) return;
+    // Die Schlusspointe darf noch ausreden, außer jemand hat es eilig.
+    if (this.gespraech.erzaehlt && !eilig && this.jubel < ziel.jubelSekunden + ziel.pointeSekunden) return;
     this.jubel = -Infinity;
     this.gespraech.schweige();
     if (this.runde?.wettfressen && istGarten(this.id)) return this.zeigeWettfressen();

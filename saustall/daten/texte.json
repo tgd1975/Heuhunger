@@ -7,7 +7,7 @@
     "miteinander": { "titel": "MITEINANDER", "text": "ZU ZWEIT IN EINEM ZIMMER" },
     "duell": { "titel": "GEGENEINANDER", "text": "ZU ZWEIT, MIT KLEBEBAND" },
     "wie_lang": "WIE LANG?",
-    "woche": { "titel": "GANZE WOCHE", "text": "{n} TAGE, UM DEN WOCHENSIEG" },
+    "woche": { "titel": "GANZE WOCHE", "text": "VON MONTAG BIS ZUR OMA" },
     "einzeln": { "titel": "EIN TAG", "text": "MIT REVANCHE" },
     "am_handy": "AM HANDY ZU ENG, AM TABLET GEHT ES",
     "welcher_tag": "WELCHER TAG?",
@@ -38,7 +38,7 @@
     "miteinander": { "tun": "VOR DEM MÖBEL EINRÄUMEN, SONST ZUWERFEN", "merke": "ZUGEWORFEN UND GEFANGEN ZÄHLT DOPPELT!" }
   },
   "spiel": {
-    "endspurt": "OBEN IST LEER. SCHNELL NOCH!",
+    "endspurt": "NOCH {n} SEKUNDEN! LAUF!",
     "schickt": "{n}X MIST HINÜBER!",
     "zugeworfen": "2X!",
     "doppelt": "2X! +{n}",
@@ -48,7 +48,7 @@
   "kommentar": {
     "saustall": "NOCH EINMAL, BITTE. MIT BODEN.",
     "nagut": "MAN KANN WIEDER GEHEN.",
-    "blitzblank": "WER WAR DAS, UND WO IST DER BODEN HER?",
+    "blitzblank": "SEIT WANN GIBT ES HIER EINEN BODEN?",
     "gestopft": "UNTERS BETT SCHAUT ZUM GLÜCK NIEMAND."
   },
   "duell": { "sieg": "{n} GEWINNT!", "gleich": "UNENTSCHIEDEN", "gleich_text": "BEIDE HABEN ANGEFANGEN." },
