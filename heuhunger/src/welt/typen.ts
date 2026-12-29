@@ -40,6 +40,8 @@ export interface Sprechtext {
   wer: Wer;
   /** Spalte, ab der die Figur das sagt. */
   x: number;
+  /** Nur zwischen diesen Zeilen der Karte, für Level, die in die Höhe gehen. */
+  zeilen?: number[];
   text: string;
   /** Wartet auf ein Ereignis statt auf eine Spalte. */
   bei?: string;
@@ -48,6 +50,8 @@ export interface Sprechtext {
 export interface Hilfetext {
   von: number;
   bis: number;
+  /** Nur zwischen diesen Zeilen der Karte, für Level, die in die Höhe gehen. */
+  zeilen?: number[];
   text: string;
   wer?: Wer;
   /** Ersetzt den Text, wenn zwei Personen spielen. Leer: dann kein Hinweis. */

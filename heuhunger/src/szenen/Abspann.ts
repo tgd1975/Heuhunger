@@ -5,17 +5,20 @@ import { bild, hintergrundtextur, ladeGrundbilder, ladeWelt, neuesBild, richteBi
 import { steuerung } from '../eingabe';
 import { Figur } from '../../../gemeinsam/figuren/Figur';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
+import { t } from '../oberflaeche/texte';
+import { lesezeitMs } from '../../../gemeinsam/schrift/lesezeit';
+import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { Meldung } from '../oberflaeche/Meldung';
 import { starteMusik } from '../../../gemeinsam/ton';
 import { zumStart } from './wege';
 
 const BODEN = HOEHE - 24;
-const ZEILE_MS = 3600;
 
 /** Angekommen: Beide hüpfen im frischen Heu, dazu ein paar Zeilen. */
 export class Abspann extends Phaser.Scene {
   private nr = 0;
   private meldung!: Meldung;
+  private uhr?: Phaser.Time.TimerEvent;
 
   constructor() {
     super('abspann');
@@ -49,9 +52,10 @@ export class Abspann extends Phaser.Scene {
     this.time.addEvent({ delay: 130, loop: true, callback: () => this.halm() });
 
     this.meldung = new Meldung(this, 30);
+    new Pixeltext(this, 0, 48, `${t('tippen_weiter')} ▶`, FARBE.dunkel).setDepth(50).zentriere(BREITE / 2);
     this.nr = 0;
+    this.uhr = undefined;
     this.naechsteZeile();
-    this.time.addEvent({ delay: ZEILE_MS, loop: true, callback: () => this.naechsteZeile() });
     this.input.on('pointerup', () => this.naechsteZeile());
   }
 
@@ -60,9 +64,13 @@ export class Abspann extends Phaser.Scene {
     else if (steuerung.nimmIrgendeine()) this.naechsteZeile();
   }
 
+  /** Jede Zeile bleibt, bis man sie gelesen hat oder weiterdrückt. */
   private naechsteZeile(): void {
+    this.uhr?.remove();
     if (this.nr >= zeilen.length) return zumStart(this);
-    this.meldung.zeige(zeilen[this.nr++]);
+    const zeile = zeilen[this.nr++];
+    this.meldung.zeige(zeile);
+    this.uhr = this.time.delayedCall(lesezeitMs(zeile), () => this.naechsteZeile());
   }
 
   /** Brownie hüpft dauernd, Muffin nur, wenn er glaubt, dass niemand schaut. */

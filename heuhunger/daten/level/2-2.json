@@ -15,7 +15,7 @@
   ],
   "hilfe": [
     {"von": 1, "bis": 7, "text": "IM HÄUSCHEN {schauen} HALTEN: WELCHE PLATTE ÖFFNET WELCHES GATTER?", "wer": "muffin"},
-    {"von": 1, "bis": 7, "text": "{riechen} HALTEN: BROWNIE RIECHT LECKERLI UND SPUREN. SCHALTER DURCHSCHAUT NUR MUFFIN.", "wer": "brownie"},
+    {"von": 1, "bis": 7, "text": "{riechen} HALTEN: LECKERLI RIECHEN. SCHALTER SIND MUFFINS SACHE.", "wer": "brownie"},
     {"von": 9, "bis": 16, "text": "{fressen} EINMAL BEISSEN: HALBE GRÖSSE. ZWEIMAL: WEG, DANN KOMMT NEUER."}
   ],
   "karte": [

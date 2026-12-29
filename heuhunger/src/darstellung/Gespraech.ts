@@ -3,7 +3,7 @@ import daten from '../../daten/gespraech.json';
 import sprueche from '../../daten/texte/sprueche.json';
 import type { Ereignis } from '../welt/Dinge';
 import type { Figurkoerper } from '../welt/Figurkoerper';
-import { KACHEL, mitteX } from '../welt/geometrie';
+import { inZeilen, KACHEL, mitteX } from '../welt/geometrie';
 import type { Sprechtext, Wer } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
 import type { Blickfeld } from './Blickfeld';
@@ -79,7 +79,7 @@ export class Gespraech {
     this.uhr += dt;
     for (const s of this.offen.filter((o) => !o.bei)) {
       const f = this.hole(s.wer);
-      if (f && this.darfReden(f) && mitteX(f) / KACHEL >= s.x) this.nimm(s);
+      if (f && this.darfReden(f) && mitteX(f) / KACHEL >= s.x && inZeilen(f, s.zeilen)) this.nimm(s);
     }
     this.pause -= dt;
     if (this.blase.frei && this.schlange.length && this.pause <= 0) {

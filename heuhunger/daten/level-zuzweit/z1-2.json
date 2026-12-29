@@ -17,7 +17,7 @@
   ],
   "hilfe": [
     {"von": 2, "bis": 7, "text": "{wechseln} FIGUR WECHSELN", "zuZweit": ""},
-    {"von": 8, "bis": 14, "text": "SITZEN BLEIBEN: SO BLEIBT BROWNIES GITTER OFFEN", "wer": "muffin"},
+    {"von": 8, "bis": 14, "text": "SITZEN BLEIBEN: SO BLEIBT BROWNIES GATTER OFFEN", "wer": "muffin"},
     {"von": 10, "bis": 15, "text": "OFFEN IST NUR, SOLANGE MUFFIN SITZT", "wer": "brownie"},
     {"von": 20, "bis": 26, "text": "UNTERM KOHLRABI {maennchen} HALTEN", "wer": "brownie"},
     {"von": 20, "bis": 28, "text": "FUTTER SCHIEBEN: EINFACH DAGEGENLAUFEN", "wer": "muffin"},
