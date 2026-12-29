@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.10.0 – 2026-12-29
+
 ### Neu
 
 - Saustall!: Bestenlisten mit Namen. Jeder Tag hat fünf Plätze für Muffin, für Brownie und fürs Miteinander, dazu kommt je eine Liste über alle Tage. Wer den Sonntagmittag schafft, bekommt am Schluss noch Besuch. Und in den letzten Sekunden jedes Tages wird die Musik hektisch.
@@ -19,7 +21,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 - Alle Spiele: Klicks und Tipper in der Hilfe und auf die Knöpfe am Rand treffen das Spiel darunter nicht mehr.
 - Alle Spiele: Texte durchgelesen. Hilfen und Hinweise sagen wieder, was das Spiel wirklich tut, etwa dass bei Stibitzt! die Uhr weiterläuft, wenn das Licht angeht. In Heuhunger steht am Levelende „Erwischt: nie“ statt „Unerwischt: nie“. Bestpunkte heißen überall Rekord, und die dritte Stufe von Kuckuck im Heu heißt „Beide im Heu“, weil man sie allein spielt.
-- Heuhunger und Hatschi!: Wer beim Eintippen des Namens die Leertaste zweimal drückt oder hält, löscht damit keine Buchstaben mehr.
+- Heuhunger und Hatschi!: Wer mit der Leertaste zur Namenseingabe kommt und sie zu lang hält oder zweimal drückt, löscht damit nicht mehr den Namen vom letzten Mal.
 
 ## 0.9.0 – 2026-12-28
 
