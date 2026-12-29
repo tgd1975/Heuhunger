@@ -4,6 +4,15 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Behoben
+
+- Zehn Pfoten, Stibitzt!, Hatschi! und Saustall!: Hinweise bleiben so lange stehen, bis man sie auch wirklich gelesen hat. Im großen Coup gilt das für jede Spielart, die du noch nicht kennst.
+- Zehn Pfoten: Beim Heu am Schluss springt nichts mehr davon, mit Enter geht es schneller weiter. Was ein Laut auf Meerschweinisch heißt, bleibt unter dem Wort stehen. Der Salatregen sagt gleich, was zu tun ist, und die Tipps vor den Lektionen verraten den Finger.
+- Heuhunger: Die Hinweise sind kürzer, stehen länger da und kommen dort, wo man sie braucht, auch im ersten Garten. In 4-2 redet Muffin erst über die Karotte, wenn er sie sieht. Der Abspann läuft nicht mehr davon, und wer im Ziel weiterhupft, drückt die Tafel nicht gleich weg.
+- Hatschi!: Vor den Bossen und im Abspann bestimmst du selbst, wann es weitergeht. Vorher waren die Tafeln weg, bevor man sie gelesen hatte.
+- Saustall!: Die ersten Hinweise und die Hilfe sagen klarer, was zu tun ist und dass auch der volle Korb als nicht aufgeräumt gilt.
+- Kuckuck im Heu: Für den Rekord gelobt wird man erst, wenn es schon einen zum Schlagen gab.
+
 ## 0.10.0 – 2026-12-29
 
 ### Neu
@@ -19,12 +28,6 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Behoben
 
-- Zehn Pfoten, Stibitzt!, Hatschi! und Saustall!: Hinweise bleiben so lange stehen, bis man sie auch wirklich gelesen hat. Im großen Coup gilt das für jede Spielart, die du noch nicht kennst.
-- Zehn Pfoten: Beim Heu am Schluss springt nichts mehr davon, mit Enter geht es schneller weiter. Was ein Laut auf Meerschweinisch heißt, bleibt unter dem Wort stehen. Der Salatregen sagt gleich, was zu tun ist, und die Tipps vor den Lektionen verraten den Finger.
-- Heuhunger: Die Hinweise sind kürzer, stehen länger da und kommen dort, wo man sie braucht, auch im ersten Garten. In 4-2 redet Muffin erst über die Karotte, wenn er sie sieht. Der Abspann läuft nicht mehr davon, und wer im Ziel weiterhupft, drückt die Tafel nicht gleich weg.
-- Hatschi!: Vor den Bossen und im Abspann bestimmst du selbst, wann es weitergeht. Vorher waren die Tafeln weg, bevor man sie gelesen hatte.
-- Saustall!: Die ersten Hinweise und die Hilfe sagen klarer, was zu tun ist und dass auch der volle Korb als nicht aufgeräumt gilt.
-- Kuckuck im Heu: Für den Rekord gelobt wird man erst, wenn es schon einen zum Schlagen gab.
 - Alle Spiele: Klicks und Tipper in der Hilfe und auf die Knöpfe am Rand treffen das Spiel darunter nicht mehr.
 - Alle Spiele: Texte durchgelesen. Hilfen und Hinweise sagen wieder, was das Spiel wirklich tut, etwa dass bei Stibitzt! die Uhr weiterläuft, wenn das Licht angeht. In Heuhunger steht am Levelende „Erwischt: nie“ statt „Unerwischt: nie“. Bestpunkte heißen überall Rekord, und die dritte Stufe von Kuckuck im Heu heißt „Beide im Heu“, weil man sie allein spielt.
 - Heuhunger und Hatschi!: Wer mit der Leertaste zur Namenseingabe kommt und sie zu lang hält oder zweimal drückt, löscht damit nicht mehr den Namen vom letzten Mal.
