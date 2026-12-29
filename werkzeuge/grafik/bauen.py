@@ -37,10 +37,17 @@ def bogen(bilder, b, h):
 
 
 def symbol():
-    """Brownies Kopf vierfach vergrößert auf Wiesengrün, für Browser-Reiter und Startbildschirm am Handy."""
+    """Brownies Kopf vierfach vergrößert auf Wiesengrün, für den Browser-Reiter."""
     im = Image.new("RGBA", (24, 24), (168, 212, 96, 255))
     im.alpha_composite(draw("brownie", "stehen").crop((18, -5, 40, 19)), (2, 0))
     return im.resize((96, 96), Image.Resampling.NEAREST)
+
+
+def appsymbol(kante):
+    """Das Symbol am Startbildschirm des Handys. Android schneidet es rund zu, darum ist rundherum mehr Wiese."""
+    im = Image.new("RGBA", (32, 32), (168, 212, 96, 255))
+    im.alpha_composite(draw("brownie", "stehen").crop((12, -9, 44, 23)))
+    return im.resize((kante, kante), Image.Resampling.NEAREST)
 
 
 def main():
@@ -49,6 +56,8 @@ def main():
     for wer in ("muffin", "brownie"):
         bogen([draw(wer, p) for p in POSE], BREITE, HOEHE).save(ZIEL / f"{wer}.png")
     symbol().save(ZIEL / "symbol.png")
+    for kante in (192, 512):
+        appsymbol(kante).save(ZIEL / f"app-{kante}.png")
     for welt in kacheln.WELTEN:
         bogen(kacheln.kacheln(welt), kacheln.K, kacheln.K).save(ZIEL / f"kacheln-{welt}.png")
         hintergruende.WELTEN[welt]().save(ZIEL / f"hintergrund-{welt}.png")

@@ -1,0 +1,18 @@
+{
+  "name": "Muffin und Brownie",
+  "short_name": "Muffin & Brownie",
+  "description": "Browserspiele mit zwei Meerschweinchen.",
+  "lang": "de-AT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#2e2832",
+  "theme_color": "#2e2832",
+  "categories": ["games"],
+  "icons": [
+    { "src": "./grafik/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./grafik/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./grafik/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

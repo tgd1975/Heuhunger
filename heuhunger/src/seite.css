@@ -290,6 +290,38 @@ body {
   }
 }
 
+/* --- Vollbild, in allen Menüs: unter dem Weg zur Auswahl, hochkant daneben --- */
+
+#vollbild {
+  --k: 44px;
+  position: fixed;
+  left: calc(80px + env(safe-area-inset-left));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  display: none;
+}
+
+.menueszene #vollbild {
+  display: grid;
+}
+
+.touch #vollbild {
+  --k: clamp(48px, 12vh, 64px);
+  left: calc(8px + env(safe-area-inset-left));
+  top: calc(14px + var(--k) + env(safe-area-inset-top));
+  bottom: auto;
+}
+
+@media (orientation: portrait) {
+  .touch #vollbild {
+    --k: min(17vw, 88px);
+    left: calc(20px + var(--k) + env(safe-area-inset-left));
+    top: calc(var(--spiel-unten, 50%) + 14px);
+  }
+}
+
 /* --- Hilfe, überall außer während des Spielens ----------------------------- */
 
 #hilfe {

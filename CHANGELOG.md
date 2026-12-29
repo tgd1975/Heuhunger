@@ -4,6 +4,12 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Neu
+
+- Alle Spiele am Handy und Tablet: Ein Knopf mit vier Ecken lässt die Adresszeile verschwinden. Er merkt es sich, im nächsten Spiel reicht ein Tipp ins Bild.
+- Muffin und Brownie als App: Wer die Spiele am Android-Handy zum Startbildschirm hinzufügt, bekommt ein Symbol mit Brownie. Damit gehen sie gleich ohne Adresszeile und im Querformat auf.
+- Hauptseite: Quer am Handy sind jetzt drei Kacheln nebeneinander ganz zu sehen.
+
 ### Behoben
 
 - Alle Spiele am Handy: Wer schnell hintereinander tippt, zoomt nicht mehr versehentlich ins Bild hinein. Passiert es doch, kommt man mit zwei Fingern wieder heraus.
