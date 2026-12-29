@@ -6,6 +6,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Behoben
 
+- Alle Spiele am Handy: Wer schnell hintereinander tippt, zoomt nicht mehr versehentlich ins Bild hinein. Passiert es doch, kommt man mit zwei Fingern wieder heraus.
 - Zehn Pfoten, Stibitzt!, Hatschi! und Saustall!: Hinweise bleiben so lange stehen, bis man sie auch wirklich gelesen hat. Im großen Coup gilt das für jede Spielart, die du noch nicht kennst.
 - Zehn Pfoten: Beim Heu am Schluss springt nichts mehr davon, mit Enter geht es schneller weiter. Was ein Laut auf Meerschweinisch heißt, bleibt unter dem Wort stehen. Der Salatregen sagt gleich, was zu tun ist, und die Tipps vor den Lektionen verraten den Finger.
 - Heuhunger: Die Hinweise sind kürzer, stehen länger da und kommen dort, wo man sie braucht, auch im ersten Garten. In 4-2 redet Muffin erst über die Karotte, wenn er sie sieht. Der Abspann läuft nicht mehr davon, und wer im Ziel weiterhupft, drückt die Tafel nicht gleich weg.
