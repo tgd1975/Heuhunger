@@ -15,7 +15,7 @@ import { werteAus } from '../regeln/auswertung';
 import { Runde } from '../regeln/Runde';
 import { Satz } from '../regeln/Satz';
 import type { Stufe } from '../regeln/typen';
-import { gewaehlterSatz, istErklaert, merkeErklaerung, merkeRunde, vorwissen, willLeertaste } from '../spielstand';
+import { bestleistung, gewaehlterSatz, istErklaert, merkeErklaerung, merkeRunde, vorwissen, willLeertaste } from '../spielstand';
 import { TOUCH } from '../tasten';
 import { texte } from '../texte';
 import { reagiere } from './reaktionen';
@@ -128,8 +128,10 @@ export class Rundenszene extends Phaser.Scene {
     geraeusch('fertig');
     schreibeGross(this, 160, 82, texte.aus, 3).setDepth(ansicht.ebenen.zahlen);
     const ergebnis = werteAus(this.runde);
+    // Die allererste Runde ist immer ein Rekord. Gelobt wird sie dafür noch nicht.
+    const uebertroffen = bestleistung(this.kennung) > 0;
     const rekord = merkeRunde(this.kennung, ergebnis.punkte, this.runde.stand);
-    this.time.delayedCall(ansicht.schlussMs, () => this.scene.start('ergebnis', { stufe: this.stufe.id, ergebnis, rekord }));
+    this.time.delayedCall(ansicht.schlussMs, () => this.scene.start('ergebnis', { stufe: this.stufe.id, ergebnis, rekord, uebertroffen: rekord && uebertroffen }));
   }
 
   private insMenue(): void {

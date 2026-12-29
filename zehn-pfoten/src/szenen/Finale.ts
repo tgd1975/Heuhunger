@@ -3,6 +3,7 @@ import { Figur } from '../../../gemeinsam/figuren/Figur';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel } from '../../../gemeinsam/oberflaeche/Holztafel';
+import { lesezeitMs } from '../../../gemeinsam/schrift/lesezeit';
 import type { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { geraeusch, knabbere, starteMusik } from '../../../gemeinsam/ton';
 import buehne from '../../daten/buehne.json';
@@ -22,6 +23,8 @@ export class Finale extends Phaser.Scene {
   private text!: Pixeltext;
   private weiter!: Pixeltext;
   private fertig = false;
+  /** Wer schon fertig gelesen hat, drückt weiter. */
+  private gelesen?: () => void;
 
   constructor() {
     super('finale');
@@ -30,6 +33,7 @@ export class Finale extends Phaser.Scene {
   create(): void {
     starteMusik('finale');
     this.fertig = false;
+    this.gelesen = undefined;
     this.add.image(-60, -40, 'hintergrund-garten').setOrigin(0);
     this.muffin = new Figur(this, 'muffin', 232, BODEN).setDepth(10).setFlipX(true);
     this.brownie = new Figur(this, 'brownie', 288, BODEN).setDepth(10).setFlipX(true);
@@ -38,6 +42,7 @@ export class Finale extends Phaser.Scene {
     this.weiter = tafel.schreibe(32, ' ', FARBE.tafel);
     const raus = (): void => {
       if (this.fertig) zumMenue(this);
+      else this.gelesen?.();
     };
     hoere(this, { steuer: (s) => (s === 'zurueck' ? zumMenue(this) : s === 'ok' && raus()) });
     this.input.on('pointerup', raus);
@@ -48,9 +53,21 @@ export class Finale extends Phaser.Scene {
     return new Promise((weiter) => this.time.delayedCall(ms, () => weiter()));
   }
 
-  private sag(nr: number): void {
+  private sag(nr: number): string[] {
     const zeilen = texte.finale[nr].map((z) => fuelle(z, { zeichen: brieftext.length }));
     this.text.setze(zeilen, FARBE.schrift, true).zentriere(118);
+    return zeilen;
+  }
+
+  /** Wartet, bis die Zeilen gelesen sind oder jemand weiterdrückt. */
+  private async lies(zeilen: string[]): Promise<void> {
+    this.weiter.setze(t('enter')).zentriere(118);
+    await new Promise<void>((weiter) => {
+      this.gelesen = weiter;
+      this.time.delayedCall(lesezeitMs(zeilen), weiter);
+    });
+    this.gelesen = undefined;
+    this.weiter.setze(' ');
   }
 
   private fahre(wagen: Phaser.GameObjects.Image): Promise<void> {
@@ -61,8 +78,7 @@ export class Finale extends Phaser.Scene {
   }
 
   private async ablauf(): Promise<void> {
-    this.sag(0);
-    await this.warte(2600);
+    await this.lies(this.sag(0));
     this.sag(1);
     this.brownie.pose('maennchen');
     this.brownie.pfeif();
@@ -73,15 +89,15 @@ export class Finale extends Phaser.Scene {
     const heu = neuesBild(this, 100, 100, 'ziel_heu').setOrigin(0.5, 1).setDepth(8);
     this.tweens.add({ targets: heu, x: 196, duration: 600 });
     this.tweens.add({ targets: heu, y: BODEN + 3, duration: 600, ease: 'Bounce.easeOut' });
-    await this.warte(700);
-    this.sag(2);
+    await this.warte(1000);
+    const zeilen = this.sag(2);
     this.muffin.pfeif();
     await Promise.all([this.muffin.popcorne(2), this.brownie.popcorne(3)]);
     this.muffin.setFlipX(true).pose('fressen');
     this.brownie.setFlipX(true);
     void this.brownie.geheZu(262, 60).then(() => this.brownie.pose('fressen'));
     knabbere();
-    await this.warte(1800);
+    await this.lies(zeilen);
     this.sag(3);
     this.weiter.setze(t('enter')).zentriere(118);
     this.fertig = true;

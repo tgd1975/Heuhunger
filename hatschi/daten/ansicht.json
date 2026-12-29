@@ -38,6 +38,7 @@
   "zahlSteigt": 0.35,
   "zahlDauer": 52,
   "banner": 80,
+  "levelname": 160,
   "bannerHoehe": 70,
   "kettenwort": { "hoehe": 20, "dauer": 80, "allein": 62 },
   "vorhangMs": 300,

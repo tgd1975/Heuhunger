@@ -34,6 +34,8 @@ interface Rundenende {
   stufe: string;
   ergebnis: Ergebnis;
   rekord: boolean;
+  /** Es gab schon einen Rekord, und der ist gefallen. */
+  uebertroffen: boolean;
 }
 
 /** Nach der Runde: Punkte, Zahlen, Tastatur mit Noten und ein trockener Satz. */
@@ -59,13 +61,13 @@ export class Ergebnistafel extends Phaser.Scene {
   create(): void {
     starteMusik('gehege');
     stelleKulisseAuf(this, this.satz);
-    const { ergebnis: e, rekord } = this.daten;
+    const { ergebnis: e, rekord, uebertroffen } = this.daten;
     this.gaeste = new Zaungaeste(this, TAFEL_Y + 1, { muffin: 60, brownie: 260 }, { froh: e.treffer > 0 });
     this.tafel = new Holztafel(this, B, H);
     this.tafel.setY(TAFEL_Y);
     this.schreibePunkte(e, rekord);
     this.zeigeTasten(e);
-    this.tafel.schreibe(101, waehleSpruch(sprueche, lobart(e, rekord), Math.random), FARBE.schrift);
+    this.tafel.schreibe(101, waehleSpruch(sprueche, lobart(e, uebertroffen), Math.random), FARBE.schrift);
     if (rekord) geraeusch('treffen');
     // Wer noch wild auf den Tasten ist, soll nicht gleich wegklicken.
     this.time.delayedCall(ansicht.sperreMs, () => this.zeigeKnoepfe());

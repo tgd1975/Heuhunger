@@ -39,9 +39,11 @@
   "nochmal": "NOCH EINMAL. VORHIN: {zeit} S",
   "wort": "TIPP DAS WORT.",
   "wort_fertig": "{wort}: {zeit} S",
-  "wort_schneller": "{wort}: {zeit} S, BEIM ERSTEN MAL {erst} S",
+  "wort_schneller": "{wort}: {zeit} S STATT {erst} S",
+  "wort_heisst": "{wort}: {heisst}",
 
-  "regen_start": "DER ERSTE BUCHSTABE SUCHT DAS BLATT AUS.",
+  "regen_start": "TIPP DAS WORT, SONST KRIEGT ES MUFFIN.",
+  "regen_wahl": "DER ERSTE BUCHSTABE SUCHT DAS BLATT AUS.",
   "regen_los": "RÜCKTASTE LÄSST EIN BLATT WIEDER LOS.",
   "regen_frueh": "WEITER OBEN GIBT ES MEHR PUNKTE.",
   "regen_muffin": "MUFFIN NIMMT ES AUCH VOM BODEN.",
@@ -58,12 +60,12 @@
   "brief_enter_tippen": "ENTER: TIPPEN",
   "brief_tippen": "NOCH {rest} ZEICHEN. MIT ESC MACHST DU PAUSE.",
 
-  "ergebnis_finden": "GEFUNDEN!",
-  "ergebnis_woerter": "ALLE WÖRTER GETIPPT!",
-  "ergebnis_regen": "DER SALATREGEN IST VORBEI.",
+  "ergebnis_finden": "GEFUNDEN! WAREN EH ALLE NOCH DA.",
+  "ergebnis_woerter": "ALLE WÖRTER VERPUTZT!",
+  "ergebnis_regen": "KEIN BLATT ÜBRIG. WIE IMMER.",
   "ergebnis_brief": "LEKTION {nr} GESCHAFFT!",
   "ergebnis_schnell": "SCHNELL GESCHRIEBEN!",
-  "ergebnis_sturm": "DER STURM IST VORBEI.",
+  "ergebnis_sturm": "MUFFIN KANN NUR NOCH ROLLEN.",
   "treffer": "{gleich} VON {alle} GLEICH GETROFFEN",
   "tempo": "{tempo} ANSCHLÄGE PRO MINUTE",
   "legende_gut": "FINDEST DU GUT",
@@ -91,7 +93,7 @@
   "schnell_neu": "DIESES WORT IST NEU HIER.",
   "schnell_geschlagen": "{wort}: {zeit} S. NEUE BESTZEIT!",
   "schnell_du": "DU",
-  "schnell_rekord": "REKORD",
+  "schnell_rekord": "BESTZEIT",
 
   "tasten_titel": "MEINE TASTEN",
   "tasten_leer": "TIPP ZUERST EIN BISSERL, DANN STEHT HIER ETWAS.",
@@ -104,7 +106,7 @@
     { "text": ["TIPPEN KÖNNEN SIE NICHT.", "ABER DU LERNST ES GERADE. PASST."], "muffin": "maennchen", "brownie": "maennchen" }
   ],
   "finale": [
-    ["DER BRIEF IST WEG.", "JETZT HEISST ES WARTEN."],
+    ["DER BRIEF IST WEG.", "JETZT HEISST ES WARTEN..."],
     ["DA KOMMT WAS."],
     ["ZWÖLF PACKERL HEU.", "DIE HABEN DAS WIRKLICH GELESEN."],
     ["{zeichen} ZEICHEN, ALLE VON DIR.", "ZWEI PFOTEN SIND WIEDER ZURÜCKGEGEBEN."]

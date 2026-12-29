@@ -32,8 +32,15 @@ export class Effekte {
 
   /** Ein Wort zur Bedienung. Das vorige geht dabei weg, sonst stehen zwei verschmiert übereinander. */
   hinweise(ort: Ort, text: string, farbe: number, dauer: number): void {
-    if (this.wort?.active) this.wort.destroy();
+    this.verstanden();
     this.wort = this.schreibe(ort, text, farbe, dauer);
+  }
+
+  /** Es hat geklappt, also braucht das Wort zur Bedienung niemand mehr. */
+  verstanden(): void {
+    if (!this.wort?.active) return;
+    this.szene.tweens.killTweensOf(this.wort);
+    this.wort.destroy();
   }
 
   /** Beim Wechsel: Wörter zur alten Spielart gehen weg. Punkte und Herzen steigen noch fertig auf. */

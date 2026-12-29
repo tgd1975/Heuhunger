@@ -9,7 +9,7 @@ import { zumErgebnis, zurLektion, type Lektionsdaten } from './wege';
 /** Teil 3 einer Lektion: gemütlicher Salatregen mit kurzen Wörtern. */
 export class Regenszene extends Blattszene {
   protected readonly name = t('teil_regen');
-  protected readonly hinweise = { 0: t('regen_start'), 3: t('regen_los'), 6: t('regen_frueh') };
+  protected readonly hinweise = { 0: t('regen_start'), 2: t('regen_wahl'), 5: t('regen_los'), 7: t('regen_frueh') };
   protected readonly ende = t('regen_ende');
   private nr = 1;
 

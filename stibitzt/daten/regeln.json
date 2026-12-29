@@ -6,7 +6,7 @@
   "punkte": { "grund": 40, "schwer": 60, "flott": 50, "rundung": 5, "serieJe": 5, "serieBonus": 10, "serieHoechstens": 50 },
   "note": { "quote": { "flott": 0.88, "ueben": 0.6 } },
   "coup": {
-    "wechselMs": 1500,
+    "wechselMs": 2000,
     "ausklangMs": 400,
     "keinWechselUnterMs": 3000,
     "hoechstensMs": 9500,

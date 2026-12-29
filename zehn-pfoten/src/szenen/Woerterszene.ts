@@ -33,6 +33,8 @@ export class Woerterszene extends Phaser.Scene {
   private unten!: Pixeltext;
   private letzterTreffer = 0;
   private danebenSeither = 0;
+  /** Was zum letzten Wort dasteht. Es bleibt bis zum nächsten fertigen Wort. */
+  private lob = ' ';
 
   constructor() {
     super('woerter');
@@ -41,6 +43,7 @@ export class Woerterszene extends Phaser.Scene {
   init(daten: Lektionsdaten): void {
     this.nr = daten.nr;
     this.danebenSeither = 0;
+    this.lob = ' ';
   }
 
   create(): void {
@@ -80,7 +83,7 @@ export class Woerterszene extends Phaser.Scene {
       this.tastatur.leuchte(z, 'falsch');
       this.buehne.schuettle();
       geraeusch('mutlos');
-      this.melde(hinweisZuFehler(soll, z, feststell));
+      this.melde(hinweisZuFehler(soll, z, feststell) ?? this.lob);
       return;
     }
     this.danebenSeither = 0;
@@ -93,7 +96,7 @@ export class Woerterszene extends Phaser.Scene {
       geraeusch('salat');
       this.meldeWort(this.woerter.letztes!);
       if (this.woerter.fertig) return this.fertig();
-    } else if (zeile.stelle > 1) this.melde();
+    } else this.melde(this.lob);
     this.zeige();
   }
 
@@ -112,14 +115,16 @@ export class Woerterszene extends Phaser.Scene {
   }
 
   private meldeWort({ eintrag, ms, vorher }: Wortergebnis): void {
-    if (eintrag.nurFolge) return this.melde();
     const wort = eintrag.text;
     // Nur was besser geworden ist, wird verglichen. Langsamer sein darf man still und leise.
-    if (vorher && ms < vorher.erst) this.melde(t('wort_schneller', { wort, zeit: sekunden(ms), erst: sekunden(vorher.erst) }));
-    else this.melde(t('wort_fertig', { wort, zeit: sekunden(ms) }));
+    if (eintrag.nurFolge) this.lob = ' ';
+    else if (vorher && ms < vorher.erst) this.lob = t('wort_schneller', { wort, zeit: sekunden(ms), erst: sekunden(vorher.erst) });
+    else if (eintrag.heisst) this.lob = t('wort_heisst', { wort, heisst: eintrag.heisst });
+    else this.lob = t('wort_fertig', { wort, zeit: sekunden(ms) });
+    this.melde(this.lob);
   }
 
-  private melde(text = ' '): void {
+  private melde(text: string): void {
     this.unten.setze(text).zentriere(BREITE / 2);
   }
 

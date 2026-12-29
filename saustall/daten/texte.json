@@ -20,7 +20,7 @@
     "links": "LINKS",
     "rechts": "RECHTS",
     "tasten_links": ["A D  W  S", "WEG DAMIT: Q", "ODER GAMEPAD 1"],
-    "tasten_rechts": ["◀ ▶  ▲  ▼", "WEG DAMIT: STRICH", "ODER GAMEPAD 2"],
+    "tasten_rechts": ["◀ ▶  ▲  ▼", "WEG DAMIT: STRICH (-)", "ODER GAMEPAD 2"],
     "touch_links": ["KNÖPFE", "LINKS UNTEN"],
     "touch_rechts": ["KNÖPFE", "RECHTS UNTEN"]
   },

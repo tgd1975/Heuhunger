@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { BREITE, HOEHE } from '../../../gemeinsam/rahmen/spiel';
+import { lesezeitSchritte } from '../../../gemeinsam/schrift/lesezeit';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import daten from '../../daten/hinweise.json';
 import { EBENE } from '../ansicht';
@@ -27,8 +28,12 @@ export class Hinweise {
   /** Anlässe, die in dieser Spielart nichts zu sagen haben */
   private readonly ohne: string[];
   private gezaehlt = 0;
-  /** Ein Einwurf, der sich kurz vordrängt */
-  private einwurf = 0;
+  /** Ein Einwurf drängt sich vor, bis man ihn gelesen hat. */
+  private einwurf = false;
+  /** So lange liest man noch, was gerade dasteht */
+  private liest = 0;
+  /** Was dasteht, ist schon getan und geht weg, sobald es gelesen ist. */
+  private getan = false;
 
   constructor(szene: Phaser.Scene, tag: string, art: Spielart) {
     this.zuZweit = art !== 'allein';
@@ -48,8 +53,7 @@ export class Hinweise {
     const platz = !this.einwurf || daten.dringend.includes(e.art);
     if (e.art in ANLASS && !this.ohne.includes(e.art) && platz && !hinweisErledigt(e.art)) {
       merkeHinweis(e.art);
-      this.einwurf = daten.anlassSchritte;
-      this.zeige(ANLASS[e.art]);
+      this.zeige(ANLASS[e.art], true);
     }
     const jetzt = this.liste[0];
     // Ein Stapel zählt erst ab zwei gleichen Dingen.
@@ -57,20 +61,27 @@ export class Hinweise {
     this.gezaehlt = 0;
     this.liste.shift();
     if (!this.liste.length) merkeHinweis(this.kennung);
-    if (!this.einwurf) this.zeige();
+    if (this.einwurf) return;
+    // Kommt gleich der nächste Satz, ist der jetzt wichtiger. Der letzte darf fertig gelesen werden.
+    if (this.liest && !this.liste.length) this.getan = true;
+    else this.zeige();
   }
 
   zeichne(): void {
-    if (this.einwurf > 0 && --this.einwurf === 0) this.zeige();
+    if (!this.liest || --this.liest) return;
+    if (this.einwurf || this.getan) this.zeige();
   }
 
   /** Der Tag ist um: Hinter der Abrechnung hilft kein Hinweis mehr. Was noch nicht getan ist, kommt beim nächsten Mal wieder. */
   private schweige(): void {
-    this.liste.length = this.einwurf = 0;
+    this.liste.length = 0;
     this.zeige();
   }
 
-  private zeige(text = this.liste[0]?.text): void {
+  private zeige(text = this.liste[0]?.text, einwurf = false): void {
+    this.einwurf = einwurf;
+    this.getan = false;
+    this.liest = text ? lesezeitSchritte(mitTasten(text, this.zuZweit)) : 0;
     this.grund.clear();
     this.text.setVisible(!!text);
     if (!text) return;

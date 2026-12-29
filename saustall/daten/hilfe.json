@@ -10,7 +10,7 @@
         "Liegt direkt übereinander, was ins selbe Möbel gehört, wird es auf einmal eingeräumt. Das bringt viel mehr Punkte.",
         "Was danebenfällt, kannst du wieder aufheben.",
         "Leckerli werden gleich gefressen und machen ein paar Sekunden lang flott.",
-        "Ist das Bett oben leer, bleiben noch zehn Sekunden. Dann geht die Tür auf. Liegt höchstens noch ein Fünftel da, ist der nächste Tag offen. Was im Korb ist, zählt mit."
+        "Ist das Bett oben leer, bleiben noch zehn Sekunden. Dann geht die Tür auf. Was noch herumliegt oder im Korb steckt, gilt als nicht aufgeräumt. Ist es höchstens ein Fünftel, ist der nächste Tag offen."
       ]
     },
     {
@@ -72,7 +72,7 @@
       "tasten": [
         ["Laufen", "← und → oder A und D", "Stick"],
         ["Springen", "Leertaste, ↑ oder W", "A"],
-        ["Einräumen, stopfen, werfen", "F, Strich oder Enter", "X oder B"],
+        ["Weg damit (einräumen, stopfen, werfen)", "F, Strich oder Enter", "X oder B"],
         ["Aufheben", "↓ oder S", "Stick runter"],
         ["Pause", "P oder Esc", "Start"]
       ]
@@ -83,7 +83,7 @@
       "tasten": [
         ["Laufen", "A und D", "← und →"],
         ["Springen", "W", "↑"],
-        ["Einräumen, stopfen, werfen", "Q", "Strich"],
+        ["Weg damit (einräumen, stopfen, werfen)", "Q", "Strich"],
         ["Aufheben", "S", "↓"]
       ],
       "text": ["Oder mit zwei Gamepads. Am Tablet sind die Knöpfe links und rechts unten, am Handy ist es dafür zu eng."]

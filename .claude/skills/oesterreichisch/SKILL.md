@@ -104,7 +104,7 @@ Ein Ding heißt in allen Spielen gleich, Synonyme nur als Witz in einem Spruch.
 - Nur Zeichen aus `gemeinsam/daten/schrift.json`, Zehn Pfoten hat `zehn-pfoten/daten/schrift.json`. Österreichische Wörter sind oft länger: Geht sich eine Zeile nicht aus, den Satz kürzen, nicht das Wort zurücktauschen.
 - Platzhalter wie `{n}` und `{springen}` und die Schlüssel im JSON bleiben, wie sie sind.
 - Wortlisten von Zehn Pfoten: je Lektion nur Buchstaben, die schon dran waren, jedes Wort nur einmal. Abschnitt 1 gilt auch hier. Ein lustiges österreichisches Wort ist ein Gewinn. Vor Lektion 10 steht alles in Großbuchstaben da: auch so lesen, besonders kurze Buchstabenfolgen, damit keine unpassende Abkürzung herauskommt.
-- Verschwindet ein Text von selbst, braucht er **2,2 Sekunden + 0,085 je Zeichen** (Maß der Sprechblasen in Heuhunger), sonst kürzen. Kurze Ausrufe dürfen schneller weg sein.
+- Verschwindet ein Text von selbst, braucht er **2,2 Sekunden + 0,11 je Zeichen** (Lesetempo in der 1. Klasse Unterstufe, `gemeinsam/daten/lesezeit.json`), sonst kürzen. Im Code: `lesezeitMs(text)` statt einer festen Zahl. Kurze Ausrufe dürfen schneller weg sein.
 - Kommt danach noch etwas, sieht man das: „WEITER ▶“ oder „...“.
 - Texte stehen in den `daten/`-Ordnern, nicht im Code. Danach `npx vitest run <spiel>/tests/daten.test.ts`: prüft je nach Spiel Zeichen und Breite, bei Zehn Pfoten weder für `texte.json` noch für die Tipps in `lektionen.json`. Neue oder deutlich längere Zeilen deshalb ansehen, Skill `spieltest`.
 
