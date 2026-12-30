@@ -4,9 +4,11 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.11.0 – 2026-12-30
+
 ### Neu
 
-- Alle Spiele am Handy und Tablet: Ein Knopf mit vier Ecken lässt die Adresszeile verschwinden. Er merkt es sich, im nächsten Spiel reicht ein Tipp ins Bild.
+- Alle Spiele am Handy und Tablet: Ein Knopf mit vier Ecken lässt die Adresszeile verschwinden, nur am iPhone geht das nicht. Er merkt es sich, im nächsten Spiel reicht ein Tipp ins Bild.
 - Alle Spiele am Handy: Gespielt wird jetzt quer. Wer das Handy hochkant hält, sieht ein Schild, und das Spiel wartet so lange. Am Android-Handy dreht ein Tipp auf den Knopf das Bild auch bei eingeschalteter Drehsperre, und im Vollbild bleibt es quer. Am Tablet geht weiterhin beides.
 - Muffin und Brownie als App: Wer die Spiele am Android-Handy zum Startbildschirm hinzufügt, bekommt ein Symbol mit Brownie. Damit gehen sie gleich ohne Adresszeile und im Querformat auf.
 - Hauptseite: Quer am Handy sind jetzt drei Kacheln nebeneinander ganz zu sehen.
@@ -17,11 +19,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 - Zehn Pfoten, Stibitzt!, Hatschi! und Saustall!: Hinweise bleiben so lange stehen, bis man sie auch wirklich gelesen hat. Im großen Coup gilt das für jede Spielart, die du noch nicht kennst.
 - Zehn Pfoten: Beim Heu am Schluss springt nichts mehr davon, mit Enter geht es schneller weiter. Was ein Laut auf Meerschweinisch heißt, bleibt unter dem Wort stehen. Der Salatregen sagt gleich, was zu tun ist, und die Tipps vor den Lektionen verraten den Finger.
 - Heuhunger: Die Hinweise sind kürzer, stehen länger da und kommen dort, wo man sie braucht, auch im ersten Garten. In 4-2 redet Muffin erst über die Karotte, wenn er sie sieht. Der Abspann läuft nicht mehr davon, und wer im Ziel weiterhupft, drückt die Tafel nicht gleich weg.
-- Heuhunger: Muffin und Brownie lassen einander ausreden. Die Sprechblasen stehen länger da, und im Ziel kommt die Tafel erst nach dem letzten Satz. Mit einer Taste geht es schneller.
-- Hatschi!: Nach einem Level geht es erst weiter, wenn du drückst.
+- Heuhunger: Muffin und Brownie lassen einander ausreden. Die Sprechblasen stehen länger da, und im Ziel wartet die Tafel ein bisserl auf den letzten Satz. Mit einer Taste geht es schneller.
 - Saustall!: Ist das Stockbett leer, steht gleich da, wie viele Sekunden noch bleiben.
 - Alle Spiele: ein paar neue Sprüche, dafür sind ein paar fade weg.
-- Hatschi!: Vor den Bossen und im Abspann bestimmst du selbst, wann es weitergeht. Vorher waren die Tafeln weg, bevor man sie gelesen hatte.
+- Hatschi!: Nach einem Level, vor den Bossen und im Abspann bestimmst du selbst, wann es weitergeht. Vorher waren die Tafeln weg, bevor man sie gelesen hatte.
 - Saustall!: Die ersten Hinweise und die Hilfe sagen klarer, was zu tun ist und dass auch der volle Korb als nicht aufgeräumt gilt.
 - Kuckuck im Heu: Für den Rekord gelobt wird man erst, wenn es schon einen zum Schlagen gab.
 
