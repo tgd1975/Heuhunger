@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.11.0 – 2026-12-30
+
 ### Neu
 
 - Alle Spiele am Handy und Tablet: Ein Knopf mit vier Ecken lässt die Adresszeile verschwinden. Er merkt es sich, im nächsten Spiel reicht ein Tipp ins Bild.
