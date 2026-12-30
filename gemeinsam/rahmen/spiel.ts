@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { richteDrehschildEin } from './drehen';
 import { fenstermasse, sperreZoom } from './zoom';
 
 export const BREITE = 320;
@@ -30,5 +31,6 @@ export function baueSpiel(szenen: Phaser.Types.Scenes.SceneType[]): Phaser.Game 
     spiel.scale.setZoom(vergroesserung());
     spiel.scale.refresh();
   });
+  richteDrehschildEin(spiel);
   return spiel;
 }

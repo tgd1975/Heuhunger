@@ -13,6 +13,7 @@ import { Karte } from './szenen/Karte';
 import { Levelszene } from './szenen/Levelszene';
 import { Rekord } from './szenen/Rekord';
 import { Startbildschirm } from './szenen/Startbildschirm';
+import { richteDrehschildEin } from '../../gemeinsam/rahmen/drehen';
 import { sperreZoom } from '../../gemeinsam/rahmen/zoom';
 import { weckeTon } from '../../gemeinsam/ton';
 
@@ -36,6 +37,7 @@ richteMenueknopfEin();
 richteSpieleknopfEin();
 richteVollbildknopfEin();
 richteHilfeknopfEin(spiel);
+richteDrehschildEin(spiel);
 // Ton darf erst nach einer Eingabe beginnen, egal in welcher Szene sie kommt.
 for (const art of ['pointerdown', 'keydown']) window.addEventListener(art, weckeTon, { once: true });
 

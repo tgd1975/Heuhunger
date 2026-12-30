@@ -1,4 +1,5 @@
 import type * as Phaser from 'phaser';
+import { halteAn, lassWeiter } from '../rahmen/anhalten';
 import { WURZEL } from '../rahmen/wege';
 import { richteHilfeEin } from './hilfe';
 import type { Hilfetext } from './typen';
@@ -7,14 +8,7 @@ import type { Hilfetext } from './typen';
 export function richteSpielhilfeEin(spiel: Phaser.Game, hilfe: Hilfetext): () => void {
   return richteHilfeEin(hilfe, {
     wurzel: WURZEL,
-    beimOeffnen: () => {
-      // Dasselbe, wie wenn jemand das Fenster wechselt.
-      spiel.events.emit('blur');
-      spiel.pause();
-    },
-    beimSchliessen: () => {
-      spiel.resume();
-      spiel.events.emit('focus');
-    },
+    beimOeffnen: () => halteAn(spiel, 'hilfe'),
+    beimSchliessen: () => lassWeiter(spiel, 'hilfe'),
   });
 }
