@@ -38,7 +38,7 @@ python3 .claude/skills/spieltest/foto.py http://localhost:5173/heuhunger /tmp/fo
 - Fehler in der Konsole, fehlende Bilder (dann erscheinen Rechtecke mit dunklem Rand)
 - Texte: abgeschnitten, von Knöpfen verdeckt, länger als die Blase
 - scharfe, gleich große Pixel bei jeder Fenstergröße
-- alle Größen: 1280x720, 1024x768 mit Touch, 844x390 und 390x844 mit Touch
+- alle Größen: 1280x720, 1024x768 mit Touch, 844x390 mit Touch. Bei 390x844 mit Touch darf nur das Schild „Dreh das Handy!“ zu sehen sein (`gemeinsam/rahmen/drehen.ts`)
 - Tastennamen in Hinweisen passen zum benutzten Gerät
 - geänderte Level: einmal von Anfang bis Ziel, einmal absichtlich falsch
 

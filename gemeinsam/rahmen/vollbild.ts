@@ -11,9 +11,23 @@ const VERGEBEN = 'a, [data-vollbild]';
 const an = (): boolean => !!document.fullscreenElement;
 
 /** Am Computer geht F11. Vom Startbildschirm aus geöffnet, ist die Adresszeile ohnehin weg, und am iPhone kann es der Browser nicht. */
-function sinnvoll(): boolean {
+export function vollbildSinnvoll(): boolean {
   if (!document.fullscreenEnabled || !matchMedia('(any-pointer: coarse)').matches) return false;
   return !['fullscreen', 'standalone'].some((art) => matchMedia(`(display-mode: ${art})`).matches);
+}
+
+const stand = lade(NAME, { an: false });
+function merke(wert: boolean): void {
+  stand.an = wert;
+  sichere(NAME, stand);
+}
+
+const starte = (): void => void document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => undefined);
+
+/** Schaltet ein und merkt es sich für die nächsten Seiten. Geht nur nach einem Fingertipp. */
+export function starteVollbild(): void {
+  merke(true);
+  starte();
 }
 
 /**
@@ -22,14 +36,7 @@ function sinnvoll(): boolean {
  * Darum merkt sich der Knopf den Wunsch, und auf der nächsten Seite schaltet es der erste Tipp wieder ein.
  */
 export function baueVollbildknopf(male: (bild: HTMLCanvasElement, muster: string[]) => void): HTMLButtonElement | undefined {
-  if (!sinnvoll()) return undefined;
-  const stand = lade(NAME, { an: false });
-  const merke = (wert: boolean): void => {
-    stand.an = wert;
-    sichere(NAME, stand);
-  };
-  const starte = (): void => void document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => undefined);
-
+  if (!vollbildSinnvoll()) return undefined;
   const knopf = document.createElement('button');
   knopf.type = 'button';
   knopf.tabIndex = -1;
@@ -47,9 +54,9 @@ export function baueVollbildknopf(male: (bild: HTMLCanvasElement, muster: string
   knopf.addEventListener('mousedown', (e) => e.preventDefault());
   schirmeAb(knopf);
   knopf.addEventListener('click', () => {
-    merke(!an());
-    if (an()) void document.exitFullscreen();
-    else starte();
+    if (!an()) return starteVollbild();
+    merke(false);
+    void document.exitFullscreen();
   });
 
   let ende: ReturnType<typeof setTimeout> | undefined;
