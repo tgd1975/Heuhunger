@@ -1,4 +1,5 @@
 import type * as Phaser from 'phaser';
+import { fenstermasse } from '../../gemeinsam/rahmen/zoom';
 import { knopfstreifen } from '../daten/zuzweit.json';
 import { beruehrung, steuerung } from './eingabe';
 import type { Feld } from './eingabe/Beruehrung';
@@ -19,7 +20,8 @@ export interface Raender {
 /** Größte Vergrößerung, bei der jeder Spielpixel ganze Bildschirmpixel belegt. */
 export function vergroesserung(streifen = 0): number {
   const dichte = window.devicePixelRatio || 1;
-  const platz = Math.min(window.innerWidth / BREITE, (window.innerHeight - streifen) / HOEHE);
+  const { breit, hoch } = fenstermasse();
+  const platz = Math.min(breit / BREITE, (hoch - streifen) / HOEHE);
   return Math.max(1, Math.floor(platz * dichte)) / dichte;
 }
 
@@ -37,10 +39,11 @@ function zeigtTouch(): boolean {
 function masse(): { breite: number; zoom: number } {
   // Zwei Knopffelder verdecken zu viel, darum bleibt unter dem Bild ein Streifen für sie frei.
   const zoom = vergroesserung(gewuenscht === 'zuzweit' && zeigtTouch() ? knopfstreifen : 0);
-  if (!schmalErlaubt || zoom >= LESBAR || window.innerHeight <= window.innerWidth) return { breite: BREITE, zoom };
+  const { breit, hoch } = fenstermasse();
+  if (!schmalErlaubt || zoom >= LESBAR || hoch <= breit) return { breite: BREITE, zoom };
   const dichte = window.devicePixelRatio || 1;
   const groesser = Math.ceil(LESBAR * dichte) / dichte;
-  const breite = Math.floor(window.innerWidth / groesser);
+  const breite = Math.floor(breit / groesser);
   return breite < SCHMALSTE ? { breite: BREITE, zoom } : { breite: Math.min(BREITE, breite), zoom: groesser };
 }
 
@@ -48,7 +51,8 @@ function ordne(): void {
   if (!spiel) return;
   const { breite, zoom } = masse();
   const touch = zeigtTouch();
-  const hochkant = window.innerHeight > window.innerWidth;
+  const { breit, hoch } = fenstermasse();
+  const hochkant = hoch > breit;
   // In Menüs tippt man direkt; nur am hochkant gehaltenen Handy ist das Bild dafür zu klein.
   const feld = !touch || (gewuenscht === 'menue' && !hochkant) ? 'keins' : gewuenscht;
   document.body.classList.toggle('touch', touch);

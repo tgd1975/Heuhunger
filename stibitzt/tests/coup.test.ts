@@ -166,6 +166,24 @@ describe('beim Wechsel', () => {
     expect(runde.zeit).toBe(SCHRITT);
   });
 
+  test('eine Spielart, die man nicht kennt, steht beim ersten Mal so lange da, wie man zum Lesen braucht', () => {
+    const lang = 5000;
+    const runde = new Runde('coup', wuerfel(1), 0, undefined, Object.fromEntries(griffe.map((g) => [g, lang])));
+    const gesehen = new Set([runde.spielart]);
+    expect(runde.ansageMs).toBe(lang);
+    for (let i = 0; i < 2 * griffe.length; i++) {
+      const vorher = runde.spielart;
+      while (runde.ansageMs > 0) runde.schritt(SCHRITT);
+      runde.gelungen(DANEBEN, 500, 1);
+      runde.gelungen(DANEBEN, 500, 1);
+      while (runde.ansageMs <= 0) runde.schritt(SCHRITT);
+      expect(runde.spielart).not.toBe(vorher);
+      expect(runde.ansageMs).toBe(gesehen.has(runde.spielart) ? C.wechselMs : lang);
+      gesehen.add(runde.spielart);
+    }
+    expect(gesehen.size).toBe(griffe.length);
+  });
+
   test('nach genug Stücken klingt es zuerst aus: Uhr und Eingaben stehen, gewechselt wird danach', () => {
     const runde = beginntMit('schnappen');
     const { griff, zeit } = runde;

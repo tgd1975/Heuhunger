@@ -41,11 +41,11 @@
     },
     {
       "titel": "Handy und Tablet",
-      "text": ["Die Knöpfe erscheinen, sobald du den Bildschirm antippst. Auf jedem steht, was er tut."]
+      "text": ["Die Knöpfe erscheinen, sobald du den Bildschirm antippst. Auf jedem steht, was er tut.", "Am Handy spielst du quer, am Tablet geht beides."]
     },
     {
       "titel": "Zu zweit",
-      "text": ["Geht, sobald du allein bis zum Heusack in 4-4 gekommen bist. Dann hat jede Person ihren eigenen Platz, an der Tastatur, am Gamepad oder am Tablet."],
+      "text": ["Geht, sobald du allein bis zum Heusack in 4-4 gekommen bist. Dann hat jede Person ihren eigenen Platz, an der Tastatur, am Gamepad oder am Tablet.", "Am Gamepad macht Brownie zu zweit das Männchen mit Stick runter."],
       "spalten": ["", "Linke Tasten", "Rechte Tasten"],
       "tasten": [
         ["Laufen", "A und D", "← und →"],

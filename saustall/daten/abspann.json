@@ -1,30 +1,30 @@
 {
   "hinweis": "Der Schluss nach dem Sonntagmittag. Zeiten in Bildern (60 je Sekunde), Längen in Pixeln. x ist die Mitte der Oma. Die Zeilen stehen in texte.json.",
   "tuer": 150,
-  "zeilen": [0, 270, 480, 750, 1040],
-  "stumm": 1300,
-  "schluss": 1620,
-  "licht": 1040,
+  "zeilen": [0, 310, 550, 850, 1190],
+  "stumm": 1480,
+  "schluss": 1800,
+  "licht": 1190,
   "schritt": 10,
   "guckt": [110, 70],
   "oma": [
     { "ab": 200, "x": 344, "pose": "geh" },
     { "ab": 380, "x": 276, "pose": "schau" },
-    { "ab": 750, "x": 276, "pose": "geh" },
-    { "ab": 900, "x": 240, "pose": "buecken" },
-    { "ab": 960, "x": 240, "pose": "unten" },
-    { "ab": 1300, "x": 240, "pose": "schieb" },
-    { "ab": 1500, "x": 240, "pose": "buecken" },
-    { "ab": 1560, "x": 240, "pose": "geh" },
-    { "ab": 1620, "x": 268, "pose": "schau" }
+    { "ab": 850, "x": 276, "pose": "geh" },
+    { "ab": 1000, "x": 240, "pose": "buecken" },
+    { "ab": 1060, "x": 240, "pose": "unten" },
+    { "ab": 1480, "x": 240, "pose": "schieb" },
+    { "ab": 1680, "x": 240, "pose": "buecken" },
+    { "ab": 1740, "x": 240, "pose": "geh" },
+    { "ab": 1800, "x": 268, "pose": "schau" }
   ],
-  "papier": { "ab": 1300, "rutscht": 1370, "dauer": 80, "hand": [218, 163], "ziel": [198, 150] },
+  "papier": { "ab": 1480, "rutscht": 1550, "dauer": 80, "hand": [218, 163], "ziel": [198, 150] },
   "stimmung": [
     { "ab": 0, "ist": "ruhig" },
-    { "ab": 1040, "ist": "schreck" },
-    { "ab": 1140, "ist": "duckt" },
-    { "ab": 1450, "ist": "schreck" },
-    { "ab": 1620, "ist": "freude" }
+    { "ab": 1190, "ist": "schreck" },
+    { "ab": 1290, "ist": "duckt" },
+    { "ab": 1630, "ist": "schreck" },
+    { "ab": 1800, "ist": "freude" }
   ],
   "bild": { "boden": 166, "kram": [165, 154], "figuren": { "eine": [124], "zwei": [96, 132] } }
 }

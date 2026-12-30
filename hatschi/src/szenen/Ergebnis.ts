@@ -19,17 +19,14 @@ import { starteSpiel, zurKarte, type Ergebnisdaten } from './wege';
 const T = texte.ergebnis;
 const B = 184;
 const NAMENLOS = '???';
-/** Wer nichts drückt, kommt von selbst weiter. */
-const VON_SELBST_MS = 9000;
 
-/** Nach jedem Level: Punkte, Bestenliste und weiter. Nach dem Namen wird nur beim ersten Mal gefragt. */
+/** Nach jedem Level: Punkte, Bestenliste und weiter, sobald jemand drückt. Nach dem Namen wird nur beim ersten Mal gefragt. */
 export class Ergebnis extends Phaser.Scene {
   private daten!: Ergebnisdaten;
   private tafel?: Holztafel;
   private auswahl?: Auswahl;
   private eingabe?: Namenseingabe;
   private gaeste: Badegast[] = [];
-  private uhr = 0;
   private platz = 0;
   private geht = false;
 
@@ -60,7 +57,6 @@ export class Ergebnis extends Phaser.Scene {
     if (this.geht) return;
     if (this.eingabe) return this.eingabe.lies(steuerung);
     this.auswahl?.lies(steuerung);
-    if (this.auswahl && (this.uhr += ms) > VON_SELBST_MS) this.weiter();
   }
 
   private get id(): string {
@@ -89,7 +85,6 @@ export class Ergebnis extends Phaser.Scene {
 
   private zeigeTafel(): void {
     this.tafel?.destroy();
-    this.uhr = 0;
     const { durchgang, level, punkte, davonHeu, summe } = this.daten;
     const punkteliste: [string, () => void][] = [
       [level + 1 < LEVEL.length ? T.weiter : T.schluss, () => this.weiter()],

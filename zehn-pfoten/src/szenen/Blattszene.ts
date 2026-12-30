@@ -3,6 +3,7 @@ import { Figur } from '../../../gemeinsam/figuren/Figur';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { maleHolz } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { BREITE } from '../../../gemeinsam/rahmen/spiel';
+import { lesezeitMs } from '../../../gemeinsam/schrift/lesezeit';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import { geraeusch, klick, knabbere, starteMusik } from '../../../gemeinsam/ton';
 import buehne from '../../daten/buehne.json';
@@ -30,6 +31,10 @@ export abstract class Blattszene extends Phaser.Scene {
   private punkte!: Pixeltext;
   private readonly bilder = new Map<number, Salatblatt>();
   private vorbei = false;
+  /** So lange braucht man noch zum Lesen, was oben steht. */
+  private liestMs = 0;
+  /** Der Name der Übung soll wieder hin, sobald man fertig gelesen hat. */
+  private nameFehlt = false;
 
   protected abstract neuerRegen(): Blattregen;
   protected abstract zurueck(): void;
@@ -38,6 +43,8 @@ export abstract class Blattszene extends Phaser.Scene {
 
   create(): void {
     this.vorbei = false;
+    this.liestMs = 0;
+    this.nameFehlt = false;
     this.bilder.clear();
     starteMusik('garten');
     this.add.image(-60, -40, 'hintergrund-garten').setOrigin(0);
@@ -60,9 +67,23 @@ export abstract class Blattszene extends Phaser.Scene {
 
   override update(_zeit: number, ms: number): void {
     if (this.vorbei) return;
+    this.liestMs = Math.max(0, this.liestMs - ms);
+    if (this.nameFehlt && !this.liestMs) this.zeigeName();
     for (const e of this.regen.aktualisiere(Math.min(HOECHSTENS, ms))) this.beiEreignis(e);
     for (const bild of this.bilder.values()) bild.bewege();
     if (this.regen.fertig) this.fertig();
+  }
+
+  /** Schreibt oben etwas hin, das mindestens so lange dasteht, wie man zum Lesen braucht. */
+  private sage(text: string): void {
+    this.kopf.schreibe(text);
+    this.liestMs = lesezeitMs(text);
+    this.nameFehlt = false;
+  }
+
+  private zeigeName(): void {
+    this.kopf.schreibe(this.name);
+    this.nameFehlt = false;
   }
 
   private tippe(z: string, feststell: boolean): void {
@@ -73,7 +94,7 @@ export abstract class Blattszene extends Phaser.Scene {
     if (antwort === 'falsch') {
       geraeusch('mutlos');
       const hinweis = hinweisZuFehler(soll, z, feststell);
-      if (hinweis) this.kopf.schreibe(hinweis);
+      if (hinweis) this.sage(hinweis);
       const { muffin } = this;
       if (muffin.angle === 0) this.tweens.add({ targets: muffin, angle: { from: -6, to: 6 }, duration: 70, yoyo: true, repeat: 1, onComplete: () => muffin.setAngle(0) });
       return;
@@ -97,17 +118,18 @@ export abstract class Blattszene extends Phaser.Scene {
     if (e.art === 'blatt') {
       this.bilder.set(blatt.nr, new Salatblatt(this, blatt).setDepth(10));
       const hinweis = this.hinweise[blatt.nr];
-      if (hinweis) this.kopf.schreibe(hinweis);
+      if (hinweis) this.sage(hinweis);
       return;
     }
     const bild = this.bilder.get(blatt.nr);
     this.bilder.delete(blatt.nr);
     if (e.art === 'gefangen') {
       this.fange(bild, e.punkte);
-      this.kopf.schreibe(this.name);
+      this.nameFehlt = true;
     } else {
       this.friss(bild);
-      this.kopf.schreibe(t('regen_muffin'));
+      // Ein Hinweis, den man gerade liest, geht vor.
+      if (!this.liestMs) this.sage(t('regen_muffin'));
     }
     this.zeigePunkte();
   }

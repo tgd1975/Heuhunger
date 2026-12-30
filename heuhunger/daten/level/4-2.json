@@ -7,11 +7,11 @@
   "texte": [
     {"wer": "muffin", "x": 4, "text": "KISTEN. BIS ZUR DECKE. WER STAPELT SO?"},
     {"wer": "brownie", "x": 14, "text": "EINE ZUCCHINI IST AUCH NUR EINE BRÜCKE, DIE GUT SCHMECKT."},
-    {"wer": "muffin", "x": 18, "text": "DIE KAROTTE GEHÖRT IN DIE WAND. FRAG NICHT."},
-    {"wer": "brownie", "x": 26, "text": "VON HIER SIEHT MAN DEN HEUSACK. ICH RIECH IHN BIS IN DIE ZEHEN."}
+    {"wer": "muffin", "x": 18, "zeilen": [2, 7], "text": "DIE KAROTTE GEHÖRT IN DIE WAND. FRAG NICHT."},
+    {"wer": "brownie", "x": 26, "zeilen": [1, 8], "text": "VON HIER SIEHT MAN DEN HEUSACK. ICH RIECH IHN BIS IN DIE ZEHEN."}
   ],
   "hilfe": [
-    {"von": 12, "bis": 19, "text": "DIE GANZE ZUCCHINI REICHT ÜBER DIE LÜCKE, DIE HALBE NICHT"}
+    {"von": 12, "bis": 19, "zeilen": [10, 16], "text": "DIE GANZE ZUCCHINI REICHT ÜBER DIE LÜCKE, DIE HALBE NICHT"}
   ],
   "karte": [
     "#..............................#",

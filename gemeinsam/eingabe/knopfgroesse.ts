@@ -1,4 +1,5 @@
 import { BREITE } from '../rahmen/spiel';
+import { fenstermasse } from '../rahmen/zoom';
 
 const ABSTAND = 6;
 const HOECHSTENS = 88;
@@ -18,7 +19,7 @@ export function richteKnopfgroesseEin(ueberragt: number): void {
   const passe = (): void => {
     const bild = document.querySelector('#spiel canvas')?.getBoundingClientRect();
     if (!bild) return;
-    const { innerWidth: breit, innerHeight: hoch } = window;
+    const { breit, hoch } = fenstermasse();
     const seite = (breit - bild.width) / 2;
     const frei = hoch - bild.height;
     const drunter = frei > 150;

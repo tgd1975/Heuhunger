@@ -105,7 +105,7 @@ export class Menue extends Phaser.Scene {
   /** Gegeneinander: um die ganze Woche oder nur einen Tag */
   private zeigeLaenge(start = 0): void {
     const zeilen = [
-      { titel: T.woche.titel, text: mit(T.woche.text, LEVEL.length), tue: () => this.los({ runde: 'duell', tag: 0, woche: [] }) },
+      { titel: T.woche.titel, text: T.woche.text, tue: () => this.los({ runde: 'duell', tag: 0, woche: [] }) },
       { titel: T.einzeln.titel, text: T.einzeln.text, tue: () => this.zeigeTage('duell') },
     ];
     this.zeigeZeilen(T.wie_lang, zeilen, () => this.zeigeSitze('duell'), start);

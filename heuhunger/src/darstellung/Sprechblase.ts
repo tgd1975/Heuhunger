@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import daten from '../../daten/gespraech.json';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
+import { lesezeitMs } from '../../../gemeinsam/schrift/lesezeit';
 import { Pixeltext, ZEILENHOEHE } from '../../../gemeinsam/schrift/Pixeltext';
 import { umbrich } from '../../../gemeinsam/schrift/schrift';
 import type { Figurkoerper } from '../welt/Figurkoerper';
@@ -45,7 +46,7 @@ export class Sprechblase {
     this.text.setze(zeilen, FARBE.schrift, true);
     this.b = this.text.breite + RAND * 2 + 2;
     this.h = zeilen.length * ZEILENHOEHE + RAND * 2 - 3;
-    this.rest = daten.blase.grundSekunden + text.length * daten.blase.sekundenJeZeichen;
+    this.rest = lesezeitMs(text) / 1000;
   }
 
   /** Hinter einer Tafel stört die Blase nur. */

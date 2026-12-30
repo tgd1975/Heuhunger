@@ -1,5 +1,6 @@
 import { richteHilfeEin } from '../gemeinsam/hilfe/hilfe';
-import { maleText } from '../gemeinsam/schrift/textbild';
+import { baueVollbildknopf } from '../gemeinsam/rahmen/vollbild';
+import { maleMuster, maleText } from '../gemeinsam/schrift/textbild';
 import { ladeEin } from './besuch/besuch';
 import hilfe from './hilfe.json';
 import spiele from './spiele.json';
@@ -20,6 +21,12 @@ titel.append(schrift('MUFFIN UND BROWNIE', '#fffadc', 'titel'));
 const frage = document.getElementById('hilfe') as HTMLButtonElement;
 frage.append(schrift('?', '#fffadc', 'frage'));
 frage.addEventListener('click', richteHilfeEin(hilfe, { wurzel: './' }));
+
+const vollbild = baueVollbildknopf((bild, muster) => maleMuster(bild, muster, '#fffadc'));
+if (vollbild) {
+  vollbild.id = 'vollbild';
+  frage.after(vollbild);
+}
 
 const kacheln = spiele.map((s) => {
   const kachel = document.createElement('a');

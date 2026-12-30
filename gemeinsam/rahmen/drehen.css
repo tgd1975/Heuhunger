@@ -1,0 +1,94 @@
+#drehschild {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background: #2e2832;
+  touch-action: none;
+}
+
+#drehschild[hidden] {
+  display: none;
+}
+
+#drehschild .text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#drehschild canvas {
+  display: block;
+  image-rendering: pixelated;
+  zoom: 2;
+}
+
+#drehschild .handy {
+  zoom: 6;
+  margin-bottom: 5px;
+  animation: drehen 3s ease-in-out infinite;
+}
+
+#drehschild .titel {
+  zoom: 3;
+  margin-bottom: 5px;
+}
+
+#drehschild .sperre {
+  position: relative;
+  top: 8px;
+}
+
+/* Mit dem Knopf dreht sich das Bild auch bei eingeschalteter Drehsperre. Hat er nichts genützt, steht wieder der Hinweis da. */
+#drehschild.mitknopf .sperre,
+:fullscreen #drehschild button {
+  display: none;
+}
+
+:fullscreen #drehschild.mitknopf .sperre {
+  display: block;
+}
+
+#drehschild button,
+#drehschild a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  background: #785436;
+  box-shadow: inset 0 3px 0 #ca9a60, inset 0 -4px 0 #4a2e1c;
+  cursor: pointer;
+}
+
+#drehschild a {
+  position: absolute;
+  left: calc(10px + env(safe-area-inset-left));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+@keyframes drehen {
+  0%,
+  25% {
+    transform: rotate(0);
+  }
+
+  50%,
+  85% {
+    transform: rotate(90deg);
+  }
+
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #drehschild .handy {
+    animation: none;
+  }
+}

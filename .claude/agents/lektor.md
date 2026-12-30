@@ -37,11 +37,11 @@ Nennt der Auftrag ein Spiel, liest du dieses samt seinen Einträgen in `start/` 
 
 ### Zeit
 
-Maßstab ist die Sprechblase in Heuhunger (`heuhunger/daten/gespraech.json`): **2,2 Sekunden + 0,085 Sekunden je Zeichen**, bei 40 Zeichen also 5,6 Sekunden. Rechne für jeden Text nach, der von selbst verschwindet.
+Maßstab ist die 1. Klasse Unterstufe, und dort das Viertel, das langsamer liest (`gemeinsam/daten/lesezeit.json`): **2,2 Sekunden + 0,11 Sekunden je Zeichen**, bei 40 Zeichen also 6,6 Sekunden. Im Code rechnet das `lesezeitMs` aus `gemeinsam/schrift/lesezeit.ts`, eine feste Zahl für einen Text ist selbst schon verdächtig. Rechne für jeden Text nach, der von selbst verschwindet.
 
 - **Zu kurz:** steht deutlich kürzer da als der Maßstab. Schwer wiegt es, wenn der Text nur ein einziges Mal kommt oder mitten im Getümmel, wo man nicht lesen kann. Ausrufe aus ein bis drei Wörtern („DREI AUF EINEN STREICH!“) dürfen kürzer sein, etwa eine Sekunde.
 - **Zu lang:** verdeckt etwas, hält das Spiel auf, lässt sich nicht wegdrücken oder steht noch da, wenn man es längst getan hat.
-- Wo es steht: `daten/ansicht.json` (`…Ms`), `hinweise.json` (`anlassSchritte`), `auftritte.json` (`dauer`), `gespraech.json`, `delayedCall` in `src/`. Felder mit `Ms` sind Millisekunden, mit `Sekunden` Sekunden, die übrigen Schritte der Simulation: 60 sind eine Sekunde. Im Zweifel im Code nachsehen.
+- Wo es steht: `daten/ansicht.json` (`…Ms`), `auftritte.json` (`dauer`), `gespraech.json`, `delayedCall` in `src/`. Felder mit `Ms` sind Millisekunden, mit `Sekunden` Sekunden, die übrigen Schritte der Simulation: 60 sind eine Sekunde. Im Zweifel im Code nachsehen.
 - Bleibt ein Text bis zu einer Taste, einem Wort oder Ereignis stehen: Schätze, wie bald das kommt. Auch das kann zu kurz sein, etwa wenn schon der nächste Buchstabe beim Tippen den Text löscht.
 - Was in jeder Runde wiederkommt und man bald auswendig kennt, darf kürzer sein. Was nur einmal kommt, nicht.
 - Kostet mehr Lesezeit Spieltempo oder verlängert sie eine Strafe, entscheidet der Besitzer.

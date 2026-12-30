@@ -1,5 +1,15 @@
 import { muster, schriftform, textbreite } from './schrift';
 
+/** Malt ein kleines Bild aus Zeilen, in denen # ein Pixel ist. */
+export function maleMuster(flaeche: HTMLCanvasElement, zeilen: string[], farbe: string): void {
+  flaeche.width = zeilen[0].length;
+  flaeche.height = zeilen.length;
+  const stift = flaeche.getContext('2d');
+  if (!stift) return;
+  stift.fillStyle = farbe;
+  zeilen.forEach((zeile, y) => [...zeile].forEach((p, x) => p === '#' && stift.fillRect(x, y, 1, 1)));
+}
+
 /** Malt Text in der Pixelschrift auf ein Canvas-Element, für Seiten und Knöpfe ohne Phaser. Ein Schriftpixel ist ein Bildpixel. */
 export function maleText(flaeche: HTMLCanvasElement, text: string | string[], farbe: string): void {
   const zeilen = (Array.isArray(text) ? text : [text]).map(schriftform);

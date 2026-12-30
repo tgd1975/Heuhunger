@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { BREITE, HOEHE } from '../../../gemeinsam/rahmen/spiel';
+import { lesezeitSchritte } from '../../../gemeinsam/schrift/lesezeit';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import daten from '../../daten/hinweise.json';
 import { ANSICHT, EBENE } from '../ansicht';
@@ -37,8 +38,12 @@ export class Hinweise {
   private readonly level: string;
   private readonly oben: boolean;
   private gezaehlt = 0;
-  /** Ein Einwurf, der sich kurz vordrängt */
-  private einwurf = 0;
+  /** Ein Einwurf drängt sich vor, bis man ihn gelesen hat. */
+  private einwurf = false;
+  /** So lange liest man noch, was gerade dasteht */
+  private liest = 0;
+  /** Was dasteht, ist schon getan und geht weg, sobald es gelesen ist. */
+  private getan = false;
 
   constructor(
     szene: Phaser.Scene,
@@ -57,8 +62,7 @@ export class Hinweise {
     const anlass = anlassVon(e);
     if (anlass in ANLASS && !this.einwurf && !hinweisErledigt(anlass)) {
       merkeHinweis(anlass);
-      this.einwurf = daten.anlassSchritte;
-      this.zeige(ANLASS[anlass]);
+      this.zeige(ANLASS[anlass], true);
     }
     const jetzt = this.liste[0];
     const art = e.art === 'platzt' && e.gegner ? 'beute' : e.art;
@@ -66,11 +70,15 @@ export class Hinweise {
     this.gezaehlt = 0;
     this.liste.shift();
     if (!this.liste.length) merkeHinweis(this.level);
-    if (!this.einwurf) this.zeige();
+    if (this.einwurf) return;
+    // Kommt gleich der nächste Satz, ist der jetzt wichtiger. Der letzte darf fertig gelesen werden.
+    if (this.liest && !this.liste.length) this.getan = true;
+    else this.zeige();
   }
 
   zeichne(): void {
-    if (this.einwurf > 0 && --this.einwurf === 0) this.zeige();
+    if (!this.liest || --this.liest) return;
+    if (this.einwurf || this.getan) this.zeige();
   }
 
   /** Oberkante des Streifens */
@@ -78,7 +86,10 @@ export class Hinweise {
     return this.oben ? ANSICHT.kopfHoehe : HOEHE - HOCH;
   }
 
-  private zeige(text = this.liste[0]?.text): void {
+  private zeige(text = this.liste[0]?.text, einwurf = false): void {
+    this.einwurf = einwurf;
+    this.getan = false;
+    this.liest = text ? lesezeitSchritte(mitTasten(text, this.zuZweit)) : 0;
     this.grund.clear();
     this.text.setVisible(!!text);
     if (!text) return;

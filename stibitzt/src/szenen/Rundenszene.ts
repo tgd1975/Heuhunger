@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import ansicht from '../../daten/ansicht.json';
+import { lesezeitMs } from '../../../gemeinsam/schrift/lesezeit';
 import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import { Effekte } from '../darstellung/Effekte';
 import type { Griffbild } from '../darstellung/Griffbild';
@@ -81,7 +82,7 @@ export class Rundenszene extends Phaser.Scene {
   create(): void {
     starteMusik('auslauf');
     this.tisch = new Tisch(this);
-    this.runde = new Runde(this.art, Math.random, koennen(this.art), this.zeigerort());
+    this.runde = new Runde(this.art, Math.random, koennen(this.art), this.zeigerort(), this.lesezeiten());
     this.spielart = this.runde.spielart;
     // Im Coup kommt das erste Bild wie jedes weitere: mit seiner Ansage.
     if (this.art !== 'coup') this.stelleAuf(this.spielart);
@@ -104,6 +105,12 @@ export class Rundenszene extends Phaser.Scene {
     this.tisch.aktualisiere();
     if (this.zustand !== 'pause') this.bild?.aktualisiere(ms);
     this.zeigeAnsage();
+  }
+
+  /** Wie lange man für die Ansage einer Spielart braucht, die man allein noch nie gespielt hat. */
+  private lesezeiten(): Partial<Record<Griffart, number>> {
+    const neue = (Object.keys(BILDER) as Griffart[]).filter((art) => !istErklaert(art));
+    return Object.fromEntries(neue.map((art) => [art, lesezeitMs(texte.griffe[art].text)]));
   }
 
   private stelleAuf(spielart: Griffart): void {

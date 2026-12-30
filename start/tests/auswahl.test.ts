@@ -50,3 +50,14 @@ test('das Impressum ist von der Hauptseite aus zu finden, auch ohne JavaScript',
   expect(readFileSync('index.html', 'utf8')).toContain('href="./impressum/"');
   expect(readFileSync('impressum/index.html', 'utf8')).toContain('Medieninhaber:');
 });
+
+test('vom Startbildschirm des Handys aus öffnet sich alles quer und ohne Adresszeile', () => {
+  const app = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'));
+  expect(app).toMatchObject({ display: 'fullscreen', orientation: 'landscape' });
+  for (const { src, sizes } of app.icons) {
+    const png = readFileSync(`public/${src}`);
+    expect(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, src).toBe(sizes);
+  }
+  expect(readFileSync('index.html', 'utf8')).toContain('href="./manifest.webmanifest"');
+  for (const { id } of spiele) expect(readFileSync(`${id}/index.html`, 'utf8'), id).toContain('href="../manifest.webmanifest"');
+});

@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import type { Wer } from '../../../gemeinsam/figuren/wer';
 import { neuesBild } from '../../../gemeinsam/grafik/bilder';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
+import { lesezeitSchritte } from '../../../gemeinsam/schrift/lesezeit';
 import { geraeusch, starteMusik } from '../../../gemeinsam/ton';
 import futter from '../../daten/futter.json';
 import { beruehrung, steuerung } from '../eingabe';
@@ -23,13 +24,19 @@ const NAMEN = 158;
 const NAMEN_BIS = 236;
 const ABSTAND = 74;
 const TEMPO = 0.62;
-const ZEILE_BILDER = 210;
+/** Wann welche Zeilen kommen und wann der Schluss: Jede bleibt, bis man sie gelesen hat. */
+const BEGINN = T.zeilen.reduce((ab, zeilen) => [...ab, ab.at(-1)! + lesezeitSchritte(zeilen)], [0]);
+const SCHLUSS = BEGINN.at(-1)!;
+/** So viel vom Berg bleibt übrig. */
+const REST = 3;
 const NIES_ALLE = 260;
 
 /** Nach dem Oberlurch: alle frisch gebadeten Gegner ziehen vorbei, dahinter die beiden, und das Gemüse wird weniger. */
 export class Abspann extends Phaser.Scene {
   private daten!: { durchgang: Durchgang; summe: number };
   private uhr = 0;
+  /** Läuft wie die Uhr, springt aber beim Blättern vor. */
+  private erzaehlt = 0;
   private zug: { bild: Phaser.GameObjects.Sprite; name?: Phaser.GameObjects.Container; ab: number; art: string }[] = [];
   private gemuese: Phaser.GameObjects.Image[] = [];
   private text?: Phaser.GameObjects.Container[];
@@ -42,7 +49,7 @@ export class Abspann extends Phaser.Scene {
 
   create(daten: { durchgang: Durchgang; summe: number }): void {
     this.daten = daten;
-    this.uhr = 0;
+    this.uhr = this.erzaehlt = 0;
     this.zeile = -1;
     this.geht = false;
     this.text = undefined;
@@ -70,16 +77,14 @@ export class Abspann extends Phaser.Scene {
   }
 
   update(_zeit: number, ms: number): void {
-    this.uhr += Math.min(4, ms / 16.667);
+    const schritte = Math.min(4, ms / 16.667);
+    this.uhr += schritte;
+    this.erzaehlt += schritte;
     this.ziehe();
     this.iss();
     this.erzaehle();
     steuerung.lies();
     if (steuerung.nimmIrgendeine()) this.weiter();
-  }
-
-  private get schlussAb(): number {
-    return T.zeilen.length * ZEILE_BILDER;
   }
 
   /** Der Zug geht links hinein, rechts hinaus und dann wieder von vorn. */
@@ -109,9 +114,9 @@ export class Abspann extends Phaser.Scene {
     this.tweens.add({ targets: blase, y: -20, delay: 400, duration: 4200, ease: 'Sine.easeIn', onComplete: () => blase.destroy() });
   }
 
-  /** Alle paar Sekunden fehlt wieder ein Stück vom Berg. */
+  /** Alle paar Sekunden fehlt wieder ein Stück vom Berg, am Schluss ist fast nichts mehr da. */
   private iss(): void {
-    const weg = Math.min(this.gemuese.length - 3, Math.floor(this.uhr / 42));
+    const weg = Math.floor((this.gemuese.length - REST) * Math.min(1, this.erzaehlt / SCHLUSS));
     this.gemuese.forEach((g, i) => {
       const da = i < this.gemuese.length - weg;
       if (g.visible && !da) geraeusch('knabbern');
@@ -120,7 +125,7 @@ export class Abspann extends Phaser.Scene {
   }
 
   private erzaehle(): void {
-    const nr = Math.min(T.zeilen.length, Math.floor(this.uhr / ZEILE_BILDER));
+    const nr = BEGINN.filter((ab) => ab <= this.erzaehlt).length - 1;
     if (nr === this.zeile) return;
     this.zeile = nr;
     this.text?.forEach((t) => t.destroy());
@@ -130,11 +135,11 @@ export class Abspann extends Phaser.Scene {
     this.text = zeilen.map((z, i) => schreibeGross(this, 160, 40 + i * 13, z, 1, nr === T.zeilen.length && i === 0 ? FARBE.auswahl : FARBE.hell).setDepth(20));
   }
 
-  /** Der erste Druck springt zum Schluss, der zweite geht zur Karte. */
+  /** Ein Druck blättert weiter, am Schluss geht er zur Karte. */
   private weiter(): void {
     if (this.geht) return;
-    if (this.uhr < this.schlussAb) {
-      this.uhr = this.schlussAb;
+    if (this.erzaehlt < SCHLUSS) {
+      this.erzaehlt = BEGINN[this.zeile + 1];
       return;
     }
     this.geht = true;

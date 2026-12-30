@@ -10,9 +10,8 @@
     {"wer": "muffin", "x": 60, "text": "DAS WAR MUTIG. ICH ERZÄHLE ES NIEMANDEM."}
   ],
   "hilfe": [
-    {"von": 4, "bis": 14, "text": "OHNE DECKUNG TRAUT SICH MUFFIN NUR EIN KURZES STÜCK"},
-    {"von": 15, "bis": 20, "text": "UNTERS SALATBLATT KRIECHEN: DECKUNG ZUM MITNEHMEN"},
-    {"von": 22, "bis": 28, "text": "UNTER EINEM DACH STEHEN BLEIBEN UND {schauen} HALTEN: MUFFIN SIEHT, WAS SONST NIEMAND SIEHT"}
+    {"von": 4, "bis": 20, "text": "SALATBLATT: EIN DACH ZUM MITNEHMEN. NUR NICHT SPRINGEN!"},
+    {"von": 22, "bis": 28, "text": "UNTERM BRETT {schauen} HALTEN: MUFFIN SIEHT, WAS SONST KEINER SIEHT"}
   ],
   "karte": [
     "#.........................................................######.........#",

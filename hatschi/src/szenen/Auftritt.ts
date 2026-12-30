@@ -68,14 +68,14 @@ export class Auftritt extends Phaser.Scene {
     steuerung.lies();
     if (steuerung.nimm('pause')) this.los();
     else if (steuerung.nimmIrgendeine()) this.blaettere();
-    else if (this.vorfuehrung.vorbei) this.zeige(Math.min(this.nr + 1, this.schritte.length - 1));
+    else if (this.vorfuehrung.vorbei) this.zeige(this.nr);
   }
 
   private get letzter(): boolean {
     return this.nr === this.schritte.length - 1;
   }
 
-  /** Der letzte Schritt läuft im Kreis, bis jemand drückt. */
+  /** Jeder Schritt läuft im Kreis, bis jemand drückt. So kann man in Ruhe lesen. */
   private zeige(nr: number): void {
     this.nr = nr;
     const { zeigt, text } = this.schritte[nr];

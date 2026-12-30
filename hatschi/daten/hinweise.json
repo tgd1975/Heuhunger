@@ -7,11 +7,11 @@
       { "text": "EIN SAUBERER LURCH GIBT SEIN GEMÜSE HER.", "bis": "nimmt" }
     ],
     "wannenrand": [
-      { "text": "ZU HOCH ZUM SPRINGEN? NIES EINE BLASE AN DIE WAND.", "bis": "niest" },
+      { "text": "ZU HOCH ZUM SPRINGEN? NIES EINE BLASE AN DIE WAND.", "bis": "niest", "mal": 4 },
       { "text": "{springen} HALTEN: DANN HÜPFST DU AUF DEN BLASEN WEITER.", "bis": "hupft", "mal": 3 }
     ],
     "streich": [
-      { "text": "DIE STRÖMUNG TREIBT DIE BLASEN ZUSAMMEN. WARTEN LOHNT SICH.", "bis": "kette" }
+      { "text": "WART, BIS DIE STRÖMUNG VIELE BLASEN SAMMELT. DANN HINEIN!", "bis": "kette" }
     ],
     "abfluss": [
       { "text": "DER ABFLUSS IST OFFEN: UNTEN HINAUS HEISST OBEN HEREIN.", "bis": "umlauf" }
@@ -79,6 +79,5 @@
     "findet:schwamm": "SCHWAMM: EINE WEILE SCHNELLER.",
     "findet:ente": "DIE ENTE FÄHRT MIT UND HÄLT EINMAL DEN KOPF HIN.",
     "warnt:einzelsocke": "DIE SOCKE IST WACH! AUF GLEICHER HÖHE RENNT SIE LOS."
-  },
-  "anlassSchritte": 260
+  }
 }

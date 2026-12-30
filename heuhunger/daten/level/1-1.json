@@ -4,7 +4,7 @@
   "figuren": ["muffin"],
   "mut": 30,
   "texte": [
-    {"wer": "muffin", "x": 3, "text": "PUTZTAG. ICH WAR NIE HIER."},
+    {"wer": "muffin", "x": 3, "text": "FALLS WER FRAGT: ICH SCHLAFE."},
     {"wer": "muffin", "x": 16, "text": "EINE BRÜCKE. ENDLICH VERNÜNFTIGE ARCHITEKTUR."},
     {"wer": "muffin", "x": 27, "text": "OBEN LIEGT WAS. OBEN IST LEIDER OBEN."},
     {"wer": "muffin", "x": 43, "text": "HIER RIECHT ES NACH FRISCH."}
