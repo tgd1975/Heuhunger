@@ -1,0 +1,201 @@
+{
+  "hinweis": "Je Rätsel zwei Sätze je Figur und die Lösung fürs Pfeifheft. Steht statt eines Satzes {wer, text} da, sagt ihn wer anderer. {hell}, {leicht} und so weiter werden zur Tonfolge.",
+  "pfiff": {
+    "muffin": ["DAS BLINKT NICHT ZUM SPASS.", { "wer": "brownie", "text": "WAS BLINKT, WIRD GEPFIFFEN!" }],
+    "brownie": ["DAS BLINKT!", { "wer": "muffin", "text": "WAS BLINKT, WIRD GEPFIFFEN." }]
+  },
+  "hut": {
+    "muffin": ["AM TISCH LIEGT WAS BLAUES.", "EINE ECKE WÜRDE REICHEN."],
+    "brownie": ["AM TISCH LIEGT WAS BLAUES!", "ZIEH AN DER ECKE!"]
+  },
+  "klangstaebe": {
+    "muffin": ["DAS GLÄNZT JA.", "EINMAL STUPSEN SCHADET NICHT."],
+    "brownie": ["DAS GLÄNZT JA!", "DA STUPS ICH HIN!"]
+  },
+  "heft": {
+    "muffin": ["DA GLÄNZT WAS IM UHRKASTEN.", "EIN HEFT. HEFTE SIND IMMER WICHTIG."],
+    "brownie": ["IM UHRKASTEN GLÄNZT NOCH WAS!", "EIN HEFT! KANN MAN DAS FRESSEN?"]
+  },
+  "kellertuer": {
+    "muffin": ["EINE KELLERTÜR IST AUCH NUR EIN KÜHLSCHRANK.", "DIE ERSTE ZEILE IM HEFT."],
+    "loesung": "STELL DICH VOR DIE KELLERTÜR. PFEIF C E D E."
+  },
+  "kaefer-auf": {
+    "brownie": ["DER WOHNT DA. DER KENNT JEDEN SPALT!", "AUFSTEHEN SOLL ER!"],
+    "loesung": "STELL DICH ZUM MARIENKÄFER. PFEIF C E D E."
+  },
+  "zu": {
+    "muffin": ["WIE WAR DAS MIT DEM RÜCKWÄRTS?", "ICH LES DIE ZEILE EINMAL VON HINTEN."],
+    "brownie": ["RÜCKWÄRTS GEHT DAS SICHER AUCH!", "DIE ZEILE IM HEFT, NUR VERKEHRT!"],
+    "loesung": "PFEIF C E D E RÜCKWÄRTS: E D E C."
+  },
+  "hell": {
+    "muffin": ["IN DER KÜCHE SUMMT NOCH WAS.", "DIE KERZE. ICH STELL MICH DAZU."],
+    "brownie": ["IN DER KÜCHE SUMMT NOCH WAS!", "DIE KERZE! ICH STELL MICH DAZU!"],
+    "loesung": "GEH ZUM ADVENTKRANZ UND WARTE, BIS DIE KERZE FERTIG GESUMMT HAT."
+  },
+  "hell-probiert": {
+    "brownie": ["AN WEM PROBIER ICH DAS AUS?", "MUFFIN! HALT STILL!"],
+    "loesung": "STELL DICH ZU MUFFIN. PFEIF {hell}."
+  },
+  "hinaus": {
+    "brownie": ["DER KÄFER HAT WAS VON EINEM SPALT GESAGT!", "UNTERM KÄFERFENSTER, GANZ LINKS!"],
+    "loesung": "GEH IM VORZIMMER GANZ NACH LINKS."
+  },
+  "hinunter": {
+    "muffin": ["DER KELLER GEHT NICHT WEG. ICH HAB GEWARTET.", "DIE KELLERTÜR IST EH OFFEN."],
+    "loesung": "GEH DURCH DIE KELLERTÜR."
+  },
+  "licht": {
+    "muffin": ["HABEN DIE KEIN LICHT?", "DA HÄNGT EINE GLÜHBIRNE."],
+    "loesung": "PFEIF {hell}."
+  },
+  "berg": {
+    "muffin": ["DIE SINGT SICH DAS LEICHT.", "DAS SING ICH DEM GANZEN BERG VOR."],
+    "loesung": "HÖR DER ASSEL ZU. STELL DICH ZUM AKTENBERG. PFEIF {leicht}."
+  },
+  "laden-zu": {
+    "muffin": ["OFFENE LADEN KLINGEN NICHT.", "ZUERST WIEDER ZUMACHEN. ALLE."],
+    "loesung": "STELL DICH VOR DIE LADENWAND. PFEIF E D E C."
+  },
+  "klopfen": {
+    "muffin": ["DA HAT WAS GEKLUNGEN.", "ICH KLOPF SIE DURCH. ALLE HUNDERT."],
+    "loesung": "GEH DIE LADENWAND ENTLANG UND STUPS, BIS EINE KLINGT."
+  },
+  "lade": {
+    "muffin": ["DIE DA.", "AUF. ABER NUR DIE EINE."],
+    "loesung": "STELL DICH VOR DIE LADE, DIE KLINGT. PFEIF C E D E."
+  },
+  "hinunter-brownie": {
+    "brownie": ["FORMULARE! DIE KOST ICH!", "DIE KELLERTÜR IST EH OFFEN!"],
+    "loesung": "GEH DURCH DIE KELLERTÜR."
+  },
+  "asseln": {
+    "brownie": ["DA SCHLÄFT WER IM DIENST!", "AUFSTEHEN SOLLEN DIE!"],
+    "loesung": "STELL DICH ZU DEN SCHLAFENDEN ASSELN. PFEIF C E D E."
+  },
+  "oberassel": {
+    "brownie": ["DAS LIED HAT EINE RÜCKSEITE!", "DIE IST SO HART! ICH PFEIF IHR DAS GEGENTEIL!"],
+    "loesung": "HÖR DER OBERASSEL BEIM STEMPELN ZU. PFEIF ES RÜCKWÄRTS."
+  },
+  "hinauf": {
+    "muffin": ["ZULETZT IST JETZT.", "ACHT STUFEN."],
+    "brownie": ["HINAUF! ENDLICH!", "DIE STIEGE! DA!"],
+    "loesung": "GEH IM VORZIMMER GANZ NACH RECHTS."
+  },
+  "stufen": {
+    "muffin": ["DA OBEN BRENNT LICHT.", "ACHT STUFEN. ICH ZÄHL SIE EINZELN."],
+    "brownie": ["DA OBEN BRENNT LICHT!", "HINAUF! BIS WER WAS SAGT!"],
+    "loesung": "GEH DIE STIEGE GANZ HINAUF."
+  },
+  "cafe": {
+    "muffin": ["WIE SCHREIBT MAN CAFE?", "DIE STUFEN HABEN BUCHSTABEN. DIE TÖNE AUCH."],
+    "brownie": ["WIE SCHREIBT MAN CAFE?!", "C HAB ICH! A HAB ICH AUCH!"],
+    "loesung": "PFEIF C A F E."
+  },
+  "f-in-die-uhr": {
+    "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "ZURÜCK INS VORZIMMER."],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "zum-vogelhaus": {
+    "brownie": ["BEIM VOGELHAUS IST WAS LOS!", "DA SITZEN WELCHE! GANZ LINKS!"],
+    "loesung": "GEH IM GARTEN NACH LINKS ZUM VOGELHAUS."
+  },
+  "kraehen-finster": {
+    "brownie": ["ICH KANN AUCH ANDERS SCHAUEN!", "WIE DIE KERZE, NUR VERKEHRT!"],
+    "loesung": "STELL DICH ZUM VOGELHAUS. PFEIF {hell} RÜCKWÄRTS: {finster}."
+  },
+  "leicht-selbst": {
+    "brownie": ["DEM SPATZEN GEHT DAS SO LEICHT.", "WAS DER KANN, PFEIF ICH MIR AUCH VOR!"],
+    "loesung": "HÖR DEM SPATZEN ZU. STELL DICH UNTERS VOGELHAUS, WÄHL DICH SELBST UND PFEIF {leicht}."
+  },
+  "schwer-selbst": {
+    "brownie": ["MICH HEBT KEINER MEHR HINAUS!", "DAS LEICHTE HAT JA EINE RÜCKSEITE!"],
+    "loesung": "HUPF WIEDER HINAUF. PFEIF OBEN {leicht} RÜCKWÄRTS: {schwer}."
+  },
+  "spatzen-hell": {
+    "brownie": [{ "wer": "spatz", "text": "PFEIF JETZT NUR JA NICHTS LUSTIGES!" }, "MUFFIN HAT AUCH LACHEN MÜSSEN!"],
+    "loesung": "STELL DICH ZU DEN SPATZEN. PFEIF {hell}."
+  },
+  "g-in-die-uhr": {
+    "brownie": ["AB IN DIE UHR DAMIT!", "DER HAKEN IST NOCH FREI!"],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "hinaus-garten": {
+    "muffin": ["DURCH DEN SPALT. ES HILFT JA NIX.", "UNTERM FENSTER, GANZ LINKS."],
+    "loesung": "GEH IM VORZIMMER GANZ NACH LINKS."
+  },
+  "flocken-hart": {
+    "muffin": ["EINE HÄLT.", "DAS EIS SUMMT. DEN FLOCKEN SUMMT KEINER WAS."],
+    "loesung": "HÖR DEM EISZAPFEN ZU. STELL DICH ZU DEN FLOCKEN. PFEIF {hart}."
+  },
+  "hinauf-flocken": {
+    "muffin": ["ES IST NUR SCHNEE. HOHER SCHNEE.", "ICH SCHAU EINFACH NICHT HINUNTER."],
+    "loesung": "GEH ÜBER DIE FLOCKEN NACH RECHTS HINAUF."
+  },
+  "eis-weich": {
+    "muffin": ["GATSCH WÄR MIR LIEBER.", "HART. UND JETZT DAS GANZE RÜCKWÄRTS."],
+    "loesung": "STELL DICH OBEN ZUM EISZAPFEN. PFEIF {hart} RÜCKWÄRTS: {weich}."
+  },
+  "h-holen": {
+    "muffin": ["ES LIEGT UNTEN. ICH BIN OBEN.", "HINUNTER IST AUCH EIN WEG."],
+    "loesung": "GEH HINUNTER UND STUPS DAS H AN."
+  },
+  "h-unten": {
+    "muffin": ["DAS H LIEGT IM SCHNEE.", "UNTERM EISZAPFEN. WO DENN SONST."],
+    "loesung": "STUPS DAS H UNTERM EISZAPFEN AN."
+  },
+  "h-in-die-uhr": {
+    "muffin": ["AB IN DIE UHR DAMIT.", "DER HAKEN IST NOCH FREI."],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "a-in-die-uhr": {
+    "brownie": ["AB IN DIE UHR DAMIT!", "DER HAKEN IST NOCH FREI!"],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "dachbodentuer": {
+    "muffin": ["DA IST LICHT UNTER DER TÜR.", "EINMAL STUPSEN, DANN BIN ICH DRIN. LEIDER."],
+    "brownie": ["DA IST LICHT UNTER DER TÜR!", "DIE TÜR! DA MUSS ICH DURCH!"],
+    "loesung": "STUPS DIE TÜR OBEN AUF DER STIEGE AN."
+  },
+  "dach-laterne": {
+    "muffin": ["BEI DEM LICHT KÖNNT ICH AUCH NICHT.", "DIE LATERNE. ZUERST DIE LATERNE."],
+    "loesung": "STELL DICH ZUR LATERNE. PFEIF {hell} RÜCKWÄRTS: {finster}."
+  },
+  "dach-luke": {
+    "muffin": ["ES ZIEHT.", "OBEN IST NOCH WAS OFFEN."],
+    "loesung": "STELL DICH UNTER DIE LUKE. PFEIF E D E C."
+  },
+  "dach-nest": {
+    "muffin": ["DAS NEST KNARRT.", "AUF GEFRORENEN SOCKEN SCHLÄFT KEINER."],
+    "loesung": "STELL DICH ZUM NEST. PFEIF {hart} RÜCKWÄRTS: {weich}."
+  },
+  "bilch-drei": {
+    "brownie": ["WAS KANN ICH NOCH ALLES?", "ICH PFEIF IHM MEIN GANZES HEFT VOR!"],
+    "loesung": "STELL DICH ZUM BILCH. PFEIF RÜCKWÄRTS: {hell}, {auf} UND {hart}. DIE REIHENFOLGE IST EGAL."
+  },
+  "dach": {
+    "muffin": ["MIR HAT EIN HUT GEREICHT.", "WAS SAG ICH DEN GANZEN TAG?"],
+    "loesung": "PFEIF D A C H."
+  },
+  "chef": {
+    "brownie": ["NACH DEM FRAG ICH SCHON DEN GANZEN TAG!", "VIER BUCHSTABEN HAT DER!"],
+    "loesung": "PFEIF C H E F."
+  },
+  "c2-in-die-uhr": {
+    "muffin": ["AB IN DIE UHR DAMIT.", "DER LETZTE HAKEN."],
+    "brownie": ["AB IN DIE UHR DAMIT.", "DER LETZTE HAKEN."],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "pfeifkonzert": {
+    "loesung": "PFEIF, WAS LEUCHTET."
+  },
+  "leise-uhr": {
+    "muffin": ["UND OBEN SCHLÄFT WER.", "FRAU MASCHE HAT ZWEI FÄDEN GEZUPFT."],
+    "loesung": "STELL DICH ZUR UHR. PFEIF {laut} RÜCKWÄRTS: {leise}."
+  },
+  "leise-alle": {
+    "brownie": ["PSST. ALLE.", "DER ZWEITE FADEN."],
+    "loesung": "PFEIF {laut} RÜCKWÄRTS: {leise}."
+  }
+}

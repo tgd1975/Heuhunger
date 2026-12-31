@@ -1,0 +1,9 @@
+#spiel {
+  touch-action: none;
+}
+
+/* Die Knöpfe am Bildrand lägen auf der Leiste: Beim Spielen sind sie weg, in der Pause da. */
+.imspiel #zurueck,
+.imspiel #ecke {
+  display: none;
+}

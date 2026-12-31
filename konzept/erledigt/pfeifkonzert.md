@@ -1,6 +1,14 @@
 # Konzept: Pfeifkonzert
 
-Stand: 2026-12-31 · Status: **in Umsetzung (alle Stufen auf einmal)** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
+Stand: 2026-12-31 · Status: **umgesetzt** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
+
+Umgesetzt am 2026-12-31, alle Stufen auf einmal. Abweichungen von der Planung:
+
+- Die Krähen stehen beim Vogelhaus hintereinander an, nicht zu zweit nebeneinander.
+- Die harten Schneeflocken steigt Muffin von selbst hinauf, wenn er darübergeht oder sie anstupst. Einen eigenen Knopf zum Hupfen gibt es nicht.
+- Wer ein Ding antippt und schon im Hingehen pfeift, verliert keinen Ton: Die Melodie wirkt bei der Ankunft.
+- Im offenen Pfeifheft blättern auch die Pfeile zur Seite.
+- Was am Dachboden und beim Schluss dazugekommen ist, steht im [eigenen Abschnitt](#beim-bauen-dazugekommen-dachboden-und-schluss).
 
 Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md), der Wortlaut für die ersten Räume steht in den [Texten](pfeifkonzert-texte.md). Die Zahlen sind Startwerte, die Bilder Entwürfe.
 
@@ -116,7 +124,7 @@ An einer Melodie, die man braucht, geht man nicht vorbei. Ohne HELL kommt nieman
 - Das Heft verdeckt die Klangstäbe nicht: Man kann ablesen und gleichzeitig pfeifen. **Es pfeift nie von selbst,** auch nicht, wenn man eine Zeile antippt.
 - Hinter „NUR WENN ES SEIN MUSS“ steht die Lösung (E-8).
 - Drei Melodien je Doppelseite, zwei Doppelseiten: AUF, HELL, LEICHT und HART, LAUT und die Wörter, die man gefunden hat.
-- ▲ ▼ blättert, die Leertaste öffnet „NUR WENN ES SEIN MUSS“, Enter oder Esc schließt. Am Gamepad Stick, A und Y, mit Maus und Finger tippt man darauf.
+- ▲ ▼ blättert (◀ ▶ auch), die Leertaste öffnet „NUR WENN ES SEIN MUSS“, Enter oder Esc schließt. Am Gamepad Stick, A und Y, mit Maus und Finger tippt man darauf.
 
 ### Die erste Minute
 
@@ -174,13 +182,13 @@ Entschieden (E-13). Die Aufnahmen sind zum Anhören gedacht, im Spiel kommt die 
 | Nach LEISE, Heu und Abspann | **Donauwalzer**, ganz, aber sehr leise | Geht dort weiter, wo er stehen geblieben ist | |
 | Im Mai | **Komm, lieber Mai**, Wolfgang Amadeus Mozart | Zum Mitturnen | [anhören](pfeifkonzert-musik/klassisch/12-komm-lieber-mai.mp3) |
 
-- **Gesagt wird davon nichts,** auch nicht, dass etwas fehlt oder wie ein Stück heißt. Erst im Abspann steht: „MUSIK: STRAUSS, HAYDN, ROSSINI, TSCHAIKOWSKI, BRAHMS UND MOZART. GEPFIFFEN HABEN WIR SELBER.“
+- **Gesagt wird davon nichts,** auch nicht, dass etwas fehlt oder wie ein Stück heißt. Erst im Abspann steht: „MUSIK: STRAUSS, HAYDN, ROSSINI, TSCHAIKOWSKI, BRAHMS UND MOZART. GEPFIFFEN HABEN: MUFFIN, BROWNIE.“
 - **Im Bass stehen die Wörter:** auf der Stiege C A F E, am Dachboden bei Brownie C H E F und bei Muffin D A C H. Solange der Bilch wach ist, reißt das Lied genau vor dem letzten Buchstaben ab.
 - **Es tickt nur, wenn die Uhr geht,** also ganz am Anfang und am Schluss.
 - **Pfeifen geht vor.** Sobald man pfeift, geht die Musik auf ein Viertel zurück und kommt zwei Sekunden danach wieder. Summt etwas seine Melodie vor, ist sie still.
 - Der Tonschalter gilt wie überall für Musik und Töne zusammen. Spielen kann man auch ohne.
 - **Rechte:** Alle sechs sind über hundert Jahre tot, die Stücke sind frei. Begleitung und Klang machen wir selbst, fremde Aufnahmen kommen keine vor. Das ist eine Einschätzung, keine Rechtsauskunft.
-- Noten: [stuecke.json](pfeifkonzert-musik/klassisch/stuecke.json), im Format der übrigen Musik. Neu sind im Klangerzeuger eine vierte Stimme für die Klangstäbe, das Weglassen fehlender Töne, das Leiserwerden, ein Stempel und ein Krächzen. Aufnehmen: `uv run konzept/offen/pfeifkonzert-musik/aufnehmen.py`.
+- Noten: [stuecke.json](pfeifkonzert-musik/klassisch/stuecke.json), im Format der übrigen Musik. Neu sind im Klangerzeuger eine vierte Stimme für die Klangstäbe, das Weglassen fehlender Töne, das Leiserwerden, ein Stempel und ein Krächzen. Aufnehmen: `uv run konzept/erledigt/pfeifkonzert-musik/aufnehmen.py`.
 
 ## Wer vorkommt
 
@@ -372,7 +380,7 @@ Das Netz ist schon leicht und schon weich, da hilft kein Pfeifen, und Frau Masch
 
 Ein CAFE. Und das kann man pfeifen: **C-A-F-E**. Hier merkt man zum ersten Mal, dass die Töne Buchstaben sind.
 
-Das Netz geht auf wie ein Vorhang. Frau Masche zupft dabei an zwei Fäden, einmal **LAUT** und einmal **LEISE**. Beides steht danach im Heft.
+Das Netz geht auf wie ein Vorhang. Frau Masche zupft dabei an zwei Fäden, einmal **LAUT** und einmal **LEISE**. Im Heft steht danach LAUT, die Rückseite bleibt leer, bis man sie selbst pfeift.
 
 ## Kapitel 4: Der Dachboden
 
@@ -414,7 +422,7 @@ Pfeift man **C-H-E-F**, steht der Bilch stramm. Brownie nimmt ihm die Laterne ab
 > BILCH: UND WENN ER KOMMT?  
 > BROWNIE: DANN WECK ICH DICH.
 
-Er schläft im Stehen ein. Sie fängt ihn auf. Die Sterne mit dem Gugelhupf stehen bei ihr in der offenen Dachluke. Und dann muss sie leise sein, zum ersten Mal in ihrem Leben, und es ist das Schwerste im ganzen Spiel.
+Er schläft im Stehen ein. Sie fängt ihn auf. Die Sterne mit dem Gugelhupf stehen bei ihr in der offenen Dachluke, groß und hell vor leerem Himmel. Und dann muss sie leise sein, zum ersten Mal in ihrem Leben, und es ist das Schwerste im ganzen Spiel.
 
 ## Schluss: Es ist 18:00
 
@@ -509,7 +517,7 @@ Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 
 ## So könnte es ausschauen
 
-Entwürfe in 320 x 180, dreifach vergrößert, erzeugt mit `python3 konzept/offen/pfeifkonzert-bilder/zeichnen/zeichnen.py`. Unten hängen die acht Klangstäbe, daneben stehen die vier Töne, die man gerade pfeift, ganz rechts liegt das Pfeifheft. Die goldenen Eckerl zeigen, worauf man pfeift.
+Entwürfe in 320 x 180, dreifach vergrößert, erzeugt mit `python3 konzept/erledigt/pfeifkonzert-bilder/zeichnen/zeichnen.py`. Unten hängen die acht Klangstäbe, daneben stehen die vier Töne, die man gerade pfeift, ganz rechts liegt das Pfeifheft. Die goldenen Eckerl zeigen, worauf man pfeift.
 
 | Muffin | Brownie |
 |---|---|
@@ -530,6 +538,14 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 | Stufe 2 (Garten) | Vorspiel und Kapitel 1 mit Brownie, Figurenwahl, erstes Treffen, Gamepad | Lösungstest je Figur. Ein Test zeigt, dass dieselbe Melodie bei beiden anders wirkt |
 | Stufe 3 (Tausch) | Kapitel 2 für beide, zweites Treffen | Lösungstest je Figur. An beiden Orten sieht man, was die andere Figur getan hat |
 | Stufe 4 (Dachboden) | Stiege, Dachboden, beide Schlüsse, die Szene im Mai | Lösungstest je Figur vom Anfang bis zum Schluss, der Zusatz PROBE ist weg |
+
+### Beim Bauen dazugekommen: Dachboden und Schluss
+
+- Der ganze Schluss spielt im Vorzimmer, auch Brownie vor der Dachbodentür und der Jubel: Stiege und Tür sind dort schon zu sehen.
+- Muffin holt das hohe C, bevor die Sterne zusammenrücken. So schaut man ihnen in Ruhe zu.
+- Solange die Sterne laufen, ist die Tür noch zu: Man kann am Dachboden herumgehen, nur noch nicht hinaus.
+- Wer D-A-C-H oder C-H-E-F zu früh pfeift, bekommt eine kleine Antwort (ein Koffer klappert, der Bilch steht stramm und sagt seinen Satz), sonst ändert sich nichts.
+- IM MAI speichert nie. „Von vorn“ in der Pause zeigt dort die Szene noch einmal und löscht nichts. Ob man mit beiden durch war, merkt sich das Spiel getrennt vom laufenden Stand, erst „Alles auf Anfang“ löscht es.
 
 ## Entscheidungen
 

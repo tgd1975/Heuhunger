@@ -1,0 +1,141 @@
+{
+  "name": "GARTEN",
+  "schnee": [["brownie", "DER SCHNEE STEHT!"]],
+  "schnee_nix": [["brownie", "SCHMECKT NACH NIX. NOCH EINE!"]],
+  "vogelhaus": [
+    ["kraehe", "EINTRITT."],
+    ["brownie", "WER IST DA DER CHEF?"],
+    ["kraehe", "WER FRAGT?"],
+    ["brownie", "DIE NEUE!"],
+    ["kraehe", "DAS VOGELHAUS GEHÖRT UNS. DIE KÖRNDLN GEHÖREN UNS."],
+    ["kraehe", "UND DAS DA GEHÖRT UNS AUCH."],
+    ["brownie", "VON WEM HABT IHR DAS?"],
+    ["kraehe", "VON EINEM MIT PATSCHEN. WIR SOLLEN ES GUT VERSTECKEN."],
+    ["kraehe", "WIR VERSTECKEN ES GUT."]
+  ],
+  "platz": [
+    ["kleine-kraehe", "DIE SCHAUT WIE DIE OMA BEIM KARTENSPIELEN."],
+    ["kraehe", "ICH BLEIB."],
+    ["brownie", "JETZT IST PLATZ! ABER HOCH IST ES."]
+  ],
+  "hui": "HUI!",
+  "frisst": [["kleine-kraehe", "HE! DIE FRISST!"]],
+  "leicht": [
+    ["kleine-kraehe", "DIE IST JA GANZ LEICHT."],
+    ["brownie", "NOCH EINMAL!"]
+  ],
+  "ziehen": [
+    ["kraehe", "ZIEHT!"],
+    ["kleine-kraehe", "ICH ZIEH EH!"],
+    ["brownie", "MAMPF."]
+  ],
+  "im_schnee": [
+    ["kraehe", "DAS HAT SO GEHÖRT."],
+    ["spatz", "PFF..."],
+    ["spatz", "PSST! ÜBER EINE KRÄHE LACHT MAN NICHT."]
+  ],
+  "lachen": [
+    ["spatzen", "HIHI! HIHIHI!"],
+    ["kraehe", "AUFHÖREN."],
+    ["spatzen", "HIHIHIHIHI!"],
+    ["kraehe", "DA. NIMM. WAR EH KALT UNTERM FLÜGEL."]
+  ],
+  "kassa": [
+    ["spatz", "EINTRITT!"],
+    ["kleine-kraehe", "SEIT WANN?"],
+    ["spatz", "SEIT GERADE."]
+  ],
+  "eis_oben": [["brownie", "DA STECKT NOCH EINER! IM EIS!"]],
+  "eis_au": [["brownie", "AU! KALT! AU!"]],
+  "gratis": [
+    ["spatz", "EINTRITT!"],
+    ["muffin", "ICH SEH, SIE WAR SCHON DA."],
+    ["spatz", "GEHÖRST DU ZU DER MIT DER NUSS?"],
+    ["muffin", "MEISTENS."],
+    ["spatz", "DANN GRATIS."]
+  ],
+  "bisserl_hoch": [["muffin", "EIN BISSERL HOCH, HAT SIE GESAGT."]],
+  "weiss": [
+    ["muffin", "ICH WEISS, WAS ICH JETZT TUN MUSS."],
+    ["muffin", "ICH WART NOCH, OB MIR WAS ANDERES EINFÄLLT."],
+    ["muffin", "NEIN."]
+  ],
+  "dach": "DACH.",
+  "oben_ende": "WEITER GEHT ES NICHT. GUT.",
+  "entschuldigung": [["bilch", "ENTSCHULDIGUNG."]],
+  "bitte": [["muffin", "BITTE."]],
+  "oben_schoen": [
+    ["spatz", "WAR'S SCHÖN OBEN?"],
+    ["muffin", "ES WAR OBEN."]
+  ],
+  "stupsen": {
+    "brownie": {
+      "flocken": ["NIX.", "WIEDER NIX!", "DIE WAR GUT!"],
+      "spatzen": ["WIR STEHEN AN.", "SEIT 17:55. ES GEHT NIX WEITER."],
+      "spatzen_schnee": ["PFEIF JETZT NUR JA NICHTS LUSTIGES!"],
+      "spatzen_danach": ["WER FRISST, ZAHLT. DU NICHT."],
+      "kraehen": ["EINTRITT.", "DU SCHAUST ZU FREUNDLICH."],
+      "kraehe_gross": ["GEHÖRT UNS."],
+      "kraehen_schnee": ["WIR SITZEN FREIWILLIG."],
+      "kraehen_danach": ["WIR STEHEN AN."],
+      "brett": ["ZU HOCH! VIEL ZU HOCH!"],
+      "koerndln": ["MAMPF. SONNENBLUME!"],
+      "eiszapfen": ["AU! KALT!", "ICH BEISS NOCH EINMAL. ... AU!"]
+    },
+    "muffin": {
+      "flocken_weich": ["HAB ICH MIR GEDACHT."],
+      "flocke": ["DIE HÄLT."],
+      "flocken_hart": ["GEZÄHLT HAB ICH SIE NICHT. LIEBER NICHT."],
+      "eiszapfen_unten": ["DA IST EIN H DRIN. UND VIEL LUFT DRUNTER."],
+      "eiszapfen_oben": ["TOCK. HART."],
+      "spatzen": ["WIR HABEN JETZT KASSA.", "KÖRNDLN ODER WITZE. WIR NEHMEN BEIDES."],
+      "kraehen": ["DIE MIT DER NUSS. KOMMT DIE WIEDER?", "FRAGEN DARF MAN JA."],
+      "vogelhaus": ["EIN DACH. ABER BESETZT."],
+      "luke": ["OFFEN. WIE ALLES HIER."],
+      "luke_danach": ["DA IST KEINER. DAS SAGT ER AUCH."],
+      "fussspuren": ["SOGAR DER HELM IST DRAUF."]
+    }
+  },
+  "pfeifen": {
+    "brownie": {
+      "kraehen.auf": "WIR SIND MUNTER. SEHR.",
+      "kraehen.zu": "WER AUFPASST, DEM FÄLLT KEIN AUGE ZU.",
+      "kraehen.hell": "ICH FIND DAS NICHT LUSTIG.",
+      "kraehen.finster": "MEINE MUTTER HAT FINSTERER GESCHAUT.",
+      "kraehen.leicht": "NOCH EINMAL!",
+      "kraehen.schwer": "WIR WOLLTEN EH NICHT WEG.",
+      "schnee.auf": "AUFSTEHEN? ICH SITZ GRAD SO GUT.",
+      "schnee.hell": "ICH LACH NICHT. UND DIE DORT AUCH NICHT.",
+      "schnee.sonst": "WIR HABEN PAUSE.",
+      "spatzen.hell": "NICHT, SOLANG DIE HERSCHAUEN.",
+      "spatzen.finster": "NOCH EINE KRÄHE!",
+      "spatzen.auf": "WIR STEHEN SCHON.",
+      "spatzen.zu": "NICHT! SONST FRIER ICH AN!",
+      "spatzen.leicht": "DAS KÖNNEN WIR SELBER.",
+      "spatzen.schwer": "SCHAUT NOCH WER HERAUS?",
+      "selbst.schwer": "UFF! SO KOMM ICH NIE HINAUF!",
+      "selbst.besetzt": "BESETZT.",
+      "selbst.tock": "TOCK!",
+      "kalt": "DAS HAT KEINEN HUNGER!"
+    },
+    "muffin": {
+      "flocken.weich": "WEICHER GEHT ES NICHT.",
+      "flocken.weich_hart": "DIE BLEIBEN SO. ICH MUSS JA NOCH HINUNTER.",
+      "flocken.leicht": "NOCH HÖHER BRAUCH ICH SIE NICHT.",
+      "flocken.schwer": "EINE VON VIELEN.",
+      "flocken.hell": "SCHÖN. HILFT ABER NICHT.",
+      "flocken.auf": "OFFEN IST ES HIER GENUG.",
+      "unten.weich": "ZU WEIT WEG. LEIDER.",
+      "unten.hart": "NOCH HÄRTER. DANKE, ICH.",
+      "unten.leicht": "DER IST ANGEFROREN.",
+      "unten.schwer": "NICHT, WENN ICH DRUNTER STEH.",
+      "oben.hart": "DAS WAR ER SCHON.",
+      "oben.auf": "EIN EISZAPFEN HAT KEINE TÜR.",
+      "oben.schwer": "DA UNTEN STEHEN SPATZEN.",
+      "oben.leicht": "DER IST ANGEFROREN.",
+      "vogelhaus.leicht": "HE! DIE KASSA!",
+      "vogelhaus.hell": "DIE HABEN KEINE LAMPE.",
+      "voegel": "DIE SCHAUEN MICH NUR AN."
+    }
+  }
+}

@@ -192,6 +192,10 @@ Spielt man Muffin, sagt er beim Spalt:
 > MUFFIN: DACH.  
 > MUFFIN: DACH.
 
+(Oben am Ende der Flocken, wenn er noch weiter will.)
+
+> MUFFIN: WEITER GEHT ES NICHT. GUT.
+
 (Oben WEICH auf den Eiszapfen: Er wird Gatsch, das H fällt in den Schnee. In der Luke steht der Bilch mit der Schlafhaube.)
 
 > BILCH: ENTSCHULDIGUNG.  
@@ -529,7 +533,7 @@ Dann bei beiden:
 > BILCH: UND WENN ER KOMMT?  
 > BROWNIE: DANN WECK ICH DICH.
 
-(Er schläft im Stehen ein, sie fängt ihn auf. Die Sterne stehen in der offenen Luke. Sie nimmt das hohe C. Ab jetzt sind ihre Sprechblasen kleiner, und bis zum Heu fehlt das Rufzeichen.)
+(Er schläft im Stehen ein, sie fängt ihn auf. Die Sterne stehen in der offenen Luke: Der Himmel dort wird zuerst leer und dunkel, erst dann rücken neue hell zusammen, und nachher bleiben ein paar wenige. Sie nimmt das hohe C. Ab jetzt sind ihre Sprechblasen kleiner, und bis zum Heu fehlt das Rufzeichen.)
 
 > BROWNIE: PSST.
 
@@ -543,6 +547,8 @@ Dann bei beiden:
 | Das hohe C | „DARAUF LIEGT WER.“ | „DAS IST SEIN POLSTER.“ |
 | Laterne | „DIE BRENNT SCHON LANG.“ | „DIE GIBT ER NICHT HER!“ |
 | Luke | „ALLES OFFEN. DAS KANN NIX WERDEN.“ | „DA FLIEGT MAN JA HINAUS!“ |
+| Laterne, wenn sie aus ist | „AUS IST AUS.“ | – |
+| Luke, wenn sie zu ist | „ZU. SO GEHÖRT DAS.“ | – |
 | Koffer | „LEER. ABER GUT GEBAUT.“ | „DA PASST VIEL HEU HINEIN!“ |
 | Schirme | „LAUTER KLEINE ... HM.“ | „DAMIT KANN MAN FECHTEN!“ |
 | Zelt | „FRÜHER WAR DAS EIN URLAUB.“ | „RIECHT NACH SOMMER!“ |
@@ -562,6 +568,7 @@ Dann bei beiden:
 | Muffin, Zelt | AUF | Es bläht sich und fällt zusammen | „ALLEIN STEHT DAS NICHT.“ |
 | Muffin, Bilch | alle | – | Bilch: „HÜBSCH. NOCH EINMAL?“ |
 | Muffin, Luke | ZU, schon zu | – | „ZU IST SIE SCHON.“ |
+| Muffin, Luke | AUF, wenn sie zu ist | – | „NEIN. DIE BLEIBT JETZT ZU.“ |
 | Brownie, sie selbst, vor CHEF | FINSTER | Sie schaut sehr streng | Bilch: „STRENG BIN ICH SELBER.“ |
 | Brownie, Bilch | AUF | – | Bilch: „DAS KANN ICH SCHON.“ |
 | Brownie, Bilch | HELL | Er lacht kurz und hält sich den Kopf | Bilch: „DAS WAR SCHÖN. JETZT BIN ICH NOCH MÜDER.“ |
@@ -666,25 +673,29 @@ Regeln wie in den ersten Texten: der erste nach zwei Fehlversuchen oder 45 Sekun
 
 | Kennung, wer | Erster | Zweiter | Im Pfeifheft |
 |---|---|---|---|
+| Brownie: zum Vogelhaus, vor der Begrüßung | „BEIM VOGELHAUS IST WAS LOS!“ | „DA SITZEN WELCHE! GANZ LINKS!“ | GEH IM GARTEN NACH LINKS ZUM VOGELHAUS. |
 | Brownie: FINSTER auf die Krähen | „ICH KANN AUCH ANDERS SCHAUEN!“ | „WIE DIE KERZE, NUR VERKEHRT!“ | STELL DICH ZUM VOGELHAUS. PFEIF HELL RÜCKWÄRTS. |
 | Brownie: LEICHT auf sich | „DEM SPATZEN GEHT DAS SO LEICHT.“ | „WAS DER KANN, PFEIF ICH MIR AUCH VOR!“ | HÖR DEM SPATZEN ZU. STELL DICH UNTERS VOGELHAUS, WÄHL DICH SELBST UND PFEIF LEICHT. |
 | Brownie: SCHWER auf sich | „MICH HEBT KEINER MEHR HINAUS!“ | „DAS LEICHTE HAT JA EINE RÜCKSEITE!“ | HUPF WIEDER HINAUF. PFEIF OBEN LEICHT RÜCKWÄRTS. |
-| Brownie: HELL auf die Spatzen | Spatz: „PFEIF JETZT NUR JA NICHTS LUSTIGES!“ | „MUFFIN HAT AUCH LACHEN MÜSSEN!“ | STELL DICH ZU DEN SPATZEN. PFEIF HELL. |
+| Brownie: HELL auf die Spatzen (Sätze nur im Garten und im Vorzimmer) | Spatz: „PFEIF JETZT NUR JA NICHTS LUSTIGES!“ | „MUFFIN HAT AUCH LACHEN MÜSSEN!“ | STELL DICH ZU DEN SPATZEN. PFEIF HELL. |
 | Beide: Stab in die Uhr | „AB IN DIE UHR DAMIT.“ | „DER HAKEN IST NOCH FREI.“ | STUPS DIE UHR IM VORZIMMER AN. |
 | Muffin: hinaus | „DURCH DEN SPALT. ES HILFT JA NIX.“ | „UNTERM FENSTER, GANZ LINKS.“ | GEH IM VORZIMMER GANZ NACH LINKS. |
 | Brownie: hinunter | „FORMULARE! DIE KOST ICH!“ | „DIE KELLERTÜR IST EH OFFEN!“ | GEH DURCH DIE KELLERTÜR. |
 | Muffin: HART auf die Flocken | „EINE HÄLT.“ | „DAS EIS SUMMT. DEN FLOCKEN SUMMT KEINER WAS.“ | HÖR DEM EISZAPFEN ZU. STELL DICH ZU DEN FLOCKEN. PFEIF HART. |
 | Muffin: hinaufsteigen | „ES IST NUR SCHNEE. HOHER SCHNEE.“ | „ICH SCHAU EINFACH NICHT HINUNTER.“ | GEH ÜBER DIE FLOCKEN NACH RECHTS HINAUF. |
 | Muffin: WEICH auf das Eis | „GATSCH WÄR MIR LIEBER.“ | „HART. UND JETZT DAS GANZE RÜCKWÄRTS.“ | STELL DICH OBEN ZUM EISZAPFEN. PFEIF HART RÜCKWÄRTS. |
-| Muffin: H holen | „ES LIEGT UNTEN. ICH BIN OBEN.“ | „HINUNTER IST AUCH EIN WEG.“ | GEH HINUNTER UND STUPS DAS H AN. |
+| Muffin: H holen, oben auf den Flocken | „ES LIEGT UNTEN. ICH BIN OBEN.“ | „HINUNTER IST AUCH EIN WEG.“ | GEH HINUNTER UND STUPS DAS H AN. |
+| Muffin: H holen, unten | „DAS H LIEGT IM SCHNEE.“ | „UNTERM EISZAPFEN. WO DENN SONST.“ | STUPS DAS H UNTERM EISZAPFEN AN. |
 | Brownie: Asseln wecken | „DA SCHLÄFT WER IM DIENST!“ | „AUFSTEHEN SOLLEN DIE!“ | STELL DICH ZU DEN SCHLAFENDEN ASSELN. PFEIF C E D E. |
 | Brownie: WEICH auf die Oberassel | „DAS LIED HAT EINE RÜCKSEITE!“ | „DIE IST SO HART! ICH PFEIF IHR DAS GEGENTEIL!“ | HÖR DER OBERASSEL BEIM STEMPELN ZU. PFEIF ES RÜCKWÄRTS. |
 | Beide: hinauf | Muffin: „ZULETZT IST JETZT.“ Brownie: „HINAUF! ENDLICH!“ | Muffin: „ACHT STUFEN.“ Brownie: „DIE STIEGE! DA!“ | GEH IM VORZIMMER GANZ NACH RECHTS. |
+| Beide: auf der Stiege, vor Frau Masches Frage | Muffin: „DA OBEN BRENNT LICHT.“ Brownie: „DA OBEN BRENNT LICHT!“ | Muffin: „ACHT STUFEN. ICH ZÄHL SIE EINZELN.“ Brownie: „HINAUF! BIS WER WAS SAGT!“ | GEH DIE STIEGE GANZ HINAUF. |
 | Beide: CAFE | Muffin: „WIE SCHREIBT MAN CAFE?“ Brownie: „WIE SCHREIBT MAN CAFE?!“ | Muffin: „DIE STUFEN HABEN BUCHSTABEN. DIE TÖNE AUCH.“ Brownie: „C HAB ICH! A HAB ICH AUCH!“ | PFEIF C A F E. |
 | Muffin: Bilch, FINSTER | „BEI DEM LICHT KÖNNT ICH AUCH NICHT.“ | „DIE LATERNE. ZUERST DIE LATERNE.“ | STELL DICH ZUR LATERNE. PFEIF HELL RÜCKWÄRTS. |
 | Muffin: Bilch, ZU | „ES ZIEHT.“ | „OBEN IST NOCH WAS OFFEN.“ | STELL DICH UNTER DIE LUKE. PFEIF E D E C. |
 | Muffin: Bilch, WEICH | „DAS NEST KNARRT.“ | „AUF GEFRORENEN SOCKEN SCHLÄFT KEINER.“ | STELL DICH ZUM NEST. PFEIF HART RÜCKWÄRTS. |
 | Brownie: Bilch, FINSTER, ZU, WEICH | „WAS KANN ICH NOCH ALLES?“ | „ICH PFEIF IHM MEIN GANZES HEFT VOR!“ | STELL DICH ZUM BILCH. PFEIF RÜCKWÄRTS: HELL, AUF UND HART. DIE REIHENFOLGE IST EGAL. |
+| Beide: die Dachbodentür (nach CAFE) | Muffin: „DA IST LICHT UNTER DER TÜR.“ Brownie: „DA IST LICHT UNTER DER TÜR!“ | Muffin: „EINMAL STUPSEN, DANN BIN ICH DRIN. LEIDER.“ Brownie: „DIE TÜR! DA MUSS ICH DURCH!“ | STUPS DIE TÜR OBEN AUF DER STIEGE AN. |
 | Muffin: DACH | „MIR HAT EIN HUT GEREICHT.“ | „WAS SAG ICH DEN GANZEN TAG?“ | PFEIF D A C H. |
 | Brownie: CHEF | „NACH DEM FRAG ICH SCHON DEN GANZEN TAG!“ | „VIER BUCHSTABEN HAT DER!“ | PFEIF C H E F. |
 | Beide: das hohe C in die Uhr | „AB IN DIE UHR DAMIT.“ | „DER LETZTE HAKEN.“ | STUPS DIE UHR IM VORZIMMER AN. |

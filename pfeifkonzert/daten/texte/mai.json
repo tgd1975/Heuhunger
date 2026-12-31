@@ -1,0 +1,10 @@
+{
+  "name": "IM MAI",
+  "behalt": ["muffin", "BEHALT IHN."],
+  "frage": [
+    ["bilch", "WAR WER DA?"],
+    ["brownie", "NEIN. ICH HAB AUFGEPASST."]
+  ],
+  "morgen": ["bilch", "GUTEN MORGEN! WER TURNT MIT?"],
+  "zu": ["brownie", "WIE GEHT DIE MELODIE FÜR ZU?"]
+}
