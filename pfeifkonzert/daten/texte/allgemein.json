@@ -24,6 +24,7 @@
       "brownie": ["BROWNIE, KRIEGERIN:", "AUF SIE HÖRT JEDER MAGEN."]
     },
     "weiter_in": "WEITER: {raum}",
+    "neu_mit": { "muffin": "NEU: SEINE GESCHICHTE", "brownie": "NEU: IHRE GESCHICHTE" },
     "alles": "ALLES AUF ANFANG",
     "mai": "IM MAI",
     "inzwischen": {

@@ -8,6 +8,10 @@
     "muffin": ["AM TISCH LIEGT WAS BLAUES.", "EINE ECKE WÜRDE REICHEN."],
     "brownie": ["AM TISCH LIEGT WAS BLAUES!", "ZIEH AN DER ECKE!"]
   },
+  "ins-vorzimmer": {
+    "muffin": ["UNTERM HUT GEHT ES AUCH OHNE TISCH.", "LINKS STEHT DIE TÜR OFFEN. LEIDER."],
+    "brownie": ["WAS IST EIGENTLICH HINTER DER TÜR?", "LINKS IST OFFEN! NIX WIE HINAUS!"]
+  },
   "klangstaebe": {
     "muffin": ["DAS GLÄNZT JA.", "EINMAL STUPSEN SCHADET NICHT."],
     "brownie": ["DAS GLÄNZT JA!", "DA STUPS ICH HIN!"]
