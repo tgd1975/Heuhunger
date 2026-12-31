@@ -322,7 +322,9 @@ Gewürfelt werden diese Wörter nie, sonst wäre die Überraschung weg. Wer auf 
 
 ## Kommt man drauf?
 
-In der Erzählung reicht eine Andeutung. Im Spiel braucht jedes Rätsel eine Spur, sonst bleibt man hängen. Die Tabelle folgt dem Skill `schwierigkeit`: Links steht, woher man das Nötige kennt, dann, was man am Ort sieht und hört, ganz rechts, was die Figur sagt, wenn man nach zwei Fehlversuchen oder 45 Sekunden nicht weiter ist (Startwerte). Danach wird es noch zweimal deutlicher, bis zur Lösung.
+In der Erzählung reicht eine Andeutung. Im Spiel braucht jedes Rätsel eine Spur, sonst bleibt man hängen. Die Tabelle folgt dem Skill `schwierigkeit`: Links steht, woher man das Nötige kennt, dann, was man am Ort sieht und hört, ganz rechts, was die Figur sagt, wenn man nach zwei Fehlversuchen oder 45 Sekunden nicht weiter ist (Startwerte). Wer danach immer noch hängt, bekommt nach derselben Zeit einen zweiten, deutlicheren Satz. Mehr kommt nicht von selbst: Die ganze Lösung steht nur im Pfeifheft, hinten unter „NUR WENN ES SEIN MUSS“, und zwar immer für das Rätsel, bei dem man gerade ist. Nachschauen kostet nichts.
+
+Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 
 | Wer, wo | Zu tun | Schon gelernt | Spuren am Ort | Wer hängt, hört |
 |---|---|---|---|---|
@@ -394,7 +396,7 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 ## Entscheidungen
 
-Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung und Zahlen, wie schwer es sein soll und ob die Hinweise von selbst kommen, dazu das Urteil über die Bilder.
+Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung und Zahlen, dazu das Urteil über die Bilder.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -404,3 +406,5 @@ Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steu
 | E-4 (Titel) | Wie heißt es? | **Pfeifkonzert**, statt „Fünf vor sechs“ oder „Auf dem letzten Loch“ |
 | E-5 (Ton) | Darf es ein bisserl traurig sein? Der Gugelhupf kommt nicht wieder, und der Bilch hat auf ihn gewartet | **Ja**, aber niemand spricht es aus |
 | E-6 (Amt) | Eine Verbeugung vor dem „Haus, das Verrückte macht“ aus Asterix? | **Ja, etwas wie „Antrag A 38“.** Beiläufig: Gelbes Formular, und Brownie will nur das A. Asterix wird im Spiel nicht genannt |
+| E-7 (Schwierigkeit) | Wie schwer soll es sein? | **Gemütlich.** Man darf grübeln, aber niemand bleibt hängen |
+| E-8 (Hinweise) | Kommen Hinweise von selbst? | **Die kleinen ja, die ganze Lösung nur, wenn man im Pfeifheft nachschaut** |
