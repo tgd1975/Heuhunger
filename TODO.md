@@ -1,6 +1,6 @@
 # Offene Punkte
 
-Nächste Kennung: TD-19
+Nächste Kennung: TD-20
 
 Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum. *(Chat)*`. Kennungen zählen hinauf und werden nie wiederverwendet, beim Anlegen die nächste freie oben nachziehen. Erledigtes abhaken, Datum in eckigen Klammern ans Ende, dann unter „Erledigt“, das Neueste oben. Nichts löschen.
 
@@ -8,6 +8,10 @@ Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum.
 
 - [ ] TD-17 - **Zoom am iPhone probieren:** [Saustall! in der Vorschau](https://tgd1975.github.io/MuffinUndBrownie/vorschau/saustall/), schnell auf die Knöpfe tippen, auch daneben und mit zwei Daumen – das Verhalten von Safari lässt sich am Computer nicht nachstellen. *(Zoom)*
 - [ ] TD-18 - **Querformat am echten Handy probieren:** [Heuhunger in der Vorschau](https://tgd1975.github.io/MuffinUndBrownie/vorschau/heuhunger/) hochkant öffnen, dann drehen. Am Android-Handy auch mit Drehsperre auf „Quer machen!“ tippen – Sperre und Drehen lassen sich am Computer nur nachstellen. *(Querformat)*
+
+## Pfeifkonzert
+
+- [ ] TD-19 - **Pfeifkonzert, alle Stufen auf einmal:** beide Figuren von der Küche bis zum Mai, dann Release, Konzept in [konzept/offen/pfeifkonzert.md](konzept/offen/pfeifkonzert.md). *(Pfeifkonzert)*
 
 ## Erledigt
 

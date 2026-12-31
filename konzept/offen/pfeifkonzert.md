@@ -1,6 +1,6 @@
 # Konzept: Pfeifkonzert
 
-Stand: 2026-12-31 · Status: **in Diskussion** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
+Stand: 2026-12-31 · Status: **in Umsetzung (alle Stufen auf einmal)** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
 
 Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md), der Wortlaut für die ersten Räume steht in den [Texten](pfeifkonzert-texte.md). Die Zahlen sind Startwerte, die Bilder Entwürfe.
 
@@ -153,7 +153,7 @@ Beide fragen einmal nach, vorgewählt ist NEIN. In der Probe gibt es nur Muffin,
 
 ## Musik
 
-Ein Vorschlag, die Stücke sind Entwürfe zum Anhören. Aufgenommen sind sie mit dem Klangerzeuger der Spiele, klingen dort also genauso, nur leiser.
+Entschieden (E-13). Die Aufnahmen sind zum Anhören gedacht, im Spiel kommt die Musik aus den Noten. Aufgenommen sind sie mit dem Klangerzeuger der Spiele, klingen dort also genauso, nur leiser.
 
 **Es sind Stücke großer Komponisten,** und zwar solche, die man kennt, auch wenn man nicht weiß, woher. Dann hört man nämlich sofort, wenn etwas fehlt.
 
@@ -181,7 +181,6 @@ Ein Vorschlag, die Stücke sind Entwürfe zum Anhören. Aufgenommen sind sie mit
 - Der Tonschalter gilt wie überall für Musik und Töne zusammen. Spielen kann man auch ohne.
 - **Rechte:** Alle sechs sind über hundert Jahre tot, die Stücke sind frei. Begleitung und Klang machen wir selbst, fremde Aufnahmen kommen keine vor. Das ist eine Einschätzung, keine Rechtsauskunft.
 - Noten: [stuecke.json](pfeifkonzert-musik/klassisch/stuecke.json), im Format der übrigen Musik. Neu sind im Klangerzeuger eine vierte Stimme für die Klangstäbe, das Weglassen fehlender Töne, das Leiserwerden, ein Stempel und ein Krächzen. Aufnehmen: `uv run konzept/offen/pfeifkonzert-musik/aufnehmen.py`.
-- Der erste Entwurf mit selbst geschriebenen Stücken liegt zum Vergleich noch in [pfeifkonzert-musik/](pfeifkonzert-musik/), bis das entschieden ist.
 
 ## Wer vorkommt
 
@@ -534,7 +533,7 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 ## Entscheidungen
 
-Entschieden am 2026-12-31. Offen sind die Musik und der Wortlaut der ersten Räume, beides liegt als Vorschlag da.
+Entschieden am 2026-12-31. Offen ist nichts mehr.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -550,3 +549,6 @@ Entschieden am 2026-12-31. Offen sind die Musik und der Wortlaut der ersten Räu
 | E-10 (Steuerung) | Hingehen, stupsen, pfeifen, und die Töne tippt man als Buchstaben? | **Ja, passt** |
 | E-11 (Von vorn) | Kann man wieder von vorn anfangen? | **Ja, das muss möglich sein.** Je Figur oder alles zusammen |
 | E-12 (Sternbild) | Was passiert, wenn der Bilch schläft? | **Die Sterne werden zu einem Gugelhupf, blinken ein wenig und verschwinden ins All.** Ohne Worte |
+| E-13 (Musik) | Eigene Stücke oder klassische? | **Stücke großer Komponisten**, Auswahl wie im Abschnitt „Musik“ |
+| E-14 (Texte) | Passt der Wortlaut? | **Ja.** Was noch fehlt, wird im selben Ton geschrieben |
+| E-15 (Auf einmal) | Zuerst eine Probe? | **Nein, alles auf einmal umsetzen und veröffentlichen.** Der Zusatz PROBE und „FORTSETZUNG FOLGT“ entfallen |

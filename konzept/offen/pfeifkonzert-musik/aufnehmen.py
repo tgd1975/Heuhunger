@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["playwright"]
 # ///
-"""Nimmt die Entwürfe aus stuecke.json und klassisch/stuecke.json als MP3 auf, mit dem Klangerzeuger aus gemeinsam/ton: uv run aufnehmen.py [name ...]
+"""Nimmt die Entwürfe aus klassisch/stuecke.json als MP3 auf, mit dem Klangerzeuger aus gemeinsam/ton: uv run aufnehmen.py [name ...]
 
 Braucht npm install, Chrome oder Chromium und ffmpeg. Prüft vorher Taktlängen und Töne.
 """
@@ -24,16 +24,6 @@ FOLGE = "CDEFGAB"
 
 # Name: (Stück, wie viele Klangstäbe hängen, Zusätze), hintereinander aufgenommen
 AUFNAHMEN = {
-    "1-fuenf-vor-sechs": [("fuenf-vor-sechs", 8, {})],
-    "2-fuenf-vor-sechs-drei-toene": [("fuenf-vor-sechs", 3, {"tempo": 100, "ohne": ["schlagwerk"]})],
-    "3-fuenf-vor-sechs-sieben-toene": [("fuenf-vor-sechs", 7, {"tempo": 108, "ohne": ["schlagwerk"]})],
-    "4-parteienverkehr-muffin": [("parteienverkehr", 3, {})],
-    "5-parteienverkehr-brownie": [("parteienverkehr", 5, {})],
-    "6-eintritt": [("eintritt", 5, {})],
-    "7-masche-fuer-masche": [("masche-fuer-masche", 7, {})],
-    "8-siebenschlaefer-muffin": [("siebenschlaefer-muffin", 7, {}), ("eingeschlafen", 7, {})],
-    "9-siebenschlaefer-brownie": [("siebenschlaefer-brownie", 7, {}), ("eingeschlafen", 7, {})],
-    "10-im-mai": [("fuenf-vor-sechs", 8, {"tempo": 216, "melodie": "puls", "schlagwerk": ["k:4 s:4 s:4", "k:4 s:4 s:2 s:2"] * 8})],
     # „bis“ hört nach so vielen Takten auf, „stille“ hängt leere an
     "klassisch/1-donauwalzer": [("donauwalzer", 8, {})],
     "klassisch/2-donauwalzer-bleibt-stehen": [("donauwalzer", 8, {"bis": 7, "stille": 3})],
@@ -50,19 +40,14 @@ AUFNAHMEN = {
 }
 
 
-def pruefe(stuecke, eigene):
+def pruefe(stuecke):
     for name, s in stuecke.items():
         for stimme in STIMMEN + (("klangstaebe",) if "klangstaebe" in s else ()):
             assert len(s[stimme]) == len(s["akkorde"]), f"{name}/{stimme}: {len(s[stimme])} Takte"
             for i, takt in enumerate(s[stimme], 1):
                 laenge = sum(int(n.split(":")[1]) for n in takt.split())
                 assert laenge == s["takt"], f"{name}/{stimme} Takt {i}: {laenge} statt {s['takt']}"
-                if stimme == "schlagwerk" or not eigene:
-                    assert stimme != "klangstaebe" or all(re.match(r"-|[A-GC]5|C6", n) for n in takt.split()), f"{name} Takt {i}: kein Klangstab"
-                    continue
-                for ton in re.findall(r"([A-G][#b]?\d):", takt):
-                    assert len(ton) == 2, f"{name}: {ton} ist kein Klangstab"
-                    assert ton != "C6" or (name == "fuenf-vor-sechs" and i == len(s[stimme])), f"{name} Takt {i}: hohes C"
+                assert stimme != "klangstaebe" or all(re.match(r"-|[A-G]5|C6", n) for n in takt.split()), f"{name} Takt {i}: kein Klangstab"
 
 
 def mit_loechern(stueck, haengen, zusatz):
@@ -70,9 +55,7 @@ def mit_loechern(stueck, haengen, zusatz):
     da = {t for t in FOLGE[:haengen]}
     def takt(text):
         return " ".join(n if n[0] == "-" or (n[0] in da and (haengen == 8 or not n.startswith("C6"))) else "-:" + n.split(":")[1] for n in text.split())
-    # Bei den klassischen Stücken fehlen nur die Töne der Klangstäbe, bei den eigenen alle
-    loechrig = ("klangstaebe",) if "von" in stueck else STIMMEN[:3]
-    neu = {**stueck, **{s: [takt(t) for t in stueck[s]] for s in loechrig if s in stueck}}
+    neu = {**stueck, **{s: [takt(t) for t in stueck[s]] for s in ("klangstaebe",) if s in stueck}}
     neu["tempo"] = zusatz.get("tempo", stueck["tempo"])
     neu["schlagwerk"] = zusatz.get("schlagwerk", stueck["schlagwerk"])
     if "melodie" in zusatz:
@@ -138,14 +121,12 @@ def finde_vite():
 
 
 def main():
-    eigene = json.loads((HIER / "stuecke.json").read_text())
     klassisch = json.loads((HIER / KLASSISCH / "stuecke.json").read_text())
-    pruefe(eigene["stuecke"], True)
-    pruefe(klassisch["stuecke"], False)
+    pruefe(klassisch["stuecke"])
     haus = json.loads((WURZEL / "gemeinsam/daten/musik.json").read_text())
-    orchester = {"instrumente": {**haus["instrumente"], **eigene["instrumente"], **klassisch["instrumente"]},
+    orchester = {"instrumente": {**haus["instrumente"], **klassisch["instrumente"]},
                  "schlagwerk": {**haus["schlagwerk"], **klassisch["schlagwerk"]}}
-    stuecke = {**eigene["stuecke"], **klassisch["stuecke"]}
+    stuecke = klassisch["stuecke"]
     with tempfile.TemporaryDirectory() as ort, sync_playwright() as spiel:
         (Path(ort) / "einstieg.ts").write_text(EINSTIEG % {"ton": WURZEL / "gemeinsam/ton"})
         (Path(ort) / "bauen.mjs").write_text(BAUEN % {"vite": finde_vite(), "ort": ort})
