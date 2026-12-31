@@ -82,6 +82,8 @@ export class Spieleingabe {
     this.geraet = 'tastatur';
     if (pfeil && (ev.code === 'ArrowLeft' || ev.code === 'ArrowRight')) this.pfeile.add(ev.code);
     if (ev.repeat) return;
+    // Im offenen Heft blättern auch die Pfeile zur Seite, gegangen wird dort nicht.
+    if (pfeil && this.heftOffen && this.pfeile.has(ev.code)) e = { blaettern: ev.code === 'ArrowLeft' ? -1 : 1 };
     if (ev.code === 'Escape' && this.heftOffen) e = { heft: true };
     else if (ev.code === 'Escape' || taste === 'p') this.pause = true;
     if (e) this.gib(e);
@@ -104,6 +106,7 @@ export class Spieleingabe {
       if (hier) continue;
       if (x < -STICK || unten(14)) stick = -1;
       else if (x > STICK || unten(15)) stick = 1;
+      if (stick) jetzt.add(stick < 0 ? 'links' : 'rechts');
       if (y < -STICK) jetzt.add('oben');
       if (y > STICK) jetzt.add('unten');
     }
@@ -133,5 +136,6 @@ export class Spieleingabe {
     else if (knopf === '3') this.gib({ heft: true });
     else if (knopf === 'oben' || knopf === '12') this.gib({ naechstesZiel: -1 });
     else if (knopf === 'unten' || knopf === '13') this.gib({ naechstesZiel: 1 });
+    else if (this.heftOffen && (knopf === 'links' || knopf === 'rechts')) this.gib({ blaettern: knopf === 'links' ? -1 : 1 });
   }
 }

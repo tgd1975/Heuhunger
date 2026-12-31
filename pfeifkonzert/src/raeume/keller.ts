@@ -256,7 +256,7 @@ export const keller: Raum = {
   finster: (w) => !hell(w),
   musik: (w) => (hell(w) ? 'keller-muffin' : 'keller-muffin-finster'),
 
-  grenzen: (w) => [20, schwebt(w) ? daten.breite - 16 : w.dingDaten('berg').x - 22],
+  grenzen: (w) => [20, schwebt(w) ? daten.breite - 22 : w.dingDaten('berg').x - 22],
 
   anDerGrenze(w, seite) {
     if (seite === -1) w.wechsle('vorzimmer');

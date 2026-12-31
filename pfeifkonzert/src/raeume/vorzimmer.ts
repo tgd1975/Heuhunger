@@ -116,7 +116,7 @@ function stupseUhr(w: Welt): Szene | void {
   const haengen = STAEBE.filter((s) => w.geloest(s)).length;
   if (haengen === 0) w.sprich(w.wer, T.stupsen.muffin.uhr[0]);
   else if (haengen <= 3) w.sprich(w.wer, T.stupsen.muffin.uhr_drei[0]);
-  else w.sprich(w.wer, ALLGEMEIN.ueberall.muffin.schon[0]);
+  else w.sprich(w.wer, T.stupsen.muffin.uhr_mehr[0]);
 }
 
 /** Vom Vorzimmer in den Garten: nur Brownie, und erst wenn alles gelernt ist. */
