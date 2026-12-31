@@ -1,8 +1,8 @@
 # Pfeifkonzert: Texte für Küche, Vorzimmer und Keller
 
-Stand: 2026-12-31 · gehört zum [Konzept](pfeifkonzert.md) · Entwurf
+Stand: 2026-12-31 · gehört zum [Konzept](pfeifkonzert.md)
 
-Das ist alles, was man in der Probe (Stufe 1, Muffin) zu lesen bekommt. Für Brownie stehen Küche und Vorzimmer schon da, ihr Garten und ihr Keller kommen mit den Stufen 2 und 3.
+Vorspiel, Küche und Vorzimmer für beide, dazu Muffins Keller. Alles Weitere steht in den [zweiten Texten](pfeifkonzert-texte-2.md).
 
 - Eine Sprechblase hat höchstens drei Zeilen zu 26 Zeichen.
 - „ / “ zwischen zwei Sprüchen heißt: Der zweite kommt beim nächsten Mal.
@@ -28,9 +28,9 @@ Der Aktenberg versperrt den Weg zur Ladenwand. Die Asseln hinter den Schaltern h
 |---|---|
 | Titel, erstes Mal | ANFANGEN |
 | Titel, mit Spielstand | WEITER · VON VORN |
-| Figurenwahl (ab Stufe 2) | MUFFIN, MAGIER: AUF IHN HÖRT JEDE LADE. · BROWNIE, KRIEGERIN: AUF SIE HÖRT JEDER MAGEN. |
+| Figurenwahl | MUFFIN, MAGIER: AUF IHN HÖRT JEDE LADE. · BROWNIE, KRIEGERIN: AUF SIE HÖRT JEDER MAGEN. |
 | Figurenwahl, mit Spielstand | Unter der Figur: WEITER: KELLER · VON VORN. Ganz unten klein: ALLES AUF ANFANG |
-| Pause | WEITER · VON VORN · FIGUR WÄHLEN (in der Probe: ZUM TITEL) |
+| Pause | WEITER · VON VORN · FIGUR WÄHLEN |
 | Frage bei VON VORN | MUFFIN NOCH EINMAL VON VORN? SEIN HEFT IST DANN LEER. · NEIN · JA, VON VORN |
 | Frage bei ALLES AUF ANFANG | BEIDE NOCH EINMAL VON VORN? DANN IST ES WIEDER ZUM ERSTEN MAL 17:55. · NEIN · JA, ALLES |
 
@@ -115,7 +115,7 @@ Ab hier spielt man. Wer zur Vorzimmertür will, kommt nur bis zum Ende vom Tisch
 | | HELL | – | „DIE OMA HAT KEINEN SCHALTER.“ |
 | | LEICHT | Ihre Patschen heben sich einen Finger hoch, samt Oma | „GANZ VORSICHTIG WIEDER HINUNTER.“ |
 | | SCHWER | – | „SO WAS SAGT MAN NICHT ÜBER DIE OMA.“ |
-| Brownie (ab Stufe 2) | LEICHT | Die Nussschale schwebt davon, sie springt nach | Brownie: „HE! MEIN HELM!“ |
+| Brownie | LEICHT | Die Nussschale schwebt davon, sie springt nach | Brownie: „HE! MEIN HELM!“ |
 | | SCHWER | Die Nussschale rutscht ihr über die Augen | Brownie: „WER HAT DAS LICHT ABGEDREHT?“ |
 | | sonst | – | Brownie: „ICH BIN KEINE LADE!“ |
 
@@ -334,18 +334,11 @@ Eine trägt weiter Akten und summt. Stupst man sie an:
 | | LEICHT | Sie wackelt stärker | „SIE HÄNGT AM KASTEN.“ |
 | Oberassel | alle | – | „SIE HÖRT MICH. SIE TUT NUR NIX.“ |
 
-## Schluss der Probe
-
-(Muffin hängt das F in die Uhr. Es klingt, und im Walzer kommt wieder ein Stück vom Pling-Pling dazu. Durch den Spalt hört man es aus dem Garten.)
-
-> BROWNIE: WER IST DA DER CHEF?  
-> MUFFIN: DAS KANN DAUERN.
-
-FORTSETZUNG FOLGT
+(Muffin hängt das F in die Uhr. Es klingt, und im Walzer kommt wieder ein Stück vom Pling-Pling dazu. Weiter geht es mit dem ersten Treffen in den [zweiten Texten](pfeifkonzert-texte-2.md).)
 
 ## Hinweise
 
-Der erste kommt nach zwei Fehlversuchen oder 45 Sekunden, der zweite nach noch einmal so viel (E-8). Was im Pfeifheft steht, bekommt nur zu sehen, wer „NUR WENN ES SEIN MUSS“ aufmacht. Solange man das Heft nicht hat, macht es stattdessen die andere Figur vor, und an den Eckerln steht klein LEERTASTE, am Handy TIPP DRAUF. Bei „Beide“ steht Muffins Wortlaut, Brownies eigener kommt mit Stufe 2.
+Der erste kommt nach zwei Fehlversuchen oder 45 Sekunden, der zweite nach noch einmal so viel (E-8). Was im Pfeifheft steht, bekommt nur zu sehen, wer „NUR WENN ES SEIN MUSS“ aufmacht. Solange man das Heft nicht hat, macht es stattdessen die andere Figur vor, und an den Eckerln steht klein LEERTASTE, am Handy TIPP DRAUF. Bei „Beide“ steht Muffins Wortlaut, Brownies eigener steht in den zweiten Texten.
 
 | Wer, was | Erster | Zweiter | Im Pfeifheft |
 |---|---|---|---|
@@ -402,16 +395,16 @@ Im Heft steht statt HELL und LEICHT gleich die Tonfolge dabei, denn die ist jede
 | Pfeifheft | Enter | aufs Heft tippen |
 | Pause | Esc oder P | Pauseknopf oben rechts |
 
-Die Spalte fürs Gamepad und der Abschnitt „Muffin oder Brownie?“ kommen mit Stufe 2.
+Die Spalte fürs Gamepad und der Abschnitt „Muffin oder Brownie?“ stehen in den zweiten Texten.
 
 ## Kachel auf der Hauptseite
 
 | | |
 |---|---|
-| Titel | PFEIFKONZERT, dazu der Zusatz PROBE |
+| Titel | PFEIFKONZERT |
 | Text | ES IST 17:55. SCHON LANG. / PFEIF, DASS WAS WEITERGEHT |
 | Bilder | Muffin mit Hut vor einer Lade. Beim zweiten Bild ist sie offen, es glänzt heraus, und der Hut hupft |
 
 ## Impressum
 
-Pfeifkonzert merkt sich auf dem Gerät, wie weit man ist und was im Pfeifheft steht. „Von vorn“ löscht das wieder. (Ab Stufe 2: „… mit jeder Figur …“ und „Alles auf Anfang“.)
+Pfeifkonzert merkt sich auf dem Gerät, wie weit man mit jeder Figur ist und was im Pfeifheft steht. „Von vorn“ und „Alles auf Anfang“ löschen das wieder.
