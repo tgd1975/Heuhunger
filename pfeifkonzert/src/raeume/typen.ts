@@ -89,6 +89,8 @@ export interface Raum {
   pfeife(w: Welt, ziel: Ziel, zauber: Zauber): Antwort;
   /** Geht allem vor, egal was ausgesucht ist: Wörter (CAFE, DACH, CHEF), Vorspiel. true heißt beantwortet. */
   vorab?(w: Welt, ruf: Ruf, ziel: Ziel | undefined): Szene | boolean;
+  /** Hier meint Brownie zuerst sich selbst, auch wenn etwas anderes in Reichweite ist. */
+  selbstZuerst?(w: Welt): boolean;
   summen?(w: Welt): Summquelle[];
   /** Töne, deren Klangstäbe der Reihe nach blinken (Vorspiel) */
   blinkt?(w: Welt): number[] | undefined;

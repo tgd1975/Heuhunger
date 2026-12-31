@@ -37,8 +37,11 @@ describe('Kapitel 1: Muffin im Keller', () => {
     s.muffinZurUhr();
     expect(s.welt.geloest('stab-f')).toBe(true);
     expect(s.welt.geloest('f-in-die-uhr')).toBe(true);
-    expect(s.welt.tonzahl).toBe(4);
-    expect(s.gesagt).toContain('DAS KANN DAUERN.');
+    // Gleich nach dem F kommt Brownie mit dem G dazu: Jetzt hängen C bis G.
+    expect(s.welt.geloest('treffen-1')).toBe(true);
+    expect(s.welt.tonzahl).toBe(5);
+    expect(s.gesagt).toContain('ICH HAB DAS G! UND KÖRNDLN!');
+    expect(s.gesagt).toContain('FORMULARE.');
   });
 
   it('geht mit jeder Saat', () => {

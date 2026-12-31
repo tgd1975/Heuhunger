@@ -1,0 +1,66 @@
+{
+  "treffen1": {
+    "muffin": [
+      ["brownie", "ICH HAB DAS G! UND KÖRNDLN!"],
+      ["muffin", "WO SIND DIE KÖRNDLN?"],
+      ["brownie", "IN MIR!"]
+    ],
+    "brownie": [
+      ["muffin", "ICH HAB DAS F. UND AUFGERÄUMT."],
+      ["brownie", "WO WAR ES?"],
+      ["muffin", "UNTER F. JETZT SCHON."]
+    ],
+    "scheibe": [
+      ["muffin", "DER KUCHEN."],
+      ["brownie", "UND WER HÄLT DA DIE LEITER?"],
+      ["muffin", "EINER MIT PATSCHEN."]
+    ],
+    "plan": [
+      ["muffin", "IM KELLER IST NOCH EIN STAB. DEN HAT DIE OBERASSEL."],
+      ["muffin", "MIT DER MÜSSTE MAN REDEN."],
+      ["brownie", "IM GARTEN AUCH! IM EIS! EIN BISSERL HOCH!"],
+      ["brownie", "MIT DEM KANN MAN NICHT REDEN!"]
+    ],
+    "fressen": [
+      ["brownie", "GIBT ES IM KELLER WAS ZUM FRESSEN?"],
+      ["muffin", "FORMULARE."]
+    ]
+  },
+  "oben_offen": [
+    ["muffin", "OBEN OFFEN."],
+    ["muffin", "ICH HAB JA EINEN HUT."]
+  ],
+  "treffen2": {
+    "muffin": [
+      ["brownie", "ICH HAB DAS A! BEWILLIGT!"],
+      ["muffin", "MIT STEMPEL?"],
+      ["brownie", "MIT STEMPEL!"],
+      ["muffin", "DARF ICH DEN SEHEN?"]
+    ],
+    "brownie": [
+      ["muffin", "ICH HAB DAS H."],
+      ["brownie", "WAR ES HOCH?"],
+      ["muffin", "ICH HAB HINUNTERGESCHAUT. EINMAL."]
+    ],
+    "scheibe": [
+      ["brownie", "WOHIN GEHT ER?"],
+      ["muffin", "DAS STEHT NICHT DA."]
+    ],
+    "pendel": [["muffin", "EINER MUSS DAS PENDEL HALTEN. SONST GEHT DIE UHR ZU FRÜH LOS."]]
+  },
+  "hinauf": {
+    "muffin": [
+      ["brownie", "ICH! MIT DEN ZÄHNEN!"],
+      ["muffin", "DANN GEH ICH HINAUF."],
+      ["brownie", "HMPF HMPF!"]
+    ],
+    "brownie": [
+      ["muffin", "ICH HALT ES. IM KASTEN IST EIN DACH."],
+      ["brownie", "DANN ICH! HINAUF!"]
+    ]
+  },
+  "am_pendel": { "brownie": "HMPF!", "muffin": "ICH ZÄHL MIT. NULL." },
+  "keller_brownie": "DA IST JETZT BROWNIE. ARMES AMT.",
+  "garten_muffin": "DA IST JETZT MUFFIN. MIT HIMMEL!",
+  "erledigt": { "muffin": "DORT IST ALLES ERLEDIGT.", "brownie": "KEINE ZEIT! ... NA JA. SCHON." }
+}

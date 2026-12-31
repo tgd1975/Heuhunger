@@ -61,5 +61,62 @@
   "f-in-die-uhr": {
     "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "ZURÜCK INS VORZIMMER."],
     "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "kraehen-finster": {
+    "brownie": ["ICH KANN AUCH ANDERS SCHAUEN!", "WIE DIE KERZE, NUR VERKEHRT!"],
+    "loesung": "STELL DICH ZUM VOGELHAUS. PFEIF {hell} RÜCKWÄRTS: {finster}."
+  },
+  "leicht-selbst": {
+    "brownie": ["DEM SPATZEN GEHT DAS SO LEICHT.", "WAS DER KANN, PFEIF ICH MIR AUCH VOR!"],
+    "loesung": "HÖR DEM SPATZEN ZU. STELL DICH UNTERS VOGELHAUS, WÄHL DICH SELBST UND PFEIF {leicht}."
+  },
+  "schwer-selbst": {
+    "brownie": ["MICH HEBT KEINER MEHR HINAUS!", "DAS LEICHTE HAT JA EINE RÜCKSEITE!"],
+    "loesung": "HUPF WIEDER HINAUF. PFEIF OBEN {leicht} RÜCKWÄRTS: {schwer}."
+  },
+  "spatzen-hell": {
+    "brownie": [{ "wer": "spatz", "text": "PFEIF JETZT NUR JA NICHTS LUSTIGES!" }, "MUFFIN HAT AUCH LACHEN MÜSSEN!"],
+    "loesung": "STELL DICH ZU DEN SPATZEN. PFEIF {hell}."
+  },
+  "g-in-die-uhr": {
+    "brownie": ["AB IN DIE UHR DAMIT!", "DER HAKEN IST NOCH FREI!"],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "hinaus-garten": {
+    "muffin": ["DURCH DEN SPALT. ES HILFT JA NIX.", "UNTERM FENSTER, GANZ LINKS."],
+    "loesung": "GEH IM VORZIMMER GANZ NACH LINKS."
+  },
+  "hinunter-brownie": {
+    "brownie": ["FORMULARE! DIE KOST ICH!", "DIE KELLERTÜR IST EH OFFEN!"],
+    "loesung": "GEH DURCH DIE KELLERTÜR."
+  },
+  "flocken-hart": {
+    "muffin": ["EINE HÄLT.", "DAS EIS SUMMT. DEN FLOCKEN SUMMT KEINER WAS."],
+    "loesung": "HÖR DEM EISZAPFEN ZU. STELL DICH ZU DEN FLOCKEN. PFEIF {hart}."
+  },
+  "hinauf-flocken": {
+    "muffin": ["ES IST NUR SCHNEE. HOHER SCHNEE.", "ICH SCHAU EINFACH NICHT HINUNTER."],
+    "loesung": "GEH ÜBER DIE FLOCKEN NACH RECHTS HINAUF."
+  },
+  "eis-weich": {
+    "muffin": ["GATSCH WÄR MIR LIEBER.", "HART. UND JETZT DAS GANZE RÜCKWÄRTS."],
+    "loesung": "STELL DICH OBEN ZUM EISZAPFEN. PFEIF {hart} RÜCKWÄRTS: {weich}."
+  },
+  "h-holen": {
+    "muffin": ["ES LIEGT UNTEN. ICH BIN OBEN.", "HINUNTER IST AUCH EIN WEG."],
+    "loesung": "GEH HINUNTER UND STUPS DAS H AN."
+  },
+  "h-in-die-uhr": {
+    "muffin": ["AB IN DIE UHR DAMIT.", "DER HAKEN IST NOCH FREI."],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "a-in-die-uhr": {
+    "brownie": ["AB IN DIE UHR DAMIT!", "DER HAKEN IST NOCH FREI!"],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "hinauf": {
+    "muffin": ["ZULETZT IST JETZT.", "ACHT STUFEN."],
+    "brownie": ["HINAUF! ENDLICH!", "DIE STIEGE! DA!"],
+    "loesung": "GEH IM VORZIMMER GANZ NACH RECHTS."
   }
 }
