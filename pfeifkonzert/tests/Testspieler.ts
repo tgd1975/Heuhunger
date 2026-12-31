@@ -1,4 +1,4 @@
-import { paarVon, toeneVon } from '../src/welt/melodien';
+import { BUCHSTABEN, paarVon, toeneVon } from '../src/welt/melodien';
 import type { Stand } from '../src/welt/stand';
 import type { Eingabe, Ereignis, Paar, Wer, Zauber } from '../src/welt/typen';
 import { Welt } from '../src/welt/Welt';
@@ -218,5 +218,21 @@ export class Testspieler {
     this.pfeife('hell');
     this.insVorzimmer();
     this.stupse('spalt');
+  }
+
+  /** Brownies Kapitel 2, von der Kellertür bis zum A: im Kreis, die Schlafenden wecken, die Oberassel weich */
+  brownieKeller(): void {
+    for (const schalter of ['schalter1', 'schalter2', 'schalter3']) this.stupse(schalter);
+    this.waehle('asselreihe');
+    this.pfeife('auf');
+    this.lerne('hart');
+    this.waehle('oberassel');
+    this.pfeife('weich');
+  }
+
+  /** Kapitel 3: hinauf, bis Frau Masche redet, und CAFE auf den Klangstäben tippen */
+  stiege(): void {
+    this.geh(this.welt.dingDaten('masche').x);
+    this.tippe([...'CAFE'].map((b) => BUCHSTABEN.indexOf(b)));
   }
 }

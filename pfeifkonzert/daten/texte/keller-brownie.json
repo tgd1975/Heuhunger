@@ -1,0 +1,81 @@
+{
+  "name": "KELLER",
+  "hinein": [
+    ["assel", "JEMAND WAR DA."],
+    ["assel", "ER HAT ORDNUNG GEMACHT."],
+    ["brownie", "UND?"],
+    ["assel", "WIR FINDEN NICHTS MEHR."],
+    ["brownie", "ICH WILL ZUM CHEF!"],
+    ["assel", "SCHALTER 1."]
+  ],
+  "schalter1": ["DA BRAUCHEN SIE DEN ANTRAG A 38. SCHALTER 2.", "SIE SCHON WIEDER. SCHALTER 2."],
+  "schalter2": ["A 38. DAS IST DER GELBE. SCHALTER 3.", "IMMER NOCH DER GELBE. SCHALTER 3."],
+  "schalter3": [
+    ["schalter3", "DEN GELBEN GIBT ES NUR MIT STEMPEL."],
+    ["schalter3", "WAREN SIE SCHON BEI SCHALTER 1?"]
+  ],
+  "schalter3_wieder": "UND? WAREN SIE BEI SCHALTER 1?",
+  "geschnarcht": "DA SCHNARCHT WER!",
+  "geweckt": [
+    ["asseln", "WIE SPÄT IST ES?"],
+    ["asseln", "WER HAT DIENST?"],
+    ["asseln", "WO SIND DIE STEMPEL?"],
+    ["asseln", "IN DER LADE! AUF DER STEHT STEMPEL!"],
+    ["asseln", "SO KANN ICH NICHT ARBEITEN!"],
+    ["oberassel", "RUHE."]
+  ],
+  "antrag": [
+    ["oberassel", "NAME?"],
+    ["brownie", "BROWNIE! ICH HÄTT GERN DAS A!"],
+    ["oberassel", "A 38?"],
+    ["brownie", "NUR DAS A!"]
+  ],
+  "weich": [
+    ["oberassel", "JA BITTE?"],
+    ["brownie", "WANN IST BEI EUCH DIENSTSCHLUSS?"],
+    ["oberassel", "UM 18:00."],
+    ["brownie", "UND WIE SPÄT IST ES?"],
+    ["oberassel", "17:55. SCHON DEN GANZEN TAG."],
+    ["oberassel", "ICH HAB VOR DEM WEGGEHEN NOCH DEN TISCH GEDECKT."]
+  ],
+  "tausch": [["brownie", "GIB MIR DAS A, DANN HABT IHR DIENSTSCHLUSS."]],
+  "bewilligt": [["oberassel", "... BEWILLIGT."]],
+  "danke": [["brownie", "DANKE, CHEF!"]],
+  "stupsen": {
+    "asseln": ["UNTER F LIEGT JETZT F. WER SOLL DAS FINDEN?", "FRÜHER WAR ALLES IRGENDWO."],
+    "wand": ["DA STEHT DRAUF, WAS DRIN IST! ... PAPIER."],
+    "schlafende": ["HALLO! ... DIE SIND GUT."],
+    "muntere": ["BITTE HINTEN ANSTELLEN. WIR WISSEN NUR NICHT, WO."],
+    "oberassel": ["DER NÄCHSTE."],
+    "oberassel_danach": ["SCHÖNEN ABEND. SOBALD EINER IST."],
+    "formular": ["SCHMECKT NACH MONTAG."],
+    "birne": ["ZU HOCH! UND ZU HEISS!"]
+  },
+  "pfeifen": {
+    "asseln": {
+      "auf": "WIR STEHEN. DAS IST DAS PROBLEM.",
+      "zu": "ICH BIN IM DIENST. WECKEN SIE LIEBER DIE ANDEREN.",
+      "hell": "JETZT IST ES GÜLTIG.",
+      "finster": "DAFÜR GIBT ES EIN FORMULAR.",
+      "leicht": "NICHT IM PARTEIENVERKEHR!",
+      "schwer": "ICH GEH SOWIESO NIRGENDS HIN.",
+      "hart": "DA MÜSSEN SIE ZUR OBERASSEL.",
+      "weich": "DA MÜSSEN SIE ZUR OBERASSEL."
+    },
+    "schlafende": {
+      "zu": "DAS WAR DIE FALSCHE SEITE!",
+      "hell": "DIE TRÄUMEN WAS GUTES!",
+      "sonst": "DIE HÖREN NIX. DIE SCHLAFEN."
+    },
+    "oberassel": {
+      "auf": { "wer": "oberassel", "text": "ICH STEH SEIT 1987." },
+      "zu": { "wer": "brownie", "text": "DIE PASST AUF. DA GEHT KEIN AUGE ZU." },
+      "hell": { "wer": "oberassel", "text": "ABGELEHNT." },
+      "finster": { "wer": "brownie", "text": "DIE KANN DAS BESSER!" },
+      "leicht": { "wer": "oberassel", "text": "ICH HUPF NICHT." },
+      "schwer": { "wer": "oberassel", "text": "WIR BLEIBEN BEIDE HIER." },
+      "hart": { "wer": "oberassel", "text": "ABGELEHNT. ABGELEHNT." }
+    },
+    "sachen": "DAS HAT KEINEN HUNGER!"
+  }
+}
