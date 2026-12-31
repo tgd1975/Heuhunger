@@ -116,13 +116,17 @@ export class Spiel extends Phaser.Scene {
       else if (e.art === 'musikHalt') {
         musik.angehalten();
         void haltMusikVorAntwort().then((s) => this.eingabe.gib({ musikDauer: s }));
-      } else if (e.art === 'gespeichert') speichere(this.welt.wer, e.stand);
-      else if (e.art === 'gelernt') this.heftNeu = true;
+      } else if (e.art === 'gespeichert') {
+        // IM MAI wird nur angeschaut, der Stand bleibt, wie er war.
+        if (e.stand.raum !== 'mai') speichere(this.welt.wer, e.stand);
+      } else if (e.art === 'gelernt') this.heftNeu = true;
       else if (e.art === 'schnitt') {
         this.schwarz.setAlpha(1);
         this.tweens.add({ targets: this.schwarz, alpha: 0, delay: 350, duration: 300 });
-      } else if (e.art === 'durch') merkeDurch(this.welt.wer);
-      else if (e.art === 'hinaus') this.scene.start(e.nach);
+      } else if (e.art === 'durch') {
+        merkeDurch(this.welt.wer);
+        this.scene.start('abspann', { wer: this.welt.wer });
+      } else if (e.art === 'hinaus') this.scene.start(e.nach);
       else if (e.art === 'anschluss' && import.meta.env.DEV) console.info(`Den Raum „${e.raum}“ gibt es noch nicht.`);
     }
   }

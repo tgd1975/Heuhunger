@@ -42,8 +42,10 @@ export class Blase {
     if (!blase) return;
     this.text.setze(brich(blase.text, WERTE.blase.zeichen), blase.klein ? FARBE.gesperrt : FARBE.blaseRand, true);
     const zeilen = brich(blase.text, WERTE.blase.zeichen).length;
-    const b = this.text.breite + 10 + (blase.wartet ? 8 : 0);
-    const h = zeilen * ZEILENHOEHE + 6;
+    // Wer leise ist, bekommt eine knappe Blase.
+    const rand = blase.klein ? 3 : 5;
+    const b = this.text.breite + 2 * rand + (blase.wartet ? 8 : 0);
+    const h = zeilen * ZEILENHOEHE + (blase.klein ? 3 : 6);
     const kopf = this.kopf(w, blase.wer, kamera);
     const x = Math.round(Math.max(2, Math.min(BILD.breite - b - 2, kopf.x - b / 2)));
     const y = Math.round(Math.max(2, Math.min(BILD.hoehe - h - 8, kopf.y - h - 5)));
@@ -52,7 +54,7 @@ export class Blase {
     this.grund.fillStyle(FARBE.blase).fillRect(x, y, b, h);
     this.grund.fillStyle(FARBE.blaseRand).fillTriangle(spitze - 4, y + h + 1, spitze + 4, y + h + 1, spitze, y + h + 6);
     this.grund.fillStyle(FARBE.blase).fillTriangle(spitze - 3, y + h, spitze + 3, y + h, spitze, y + h + 4);
-    this.text.setPosition(x + 5, y + 3);
+    this.text.setPosition(x + rand, y + (blase.klein ? 2 : 3));
     this.weiter.setPosition(x + b - 8, y + h - 8);
   }
 }

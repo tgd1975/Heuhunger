@@ -12,8 +12,8 @@ const TIEFE = { figur: 100, glitzer: 160, noten: 170, ecken: 180 };
 const FIGURKASTEN = { breite: 26, hoehe: 28 };
 /** Dinge, die selber leuchten und im Finstern nicht zum Schatten werden */
 const LEUCHTET = new Set(['birne-glanz']);
-/** Posen, die es auch ohne Hut und Helm gibt */
-const OHNE_HUT = /^(stehen|gehen\d|pfeifen\d|stumm|staunen)$/;
+/** Dinge, die in jedem Zustand selber leuchten */
+const LEUCHTET_IMMER = new Set(['sterne', 'zzz']);
 
 export type Kasten = [number, number, number, number];
 
@@ -90,7 +90,7 @@ export class Raumbild {
         this.dinge.set(d.name, bild);
       }
       bild.setTexture(t.textur, t.rahmen).setPosition(Math.round(d.x), Math.round(d.y)).setDepth(d.ebene * 10).setVisible(true);
-      if (finster && !LEUCHTET.has(`${d.bild}-${d.zustand}`)) bild.setTint(schatten);
+      if (finster && !LEUCHTET.has(`${d.bild}-${d.zustand}`) && !LEUCHTET_IMMER.has(d.bild)) bild.setTint(schatten);
       else bild.clearTint();
     }
     for (const [name, bild] of this.dinge) if (!da.has(name)) bild.setVisible(false);
@@ -107,7 +107,8 @@ export class Raumbild {
     let name: string = pose;
     if (pose === 'gehen') name = `gehen${1 + (Math.floor(w.t / 8) % 3)}`;
     if (pose === 'pfeifen') name = `pfeifen${1 + (Math.floor(w.t / 8) % 2)}`;
-    if (!w.geloest('hut') && OHNE_HUT.test(name)) name = `ohne-${name}`;
+    // Vor dem Hut und Helm, und Muffin wieder, nachdem er seinen hergegeben hat
+    if (!w.geloest('hut') || (wer === 'muffin' && w.gemerkt('hut-ab'))) name = `ohne-${name}`;
     return name;
   }
 
@@ -179,22 +180,28 @@ export class Raumbild {
     }
   }
 
+  private note(i: number): Phaser.GameObjects.Image {
+    return (this.noten[i] ??= (() => {
+      const t = teil(this.szene, gibtEs(this.szene, 'note1') ? 'note1' : 'note');
+      return this.szene.add.image(0, 0, t.textur, t.rahmen).setDepth(TIEFE.noten);
+    })());
+  }
+
   private zeigeNoten(w: Welt): void {
     const quellen = w.raum.summen?.(w) ?? [];
     quellen.forEach((q, i) => {
-      const name = gibtEs(this.szene, 'note1') ? 'note1' : 'note';
-      this.noten[i] ??= (() => {
-        const t = teil(this.szene, name);
-        return this.szene.add.image(0, 0, t.textur, t.rahmen).setDepth(TIEFE.noten);
-      })();
+      const note = this.note(i);
       const k = this.grenzen(q.ding);
       const x = k ? k[0] + k[2] / 2 : q.x;
       const y = k ? k[1] - 6 : 60;
       // Die Noten wippen, und beim Vorsummen hüpft sie bei jedem Ton.
       const summt = w.vorsummen.quelle?.ding === q.ding && w.vorsummen.nr >= 0;
       const hoch = summt ? (w.t % 36 < 8 ? 3 : 0) : Math.round(Math.sin(w.t / 14) * 2);
-      this.noten[i].setVisible(true).setPosition(Math.round(x + Math.sin(w.t / 33) * 3), Math.round(Math.max(6, y - hoch)));
+      note.setVisible(true).setPosition(Math.round(x + Math.sin(w.t / 33) * 3), Math.round(Math.max(6, y - hoch)));
     });
-    this.noten.slice(quellen.length).forEach((n) => n.setVisible(false));
+    // Noten ohne Melodie dahinter, die nur an ihrem Platz wippen (Stufen beim Pfeifkonzert)
+    const fest = w.raum.notenbei?.(w) ?? [];
+    fest.forEach((q, i) => this.note(quellen.length + i).setVisible(true).setPosition(q.x, Math.round(q.y + Math.sin(w.t / 14 + i) * 2)));
+    this.noten.slice(quellen.length + fest.length).forEach((n) => n.setVisible(false));
   }
 }

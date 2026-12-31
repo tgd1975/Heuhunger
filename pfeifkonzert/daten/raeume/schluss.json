@@ -1,0 +1,31 @@
+{
+  "hinweis": "Wo im Schluss was steht, im Vorzimmer. Die Stufen: Mitte und Oberkante, von C bis C.",
+  "stufen": [[542, 122], [555, 110], [568, 98], [581, 86], [594, 74], [607, 62], [620, 50], [626, 38]],
+  "uhr_x": 430,
+  "muffin_uhr": 406,
+  "andere_uhr": 462,
+  "kamera": 480,
+  "muffin_bereich": [390, 480],
+  "oben": 626,
+  "dinge": {
+    "masche": { "bild": "masche", "x": 566, "y": 104, "ebene": 6, "zustand": "weg" },
+    "laterne": { "bild": "laterne", "x": 610, "y": 40, "ebene": 12, "zustand": "weg" },
+    "zzz": { "bild": "zzz", "x": 606, "y": 26, "ebene": 12, "zustand": "weg" },
+    "asselreihe": { "bild": "asselreihe", "x": 494, "y": 150, "ebene": 12, "zustand": "weg" },
+    "spatzen": { "bild": "spatzen", "x": 516, "y": 138, "ebene": 6, "zustand": "weg" },
+    "kraehe1": { "bild": "kraehe", "x": 548, "y": 124, "ebene": 6, "zustand": "weg" },
+    "kraehe2": { "bild": "kraehe", "x": 574, "y": 100, "ebene": 7, "zustand": "weg" },
+    "kraehe3": { "bild": "kraehe", "x": 600, "y": 76, "ebene": 8, "zustand": "weg" }
+  },
+  "abspann": {
+    "tuer": [300, 48],
+    "lampion": [214, 26],
+    "zzz": [296, 24],
+    "muffin": [254, 48],
+    "brownie": [280, 48],
+    "text_x": 98,
+    "text_y": 6,
+    "zeichen": 30,
+    "sekunden_je_zeile": 1.6
+  }
+}

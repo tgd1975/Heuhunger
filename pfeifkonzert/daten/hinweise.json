@@ -61,5 +61,45 @@
   "f-in-die-uhr": {
     "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "ZURÜCK INS VORZIMMER."],
     "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "dach-laterne": {
+    "muffin": ["BEI DEM LICHT KÖNNT ICH AUCH NICHT.", "DIE LATERNE. ZUERST DIE LATERNE."],
+    "loesung": "STELL DICH ZUR LATERNE. PFEIF {hell} RÜCKWÄRTS: {finster}."
+  },
+  "dach-luke": {
+    "muffin": ["ES ZIEHT.", "OBEN IST NOCH WAS OFFEN."],
+    "loesung": "STELL DICH UNTER DIE LUKE. PFEIF E D E C."
+  },
+  "dach-nest": {
+    "muffin": ["DAS NEST KNARRT.", "AUF GEFRORENEN SOCKEN SCHLÄFT KEINER."],
+    "loesung": "STELL DICH ZUM NEST. PFEIF {hart} RÜCKWÄRTS: {weich}."
+  },
+  "bilch-drei": {
+    "brownie": ["WAS KANN ICH NOCH ALLES?", "ICH PFEIF IHM MEIN GANZES HEFT VOR!"],
+    "loesung": "STELL DICH ZUM BILCH. PFEIF RÜCKWÄRTS: {hell}, {auf} UND {hart}. DIE REIHENFOLGE IST EGAL."
+  },
+  "dach": {
+    "muffin": ["MIR HAT EIN HUT GEREICHT.", "WAS SAG ICH DEN GANZEN TAG?"],
+    "loesung": "PFEIF D A C H."
+  },
+  "chef": {
+    "brownie": ["NACH DEM FRAG ICH SCHON DEN GANZEN TAG!", "VIER BUCHSTABEN HAT DER!"],
+    "loesung": "PFEIF C H E F."
+  },
+  "c2-in-die-uhr": {
+    "muffin": ["AB IN DIE UHR DAMIT.", "DER LETZTE HAKEN."],
+    "brownie": ["AB IN DIE UHR DAMIT.", "DER LETZTE HAKEN."],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "pfeifkonzert": {
+    "loesung": "PFEIF, WAS LEUCHTET."
+  },
+  "leise-uhr": {
+    "muffin": ["UND OBEN SCHLÄFT WER.", "FRAU MASCHE HAT ZWEI FÄDEN GEZUPFT."],
+    "loesung": "STELL DICH ZUR UHR. PFEIF {laut} RÜCKWÄRTS: {leise}."
+  },
+  "leise-alle": {
+    "brownie": ["PSST. ALLE.", "DER ZWEITE FADEN."],
+    "loesung": "PFEIF {laut} RÜCKWÄRTS: {leise}."
   }
 }

@@ -1,0 +1,12 @@
+{
+  "hinweis": "Die Szene IM MAI spielt im Vorzimmer. Dazu kommen der Bilch, sein Hut und die Patschen.",
+  "kamera": 480,
+  "muffin": 500,
+  "brownie": 466,
+  "bilch_unten": 540,
+  "bilch_bild": 430,
+  "dinge": {
+    "patschen": { "bild": "patschen", "x": 400, "y": 146, "ebene": 5, "zustand": "weg" },
+    "bilch": { "bild": "bilch", "x": 626, "y": 38, "ebene": 8, "zustand": "weg" }
+  }
+}

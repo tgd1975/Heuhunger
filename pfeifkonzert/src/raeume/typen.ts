@@ -59,6 +59,8 @@ export interface Raetsel {
   fertig(w: Welt): boolean;
   /** Ohne Heft macht es nach dem zweiten Hinweis die andere Figur vor. */
   vormachen?(w: Welt): Szene;
+  /** Statt der Sätze: ein Wink ohne Worte, `stufe` zählt von 0 (Pfeifkonzert). */
+  hilf?(w: Welt, stufe: number): void;
 }
 
 /** Ein Raum, für eine oder beide Figuren. Er hat keinen eigenen Zustand: alles kommt aus dem Stand der Welt. */
@@ -92,6 +94,8 @@ export interface Raum {
   summen?(w: Welt): Summquelle[];
   /** Töne, deren Klangstäbe der Reihe nach blinken (Vorspiel) */
   blinkt?(w: Welt): number[] | undefined;
+  /** Stellen, an denen Noten wippen, ohne dass dort etwas vorsummt */
+  notenbei?(w: Welt): { x: number; y: number }[];
   /** Dinge, an denen es glitzert */
   glaenzt?(w: Welt): string[];
   /** Jeder Schritt, in dem keine Szene läuft */

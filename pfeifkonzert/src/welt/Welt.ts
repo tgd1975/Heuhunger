@@ -151,6 +151,8 @@ export class Welt {
 
   /** Hängt dieser Stab in der Uhr? Nach einem Treffen auch die, die die andere Figur geholt hat. */
   haengt(nr: number): boolean {
+    // Das hohe C trägt man vom Dachboden herunter, es zählt erst an seinem Haken.
+    if (nr === 7) return this.geloest('c2-in-die-uhr');
     if (this.geloest(STAEBE[nr])) return true;
     // Nach dem ersten Treffen C bis G, nach dem zweiten dazu A und H.
     return (nr < 5 && this.geloest('treffen-1')) || (nr < 7 && this.geloest('treffen-2'));
@@ -308,8 +310,19 @@ export class Welt {
   /** Ein einzelner Spruch: verschwindet von selbst. */
   sprich(wer: string, text: string): void {
     if (!text) return;
-    this.blase = { wer, text, wartet: false, bis: this.t + lesezeitSchritte(text) };
-    this.ereignis({ art: 'sagt', wer, text });
+    const gesagt = this.gedaempft(wer, text);
+    this.blase = { wer, text: gesagt, wartet: false, bis: this.t + lesezeitSchritte(gesagt), klein: gesagt !== text || undefined };
+    this.ereignis({ art: 'sagt', wer, text: gesagt });
+  }
+
+  /** Vom hohen C bis zum HEU! ist Brownie leise. */
+  get leise(): boolean {
+    return this.wer === 'brownie' && this.geloest('stab-c2') && !this.gemerkt('heu');
+  }
+
+  /** Leise heißt: ohne Rufzeichen. */
+  private gedaempft(wer: string, text: string): string {
+    return wer === 'brownie' && this.leise ? text.replace(/\?!/g, '?').replace(/!/g, '.') : text;
   }
 
   /** Nur für die laufende Szene: so schaut das Ding jetzt aus. */
@@ -445,7 +458,7 @@ export class Welt {
   }
 
   private bediene(e: Eingabe): void {
-    if (e.heft && (this.heft.offen || (this.hatHeft && !this.szene))) {
+    if (e.heft && (this.heft.offen || (this.hatHeft && (!this.szene || this.erwartet !== undefined)))) {
       this.heft = { offen: !this.heft.offen, seite: this.heft.seite, loesung: false };
       this.klang(this.heft.offen ? 'heft-auf' : 'heft-zu');
     }
@@ -523,9 +536,12 @@ export class Welt {
     this.vorsummen.stoere();
     if (gewartet) {
       this.erwartet = undefined;
+      this.hinweise.fortschritt();
       this.weiterSzene(0);
       return;
     }
+    // Daneben gegriffen: Das zählt für den Wink, sonst passiert nichts.
+    if (this.erwartet !== undefined) this.hinweise.fehlversuch(`ton${nr}`);
     if (this.szene || this.wartetAufWeiter) return;
     if (this.kasterl.name !== undefined || !this.kasterl.toene.length) this.kasterl = { toene: [], x: this.x };
     this.kasterl.toene.push(nr);
@@ -636,8 +652,10 @@ export class Welt {
     s.anweisung = a;
     s.seit = 0;
     if (a.tu === 'sag') {
-      this.blase = { wer: a.wer, text: a.text, wartet: true, bis: 0, klein: a.klein };
-      this.ereignis({ art: 'sagt', wer: a.wer, text: a.text });
+      const text = this.gedaempft(a.wer, a.text);
+      const klein = a.klein || (a.wer === 'brownie' && this.leise) || undefined;
+      this.blase = { wer: a.wer, text, wartet: true, bis: 0, klein };
+      this.ereignis({ art: 'sagt', wer: a.wer, text });
     } else if (a.tu === 'seite') this.seite = a.text;
     else if (a.tu === 'erwarte') this.erwartet = a.ton;
     else if (a.tu === 'schieb') s.start = this.ding(a.ding)?.x ?? this.dingDaten(a.ding).x;

@@ -31,6 +31,12 @@ export class Hinweisleiter {
     this.zuletzt = was;
   }
 
+  /** Ein Schritt weiter, ohne dass sich am Stand etwas tut (Pfeifkonzert): wieder von vorn warten */
+  fortschritt(): void {
+    this.neu();
+    this.stufe = 0;
+  }
+
   /** Die Lösung fürs Pfeifheft, unter „Nur wenn es sein muss“ */
   loesung(): string | undefined {
     const r = this.aktuell();
@@ -62,6 +68,7 @@ export class Hinweisleiter {
     // Nicht mitten ins Pfeifen oder in einen Spruch hineinreden
     if (w.kasterl.toene.length || w.blase) return;
     this.neu();
+    if (r.hilf) return r.hilf(w, this.stufe++);
     const saetze = eintrag(r.id)?.[w.wer];
     if (this.stufe < 2 && saetze?.[this.stufe]) {
       const satz = saetze[this.stufe];

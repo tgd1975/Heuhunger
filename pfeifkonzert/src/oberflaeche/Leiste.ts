@@ -103,8 +103,8 @@ export class Leiste {
       let art: 'gold' | 'grau' | 'leuchtet' | 'schein' = 'gold';
       if (!w.hatTon(i)) art = 'grau';
       else if (lage.angeschlagen(i)) art = 'leuchtet';
-      // Auf den wartet jemand: Er blinkt, bis man ihn pfeift.
-      else if (w.erwartet === i) art = Math.floor(w.t / 16) % 2 ? 'schein' : 'leuchtet';
+      // Auf den wartet jemand. Wer länger nichts pfeift, bei dem blinkt er.
+      else if (w.erwartet === i) art = w.fluechtig.has('stab-stark') && Math.floor(w.t / 16) % 2 ? 'schein' : 'leuchtet';
       else if (leuchtet === i) art = 'leuchtet';
       this.stab(i, art);
       this.pad[i].setVisible(lage.schulter);

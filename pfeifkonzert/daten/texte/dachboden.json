@@ -1,0 +1,121 @@
+{
+  "name": "DACHBODEN",
+  "hinein": {
+    "muffin": [
+      ["bilch", "WER DA."],
+      ["muffin", "MUFFIN. ICH HÄTT GERN DEN LETZTEN TON."],
+      ["bilch", "HIER IST KEIN TON. HIER IST NUR MEIN POLSTER."],
+      ["muffin", "AUF DEM POLSTER STEHT EIN C."],
+      ["bilch", "POLSTER SCHREIBT MAN NICHT MIT C. ... ODER?"]
+    ],
+    "brownie": [
+      ["bilch", "WER DA."],
+      ["brownie", "BROWNIE! DU HAST DIE UHR KAPUTT GEMACHT!"],
+      ["bilch", "NEIN. ICH PASS AUF SIE AUF."],
+      ["brownie", "AUF DEINEM POLSTER STEHT EIN C!"],
+      ["bilch", "POLSTER SCHREIBT MAN NICHT MIT C. ... ODER?"]
+    ]
+  },
+  "monate": [
+    ["bilch", "SIEBEN MONATE HAB ICH BESTELLT."],
+    ["bilch", "BEKOMMEN HAB ICH JEDE STUNDE EINEN GONG."],
+    ["bilch", "NUR EINE NACHT OHNE GONG, HAB ICH MIR GEDACHT."],
+    ["bilch", "JETZT IST ES STILL. JETZT HÖR ICH MICH DENKEN."],
+    ["bilch", "DAS IST LAUTER ALS DIE UHR."],
+    ["bilch", "UND UM 17:55 KANN DOCH KEIN MENSCH SCHLAFEN."]
+  ],
+  "luft": [
+    ["bilch", "SCHÖN. ABER ÜBER MIR IST SO VIEL LUFT."],
+    ["muffin", "DEN SATZ KENN ICH."]
+  ],
+  "eingeteilt": [
+    ["brownie", "WER HAT DICH EINGETEILT?"],
+    ["bilch", "DER GUGELHUPF."],
+    ["brownie", "WANN WAR DAS?"],
+    ["bilch", "IM HERBST."],
+    ["brownie", "IN WELCHEM?"]
+  ],
+  "abloesen": [
+    ["bilch", "ABLÖSEN KANN MICH NUR DER CHEF."],
+    ["bilch", "DER KOMMT JA ERST WIEDER."]
+  ],
+  "dach": {
+    "gross": [
+      ["bilch", "DAS IST JA GENAU SO GROSS WIE ICH."],
+      ["bilch", "DA OBEN IST NOCH EIN LOCH."]
+    ],
+    "schlaf": [
+      ["bilch", "UND WER PASST AUF?"],
+      ["muffin", "DAS DACH."],
+      ["bilch", "ZZZ."],
+      ["muffin", "MAN KANN EINES MACHEN. DAS HÄTTE MIR WER SAGEN KÖNNEN."]
+    ]
+  },
+  "chef": [
+    ["brownie", "DIENSTSCHLUSS. AB JETZT PASS ICH AUF."],
+    ["bilch", "DIE GANZE NACHT?"],
+    ["brownie", "DIE GANZE NACHT."],
+    ["bilch", "UND WENN ER KOMMT?"],
+    ["brownie", "DANN WECK ICH DICH."]
+  ],
+  "psst": "PSST.",
+  "zzz": "ZZZ.",
+  "zehenspitzen": "AUF DEN ZEHENSPITZEN, BITTE. ER SCHLÄFT NOCH DÜNN.",
+  "stupsen": {
+    "muffin": {
+      "bilch": "HALB SO SCHLIMM. ICH BIN EH MUNTER.",
+      "bilch_danach": "SO VIEL LUFT.",
+      "nest": "LAUTER SOCKEN. VON JEDEM PAAR EINE.",
+      "stab-c2": "DARAUF LIEGT WER.",
+      "laterne": "DIE BRENNT SCHON LANG.",
+      "luke": "ALLES OFFEN. DAS KANN NIX WERDEN.",
+      "koffer": "LEER. ABER GUT GEBAUT.",
+      "schirme": "LAUTER KLEINE ... HM.",
+      "zelt": "FRÜHER WAR DAS EIN URLAUB."
+    },
+    "brownie": {
+      "bilch": "WER DA. ... ACH SO. DU.",
+      "bilch_danach": "NUR DER CHEF.",
+      "nest": "DA SIND DIE ALSO!",
+      "stab-c2": "DAS IST SEIN POLSTER.",
+      "laterne": "DIE GIBT ER NICHT HER!",
+      "luke": "DA FLIEGT MAN JA HINAUS!",
+      "koffer": "DA PASST VIEL HEU HINEIN!",
+      "schirme": "DAMIT KANN MAN FECHTEN!",
+      "zelt": "RIECHT NACH SOMMER!"
+    }
+  },
+  "pfeifen": {
+    "muffin": {
+      "laterne.finster": "BESSER.",
+      "laterne.hell": "BITTE NICHT.",
+      "luke.zu": "ES ZIEHT NICHT MEHR.",
+      "luke.finster": "DAFÜR BIN ICH NICHT ZUSTÄNDIG.",
+      "luke.hell": "NOCH HELLER WILL ES KEINER.",
+      "luke.schon_zu": "ZU IST SIE SCHON.",
+      "nest.weich": "WIE BEI DER MAMA.",
+      "nest.hart": "DAS WAR ES SCHON.",
+      "nest.leicht": "ES HAT KURZ GESCHNEIT.",
+      "koffer.auf": "LEER. SAG ICH JA.",
+      "koffer.leicht": "ZUM VERREISEN IST ES ZU SPÄT.",
+      "schirme.auf": "IM HAUS BRINGT DAS UNGLÜCK. SAGT MAN.",
+      "zelt.auf": "ALLEIN STEHT DAS NICHT.",
+      "bilch": "HÜBSCH. NOCH EINMAL?",
+      "laut": "ICH BIN MUNTER! ICH BIN MUNTER.",
+      "leise": "DAS IST ES JA."
+    },
+    "brownie": {
+      "selbst.finster": "STRENG BIN ICH SELBER.",
+      "bilch.finster": "SO SCHAU ICH SEIT OKTOBER.",
+      "bilch.zu": "ICH DARF NICHT. ICH HAB DIENST.",
+      "bilch.weich": "PASS AUF DIE UHR AUF, BIS ICH WIEDERKOMM, HAT ER GESAGT.",
+      "bilch.auf": "DAS KANN ICH SCHON.",
+      "bilch.hell": "DAS WAR SCHÖN. JETZT BIN ICH NOCH MÜDER.",
+      "bilch.leicht": "FRÜHER IST DAS HÖHER GEGANGEN.",
+      "bilch.schwer": "DAS SIND DIE AUGEN SCHON.",
+      "bilch.hart": "HALT. WER DA.",
+      "bilch.laut": "UND EIN GONG! UND NOCH EINER! UND NOCH EINER!",
+      "bilch.leise": "SO WAR ES FRÜHER IM WINTER."
+    }
+  }
+}
