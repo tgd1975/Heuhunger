@@ -30,7 +30,7 @@ Alle Meerschweinchen pfeifen um fünf vor sechs. Es sind vier Töne. Man kann si
 
 „Aber meiner hat Füße.“
 
-Darüber waren sie sich schon länger nicht einig. Muffin fand, dass man es im Leben mit Dingen zu tun hat. Ein Ding bleibt, wo man es hinstellt, und wenn es doch weg ist, war es wer. Brownie fand, dass man es mit Leuten zu tun hat und dass die meisten nur nicht wissen, was sie wollen, bis man es ihnen sagt. Diesen Streit sollte man sich merken. Er wird noch gebraucht.
+Darüber waren sie sich schon länger nicht einig. Muffin fand, dass man es im Leben mit Dingen zu tun hat. Ein Ding bleibt, wo man es hinstellt, und wenn es doch weg ist, war es wer. Brownie fand, dass man es mit Leuten zu tun hat und dass die meisten nur nicht wissen, was sie wollen, bis man es ihnen sagt.
 
 In der Küche rückte ein Sessel. Dann Schritte, langsam, in Patschen. Die Oma ging zum Kühlschrank und legte die Hand an den Griff.
 
@@ -54,7 +54,7 @@ Sie setzten sich hin und warteten, dass es sechs wird. Wenn man auf etwas wartet
 
 ## D wie Dauert noch
 
-Das Türl vom Gehege war nur angelehnt. Das war es seit der Sache mit dem Heusack, aber die ist eine andere Geschichte und heißt *Heuhunger*.
+Das Türl vom Gehege war nur angelehnt. Das mit dem Heuhunger ist eine andere Geschichte.
 
 In der Küche hing ein Tropfen am Wasserhahn. Er war schon ganz lang und hatte unten einen Bauch, er war fertig, er hätte nur noch fallen müssen. Brownie setzte sich unten vor die Abwasch und machte den Mund auf. Nach einer Weile machte sie ihn wieder zu.
 
@@ -154,7 +154,7 @@ Der Marienkäfer sagte etwas, das man einem so kleinen Käfer nicht zutraut. Er 
 
 „Entschuldigung“, sagte Brownie, was sie nicht oft sagte, und pfiff das Ganze noch einmal, nur verkehrt herum. Dem Käfer fielen die Augen zu, noch mitten im Schimpfen.
 
-Muffin schaute von der Tür zum Käfer und vom Käfer zur Tür. Dann schrieb er auf: *Derselbe Pfiff. Bei mir folgen die Dinge. Bei ihr folgen die Leute.* Er las es noch einmal durch und unterstrich es, und es ärgerte ihn ein wenig, dass sie beide recht gehabt hatten.
+Muffin schaute von der Tür zum Käfer und vom Käfer zur Tür. Dann schrieb er auf: *Derselbe Pfiff. Bei mir folgen die Dinge. Bei ihr folgen die Leute.* Er las es noch einmal durch. Er unterstrich es nicht.
 
 Aus der Küche summte es leise. Jetzt, wo sie wieder Töne hatten, hörten sie auch die der anderen. Es war eine von den zwei Kerzen. Sie hatte vier Töne, ganz schmale, und sie summte, was sie konnte: hell, hell, hell. Muffin schrieb es auf.
 
@@ -250,7 +250,7 @@ Brownie pfiff das Kerzenlied verkehrt herum und schaute dabei so finster, wie si
 
 „Ich pass auf was auf“, sagte die Krähe. „Wer aufpasst, dem fällt kein Auge zu.“
 
-Es klang wie ein Spruch, den man als Kind lernt. Brownie merkte ihn sich nicht. Sie hätte sich damit später einiges erspart.
+Es klang wie ein Spruch, den man als Kind lernt.
 
 Neben ihr hüpfte ein Spatz, um sich die Füße zu wärmen. Er summte dabei, vier Töne, so leicht, dass man sie fast nicht hörte. Leicht, leicht, leicht. Und Brownie, die den ganzen Tag nichts aufschrieb und sich auf ihre Ohren verließ, drehte das Lied in ihrem Kopf um und besah sich die Rückseite.
 
@@ -264,7 +264,7 @@ Die Spatzen saßen in ihrer Reihe und rührten sich nicht. Man sah, wie es in ih
 
 Brownie schluckte hinunter. Dann pfiff sie das Kerzenlied, diesmal richtig herum.
 
-Beim Spatzen ganz links fing es an. Es war mehr ein Schnackerl. Dann kam der zweite, und dann war es wie in der Schule, wenn man auf keinen Fall lachen darf. Elf Spatzen kugelten durch den Schnee. Und das Merkwürdige war: Je länger sie lachten, desto kleiner wurden die Krähen.
+Beim Spatzen ganz links fing es an. Es war mehr ein Schnackerl. Dann kam der zweite, und dann war es wie in der Schule, wenn man auf keinen Fall lachen darf. Elf Spatzen kugelten durch den Schnee. Je länger sie lachten, desto kleiner wurden die Krähen.
 
 ![Drei Krähen liegen am Rücken im Schnee, Brownie frisst, die Spatzen lachen](pfeifkonzert-bilder/garten-brownie.png)
 
@@ -378,7 +378,7 @@ Er pfiff dem Eis seine eigene Melodie vor, verkehrt herum. Das Eis hörte auf, s
 
 Und in diesem Moment merkte Muffin, dass ihn jemand anschaute.
 
-Ein Stück weiter oben im Dach war eine Luke, und die Luke war offen. Dahinter stand ein kleines graues Tier mit einer blauen Schlafhaube. Unter den Augen hatte es Ringe bis hinunter zum Schnurrbart. Es war das müdeste Gesicht, das Muffin je gesehen hatte. Sie schauten einander an, der eine mit Hut, der andere mit Haube, und keiner von beiden war dort, wo er sein wollte.
+Ein Stück weiter oben im Dach war eine Luke, und die Luke war offen. Dahinter stand ein kleines graues Tier mit einer blauen Schlafhaube. Unter den Augen hatte es Ringe bis hinunter zum Schnurrbart. Es war das müdeste Gesicht, das Muffin je gesehen hatte. Sie schauten einander an, der eine mit Hut, der andere mit Haube.
 
 ![Muffin steht auf der obersten Schneeflocke, aus der Dachluke schaut der Bilch](pfeifkonzert-bilder/garten-muffin.png)
 
@@ -428,7 +428,7 @@ Muffin pfiff dem Netz *Leicht* vor und dann *Weich*. Es war schon beides. Es hie
 
 Die Nadeln hielten an. „Gesagt ist es schnell“, sagte Frau Masche. „Aber hier wird gepfiffen.“
 
-Muffin blätterte im Heft. Ein Café hatte er nicht. Er hatte *Auf* und *Hell* und *Leicht* und *Hart*, alle mit Buchstaben, so wie sie auf den Stäben standen, so wie sie auf den Stufen standen. Er schaute auf die Stufen. Er schaute sehr lange auf die Stufen.
+Muffin blätterte im Heft. Ein Café hatte er nicht. Er hatte *Auf* und *Hell* und *Leicht* und *Hart*, alle mit Buchstaben, so wie sie auf den Stäben standen. Er schaute auf die Stufen. Er schaute sehr lange auf die Stufen.
 
 „Brownie“, sagte er langsam. „Wie schreibt man Café?“
 
@@ -480,7 +480,7 @@ Der Bilch schaute in seine Laterne. Brownie stieg Muffin auf den Fuß.
 
 „Er kommt sicher bald“, sagte der Bilch.
 
-Brownie hatte in ihrem Leben noch zu allem etwas gesagt. Jetzt sagte sie nichts. Es war so ungewohnt, dass Muffin den Kopf hob.
+Brownie hatte in ihrem Leben noch zu allem etwas gesagt. Jetzt sagte sie nichts.
 
 „Heuer ist es nicht mehr gegangen“, sagte der Bilch nach einer Weile. „Ich hab gedacht, nur eine Nacht. Nur einmal ohne Gong. Ich hab die Stäbe weggetragen, einen nach dem anderen, damit ich sie nicht gleich wieder aufhäng. Und beim letzten ist es fünf vor sechs gewesen.“ Er rieb sich die Augen. „Und jetzt ist es still. Und ich hör mich denken, das ist lauter als die Uhr. Ich leg mich hin, und es ist fünf vor sechs. Ich dreh mich um, und es ist fünf vor sechs. Um fünf vor sechs kann doch kein Mensch schlafen.“
 
@@ -496,11 +496,11 @@ Aber er legte sich hin, ihnen zuliebe. Er lag am Rücken, die Pfoten auf der Dec
 
 „Schön ist es“, sagte er höflich. „Es ist nur über mir so viel Luft.“
 
-Es gibt Sätze, die man sein Leben lang selber sagt, und auf einmal sagt sie ein anderer. Muffin schaute hinauf. Der Dachboden ging in der Finsternis immer weiter, Balken über Balken, bis dorthin, wo er aufhörte. Muffin wusste genau, wie sich das von unten anfühlt. Er war sein Leben lang darunter gelegen.
+Muffin schaute hinauf. Der Dachboden ging in der Finsternis immer weiter, Balken über Balken, bis dorthin, wo er aufhörte.
 
-*Du sagst sie eh den ganzen Tag*, stand auf der letzten Seite.
+*Du sagst sie eh den ganzen Tag.*
 
-„Das ist ja ein Wort“, sagte Muffin leise. „Das ist ja ganz einfach ein Wort.“
+„Das ist ja ein Wort“, sagte Muffin leise.
 
 Er nahm die Töne, einen nach dem anderen, wie man auf Eis steigt. D. A. C. H.
 
@@ -532,9 +532,9 @@ Brownie schaute Muffin an.
 
 Muffin dachte nach. „Hunger“, sagte er. „Aber das geht sich mit den Buchstaben nicht aus.“
 
-Brownie dachte an die Krähen und an die Schalter. Überall war sie hineingegangen, überall hatte sie dasselbe gefragt, und nie hatte jemand eine gute Antwort gehabt. Im Finstern raschelte es. Der Bilch suchte noch immer seine Laterne. Er war so müde, dass er sie in der Pfote hielt und nicht fand.
+Im Finstern raschelte es. Der Bilch suchte noch immer seine Laterne. Er war so müde, dass er sie in der Pfote hielt und nicht fand.
 
-Sie rückte die Nussschale gerade. C. H. E. F.
+Brownie rückte die Nussschale gerade. C. H. E. F.
 
 Der Bilch stand auf. Er stand so gerade wie auf der Scheibe in der Uhr. Brownie nahm ihm die Laterne aus der Pfote.
 
@@ -570,7 +570,7 @@ Und in die Stille danach sagte die Uhr: *Tick.*
 
 In der Küche fiel ein Tropfen.
 
-Jetzt hatte Muffin genau fünf Minuten. Denn in fünf Minuten würde die Uhr sechsmal schlagen, und oben schlief jemand, zum ersten Mal seit wer weiß wie vielen Wintern. Ein Konzert kann man verschlafen. Einen Gong, auf den man seit Jahren wartet, nicht. Er blätterte im Heft. Dann stellte er sich dicht vor den Kasten und pfiff ihr vor, was Frau Masche gezupft hatte, nicht das Laute, das andere. Er pfiff es ihr so lange vor, bis sie es konnte.
+Jetzt hatte Muffin genau fünf Minuten. Ein Konzert kann man verschlafen. Einen Gong, auf den man seit Jahren wartet, nicht. Er blätterte im Heft. Dann stellte er sich dicht vor den Kasten und pfiff der Uhr vor, was Frau Masche gezupft hatte, nicht das Laute, das andere. Er pfiff es ihr so lange vor, bis sie es konnte.
 
 Die Uhr schlug sechs. Man sah es mehr, als man es hörte. Acht Stäbe zitterten ein wenig, wie Gras, und das war alles. So macht sie es seither jede Nacht.
 
@@ -582,7 +582,7 @@ Muffin fraß drei Halme. Es war gutes Heu, und noch nie hatte ein Meerschweinche
 
 Dann schaute er zum Türl.
 
-Er nahm ins Maul, was hineinging, und machte sich auf den Weg. Er ging unter dem Tisch hervor und quer durch die Küche, wo kein Dach war, und durch das Vorzimmer, wo auch keines war, und die Stiege hinauf, alle acht Stufen, und jede sagte unter ihm leise ihren Namen.
+Er nahm ins Maul, was hineinging, und machte sich auf den Weg. Er ging unter dem Tisch hervor, quer durch die Küche, durch das Vorzimmer und die Stiege hinauf, alle acht Stufen, und jede sagte unter ihm leise ihren Namen.
 
 Oben saß Brownie auf den Hinterbeinen vor der Tür, die Laterne neben sich, die Nussschale am Kopf. Sie saß so still, dass er sie im ersten Moment nicht erkannte.
 
@@ -608,9 +608,9 @@ Im Mai ging die Tür vom Dachboden auf.
 
 Sie hatten sich abgewechselt, den ganzen Winter, jede Nacht einer. An diesem Tag waren sie beide da, denn der Marienkäfer war schon seit Wochen wach und hatte gesagt, es könne jetzt jederzeit so weit sein.
 
-Der Bilch kam heraus. Er hatte keine Ringe mehr unter den Augen. Sein Fell glänzte, sein Schwanz war doppelt so dick wie im Dezember, und am Kopf saß ihm ein blauer Hut mit Sternen, den gab er Muffin zurück.
+Der Bilch kam heraus. Er hatte keine Ringe mehr unter den Augen. Sein Fell glänzte, sein Schwanz war doppelt so dick wie im Dezember, und am Kopf saß ihm ein blauer Hut mit Sternen. Den hielt er Muffin hin.
 
-„Behalt ihn“, sagte Muffin. „Ich weiß jetzt, wie man ein Dach macht.“
+„Behalt ihn“, sagte Muffin.
 
 Der Bilch ging die Stiege hinunter, langsam, Stufe für Stufe, und blieb vor der Uhr stehen. Er schaute das Bild darüber an. Das Licht lag darauf, und man sah jedes einzelne Zuckerkörndl.
 
@@ -618,7 +618,7 @@ Der Bilch ging die Stiege hinunter, langsam, Stufe für Stufe, und blieb vor der
 
 „Nein“, sagte Brownie. „Ich hab aufgepasst.“
 
-Der Bilch nickte. Er sah nicht aus wie jemand, der etwas Neues erfährt. In fünf Monaten denkt sich manches von selber fertig. Er zog seine Patschen aus, stellte sie ordentlich nebeneinander unter die Uhr, die Spitzen nach vorne, und stand eine Weile bloßfüßig da.
+Der Bilch nickte. Er zog seine Patschen aus, stellte sie ordentlich nebeneinander unter die Uhr, die Spitzen nach vorne, und stand eine Weile bloßfüßig da.
 
 Dann drehte er sich um und klatschte in die Pfoten, dass die Mäntel an der Garderobe zusammenzuckten.
 

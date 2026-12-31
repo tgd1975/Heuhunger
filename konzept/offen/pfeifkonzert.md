@@ -253,7 +253,7 @@ Er gibt den Stab nicht her, solange er wach ist. Er ist aber auch nicht böse. E
 | **FINSTER** | Das Licht geht aus | Er zuckt nicht einmal: „ICH SCHAU SEIT OKTOBER SO.“ |
 | **ZU** | Die Dachluke geht zu | Ihm fallen die Augen zu. Er reißt sie wieder auf: „ICH DARF NICHT. ICH HAB DIENST.“ |
 | **WEICH** | Das Nest wird weich | Er erzählt vom Gugelhupf: „BIS ICH WIEDERKOMM, HAT ER GESAGT.“ |
-| **Was noch fehlt** | „SCHÖN. ABER ÜBER MIR IST SO VIEL LUFT.“ | „ABLÖSEN KANN MICH NUR DER CHEF. DEN GIBT ES NICHT MEHR.“ |
+| **Was noch fehlt** | „SCHÖN. ABER ÜBER MIR IST SO VIEL LUFT.“ | „ABLÖSEN KANN MICH NUR DER CHEF. DER KOMMT JA ERST WIEDER.“ |
 
 ### Muffin: D-A-C-H
 
