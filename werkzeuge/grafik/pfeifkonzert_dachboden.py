@@ -314,7 +314,7 @@ def dinge():
         "hut": zustaende(18, 16, _hut, ("weg", "da")),
         "patschen": zustaende(26, 6, _patschen, ("weg", "da")),
         "dach": zustaende(172, 104, _dach, ("weg", "ohne", "hut")),
-        "sterne": {"weg": neu(72, 48), **{str(i): sternbild(i) for i in range(ANZAHL)}},
+        "sterne": {"weg": neu(52, 30), **{str(i): sternbild(i) for i in range(ANZAHL)}},
         # Bei Brownie stehen sie in der offenen Luke, „danach“ bleibt
         "sterne-luke": {"weg": neu(52, 30), **{str(i): b for i, b in enumerate(LUKE_FOLGE)}, "danach": LUKE_FOLGE[-1]},
         "zzz": zustaende(24, 26, _zzz, ("weg", "1", "2", "3")),
