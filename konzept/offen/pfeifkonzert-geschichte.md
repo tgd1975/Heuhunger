@@ -202,7 +202,7 @@ Jetzt machte Muffin einen Fehler. Er pfiff *Auf* und meinte eine Lade. Aber er h
 
 ![Muffin im Amt, Formulare in der Luft, eine Lade leuchtet](pfeifkonzert-bilder/keller.png)
 
-Die ersten einundvierzig machten *tock*. Die zweiundvierzigste machte *ffff*, ganz leise, wie jemand, der im Schlaf bläst.
+Die ersten einundvierzig machten *tock*. Die zweiundvierzigste machte *ffff*, ganz leise, wie jemand, der im Schlaf schnauft.
 
 Es war das F. Es lag auf einem Polster aus Durchschlagpapier und hatte einen Zettel um: *Gefunden im Vorzimmer. Abgegeben von: war müde.*
 
@@ -344,7 +344,7 @@ Die Oberassel nahm die Brille ab. Ohne Brille hatte sie kleine, runde Augen.
 
 Im Keller sagte niemand etwas. Sechzig Asseln dachten an ihre Tische.
 
-„Gib mir den Stab“, sagte Brownie, „dann wird es sechs.“
+„Gib mir das A“, sagte Brownie, „dann habt ihr Dienstschluss.“
 
 Die Oberassel suchte lange in der Lade mit den Stempeln. Der, den sie herausholte, war ganz neu. Er hatte noch das Papier um. Sie musste ihn dreimal anhauchen, bevor er etwas hergab, und dann stand da, ein wenig schief und blass vom langen Liegen: BEWILLIGT.
 

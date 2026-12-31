@@ -36,7 +36,7 @@ Die Musik gehört zur Geschichte: Am Anfang ist es **still**. Danach verwendet s
 
 Man wählt am Anfang eine Figur und bleibt dabei. Beide pfeifen dieselben Melodien, aber sie wirken anders:
 
-- **Muffin, der Magier: Bei ihm folgen die Dinge.** Laden, Lampen, Eis, Stiegen. Mit Leuten kann er nicht so.
+- **Muffin, der Magier: Bei ihm folgen die Dinge.** Laden, Lampen, Eis, Stiegen. Leute hören eher nicht auf ihn.
 - **Brownie, die Kriegerin: Bei ihr folgen die Leute.** Leute sind alle, die Hunger haben, auch Krähen und Asseln. Und sie selbst. Gebissen hat sie noch nie jemanden, das wissen die anderen nur nicht.
 
 | Melodie | Rückwärts | Muffin, bei Dingen | Brownie, bei Leuten |
@@ -44,13 +44,13 @@ Man wählt am Anfang eine Figur und bleibt dabei. Beide pfeifen dieselben Melodi
 | **AUF** | **ZU** | Türen und Laden gehen auf oder zu | Wer schläft, steht auf. Oder es fallen ihm die Augen zu |
 | **HELL** | **FINSTER** | Licht an, Licht aus | Alle lachen. Oder sie schaut so finster, dass alle einen Schritt zurückgehen |
 | **LEICHT** | **SCHWER** | Ein Kasten schwebt. Oder er rührt sich nicht mehr | Man hüpft wie nach einem Leckerli. Oder man ist nicht vom Fleck zu bringen |
-| **WEICH** | **HART** | Eis wird Gatsch, Schnee wird Stein | Jemand gibt nach. Oder bleibt hart |
+| **WEICH** | **HART** | Eis wird Gatsch, Schnee wird Stein | Jemand gibt nach. Oder bleibt stur |
 | **LAUT** | **LEISE** | Ein Ding tönt, oder es ist still | Wer sich nicht traut, redet. Oder alle halten den Mund |
 
 So spielt sich dasselbe Haus zweimal anders. Bei der Auswahl steht:
 
-> MUFFIN, MAGIER: KANN ES MIT DINGEN. MIT LEUTEN WENIGER.
-> BROWNIE, KRIEGERIN: KANN ES MIT LEUTEN. OB DIE WOLLEN ODER NICHT.
+> MUFFIN, MAGIER: AUF IHN HÖRT JEDE LADE. LEUTE EHER NICHT.
+> BROWNIE, KRIEGERIN: AUF SIE HÖRT JEDE KRÄHE. SPÄTESTENS BEIM ZWEITEN PFIFF.
 
 Woran man sie erkennt: Muffin trägt einen spitzen Hut aus blauem Geschenkpapier. Er setzt ihn in der Küche auf, weil ein Hut ein Dach ist, das mitgeht. Brownie fällt dabei eine halbe Nussschale auf den Kopf, und sie behält sie als Helm.
 
@@ -220,7 +220,7 @@ Das **A** ist der Amtsstab der Oberassel. Schalter 1 schickt Brownie zu Schalter
 > OBERASSEL: UM 18:00.
 > BROWNIE: UND WIE SPÄT IST ES?
 > OBERASSEL: 17:55. SCHON DEN GANZEN TAG.
-> BROWNIE: GIB MIR DEN STAB, DANN WIRD ES SECHS.
+> BROWNIE: GIB MIR DAS A, DANN HABT IHR DIENSTSCHLUSS.
 > OBERASSEL: ... BEWILLIGT.
 
 Im Keller ist es danach sehr still. Dann klatscht eine Assel, mit sehr vielen Füßen.
