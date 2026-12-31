@@ -14,7 +14,7 @@ Nicht Ziel: zu zweit spielen, Kämpfe, Sterben, Zeitdruck, ein Rucksack voller D
 
 ## Was wir von Loom nehmen
 
-Nur die Mechanik. Geschichte, Namen und Melodien sind unsere.
+Nur die Mechanik. Geschichte, Namen und die Melodien aus vier Tönen sind unsere.
 
 | Loom | Bei uns |
 |---|---|
@@ -30,7 +30,7 @@ Nur die Mechanik. Geschichte, Namen und Melodien sind unsere.
 
 Eine Melodie verwendet nur Töne, die man beim Lernen schon hat, und klingt rückwärts immer anders als vorwärts.
 
-Die Musik gehört zur Geschichte: Sie verwendet nur Töne, die schon wieder da sind, und wird mit jedem Klangstab voller (siehe „Musik“).
+Die Musik gehört zur Geschichte: Dem Walzer im Haus fehlen die Antworten, und mit jedem Klangstab kommen mehr davon zurück (siehe „Musik“). Alle Stücke sind von großen Komponisten, auch das hat Loom so gemacht, dort war es Schwanensee.
 
 ## Magier und Kriegerin
 
@@ -155,27 +155,33 @@ Beide fragen einmal nach, vorgewählt ist NEIN. In der Probe gibt es nur Muffin,
 
 Ein Vorschlag, die Stücke sind Entwürfe zum Anhören. Aufgenommen sind sie mit dem Klangerzeuger der Spiele, klingen dort also genauso, nur leiser.
 
-**Das Haus hat eine Melodie.** Sie fängt mit dem Kühlschrankpfiff an, C E D E, und hört mit einem Lauf über alle acht Töne auf. Fehlt ein Klangstab, ist an seiner Stelle ein Loch. Mit drei Tönen bleibt der Lauf beim E stecken, mit jedem Klangstab kommt er einen weiter, und auf der Stiege fehlt nur noch der letzte Schritt. Das hohe C hört man erst, wenn die Uhr wieder geht.
+**Es sind Stücke großer Komponisten,** und zwar solche, die man kennt, auch wenn man nicht weiß, woher. Dann hört man nämlich sofort, wenn etwas fehlt.
+
+**Im Haus spielt der Donauwalzer.** Die Melodie hat das Orchester, die Antwort darauf, das Pling-Pling, haben die acht Klangstäbe. Beim zweiten Pfiff in der Küche bleibt alles stehen, und zwar genau zwischen Melodie und Antwort. Danach spielt das Haus den Walzer ohne Pling-Pling. Mit jedem gefundenen Klangstab kommt etwas davon zurück, und das hohe C fehlt bis zum Schluss. Wenn die Uhr wieder geht, ist das Pling-Pling das Erste, was man hört.
 
 | Wo und wann | Stück | Wie es klingt | Anhören |
 |---|---|---|---|
-| Titel, Figurenwahl und die Küche bis zum Pfiff | **Fünf vor sechs** | Ein gemütlicher Walzer, die Uhr tickt mit | [ganz](pfeifkonzert-musik/1-fuenf-vor-sechs.mp3) |
+| Titel und Figurenwahl | **Donauwalzer**, Johann Strauss Sohn | Ganz, und die Uhr tickt mit | [ganz](pfeifkonzert-musik/klassisch/1-donauwalzer.mp3) |
+| Küche bis zum zweiten Pfiff | **Donauwalzer** | Er wiederholt nur den ersten Teil und bleibt vor dem Pling-Pling stehen. Die Oma ist genau dann am Kühlschrank, das dauert höchstens fünf Sekunden | [bleibt stehen](pfeifkonzert-musik/klassisch/2-donauwalzer-bleibt-stehen.mp3) |
 | Von der Stille bis zu den ersten drei Klangstäben | – | Nichts | |
-| Küche und Vorzimmer, jedes Mal wenn man vorbeikommt | **Fünf vor sechs**, langsamer und mit Löchern | Erst fast nur Pausen, dann immer voller | [drei Töne](pfeifkonzert-musik/2-fuenf-vor-sechs-drei-toene.mp3) · [sieben Töne](pfeifkonzert-musik/3-fuenf-vor-sechs-sieben-toene.mp3) |
-| Keller | **Parteienverkehr** | Ein sturer Marsch, der im Kreis geht: 1, 2, 3, 1, 2, 3. Dazwischen stempelt wer. Im Finstern hört man nur den Bass | [bei Muffin](pfeifkonzert-musik/4-parteienverkehr-muffin.mp3) · [bei Brownie](pfeifkonzert-musik/5-parteienverkehr-brownie.mp3) |
-| Garten | **Eintritt** | Einzelne Glockentöne, die in der Luft hängen, und unten krächzt es | [mit fünf Tönen](pfeifkonzert-musik/6-eintritt.mp3) |
-| Stiege | **Masche für Masche** | Gezupft, zwei hinauf, zwei hinunter | [anhören](pfeifkonzert-musik/7-masche-fuer-masche.mp3) |
-| Dachboden | **Siebenschläfer** | Ein Schlaflied, das kurz vor dem Ende abreißt und wieder von vorn anfängt. Erst wenn der Bilch schläft, hört es richtig auf | [bei Muffin](pfeifkonzert-musik/8-siebenschlaefer-muffin.mp3) · [bei Brownie](pfeifkonzert-musik/9-siebenschlaefer-brownie.mp3) |
+| Küche und Vorzimmer, jedes Mal wenn man vorbeikommt | **Donauwalzer**, langsamer und mit Löchern | Erst fehlen fast alle Antworten, mit G ist die erste ganz | [drei Töne](pfeifkonzert-musik/klassisch/3-donauwalzer-drei-toene.mp3) · [fünf Töne](pfeifkonzert-musik/klassisch/4-donauwalzer-fuenf-toene.mp3) · [sieben Töne](pfeifkonzert-musik/klassisch/5-donauwalzer-sieben-toene.mp3) |
+| Keller | **Sinfonie mit dem Paukenschlag**, Joseph Haydn | Schleicht auf Zehenspitzen durchs Amt, dann stempelt wer. Bei Brownie wird viel öfter gestempelt. Im Finstern hört man nur den Bass | [bei Muffin](pfeifkonzert-musik/klassisch/6-paukenschlag-muffin.mp3) · [bei Brownie](pfeifkonzert-musik/klassisch/7-paukenschlag-brownie.mp3) |
+| Garten | **Die diebische Elster**, Gioachino Rossini | Zwei Trommelwirbel, dann stolziert es herum, und dazwischen krächzt es | [anhören](pfeifkonzert-musik/klassisch/8-diebische-elster.mp3) |
+| Stiege | **Schwanensee**, Pjotr Iljitsch Tschaikowski | Gezupft. Die Melodie kommt mit den sieben Tönen aus, die schon hängen | [anhören](pfeifkonzert-musik/klassisch/9-schwanensee.mp3) |
+| Dachboden | **Wiegenlied** („Guten Abend, gut’ Nacht“), Johannes Brahms | Reißt immer wieder ab und fängt von vorn an. Erst wenn der Bilch schläft, geht es bis zum Ende | [bei Muffin](pfeifkonzert-musik/klassisch/10-wiegenlied-muffin.mp3) · [bei Brownie](pfeifkonzert-musik/klassisch/11-wiegenlied-brownie.mp3) |
+| Sternbild | – | Still, bis die Sterne weg sind | |
 | Pfeifkonzert | – | Nur die acht Pfiffe | |
-| Nach LEISE, Heu und Abspann | **Fünf vor sechs**, ganz, aber sehr leise | Wie am Anfang | |
-| Im Mai | **Fünf vor sechs**, fast doppelt so schnell | Zum Mitturnen | [anhören](pfeifkonzert-musik/10-im-mai.mp3) |
+| Nach LEISE, Heu und Abspann | **Donauwalzer**, ganz, aber sehr leise | Geht dort weiter, wo er stehen geblieben ist | |
+| Im Mai | **Komm, lieber Mai**, Wolfgang Amadeus Mozart | Zum Mitturnen | [anhören](pfeifkonzert-musik/klassisch/12-komm-lieber-mai.mp3) |
 
-- **Es tickt nur, wenn die Uhr geht,** also ganz am Anfang und am Schluss. In keinem Stück dazwischen kommt ein Ticken vor.
-- **Im Bass stehen die Wörter:** auf der Stiege C A F E, am Dachboden bei Muffin D A C H und bei Brownie C H E F. Gesagt wird das nirgends.
+- **Gesagt wird davon nichts,** auch nicht, dass etwas fehlt oder wie ein Stück heißt. Erst im Abspann steht: „MUSIK: STRAUSS, HAYDN, ROSSINI, TSCHAIKOWSKI, BRAHMS UND MOZART. GEPFIFFEN HABEN WIR SELBER.“
+- **Im Bass stehen die Wörter:** auf der Stiege C A F E, am Dachboden bei Brownie C H E F und bei Muffin D A C H. Solange der Bilch wach ist, reißt das Lied genau vor dem letzten Buchstaben ab.
+- **Es tickt nur, wenn die Uhr geht,** also ganz am Anfang und am Schluss.
 - **Pfeifen geht vor.** Sobald man pfeift, geht die Musik auf ein Viertel zurück und kommt zwei Sekunden danach wieder. Summt etwas seine Melodie vor, ist sie still.
 - Der Tonschalter gilt wie überall für Musik und Töne zusammen. Spielen kann man auch ohne.
-- Die Stücke der anderen Spiele passen nicht, sie brauchen Töne, die es hier nicht gibt.
-- Noten: [stuecke.json](pfeifkonzert-musik/stuecke.json), im Format der übrigen Musik. Neu sind im Klangerzeuger nur das Weglassen fehlender Töne, das Leiserwerden und ein Krächzen. Aufnehmen: `uv run konzept/offen/pfeifkonzert-musik/aufnehmen.py`.
+- **Rechte:** Alle sechs sind über hundert Jahre tot, die Stücke sind frei. Begleitung und Klang machen wir selbst, fremde Aufnahmen kommen keine vor. Das ist eine Einschätzung, keine Rechtsauskunft.
+- Noten: [stuecke.json](pfeifkonzert-musik/klassisch/stuecke.json), im Format der übrigen Musik. Neu sind im Klangerzeuger eine vierte Stimme für die Klangstäbe, das Weglassen fehlender Töne, das Leiserwerden, ein Stempel und ein Krächzen. Aufnehmen: `uv run konzept/offen/pfeifkonzert-musik/aufnehmen.py`.
+- Der erste Entwurf mit selbst geschriebenen Stücken liegt zum Vergleich noch in [pfeifkonzert-musik/](pfeifkonzert-musik/), bis das entschieden ist.
 
 ## Wer vorkommt
 

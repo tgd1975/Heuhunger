@@ -336,7 +336,7 @@ Eine trägt weiter Akten und summt. Stupst man sie an:
 
 ## Schluss der Probe
 
-(Muffin hängt das F in die Uhr. Es klingt, und der Lauf in der Musik kommt einen Ton weiter hinauf. Durch den Spalt hört man es aus dem Garten.)
+(Muffin hängt das F in die Uhr. Es klingt, und im Walzer kommt wieder ein Stück vom Pling-Pling dazu. Durch den Spalt hört man es aus dem Garten.)
 
 > BROWNIE: WER IST DA DER CHEF?  
 > MUFFIN: DAS KANN DAUERN.
