@@ -28,6 +28,7 @@ Für jedes Rätsel eine Zeile, im Konzept oder beim Level. **Ein leeres Feld ist
 
 - **Zwei Spuren von verschiedener Art**, eine davon ohne Text: Bild, Klang, Bewegung, oder jemand macht es vor. Texte werden weggedrückt und überlesen.
 - **Eine Spur am Ort selbst.** Was drei Räume vorher gesagt worden ist, hat man vergessen. Ausnahme: Es kommt immer wieder, wie ein Lieblingswort der Figur.
+- **Auch die Wirkung muss man kennen,** nicht nur das Werkzeug. Wer HELL nur von einer Kerze kennt, weiß nicht, dass Spatzen davon lachen. Also vorher einmal harmlos zeigen.
 - **Der erste Schritt zählt mit.** Oft ist klar, was etwas bewirkt, aber nicht, dass man hier klopfen, warten oder sich selbst meinen kann.
 - **Auch das Falsche antwortet.** Jeder naheliegende Fehlversuch bekommt eine eigene Antwort, die ihn ausschließt oder näher hinführt: „DER FOLGT NICHT. DER GIBT DEN TON AN.“ Passiert gar nichts, glaubt man, falsch gedrückt zu haben.
 - Eine falsche Fährte braucht eine Antwort, die sie beendet.
