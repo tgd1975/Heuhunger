@@ -4,7 +4,7 @@
   "ton": 0.35,
   "summen": { "je_ton": 0.6, "pause": 2, "stehen": 0.5 },
   "reichweite": 28,
-  "hinweise": { "fehlversuche": 2, "sekunden": 45 },
+  "hinweise": { "fehlversuche": 2, "sekunden": 45, "nach_ton": 4 },
   "folgen": 40,
   "kasterl": 1.6,
   "surren": 8,

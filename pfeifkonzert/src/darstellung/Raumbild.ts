@@ -26,6 +26,9 @@ export class Raumbild {
   private readonly ecken: Phaser.GameObjects.Image[];
   private readonly glitzer: Phaser.GameObjects.Graphics;
   private readonly druecken: Pixeltext;
+  /** Wo die Kamera ungerundet steht, und bis zu welchem Schritt sie nachgezogen ist */
+  private sicht = 0;
+  private zuletzt = 0;
   private raum = '';
 
   constructor(private readonly szene: Phaser.Scene) {
@@ -60,12 +63,17 @@ export class Raumbild {
     return schluessel;
   }
 
-  /** Wo die Kamera hinschaut */
+  /** Wo die Kamera hinschaut. Sie zieht je Schritt der Welt nach, nicht je Bild: gleich schnell an jedem Schirm. */
   private folge(w: Welt, sofort: boolean): void {
-    const kamera = this.szene.cameras.main;
     const soll = Math.max(0, Math.min(w.raum.daten.breite - BILD.breite, (w.blick ?? w.x) - BILD.breite / 2));
-    kamera.scrollX = sofort ? Math.round(soll) : Math.round(kamera.scrollX + (soll - kamera.scrollX) * 0.15 + Math.sign(soll - kamera.scrollX) * 0.4);
-    if (Math.abs(kamera.scrollX - soll) < 1) kamera.scrollX = Math.round(soll);
+    const schritte = Math.min(30, Math.max(0, w.t - this.zuletzt));
+    this.zuletzt = w.t;
+    if (sofort) this.sicht = soll;
+    for (let i = 0; i < schritte; i++) {
+      this.sicht += (soll - this.sicht) * 0.15 + Math.sign(soll - this.sicht) * 0.4;
+      if (Math.abs(this.sicht - soll) < 1) this.sicht = soll;
+    }
+    this.szene.cameras.main.scrollX = Math.round(this.sicht);
   }
 
   zeichne(w: Welt, ziel: Ziel | undefined, hinweistaste: string): void {

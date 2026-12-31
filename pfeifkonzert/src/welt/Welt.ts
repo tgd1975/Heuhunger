@@ -17,7 +17,7 @@ const WEGGEHEN = 24;
 /** So nah an den Rand eines Raums kommt man, wenn er nichts anderes sagt. */
 const RAND = 12;
 /** So weit hinterher geht die andere Figur. */
-const ABSTAND = 40;
+const ABSTAND = WERTE.folgen;
 /** Die Töne: Ton i gibt es, sobald der Stab gelöst ist. */
 export const STAEBE = ['stab-c', 'stab-d', 'stab-e', 'stab-f', 'stab-g', 'stab-a', 'stab-h', 'stab-c2'];
 
@@ -72,6 +72,8 @@ export class Welt {
   /** Eine Seite aus dem Pfeifheft, die gerade gelesen wird */
   seite?: string;
   kasterl: Kasterl = { toene: [], x: 0 };
+  /** In welchem Schritt der letzte eigene Ton gefallen ist */
+  letzterTon = 0;
   heft = { offen: false, seite: 0, loesung: false };
   /** Raumkoordinate, die die Kamera zeigen soll, solange eine Szene läuft */
   blick?: number;
@@ -95,6 +97,9 @@ export class Welt {
   /** Nach einem Raumwechsel erst wieder gehen, wenn die Pfeiltaste einmal los war */
   private gehSperre = false;
   private gehtGehalten = false;
+  private raetsel?: Raetsel[];
+  /** Gerade redet der Raum von sich aus, und das Heft ist offen. */
+  private nebenbei = false;
   private warAnGrenze = false;
 
   constructor(optionen: WeltOptionen) {
@@ -130,6 +135,11 @@ export class Welt {
   /** Ein Gespräch wartet auf „weiter“. */
   get wartetAufWeiter(): boolean {
     return this.blase?.wartet === true || this.seite !== undefined;
+  }
+
+  /** Vier Töne sind da, aber die Figur ist noch zum Angetippten unterwegs. */
+  private get pfiffWartet(): boolean {
+    return this.kasterl.toene.length === 4 && this.kasterl.name === undefined;
   }
 
   geloest(id: string): boolean {
@@ -307,7 +317,7 @@ export class Welt {
 
   /** Ein einzelner Spruch: verschwindet von selbst. */
   sprich(wer: string, text: string): void {
-    if (!text) return;
+    if (!text || this.nebenbei) return;
     this.blase = { wer, text, wartet: false, bis: this.t + lesezeitSchritte(text) };
     this.ereignis({ art: 'sagt', wer, text });
   }
@@ -349,7 +359,7 @@ export class Welt {
     if (this.szene) this.warteschlange.push(szene);
     else {
       this.szene = { gen: szene, seit: 0 };
-      this.weg = undefined;
+      this.brichAb();
       this.figur.geht = false;
       this.weiterSzene(0);
     }
@@ -433,7 +443,10 @@ export class Welt {
     if (!this.szene) {
       this.laufe(eingabe);
       this.setzeBegleiter();
+      // Wer im Heft liest, dem redet nebenher niemand darüber.
+      this.nebenbei = this.heft.offen;
       this.raum.schritt?.(this);
+      this.nebenbei = false;
     }
     this.folge();
     this.vorsummen.schritt();
@@ -447,6 +460,8 @@ export class Welt {
   private bediene(e: Eingabe): void {
     if (e.heft && (this.heft.offen || (this.hatHeft && !this.szene))) {
       this.heft = { offen: !this.heft.offen, seite: this.heft.seite, loesung: false };
+      // Ein stehender Spruch läge über dem Heft.
+      if (this.heft.offen && !this.blase?.wartet) this.blase = undefined;
       this.klang(this.heft.offen ? 'heft-auf' : 'heft-zu');
     }
     if (e.ton !== undefined) this.ton(e.ton);
@@ -504,7 +519,7 @@ export class Welt {
   private stupse(): void {
     const ziel = this.ziel;
     if (!ziel) return;
-    this.weg = undefined;
+    this.brichAb();
     this.pose(this.wer, 'stupsen', 0.25);
     this.klang('stupsen');
     const szene = this.raum.stupse(this, ziel);
@@ -526,10 +541,12 @@ export class Welt {
       this.weiterSzene(0);
       return;
     }
-    if (this.szene || this.wartetAufWeiter) return;
+    if (this.szene || this.wartetAufWeiter || this.pfiffWartet) return;
     if (this.kasterl.name !== undefined || !this.kasterl.toene.length) this.kasterl = { toene: [], x: this.x };
     this.kasterl.toene.push(nr);
-    if (this.kasterl.toene.length === 4) this.wirke(this.kasterl.toene);
+    this.letzterTon = this.t;
+    // Wer noch zum Angetippten geht, pfeift schon für dort: Es wirkt bei der Ankunft.
+    if (this.kasterl.toene.length === 4 && !this.weg) this.wirke(this.kasterl.toene);
   }
 
   private wirke(toene: number[]): void {
@@ -673,7 +690,7 @@ export class Welt {
     let richtung: -1 | 0 | 1 = 0;
     let weit = WERTE.tempo[this.wer] * SCHRITT;
     if (e.gehe && !this.gehSperre && !this.heft.offen && !this.wartetAufWeiter) {
-      this.weg = undefined;
+      this.brichAb();
       richtung = e.gehe;
     } else if (this.weg) {
       const rest = Math.max(links, Math.min(rechts, this.weg.x)) - f.x;
@@ -704,6 +721,7 @@ export class Welt {
               ? 1
               : 0;
 
+    let angekommen = false;
     if (this.weg && f.x === Math.max(links, Math.min(rechts, this.weg.x))) {
       if (this.weg.ziel) {
         this.gewaehlt = this.weg.ziel;
@@ -711,15 +729,28 @@ export class Welt {
         if (ziel && ziel.x !== f.x && ziel.id !== 'selbst') f.blick = ziel.x > f.x ? 1 : -1;
       }
       this.weg = undefined;
+      angekommen = true;
     }
-    if (gegen && !this.warAnGrenze) {
+    // Der Weg zum Angetippten gehört noch zum Pfiff: Unterwegs verfällt nichts.
+    const vonSelbst = angekommen || this.weg !== undefined;
+    if (vonSelbst) this.kasterl.x = f.x;
+    const pfiff = angekommen && this.pfiffWartet;
+    if (pfiff) this.wirke(this.kasterl.toene);
+    // Wer am Ausgang noch pfeift, meint das Ding und geht nicht gleich hinaus.
+    if (gegen && !this.warAnGrenze && !pfiff) {
       const szene = this.raum.anDerGrenze?.(this, gegen);
       if (szene) this.starte(szene);
     }
-    this.warAnGrenze = gegen !== 0;
-    if (this.kasterl.toene.length && this.kasterl.name === undefined && Math.abs(f.x - this.kasterl.x) > WEGGEHEN) {
+    this.warAnGrenze = gegen !== 0 && !pfiff;
+    if (!vonSelbst && this.kasterl.toene.length && this.kasterl.name === undefined && Math.abs(f.x - this.kasterl.x) > WEGGEHEN) {
       this.kasterl = { toene: [], x: 0 };
     }
+  }
+
+  /** Der Weg zum Angetippten ist abgebrochen: Was für dort gepfiffen war, ist weg. */
+  private brichAb(): void {
+    if (this.weg && this.pfiffWartet) this.kasterl = { toene: [], x: 0 };
+    this.weg = undefined;
   }
 
   /** Die andere Figur geht hinterher. */
@@ -743,9 +774,11 @@ export class Welt {
 
   /** Alle Rätsel dieser Figur aus allen Räumen */
   raetselAlle(): Raetsel[] {
-    return Object.values(this.raeume)
+    // Die Räume ändern sich nicht, gefragt wird in jedem Schritt.
+    this.raetsel ??= Object.values(this.raeume)
       .flatMap((r) => r.raetsel)
       .filter((r) => !r.wer || r.wer === this.wer)
       .sort((a, b) => a.nr - b.nr);
+    return this.raetsel;
   }
 }
