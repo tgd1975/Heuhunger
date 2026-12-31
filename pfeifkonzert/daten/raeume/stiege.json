@@ -1,0 +1,11 @@
+{
+  "breite": 320, "boden": 146,
+  "weg": [[12, 146], [24, 146], [36, 134], [58, 134], [70, 122], [92, 122], [104, 109], [126, 109], [138, 97], [160, 97], [172, 85], [194, 85], [206, 72], [228, 72], [240, 60], [262, 60], [274, 48], [300, 48]],
+  "dinge": {
+    "tuer": { "bild": "tuer-stiege", "x": 300, "y": 48, "ebene": 1, "zustand": "zu" },
+    "netz": { "bild": "netz", "x": 240, "y": 92, "ebene": 3, "zustand": "ganz" },
+    "lampion": { "bild": "lampion", "x": 214, "y": 24, "ebene": 3, "zustand": "brennt" },
+    "faden": { "bild": "faden", "x": 214, "y": 74, "ebene": 4, "zustand": "ruhig" },
+    "masche": { "bild": "masche", "x": 250, "y": 62, "ebene": 4, "zustand": "strickt1" }
+  }
+}
