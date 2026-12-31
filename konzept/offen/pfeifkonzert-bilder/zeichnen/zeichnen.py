@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 import dachboden
 import haus
+import heft
 import keller_garten as kg
 import titel
 
@@ -10,7 +11,7 @@ ZIEL = Path(__file__).resolve().parents[1]
 BILDER = {"titel": titel.titel, "leute": titel.leute,
           "kueche": haus.kueche, "vorzimmer": haus.vorzimmer, "stiege": haus.stiege,
           "keller": kg.keller, "keller-brownie": kg.keller_brownie, "garten-brownie": kg.garten_brownie, "garten-muffin": kg.garten_muffin,
-          "dachboden": dachboden.dachboden, "dach": dachboden.dach_im_dach}
+          "dachboden": dachboden.dachboden, "dach": dachboden.dach_im_dach, "pfeifheft": heft.pfeifheft, "leiste-gamepad": heft.leiste_gamepad}
 
 
 def main():

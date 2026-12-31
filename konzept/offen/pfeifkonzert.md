@@ -2,7 +2,7 @@
 
 Stand: 2026-12-31 · Status: **in Diskussion** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
 
-Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md). Steuerung und Zahlen kommen noch, die Bilder sind Entwürfe.
+Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md). Die Zahlen sind Startwerte, die Bilder Entwürfe.
 
 ![Titelbild mit Muffin, dem Magier, und Brownie, der Kriegerin](pfeifkonzert-bilder/titel.png)
 
@@ -23,7 +23,7 @@ Nur die Mechanik. Geschichte, Namen und Melodien sind unsere.
 | Rückwärts gespielt wirkt das Gegenteil | Genauso: AUF ist rückwärts ZU |
 | Man lernt durchs Zuhören | Was noch einen Ton hat, summt seine Melodie. Wer hinhört, kann sie nachpfeifen |
 | Am Anfang hat man wenige Töne | Drei, jeder gefundene Klangstab bringt den nächsten |
-| Die Melodien sind jedes Mal andere | Auch, bis auf drei besondere (siehe „Drei Wörter“) |
+| Die Melodien sind jedes Mal andere | Auch, bis auf den Kühlschrankpfiff und drei besondere (siehe „Drei Wörter“) |
 | Man kann nicht sterben und nichts verbauen | Auch. Falsch gepfiffen gibt einen Spruch, sonst nichts |
 | Gesprochen wird, ohne dass man Sätze auswählt | Auch. Gespräche laufen von selbst, gelöst wird mit Pfeifen |
 | Das Buch zum Mitschreiben | Das Pfeifheft vom alten Gugelhupf. Neben jeder Melodie zeigt ein kleines Bild, was sie bei der eigenen Figur schon bewirkt hat |
@@ -58,6 +58,76 @@ Zwei Regeln gelten überall, und man hört sie, sobald man dagegen anpfeift:
 
 - **Klangstäbe folgen keiner Melodie.** Muffin kann also keinen herbeischweben lassen. „DER FOLGT NICHT. DER GIBT DEN TON AN.“
 - **Wer auf etwas aufpasst, lässt sich nicht in den Schlaf pfeifen:** nicht die große Krähe, nicht die Oberassel, nicht Frau Masche. „DIE PASST AUF. DA GEHT KEIN AUGE ZU.“ Am Dachboden ist genau das die Lösung.
+
+## Steuerung
+
+Drei Handgriffe, alle ohne Zeitdruck: **hingehen, stupsen, pfeifen.**
+
+| | Tastatur | Maus oder Finger | Gamepad |
+|---|---|---|---|
+| **Gehen** | ◀ ▶ | Hintippen, wohin | Stick |
+| **Anderes Ziel** | ▲ ▼ | Darauf tippen | Stick hinauf oder hinunter |
+| **Stupsen**, im Gespräch weiter | Leertaste | Noch einmal darauf tippen | A |
+| **Pfeifen** | **C D E F G A H tippen**, oder 1 bis 8 | Unten auf die Klangstäbe tippen | Schultertaste halten: Steuerkreuz ist C D E F, die vier Knöpfe sind G A H C |
+| **Letzten Ton zurücknehmen** | Rücktaste | Auf die vier Kasterl tippen | B |
+| **Pfeifheft** | Enter | Auf das Heft unten rechts tippen | Y |
+| **Pause** | Esc oder P | Pauseknopf | Start |
+
+- **Die Töne sind Tasten.** Am Computer steht der Ton auf der Taste, man tippt also von Anfang an Buchstaben. Auf der Stiege merkt man dann, dass man damit schreiben kann: C-A-F-E. Niemand sagt es vorher. Laufen mit A und D wie in den anderen Spielen geht deshalb nicht, dafür sind die Pfeile da.
+- **Das hohe C** kommt nur am Schluss vor. Nach dem H ist die Taste C von selbst das hohe.
+- **Maus und Finger** machen dasselbe. Die Klangstäbe hängen weit genug auseinander: Am kleinen Handy ist jedes Feld 50 Pixel breit, 44 sind in der Reihe das Mindeste. Mehr Knöpfe braucht es nicht.
+- **Am Gamepad** steht auf den Klangstäben, was man drücken muss, solange man die Schultertaste hält. Es geht links und rechts im Kreis, von C bis C. Die Figur bleibt dabei stehen.
+
+![Die Leiste, während man am Gamepad die Schultertaste hält](pfeifkonzert-bilder/leiste-gamepad.png)
+
+### Worauf man pfeift
+
+Auf das, was am nächsten ist. **Goldene Eckerl** zeigen es an. Liegen mehrere Ziele nebeneinander, nimmt man mit ▲ ▼ ein anderes.
+
+- Ziel ist alles, was eine Antwort hat, auch eine falsche. Muffin bei der Oberassel: „SIE HÖRT MICH. SIE TUT NUR NIX.“ Brownie bei einer Lade: „DIE HAT KEINEN HUNGER.“
+- **Brownie kann auch sich selbst nehmen**, als letztes in der Reihe oder mit einem Tipp auf sie. Das braucht sie im Vogelhaus.
+- Vor der Ladenwand ist die ganze Wand das Ziel. Klopft man, klingt die richtige Lade mit, je näher, desto lauter. Steht man davor, ist sie selbst das Ziel.
+
+### Pfeifen
+
+1. Jeder Ton klingt sofort, sein Klangstab leuchtet, und der Buchstabe fällt in eines der vier Kasterl.
+2. Nach dem vierten wirkt die Melodie auf das Ziel, und ihr Name steht darunter.
+3. Angefangenes bleibt stehen, bis man es zurücknimmt oder weggeht. Eine Zeitgrenze gibt es nicht, und schnelles Tippen verschluckt nichts.
+4. Fehlt ein Klangstab, hängt dort ein grauer und bleibt stumm.
+5. Vier Töne, die keine Melodie sind, klingen schief. Mehr passiert nicht.
+
+### Zuhören und das Pfeifheft
+
+Was summt, hat Noten über sich. Bleibt man daneben stehen, summt es langsam vor, und unten leuchten die Klangstäbe mit. Nach einem ganzen Durchgang steht die Melodie von selbst im Heft. Man kann also alles auch **ohne Ton** spielen.
+
+![Das offene Pfeifheft: links vorwärts, rechts rückwärts](pfeifkonzert-bilder/pfeifheft.png)
+
+- Links steht die Melodie, rechts ihre Rückseite. Die bleibt leer, bis man sie selbst gepfiffen hat.
+- Das Bild daneben zeigt, was sie bei der eigenen Figur bewirkt hat.
+- Das Heft verdeckt die Klangstäbe nicht: Man kann ablesen und gleichzeitig pfeifen. **Es pfeift nie von selbst,** auch nicht, wenn man eine Zeile antippt.
+- Hinter „NUR WENN ES SEIN MUSS“ steht die Lösung (E-8).
+
+### Die erste Minute
+
+Es gibt keine Erklärung am Anfang, man lernt es beim Tun:
+
+1. Alle acht Klangstäbe glänzen. C, E, D, E blinken der Reihe nach, man pfeift sie nach. Die Oma steht auf.
+2. Dann wird es still, und die Klangstäbe werden grau. Man drückt, die Figur macht das Maul auf, und es kommt nichts.
+3. Beim Uhrkasten stupst man die drei Klangstäbe an. Jeder klingt und hängt danach golden in der Leiste.
+
+### Startwerte
+
+| Was | Wert | Warum |
+|---|---|---|
+| Gehen | Muffin 82, Brownie 95 Pixel in der Sekunde | wie in Heuhunger, durchs ganze Bild rund vier Sekunden |
+| Ein Ton | 0,35 Sekunden | kurz genug zum schnellen Tippen |
+| Vorsummen | 0,6 Sekunden je Ton, 2 Sekunden Pause danach | langsam genug zum Mitlesen |
+| Ziel | ab 28 Pixel Abstand | etwa eine Figurenlänge |
+| Hinweis | nach 2 Fehlversuchen oder 45 Sekunden | siehe „Kommt man drauf?“ |
+
+**Melodien würfeln:** AUF ist immer C-E-D-E, das ist ja der Pfiff, den alle Meerschweinchen können. Die übrigen werden je Spielstand gewürfelt, nur aus Tönen, die man beim Lernen schon hat. Keine klingt rückwärts wie vorwärts, wie eine andere oder deren Rückseite, und keine ergibt eines der besonderen Wörter. Schon aus drei Tönen gibt es 36 solche Paare, gebraucht werden am Anfang drei.
+
+**Speichern:** von selbst, nach jedem gelösten Rätsel und in jedem neuen Raum. Je Figur ein Spielstand.
 
 ## Wer vorkommt
 
@@ -372,7 +442,7 @@ Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 
 ## So könnte es ausschauen
 
-Entwürfe in 320 x 180, dreifach vergrößert, erzeugt mit `python3 konzept/offen/pfeifkonzert-bilder/zeichnen/zeichnen.py`. Unten hängen die acht Klangstäbe, rechts daneben stehen die vier Töne, die man gerade pfeift. Wie man sie bedient, ist noch offen.
+Entwürfe in 320 x 180, dreifach vergrößert, erzeugt mit `python3 konzept/offen/pfeifkonzert-bilder/zeichnen/zeichnen.py`. Unten hängen die acht Klangstäbe, daneben stehen die vier Töne, die man gerade pfeift, ganz rechts liegt das Pfeifheft. Die goldenen Eckerl zeigen, worauf man pfeift.
 
 | Muffin | Brownie |
 |---|---|
@@ -389,14 +459,14 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 | Stufe | Inhalt | Fertig, wenn |
 |---|---|---|
-| Stufe 1 (Probe) | Vorspiel und Kapitel 1 mit Muffin im Keller, bis das F in der Uhr hängt, dann „FORTSETZUNG FOLGT“. Dazu Hilfe und Kachel mit dem Zusatz PROBE | Lösungstest für beides. Jemand, der Loom nicht kennt, kommt ohne Erklärung durch |
-| Stufe 2 (Garten) | Vorspiel und Kapitel 1 mit Brownie, Figurenwahl, erstes Treffen | Lösungstest je Figur. Ein Test zeigt, dass dieselbe Melodie bei beiden anders wirkt |
+| Stufe 1 (Probe) | Vorspiel und Kapitel 1 mit Muffin im Keller, bis das F in der Uhr hängt, dann „FORTSETZUNG FOLGT“. Dazu Hilfe und Kachel mit dem Zusatz PROBE | Lösungstest für beides. Geht mit Tastatur, Maus und Finger. Jemand, der Loom nicht kennt, kommt ohne Erklärung durch |
+| Stufe 2 (Garten) | Vorspiel und Kapitel 1 mit Brownie, Figurenwahl, erstes Treffen, Gamepad | Lösungstest je Figur. Ein Test zeigt, dass dieselbe Melodie bei beiden anders wirkt |
 | Stufe 3 (Tausch) | Kapitel 2 für beide, zweites Treffen | Lösungstest je Figur. An beiden Orten sieht man, was die andere Figur getan hat |
 | Stufe 4 (Dachboden) | Stiege, Dachboden, beide Schlüsse, die Szene im Mai | Lösungstest je Figur vom Anfang bis zum Schluss, der Zusatz PROBE ist weg |
 
 ## Entscheidungen
 
-Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung und Zahlen, dazu das Urteil über die Bilder.
+Entschieden am 2026-12-31. Offen ist die Steuerung: Der Abschnitt ist ein Vorschlag.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -408,3 +478,4 @@ Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steu
 | E-6 (Amt) | Eine Verbeugung vor dem „Haus, das Verrückte macht“ aus Asterix? | **Ja, etwas wie „Antrag A 38“.** Beiläufig: Gelbes Formular, und Brownie will nur das A. Asterix wird im Spiel nicht genannt |
 | E-7 (Schwierigkeit) | Wie schwer soll es sein? | **Gemütlich.** Man darf grübeln, aber niemand bleibt hängen |
 | E-8 (Hinweise) | Kommen Hinweise von selbst? | **Die kleinen ja, die ganze Lösung nur, wenn man im Pfeifheft nachschaut** |
+| E-9 (Bilder) | Passen Stil, Zauberhut und Nussschale? | **Ja** |

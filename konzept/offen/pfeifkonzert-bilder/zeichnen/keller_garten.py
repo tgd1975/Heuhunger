@@ -2,7 +2,7 @@
 import math
 import random
 from PIL import ImageDraw
-from mittel import B, CREME, GOLD, H, TINTE, beleuchte, blase, dunkler, klangstab, leiste, misch, neu, note, rausch, schreibe, setze, umrande, verlauf
+from mittel import B, CREME, GOLD, H, TINTE, beleuchte, blase, dunkler, klangstab, leiste, misch, neu, note, rausch, schreibe, setze, umrande, verlauf, ziel
 from leute import assel, bilch, held, kraehe, kraehe_sitzt, oberassel, spatz
 from haus import KALT, WARM, flocke, flocken
 from hatschi_keller import steinmauer
@@ -112,7 +112,8 @@ def keller():
         note(im, x, y, (196, 226, 255), (50, 60, 110))
     setze(im, held("muffin", "maennchen"), 78, 148, schattig=26)
     blase(im, 110, 74, ["WIR HABEN ZU."], (128, 96))
-    leiste(im, {0, 1, 2}, "DCED", "LEICHT", {3 - 1})
+    ziel(im, 11, 37, 55, 113)
+    leiste(im, {0, 1, 2}, "DCED", "LEICHT", {1})
     return im
 
 
@@ -145,6 +146,7 @@ def keller_brownie():
     setze(im, held("brownie", "maennchen"), 84, 148, schattig=26)
     note(im, 62, 104)
     note(im, 104, 96)
+    ziel(im, 194, 66, 232, 109)
     leiste(im, {0, 1, 2, 3, 4}, "EGCF", "WEICH", {3})
     return im
 
@@ -247,7 +249,8 @@ def garten_brownie():
     setze(im, spatz(True), 84, 46)
     schreibe(im, 14, 122, "HIHI", (255, 246, 214), umriss=(48, 50, 104), mitte=True)
     schreibe(im, 74, 28, "HIHIHI", (255, 246, 214), umriss=(48, 50, 104), mitte=True)
-    leiste(im, {0, 1, 2}, "DDEC", "HELL", {2})
+    ziel(im, 1, 115, 54, 147)
+    leiste(im, {0, 1, 2}, "DDEC", "HELL", {0})
     return im
 
 
@@ -283,5 +286,6 @@ def garten_muffin():
     grosse_flocke(im, 215, 90, True)
     setze(im, held("muffin", "maennchen"), 213, 85)
     blase(im, 116, 44, ["DACH. DACH. DACH."], (205, 51))
-    leiste(im, {0, 1, 2, 3, 4}, "GDFC", "HART", {4})
+    ziel(im, 202, 78, 228, 102)
+    leiste(im, {0, 1, 2, 3, 4}, "GDFC", "HART", {0})
     return im

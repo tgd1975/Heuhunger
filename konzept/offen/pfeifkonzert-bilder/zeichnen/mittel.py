@@ -132,26 +132,28 @@ def setze(im, bild, mitte, unten, spiegeln=False, schattig=0):
     im.alpha_composite(ganz)
 
 
-def klangstab(buchstabe, lang, an=True):
-    """Messingstab mit Loch und Buchstaben, 7 breit."""
-    im = neu(7, lang)
+def klangstab(buchstabe, lang, an=True, breit=7):
+    """Messingstab mit Loch und Buchstaben. breit: ungerade, damit der Buchstabe in der Mitte sitzt."""
+    im = neu(breit, lang)
     d = ImageDraw.Draw(im)
+    r, m = breit - 1, breit // 2
     tief, grund, hell, glanz = GOLD if an else ((38, 34, 52), (62, 56, 78), (74, 68, 92), (84, 78, 104))
-    d.rounded_rectangle((0, 0, 6, lang - 1), 1, fill=grund, outline=tief)
+    d.rounded_rectangle((0, 0, r, lang - 1), 1, fill=grund, outline=tief)
     d.line((1, 1, 1, lang - 2), fill=glanz)
-    d.line((2, 1, 2, lang - 2), fill=hell)
-    d.line((5, 1, 5, lang - 2), fill=misch(grund, tief, 0.5))
-    d.point((3, 2), fill=tief)
+    d.rectangle((2, 1, m - 1, lang - 2), fill=hell)
+    d.line((r - 1, 1, r - 1, lang - 2), fill=misch(grund, tief, 0.5))
+    d.point((m, 2), fill=tief)
     if buchstabe:
-        schreibe(im, 2, lang - 8, buchstabe, tief if an else (120, 112, 140))
+        schreibe(im, m - 1, lang - 8, buchstabe, tief if an else (120, 112, 140))
     return im
 
 
 TOENE = "CDEFGAHC"
+SCHRITT = 24  # so breit ist das Feld eines Klangstabs, am kleinen Handy sind das 50 Pixel
 
 
-def leiste(im, da, gepfiffen="", wort="", klingt=()):
-    """Unten im Bild: die Oktave als Klangstäbe und rechts die vier Töne der Melodie. da: wie viele oder welche Töne man hat."""
+def leiste(im, da, gepfiffen="", wort="", klingt=(), offen=False, pad=False):
+    """Unten im Bild: die Oktave als Klangstäbe, daneben die vier Töne der Melodie, rechts das Pfeifheft. da: welche Töne man hat."""
     d = ImageDraw.Draw(im)
     oben = H - 30
     d.rectangle((0, oben, B, H), fill=(40, 28, 40))
@@ -159,19 +161,46 @@ def leiste(im, da, gepfiffen="", wort="", klingt=()):
     d.line((0, oben, B, oben), fill=(176, 122, 78))
     d.line((0, oben + 4, B, oben + 4), fill=(24, 16, 28))
     for i, z in enumerate(TOENE):
-        x, lang, an = 14 + i * 17, 23 - i, i in da
-        d.line((x + 3, oben + 3, x + 3, oben + 5), fill=(196, 150, 92))
+        x, lang, an = 11 + i * SCHRITT, 23 - i, i in da
+        d.line((x + 5, oben + 3, x + 5, oben + 5), fill=(196, 150, 92))
         if i in klingt:
-            d.rounded_rectangle((x - 3, oben + 5, x + 9, oben + 6 + lang), 3, fill=(150, 104, 62))
-        im.alpha_composite(klangstab(z if an else "", lang, an), (x, oben + 5))
+            d.rounded_rectangle((x - 4, oben + 5, x + 14, oben + 6 + lang), 3, fill=(150, 104, 62))
+        im.alpha_composite(klangstab(z if an else "", lang, an, 11), (x, oben + 5))
+        if pad:
+            d.ellipse((x + 10, oben + 8, x + 20, oben + 18), fill=(250, 242, 222) if an else (96, 88, 108), outline=(30, 20, 34))
+            schreibe(im, x + 15 + (i < 4), oben + 11, "◀▲▶▼XYBA"[i], TINTE, mitte=True)
     for i in range(4):
-        x = 176 + i * 15
-        d.rounded_rectangle((x, oben + 9, x + 11, oben + 22), 2, fill=(62, 46, 62), outline=(120, 92, 92))
+        x = 208 + i * 14
+        d.rounded_rectangle((x, oben + 7, x + 11, oben + 19), 2, fill=(62, 46, 62), outline=(120, 92, 92))
         if i < len(gepfiffen):
-            d.rounded_rectangle((x, oben + 9, x + 11, oben + 22), 2, fill=GOLD[2], outline=GOLD[0])
-            schreibe(im, x + 5, oben + 13, gepfiffen[i], GOLD[0], mitte=True)
+            d.rounded_rectangle((x, oben + 7, x + 11, oben + 19), 2, fill=GOLD[2], outline=GOLD[0])
+            schreibe(im, x + 5, oben + 11, gepfiffen[i], GOLD[0], mitte=True)
     if wort:
-        schreibe(im, 246, oben + 13, wort, GOLD[2])
+        schreibe(im, 235, oben + 22, wort, GOLD[2], mitte=True)
+    heftknopf(im, 278, oben + 7, offen)
+
+
+def heftknopf(im, x, y, offen=False):
+    """Das Pfeifheft zum Antippen."""
+    d = ImageDraw.Draw(im)
+    if offen:
+        d.rounded_rectangle((x - 4, y - 2, x + 34, y + 22), 3, fill=(150, 104, 62))
+    d.rectangle((x, y + 1, x + 30, y + 19), fill=(92, 58, 92), outline=(30, 20, 34))
+    for r in (0, 15):
+        d.rectangle((x + 1 + r, y, x + 14 + r, y + 17), fill=CREME, outline=(150, 128, 112))
+        for k in range(3):
+            d.line((x + 3 + r, y + 4 + k * 4, x + 11 + r - k, y + 4 + k * 4), fill=(170, 150, 140))
+    d.line((x + 15, y, x + 15, y + 18), fill=(120, 96, 92))
+
+
+def ziel(im, x1, y1, x2, y2):
+    """Goldene Eckerl um das, worauf man pfeift."""
+    d = ImageDraw.Draw(im)
+    for rand, farbe in ((1, GOLD[0]), (0, GOLD[3])):
+        for x, sx in ((x1, 5), (x2, -5)):
+            for y, sy in ((y1, 5), (y2, -5)):
+                for xa, ya, xb, yb in ((x, y, x + sx, y), (x, y, x, y + sy)):
+                    d.rectangle((min(xa, xb) - rand, min(ya, yb) - rand, max(xa, xb) + rand, max(ya, yb) + rand), fill=farbe)
 
 
 def note(im, x, y, farbe=(255, 232, 140), rand=(92, 56, 40)):
