@@ -531,6 +531,13 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 | Stufe 3 (Tausch) | Kapitel 2 für beide, zweites Treffen | Lösungstest je Figur. An beiden Orten sieht man, was die andere Figur getan hat |
 | Stufe 4 (Dachboden) | Stiege, Dachboden, beide Schlüsse, die Szene im Mai | Lösungstest je Figur vom Anfang bis zum Schluss, der Zusatz PROBE ist weg |
 
+### Beim Bauen dazugekommen: Dachboden und Schluss
+
+- Der ganze Schluss spielt im Vorzimmer, auch Brownie vor der Dachbodentür und der Jubel: Stiege und Tür sind dort schon zu sehen.
+- Muffin holt das hohe C, bevor die Sterne zusammenrücken. So schaut man ihnen in Ruhe zu.
+- Wer D-A-C-H oder C-H-E-F zu früh pfeift, bekommt eine kleine Antwort (ein Koffer klappert, der Bilch steht stramm und sagt seinen Satz), sonst ändert sich nichts.
+- IM MAI speichert nie. „Von vorn“ in der Pause zeigt dort die Szene noch einmal und löscht nichts. Ob man mit beiden durch war, merkt sich das Spiel getrennt vom laufenden Stand, erst „Alles auf Anfang“ löscht es.
+
 ## Entscheidungen
 
 Entschieden am 2026-12-31. Offen ist nichts mehr.

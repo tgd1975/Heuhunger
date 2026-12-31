@@ -16,7 +16,8 @@ const A = ORTE.abspann;
 export class Abspann extends Phaser.Scene {
   private zs!: Phaser.GameObjects.Image;
   private weiter!: Pixeltext;
-  private zeilen: Pixeltext[] = [];
+  /** Jede Zeile mit dem Dunkel dahinter, sonst geht sie in Bildern und Stufen unter. */
+  private zeilen: { text: Pixeltext; grund: Phaser.GameObjects.Rectangle }[] = [];
   private zeit = 0;
 
   constructor() {
@@ -51,9 +52,12 @@ export class Abspann extends Phaser.Scene {
       const umbrochen = brich(text, A.zeichen);
       const zeile = new Pixeltext(this, 0, y, ' ', i ? FARBE.hell : FARBE.gold);
       zeile.setze(umbrochen, i ? FARBE.hell : FARBE.gold, true).zentriere(A.text_x);
-      zeile.setVisible(false);
-      y += umbrochen.length * ZEILENHOEHE + 3;
-      return zeile;
+      const hoch = umbrochen.length * ZEILENHOEHE;
+      const grund = this.add.rectangle(zeile.x - 3, y - 2, zeile.breite + 6, hoch + 2, FARBE.blaseRand, 0.7).setOrigin(0);
+      // Der Text ist vor seinem Grund da und muss darüber.
+      zeile.setDepth(1);
+      y += hoch + 4;
+      return { text: zeile, grund };
     });
     this.weiter = new Pixeltext(this, 0, 170, '▶', FARBE.gold);
     this.weiter.zentriere(310).setVisible(false);
@@ -76,7 +80,10 @@ export class Abspann extends Phaser.Scene {
     if (s.nimmIrgendeine()) return this.druecke();
     this.zeit += delta;
     const sichtbar = 1 + Math.floor(this.zeit / (A.sekunden_je_zeile * 1000));
-    this.zeilen.forEach((z, i) => z.setVisible(i < sichtbar));
+    this.zeilen.forEach((z, i) => {
+      z.text.setVisible(i < sichtbar);
+      z.grund.setVisible(i < sichtbar);
+    });
     const t = teil(this, 'zzz', `${1 + (Math.floor(this.zeit / 650) % 3)}`);
     this.zs.setTexture(t.textur, t.rahmen);
     this.weiter.setVisible(this.fertig && Math.floor(this.zeit / 400) % 3 !== 2);

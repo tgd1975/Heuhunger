@@ -218,8 +218,8 @@ function* schlussbilder(w: Welt): Szene {
   // Heu
   w.setze('oma', { x: KUECHENDATEN.dinge.oma.x, zustand: 'sitzt' });
   w.blick = 100;
-  w.stelle('muffin', 74, 1);
-  w.stelle('brownie', 112, -1);
+  w.stelle('muffin', PLATZ.muffin, 1);
+  w.stelle('brownie', PLATZ.brownie, -1);
   w.haltung('muffin', 'fressen');
   w.haltung('brownie', 'fressen');
   w.klang('papier');
@@ -455,15 +455,20 @@ export const bilder: Raum[] = [
   ),
 ];
 
+/** Wo die beiden beim Heu sitzen */
+const PLATZ = { muffin: 74, brownie: 112 };
+
 /** Wer nach dem Abspann noch einmal hineinschaut, findet die beiden beim Heu. */
 export const feierabend: Raum = {
   ...bild('feierabend', KUECHE.name, KUECHENDATEN, KUECHENBILD, 'kueche'),
-  ankunft: () => 74,
+  // Jede Figur sitzt an ihrem Platz, egal mit welcher man spielt.
+  ankunft: (w) => PLATZ[w.wer],
   grenzen: () => [40, 130],
-  begleiter: (w) => ({ x: w.wer === 'muffin' ? 112 : 74, blick: w.wer === 'muffin' ? -1 : 1, pose: 'fressen' }),
+  begleiter: (w) => ({ x: PLATZ[w.andere], blick: w.andere === 'muffin' ? 1 : -1, pose: 'fressen' }),
   ziele: () => [{ id: 'heu', art: 'ding', x: 62, weit: 30, dinge: ['gehege'], vorrang: 1 }],
   stupse: (_w, ziel) => (ziel.id === 'heu' ? gespraech(T.heu) : undefined),
   betreten(w) {
+    w.figur.blick = w.wer === 'muffin' ? 1 : -1;
     w.haltung(w.wer, 'fressen');
   },
 };

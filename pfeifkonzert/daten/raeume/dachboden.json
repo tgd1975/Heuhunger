@@ -25,6 +25,7 @@
     "bilch_schlaeft": [245, 142],
     "laterne_draussen": [340, 145],
     "muffin_vor_dem_dach": 130,
-    "hut_oben": [245, 66]
+    "hut_oben": [245, 66],
+    "wache": 190
   }
 }

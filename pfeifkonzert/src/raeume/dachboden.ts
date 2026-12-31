@@ -16,6 +16,8 @@ const DREI_MUFFIN = ['dach-laterne', 'dach-luke', 'dach-nest'];
 const DREI_BROWNIE = ['bilch-finster', 'bilch-zu', 'bilch-weich'];
 /** So weit steht Muffin vom Nest weg, wenn sich der Bilch hineinlegt */
 const PLATZ = 52;
+/** So nah geht man an den Bilch heran */
+const ABSTAND = 28;
 /** Was zum Dach wird */
 const BAUZEUG = ['koffer', 'schirme', 'koffer2', 'zelt'] as const;
 
@@ -80,8 +82,18 @@ function* legtSich(w: Welt, spruch: string): Szene {
   yield* gespraech(T.luft);
 }
 
+/** Setzt er sich an den Rand vom Nest, rückt Brownie ein Stück, statt auf ihm zu stehen. */
+function* platz(w: Welt): Szene {
+  const bx = w.ding('bilch')!.x;
+  if (Math.abs(w.x - bx) >= ABSTAND - 2) return;
+  const seite = w.x > bx + 8 ? 1 : -1;
+  yield geh('brownie', bx + seite * ABSTAND);
+  w.figuren.brownie.blick = seite === 1 ? -1 : 1;
+}
+
 /** Der dritte Handgriff bei Brownie: Jetzt wird geredet. */
 function* erzaehlt(w: Welt, spruch: string, pose: string): Szene {
+  yield* platz(w);
   w.setze('bilch', pose);
   yield sag('bilch', spruch);
   w.setze('bilch', 'wach');
@@ -148,6 +160,7 @@ function* dach(w: Welt): Szene {
   yield warte(0.8);
   yield geh('muffin', ORTE.muffin_vor_dem_dach, 50);
   w.figuren.muffin.blick = 1;
+  w.haltung('muffin', 'tragen');
   // Erst wenn alles ruhig ist, rücken die Sterne zusammen. Ab hier darf man schon wieder.
   zeigeSterne(w);
   w.loese('stab-c2');
@@ -161,7 +174,9 @@ function* chef(w: Welt): Szene {
   w.setze('bilch', 'stramm');
   w.klang('gong-leise');
   yield warte(1);
-  yield geh('brownie', x('laterne') - 10);
+  // Sie stellt sich neben ihn, nicht vor ihn.
+  yield geh('brownie', ORTE.bilch_rand[0] - ABSTAND);
+  w.figuren.brownie.blick = 1;
   w.pose('brownie', 'stupsen', 0.6);
   w.merke('laterne-genommen');
   yield warte(0.6);
@@ -170,7 +185,7 @@ function* chef(w: Welt): Szene {
   w.klang('schnarchen');
   yield warte(1.6);
   // Sie fängt ihn auf.
-  yield geh('brownie', x('bilch') - 14);
+  yield geh('brownie', ORTE.bilch_rand[0] - 22);
   w.pose('brownie', 'stupsen', 1);
   yield warte(0.8);
   const [sx, sy] = ORTE.bilch_schlaeft;
@@ -184,7 +199,12 @@ function* chef(w: Welt): Szene {
   w.haltung('brownie', 'tragen');
   // Ab hier ist sie leise.
   w.loese('stab-c2');
-  yield warte(1);
+  yield warte(0.6);
+  // Ein Stück weg vom Nest, damit er Ruhe hat
+  yield geh('brownie', ORTE.wache, 50);
+  w.figuren.brownie.blick = 1;
+  w.haltung('brownie', 'tragen');
+  yield warte(0.4);
   yield sag('brownie', T.psst);
   zeigeSterne(w);
   w.loese('bilch');
@@ -334,7 +354,11 @@ function pfeifeBrownie(w: Welt, ziel: Ziel | undefined, zauber: Zauber): Antwort
     if (zauber === 'leicht') w.kurz('bilch', { y: daten.dinge.bilch.y - 8 }, 0.4);
     const pose = REGT[zauber];
     const id = `bilch-${zauber}`;
-    if (DREI_BROWNIE.includes(id) && !w.geloest(id)) return getan(w, id, 'bilch', text, (s) => erzaehlt(w, s, pose ?? 'wach'));
+    if (DREI_BROWNIE.includes(id) && !w.geloest(id)) {
+      const getanes = getan(w, id, 'bilch', text, (s) => erzaehlt(w, s, pose ?? 'wach'));
+      // Nach WEICH sitzt er woanders.
+      return getanes === 'wirkt' && zauber === 'weich' ? platz(w) : getanes;
+    }
     if (pose) w.kurz('bilch', pose, 1.5);
     w.sprich('bilch', text);
     return 'nein';
@@ -399,7 +423,8 @@ function dinge(w: Welt): Record<string, Dingstand> {
 function ziele(w: Welt): Ziel[] {
   const ding = (id: string, um: number): Ziel => ({ id, art: 'ding', x: um });
   const liste: Ziel[] = [{ id: 'tuer', art: 'ding', x: x('tuer'), ausgang: true }, ding('luke', x('luke'))];
-  liste.push({ id: 'bilch', art: 'jemand', x: w.ding('bilch')!.x });
+  // Man stellt sich neben ihn, nicht auf ihn.
+  liste.push({ id: 'bilch', art: 'jemand', x: w.ding('bilch')!.x, weit: ABSTAND });
   const gebaut = muffin(w) && schlaeft(w);
   if (gebaut) return [...liste, ding('laterne', ORTE.laterne_draussen[0])];
   for (const name of BAUZEUG) liste.push(ding(name, x(name)));

@@ -145,6 +145,8 @@ describe('Schluss: Neuladen', () => {
       durchsKonzert(s);
       const neu = zweiter(s);
       expect(neu.welt.raum.id).toBe('feierabend');
+      // Sie sitzen nebeneinander, nicht aufeinander.
+      expect(Math.abs(neu.welt.figuren.muffin.x - neu.welt.figuren.brownie.x)).toBeGreaterThan(30);
       const ab = neu.gesagt.length;
       neu.stupse('heu');
       expect(neu.gesagt.length).toBeGreaterThan(ab);
