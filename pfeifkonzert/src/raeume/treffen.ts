@@ -22,8 +22,7 @@ export function getragen(w: Welt): Stab | undefined {
     if (hat('h-geholt', 'stab-h')) return 'h';
   } else {
     if (hat('g-geholt', 'stab-g')) return 'g';
-    // „stab-a“ setzt der Keller, gehängt ist es erst mit „a-in-die-uhr“.
-    if (hat('stab-a', 'a-in-die-uhr') && !w.geloest('treffen-2')) return 'a';
+    if (hat('a-geholt', 'stab-a') && !w.geloest('treffen-2')) return 'a';
   }
   return undefined;
 }
@@ -157,5 +156,5 @@ export const TREFFEN_RAETSEL: Raetsel[] = [
     fertig: (w) => w.gemerkt('muffin-im-garten') || kapitel(w) === 3,
   },
   { id: 'h-in-die-uhr', nr: 250, wer: 'muffin', offen: (w) => w.geloest('h-geholt'), fertig: (w) => w.geloest('stab-h') || kapitel(w) === 3 },
-  { id: 'a-in-die-uhr', nr: 290, wer: 'brownie', offen: (w) => w.geloest('stab-a'), fertig: (w) => w.geloest('a-in-die-uhr') || kapitel(w) === 3 },
+  { id: 'a-in-die-uhr', nr: 290, wer: 'brownie', offen: (w) => w.geloest('a-geholt'), fertig: (w) => w.geloest('stab-a') || kapitel(w) === 3 },
 ];

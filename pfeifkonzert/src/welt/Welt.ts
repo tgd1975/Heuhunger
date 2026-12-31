@@ -94,6 +94,12 @@ export class Welt {
   private gesichert = '';
   private gewaehlt?: string;
   private weg?: { x: number; ziel?: string };
+  /** In diesem Schritt ging man von selbst, weil man etwas angetippt hat: `ziel`, oder ohne ein Stück Boden. */
+  angetippt?: { ziel?: string };
+  /** Der Raum ist mit seinem `schritt` dran. */
+  private raumDran = false;
+  /** Was ein Gespräch unterbrochen hat, das von selbst angefangen hat */
+  private unterbrochen?: { raum: string; weg?: { x: number; ziel?: string }; kasterl: Kasterl };
   /** Nach einem Raumwechsel erst wieder gehen, wenn die Pfeiltaste einmal los war */
   private gehSperre = false;
   private gehtGehalten = false;
@@ -371,6 +377,8 @@ export class Welt {
   starte(szene: Szene): void {
     if (this.szene) this.warteschlange.push(szene);
     else {
+      // Fängt der Raum von sich aus zu reden an, gelten der angetippte Weg und die Töne danach weiter.
+      if (this.raumDran) this.unterbrochen = { raum: this.raum.id, weg: this.weg, kasterl: this.kasterl };
       this.szene = { gen: szene, seit: 0 };
       this.brichAb();
       this.figur.geht = false;
@@ -458,7 +466,9 @@ export class Welt {
       this.setzeBegleiter();
       // Wer im Heft liest, dem redet nebenher niemand darüber.
       this.nebenbei = this.heft.offen;
+      this.raumDran = true;
       this.raum.schritt?.(this);
+      this.raumDran = false;
       this.nebenbei = false;
     }
     this.folge();
@@ -511,14 +521,23 @@ export class Welt {
     }
     if (e.ziel !== undefined) {
       const ziel = this.alleZiele().find((z) => z.id === e.ziel);
-      if (ziel) {
-        const [links, rechts] = this.grenzen();
-        const x = this.standortBei(ziel);
-        // Nur wer zu einem Ausgang will, drückt damit gegen die Grenze.
-        this.weg = { x: ziel.ausgang ? x : Math.max(links, Math.min(rechts, x)), ziel: ziel.id };
-      }
+      if (ziel) this.geheZu(ziel);
     } else if (e.gehZu !== undefined) this.weg = { x: e.gehZu };
     if (e.stupsen) this.stupse();
+  }
+
+  /** Ein Ziel wurde angetippt. */
+  private geheZu(ziel: Ziel): void {
+    const [links, rechts] = this.grenzen();
+    // Wer feststeht, für den ist ein Tipp außer Reichweite wie Weggehen.
+    if (links === rechts && !this.zieleNahe().some((z) => z.id === ziel.id)) {
+      const szene = this.raum.anDerGrenze?.(this, ziel.x < this.x ? -1 : 1);
+      if (szene) this.starte(szene);
+      return;
+    }
+    const x = this.standortBei(ziel);
+    // Nur wer zu einem Ausgang will, drückt damit gegen die Grenze.
+    this.weg = { x: ziel.ausgang ? x : Math.max(links, Math.min(rechts, x)), ziel: ziel.id };
   }
 
   /** Wohin man sich stellt, um an das Ziel heranzukommen */
@@ -663,6 +682,7 @@ export class Welt {
       this.figuren.brownie.geht = false;
       const weitere = this.warteschlange.shift();
       if (weitere) this.starte(weitere);
+      else this.setzeFort();
       return;
     }
     const a = naechstes.value;
@@ -681,6 +701,15 @@ export class Welt {
       s.start = this.figuren[a.wer].x;
       s.startY = this.fuss(a.wer);
     }
+  }
+
+  /** Nach dem Gespräch dazwischen geht es weiter, wo man war, außer man ist jetzt in einem anderen Raum. */
+  private setzeFort(): void {
+    const davor = this.unterbrochen;
+    this.unterbrochen = undefined;
+    if (!davor || davor.raum !== this.raum.id) return;
+    this.weg = davor.weg;
+    if (davor.kasterl.toene.length && davor.kasterl.name === undefined) this.kasterl = { toene: davor.kasterl.toene, x: this.x };
   }
 
   /** Einen Schritt auf x zu, true wenn angekommen */
@@ -704,10 +733,16 @@ export class Welt {
 
   private laufe(e: Eingabe): void {
     const f = this.figur;
+    this.angetippt = undefined;
+    // Wer im Heft liest, bleibt stehen, auch auf dem Weg zum Angetippten.
+    if (this.heft.offen) {
+      f.geht = false;
+      return;
+    }
     const [links, rechts] = this.grenzen();
     let richtung: -1 | 0 | 1 = 0;
     let weit = WERTE.tempo[this.wer] * SCHRITT;
-    if (e.gehe && !this.gehSperre && !this.heft.offen && !this.wartetAufWeiter) {
+    if (e.gehe && !this.gehSperre && !this.wartetAufWeiter) {
       this.brichAb();
       richtung = e.gehe;
     } else if (this.weg) {
@@ -717,6 +752,7 @@ export class Welt {
         weit = Math.min(weit, Math.abs(rest));
       }
     }
+    if (this.weg) this.angetippt = { ziel: this.weg.ziel };
     const vorher = f.x;
     if (richtung) {
       f.blick = richtung;

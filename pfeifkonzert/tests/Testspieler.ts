@@ -81,6 +81,12 @@ export class Testspieler {
         this.tu();
       }
       this.fertig();
+      // Nach einem Gespräch dazwischen geht es von selbst weiter.
+      for (vorher = -1; vorher !== this.welt.x; ) {
+        vorher = this.welt.x;
+        this.tu();
+        this.fertig();
+      }
     }
     for (let i = 0; i < 8 && this.welt.ziel?.id !== id; i++) this.tu({ naechstesZiel: 1 });
     if (this.welt.ziel?.id !== id) {

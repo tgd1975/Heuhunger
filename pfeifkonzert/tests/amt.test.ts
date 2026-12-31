@@ -20,8 +20,9 @@ describe('Kapitel 2: Brownie im Amt', () => {
     expect(s.gesagt).toContain('ICH WILL ZUM CHEF!');
     s.brownieKeller();
     expect(s.welt.geloest('asseln')).toBe(true);
-    expect(s.welt.geloest('stab-a')).toBe(true);
-    expect(s.welt.hatTon(5)).toBe(true);
+    expect(s.welt.geloest('a-geholt')).toBe(true);
+    // Sie trägt den Stab noch im Maul: Klingen tut das A erst in der Uhr.
+    expect(s.welt.hatTon(5)).toBe(false);
     expect(s.gesagt).toContain('WIE SPÄT IST ES?');
     expect(s.gesagt).toContain('... BEWILLIGT.');
     expect(s.gesagt).toContain('DANKE, CHEF!');
@@ -38,7 +39,7 @@ describe('Kapitel 2: Brownie im Amt', () => {
     for (let saat = 2; saat < 40; saat++) {
       const s = neu(saat);
       s.brownieKeller();
-      expect(s.welt.geloest('stab-a'), `Saat ${saat}`).toBe(true);
+      expect(s.welt.geloest('a-geholt'), `Saat ${saat}`).toBe(true);
     }
   });
 
@@ -96,7 +97,7 @@ describe('Kapitel 2: Brownie im Amt', () => {
     const wieder = new Testspieler('brownie', 1, { ...structuredClone(s.gespeichert!), raum: 'keller', von: 'vorzimmer' });
     wieder.fertig();
     wieder.brownieKeller();
-    expect(wieder.welt.geloest('stab-a')).toBe(true);
+    expect(wieder.welt.geloest('a-geholt')).toBe(true);
   });
 
   it('zeigt nach dem Neuladen dasselbe Bild', () => {

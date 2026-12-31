@@ -42,7 +42,7 @@ const VOR = ['kellerstiege', 'birne', 'asseln', 'schalter1', 'schalter2', 'schal
 const LAGEN: Lage[] = [
   { name: 'Amt, alle schlafen', wer: 'brownie', stand: amt, ziele: VOR },
   { name: 'Amt, Oberassel hart', wer: 'brownie', stand: () => amt(['asseln']), ziele: [...VOR, 'oberassel', 'formular'] },
-  { name: 'Amt, bewilligt', wer: 'brownie', stand: () => amt(['asseln', 'stab-a']), ziele: [...VOR, 'oberassel', 'formular'] },
+  { name: 'Amt, bewilligt', wer: 'brownie', stand: () => amt(['asseln', 'a-geholt']), ziele: [...VOR, 'oberassel', 'formular'] },
   ...(['muffin', 'brownie'] as const).flatMap((wer): Lage[] => {
     const eigene = wer === 'brownie' ? ['selbst'] : [];
     const stiege = (mehr: string[] = []): Stand => {

@@ -22,6 +22,7 @@ export const garten: Raum = {
   anDerGrenze(w, seite) {
     const oben = w.wer === 'brownie' ? vonOben(w) : undefined;
     if (oben) return oben;
+    if (seite === 1 && w.wer === 'muffin' && w.fuss('muffin') < daten.boden) return w.sprich('muffin', T.oben_ende);
     // Ganz oben auf den Flocken ist rechts nichts mehr, erst unten geht es ins Haus.
     if (seite === 1 && w.x > daten.dinge.spalt.x) w.wechsle('vorzimmer');
   },

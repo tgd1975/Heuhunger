@@ -83,6 +83,11 @@
     "brownie": ["HINAUF! ENDLICH!", "DIE STIEGE! DA!"],
     "loesung": "GEH IM VORZIMMER GANZ NACH RECHTS."
   },
+  "stufen": {
+    "muffin": ["DA OBEN BRENNT LICHT.", "ACHT STUFEN. ICH ZÄHL SIE EINZELN."],
+    "brownie": ["DA OBEN BRENNT LICHT!", "HINAUF! BIS WER WAS SAGT!"],
+    "loesung": "GEH DIE STIEGE GANZ HINAUF."
+  },
   "cafe": {
     "muffin": ["WIE SCHREIBT MAN CAFE?", "DIE STUFEN HABEN BUCHSTABEN. DIE TÖNE AUCH."],
     "brownie": ["WIE SCHREIBT MAN CAFE?!", "C HAB ICH! A HAB ICH AUCH!"],
@@ -91,6 +96,10 @@
   "f-in-die-uhr": {
     "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "ZURÜCK INS VORZIMMER."],
     "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  },
+  "zum-vogelhaus": {
+    "brownie": ["BEIM VOGELHAUS IST WAS LOS!", "DA SITZEN WELCHE! GANZ LINKS!"],
+    "loesung": "GEH IM GARTEN NACH LINKS ZUM VOGELHAUS."
   },
   "kraehen-finster": {
     "brownie": ["ICH KANN AUCH ANDERS SCHAUEN!", "WIE DIE KERZE, NUR VERKEHRT!"],
@@ -131,6 +140,10 @@
   "h-holen": {
     "muffin": ["ES LIEGT UNTEN. ICH BIN OBEN.", "HINUNTER IST AUCH EIN WEG."],
     "loesung": "GEH HINUNTER UND STUPS DAS H AN."
+  },
+  "h-unten": {
+    "muffin": ["DAS H LIEGT IM SCHNEE.", "UNTERM EISZAPFEN. WO DENN SONST."],
+    "loesung": "STUPS DAS H UNTERM EISZAPFEN AN."
   },
   "h-in-die-uhr": {
     "muffin": ["AB IN DIE UHR DAMIT.", "DER HAKEN IST NOCH FREI."],

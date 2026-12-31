@@ -23,8 +23,8 @@ aus dem Stand: `w.geloest(id)` (einmal und für immer), `w.gemerkt(id)` (geht au
 - Rätsel: `{ id, nr, wer?, offen?, fertig, vormachen? }`. Das offene mit der kleinsten `nr` ist „das Rätsel,
   bei dem man ist“; unter `id` stehen in `daten/hinweise.json` zwei Sätze je Figur und die Lösung.
   Kapitel 1 liegt bei 100 bis 199, das nächste ab 200.
-  Passen die Sätze nur in einem Raum, steht er in `nurIn`. `vormachen` läuft auch anderswo: nie ein Ding
-  aus dem falschen Raum verlangen.
+  Passen die Sätze nur in einem Raum (oder in einigen), steht das in `nurIn`. `vormachen` läuft auch anderswo:
+  nie ein Ding aus dem falschen Raum verlangen.
 - `summen(w)`: was eine Melodie vorsummt. Wer daneben stehen bleibt, lernt sie.
 
 ## Szene
@@ -45,6 +45,10 @@ Was bleiben soll, steht am Ende in `geloest` oder `merker`: Wer mitten in der Sz
 einmal. `betreten(w)` startet, was beim Hineinkommen noch fehlt. `w.sprich` ist ein Spruch, der von selbst
 vergeht, `w.blick` führt die Kamera, `yield erwarte(ton)` wartet auf genau einen Ton (Pfeifkonzert).
 Wer spricht und keine Figur und kein Ding ist, braucht `sprecher(w, wer)`.
+
+Fängt `schritt` von sich aus ein Gespräch an, gelten danach der angetippte Weg und die schon gepfiffenen Töne
+weiter. `w.angetippt` sagt, ob man gerade angetippt geht. Stehen `grenzen` auf einem Punkt, zählt ein Tipp
+außer Reichweite wie Drücken gegen die Grenze (`anDerGrenze`).
 
 Geräuschnamen (`w.klang`) stehen in `daten/geraeusche.json`. Die Treffen bei der Uhr schließen in
 `treffen.ts` und `vorzimmer.ts` (`stupseUhr`) an.

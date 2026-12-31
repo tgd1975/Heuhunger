@@ -16,7 +16,7 @@ const EIGENES: Record<Wer, { kapitel1: string[]; kapitel2: string[]; merker: str
   },
   brownie: {
     kapitel1: ['kaefer-auf', 'stab-g', 'g-in-die-uhr'],
-    kapitel2: ['asseln', 'stab-a', 'a-in-die-uhr'],
+    kapitel2: ['asseln', 'a-geholt', 'stab-a', 'a-in-die-uhr'],
     merker: ['muffin-gekichert', 'im-garten'],
     gelernt: ['auf', 'hell', 'leicht'],
   },

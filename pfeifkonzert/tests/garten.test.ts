@@ -213,11 +213,13 @@ describe('Zweites Treffen: Brownie', () => {
     s.brownieInDenKeller();
     expect(s.welt.raum.id).toBe('keller');
     s.brownieKeller();
-    expect(s.welt.geloest('stab-a')).toBe(true);
+    expect(s.welt.geloest('a-geholt')).toBe(true);
+    expect(s.welt.hatTon(5)).toBe(false);
     ladenAendertNichts(s, 'A geholt');
     raetsel(s, 'a-in-die-uhr');
     s.brownieMitDemA();
     expect(s.welt.geloest('treffen-2')).toBe(true);
+    expect(s.welt.hatTon(5)).toBe(true);
     expect(s.welt.tonzahl).toBe(7);
     expect(s.gesagt).toContain('ICH HAB DAS H.');
     expect(s.gesagt).toContain('DANN ICH! HINAUF!');

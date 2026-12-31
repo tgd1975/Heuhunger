@@ -471,7 +471,8 @@ export const brownie: Gartenteil = {
       dinge: gross && !oben(w) ? ['kraehe3'] : ['kraehe1', 'kraehe2', 'kraehe3'],
     });
     if (gross) ziele.push({ id: 'brett', art: 'ding', x: BRETT.x, kasten: [64, 100, 54, 12] });
-    if (oben(w) || hat(w)) ziele.push({ id: 'koerndln', art: 'ding', x: x(w, 'koerndln') });
+    // Oben steht sie mitten in den Körndln, dort sind sie in Reichweite.
+    if (oben(w) || hat(w)) ziele.push({ id: 'koerndln', art: 'ding', x: x(w, 'koerndln'), weit: oben(w) ? 4 : 0 });
     return ziele;
   },
 
@@ -498,6 +499,8 @@ export const brownie: Gartenteil = {
     zeige(w);
     w.merke('im-garten');
     if (!w.gemerkt('garten-schnee')) return schnee(w);
+    // Wer mit dem G neu lädt, bevor er beim Eiszapfen war, bekommt das hier.
+    if (hat(w) && !w.gemerkt('eiszapfen-probiert')) return eiszapfen(w);
   },
 
   schritt(w) {
@@ -510,10 +513,18 @@ export const brownie: Gartenteil = {
   },
 
   raetsel: [
-    { id: 'kraehen-finster', nr: 140, wer: 'brownie', offen: (w) => w.gemerkt('im-garten'), fertig: (w) => platz(w) || hat(w) },
+    {
+      id: 'zum-vogelhaus',
+      nr: 135,
+      wer: 'brownie',
+      offen: (w) => w.gemerkt('im-garten'),
+      fertig: (w) => w.gemerkt('kraehen-begruesst') || platz(w) || hat(w),
+    },
+    { id: 'kraehen-finster', nr: 140, wer: 'brownie', offen: (w) => w.gemerkt('kraehen-begruesst'), fertig: (w) => platz(w) || hat(w) },
     { id: 'leicht-selbst', nr: 150, wer: 'brownie', offen: platz, fertig: (w) => w.gemerkt('hinausgeworfen') || unten(w) || hat(w) },
     { id: 'schwer-selbst', nr: 160, wer: 'brownie', offen: (w) => w.gemerkt('hinausgeworfen'), fertig: (w) => unten(w) || hat(w) },
-    { id: 'spatzen-hell', nr: 170, wer: 'brownie', offen: unten, fertig: hat },
+    // Durch den Spalt hört man die Spatzen noch, weiter drinnen nicht.
+    { id: 'spatzen-hell', nr: 170, wer: 'brownie', offen: unten, fertig: hat, nurIn: ['garten', 'vorzimmer'] },
   ],
 };
 
