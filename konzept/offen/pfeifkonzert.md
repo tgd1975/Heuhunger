@@ -333,7 +333,7 @@ In der Erzählung reicht eine Andeutung. Im Spiel braucht jedes Rätsel eine Spu
 | Muffin, Keller | An die Laden klopfen | Klangstäbe klingen, wenn man sie anstupst | Beim Schweben streift ein Blatt die Wand. Eine Lade klingt und wackelt, und das tut sie ab jetzt bei jeder Berührung | „DA HAT WAS GEKLUNGEN.“ |
 | Brownie, Garten | **FINSTER** auf die Krähen | HELL von der Kerze, rückwärts | Krähe: „DU SCHAUST ZU FREUNDLICH.“ | „ICH KANN AUCH ANDERS SCHAUEN.“ |
 | Brownie, Garten | Sich selbst **SCHWER** machen | Der Spatz summt LEICHT | Die Krähen heben sie aus dem Vogelhaus: „DIE IST JA GANZ LEICHT.“ | „MICH HEBT KEINER MEHR HINAUS!“ |
-| Brownie, Garten | **HELL** auf die Spatzen | In der Küche hat Muffin davon kichern müssen, das Bild dazu steht im Heft | Ein Spatz prustet und hält sich schnell den Schnabel zu: „ÜBER EINE KRÄHE LACHT MAN NICHT. PFEIF JETZT NUR JA NICHTS LUSTIGES!“ | „DIE PLATZEN GLEICH.“ |
+| Brownie, Garten | **HELL** auf die Spatzen | In der Küche hat Muffin davon kichern müssen, das Bild dazu steht im Heft | Ein Spatz prustet und hält sich schnell den Schnabel zu: „ÜBER EINE KRÄHE LACHT MAN NICHT.“ | Vom Spatzen: „PFEIF JETZT NUR JA NICHTS LUSTIGES!“ |
 | Muffin, Garten | **HART** auf die Flocken | Das Eis summt es | Unterm Eiszapfen hängt eine gefrorene Flocke, die klirrt und trägt. Die anderen geben nach | „EINE HÄLT. DIE ANDEREN NICHT.“ |
 | Muffin, Garten | **WEICH** auf den Eiszapfen | HART, rückwärts | Das H steckt sichtbar im Eis | „GATSCH WÄR MIR LIEBER.“ |
 | Brownie, Keller | **AUF** auf die Asseln | Vom Anfang | Hinter den Schaltern steigen Zs auf, es schnarcht | „DA SCHLÄFT WER IM DIENST.“ |
@@ -352,6 +352,7 @@ In der Erzählung reicht eine Andeutung. Im Spiel braucht jedes Rätsel eine Spu
 | AUF an der ganzen Ladenwand | Der Schneesturm aus Formularen |
 | AUF auf die Krähen im Schnee | „AUFSTEHEN? ICH SITZ GRAD SO GUT.“ |
 | LEICHT auf die Krähen | Sie heben kurz ab und sitzen wieder. „NOCH EINMAL!“ |
+| HELL auf die Krähe statt auf die Spatzen | „ICH FIND DAS NICHT LUSTIG.“ Daneben prustet ein Spatz |
 | Der großen Krähe das G einfach wegnehmen | „GEHÖRT UNS.“ |
 | SCHWER oder ZU auf die Uhr, damit sie nicht schlägt | „DIE IST LANG GENUG GESTANDEN.“ |
 | Auf der Stiege C-D-E-F, der Reihe nach | „DAS IST DIE STIEGE. DIE HAB ICH SCHON.“ |
