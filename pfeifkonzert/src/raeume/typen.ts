@@ -68,6 +68,8 @@ export interface Raum {
   id: string;
   /** Für „WEITER: …“ bei der Figurenwahl */
   name: string;
+  /** Nur zum Anschauen: Was hier geschieht, kommt nicht in den Spielstand. */
+  nieSpeichern?: boolean;
   daten: Raumdaten;
   /** Hintergrundbild ohne „pfeifkonzert-“, sonst die Kennung */
   kulisse?(w: Welt): string;

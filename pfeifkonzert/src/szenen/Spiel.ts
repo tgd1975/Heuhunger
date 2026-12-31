@@ -116,10 +116,8 @@ export class Spiel extends Phaser.Scene {
       else if (e.art === 'musikHalt') {
         musik.angehalten();
         void haltMusikVorAntwort().then((s) => this.eingabe.gib({ musikDauer: s }));
-      } else if (e.art === 'gespeichert') {
-        // IM MAI wird nur angeschaut, der Stand bleibt, wie er war.
-        if (e.stand.raum !== 'mai') speichere(this.welt.wer, e.stand);
-      } else if (e.art === 'gelernt') this.heftNeu = true;
+      } else if (e.art === 'gespeichert') speichere(this.welt.wer, e.stand);
+      else if (e.art === 'gelernt') this.heftNeu = true;
       else if (e.art === 'schnitt') {
         this.schwarz.setAlpha(1);
         this.tweens.add({ targets: this.schwarz, alpha: 0, delay: 350, duration: 300 });
@@ -189,7 +187,8 @@ export class Spiel extends Phaser.Scene {
     this.rueckfrage = undefined;
     this.pausentafel = zeigePause(this, ALLGEMEIN.menue.pause, [], {
       weiter: () => this.weiter(),
-      neu: () => this.fragVonVorn(),
+      // In einem Raum zum Anschauen heißt das: noch einmal anschauen. Gelöscht wird dort nichts.
+      neu: () => (this.welt.raum.nieSpeichern ? this.scene.restart({ wer: this.welt.wer, stand: { ...neuerStand(neueSaat()), raum: this.welt.raum.id } }) : this.fragVonVorn()),
       menue: () => this.scene.start('wahl'),
     });
   }

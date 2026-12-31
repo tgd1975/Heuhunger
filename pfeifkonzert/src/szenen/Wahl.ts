@@ -101,9 +101,8 @@ export class Wahl extends Phaser.Scene {
   }
 
   private imMai(): void {
-    const wer = letzte() ?? 'muffin';
-    const stand = standVon(wer) ?? neuerStand(neueSaat());
-    this.scene.start('spiel', { wer, stand: { ...stand, raum: 'mai', von: '' } });
+    // Ein leerer Stand: IM MAI hängt an keinem Fortschritt und rührt keinen an.
+    this.scene.start('spiel', { wer: letzte() ?? 'muffin', stand: { ...neuerStand(neueSaat()), raum: 'mai' } });
   }
 
   private fragVonVorn(wer: Wer): void {

@@ -91,7 +91,9 @@ export const maiRaum: Raum = {
   pfeife: () => undefined,
   raetsel: [],
 
-  // Nichts davon wird gespeichert, siehe Spiel.ts.
+  // Nur zum Anschauen: Hier wird nie gespeichert, sonst wäre der laufende Stand überschrieben.
+  nieSpeichern: true,
+
   betreten(w) {
     w.loese('hut');
     w.merke('hut-ab');

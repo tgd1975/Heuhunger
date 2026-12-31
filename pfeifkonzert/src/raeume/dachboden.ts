@@ -14,6 +14,8 @@ const x = (name: keyof typeof daten.dinge): number => daten.dinge[name].x;
 /** Muffins drei Handgriffe, in der Reihenfolge der Hinweise */
 const DREI_MUFFIN = ['dach-laterne', 'dach-luke', 'dach-nest'];
 const DREI_BROWNIE = ['bilch-finster', 'bilch-zu', 'bilch-weich'];
+/** So weit steht Muffin vom Nest weg, wenn sich der Bilch hineinlegt */
+const PLATZ = 52;
 /** Was zum Dach wird */
 const BAUZEUG = ['koffer', 'schirme', 'koffer2', 'zelt'] as const;
 
@@ -65,6 +67,11 @@ function* hinein(w: Welt): Szene {
 function* legtSich(w: Welt, spruch: string): Szene {
   yield sag('bilch', spruch);
   yield warte(0.5);
+  // Muffin macht Platz, sonst sieht man vom Nest nichts.
+  if (Math.abs(w.x - x('nest')) < PLATZ) {
+    yield geh('muffin', x('nest') - PLATZ);
+    w.figuren.muffin.blick = 1;
+  }
   const [bx, by] = ORTE.bilch_liegt;
   w.setze('bilch', { x: bx, y: by, zustand: 'faellt-zu' });
   w.klang('plumps-schnee');
@@ -132,8 +139,7 @@ function* dach(w: Welt): Szene {
   w.setze('bilch', 'schlaeft');
   w.klang('schnarchen');
   yield* gespraech(rest);
-  // Das hohe C holt er sich, ganz leise. Die Sterne warten nicht.
-  zeigeSterne(w);
+  // Das hohe C holt er sich, ganz leise.
   yield warte(1.2);
   yield geh('muffin', x('stab-c2') - 6, 50);
   w.pose('muffin', 'stupsen', 0.6);
@@ -142,6 +148,8 @@ function* dach(w: Welt): Szene {
   yield warte(0.8);
   yield geh('muffin', ORTE.muffin_vor_dem_dach, 50);
   w.figuren.muffin.blick = 1;
+  // Erst wenn alles ruhig ist, rücken die Sterne zusammen. Ab hier darf man schon wieder.
+  zeigeSterne(w);
   w.loese('stab-c2');
   w.loese('bilch');
 }

@@ -231,6 +231,9 @@ describe('Im Mai', () => {
       s.fertig();
       expect(s.gesagt).toEqual([M.behalt[1], ...M.frage.map((f) => f[1]), M.morgen[1], M.zu[1]]);
       expect(s.ereignisse.filter((e) => e.art === 'hinaus')).toHaveLength(1);
+      // Die Welt läuft noch ein paar Schritte, bis die Figurenwahl da ist.
+      s.warte(5);
+      expect(s.ereignisse.filter((e) => e.art === 'gespeichert')).toEqual([]);
     });
   }
 });

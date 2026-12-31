@@ -752,7 +752,7 @@ export class Welt {
   }
 
   private sichere(): void {
-    if (this.szene) return;
+    if (this.szene || this.raum.nieSpeichern) return;
     const jetzt = JSON.stringify(this.stand);
     if (jetzt === this.gesichert) return;
     this.gesichert = jetzt;
