@@ -1,5 +1,5 @@
 {
-  "hinweis": "Startwerte aus konzept/offen/pfeifkonzert.md. Längen in Bildpunkten, Zeiten in Sekunden.",
+  "hinweis": "Startwerte aus konzept/erledigt/pfeifkonzert.md. Längen in Bildpunkten, Zeiten in Sekunden.",
   "tempo": { "muffin": 82, "brownie": 95 },
   "ton": 0.35,
   "summen": { "je_ton": 0.6, "pause": 2, "stehen": 0.5 },

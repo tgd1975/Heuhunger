@@ -1,6 +1,14 @@
 # Konzept: Pfeifkonzert
 
-Stand: 2026-12-31 · Status: **in Umsetzung (alle Stufen auf einmal)** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
+Stand: 2026-12-31 · Status: **umgesetzt** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
+
+Umgesetzt am 2026-12-31, alle Stufen auf einmal. Abweichungen von der Planung:
+
+- Die Krähen stehen beim Vogelhaus hintereinander an, nicht zu zweit nebeneinander.
+- Die harten Schneeflocken steigt Muffin von selbst hinauf, wenn er darübergeht oder sie anstupst. Einen eigenen Knopf zum Hupfen gibt es nicht.
+- Wer ein Ding antippt und schon im Hingehen pfeift, verliert keinen Ton: Die Melodie wirkt bei der Ankunft.
+- Im offenen Pfeifheft blättern auch die Pfeile zur Seite.
+- Was am Dachboden und beim Schluss dazugekommen ist, steht im [eigenen Abschnitt](#beim-bauen-dazugekommen-dachboden-und-schluss).
 
 Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md), der Wortlaut für die ersten Räume steht in den [Texten](pfeifkonzert-texte.md). Die Zahlen sind Startwerte, die Bilder Entwürfe.
 
@@ -174,13 +182,13 @@ Entschieden (E-13). Die Aufnahmen sind zum Anhören gedacht, im Spiel kommt die 
 | Nach LEISE, Heu und Abspann | **Donauwalzer**, ganz, aber sehr leise | Geht dort weiter, wo er stehen geblieben ist | |
 | Im Mai | **Komm, lieber Mai**, Wolfgang Amadeus Mozart | Zum Mitturnen | [anhören](pfeifkonzert-musik/klassisch/12-komm-lieber-mai.mp3) |
 
-- **Gesagt wird davon nichts,** auch nicht, dass etwas fehlt oder wie ein Stück heißt. Erst im Abspann steht: „MUSIK: STRAUSS, HAYDN, ROSSINI, TSCHAIKOWSKI, BRAHMS UND MOZART. GEPFIFFEN HABEN WIR SELBER.“
+- **Gesagt wird davon nichts,** auch nicht, dass etwas fehlt oder wie ein Stück heißt. Erst im Abspann steht: „MUSIK: STRAUSS, HAYDN, ROSSINI, TSCHAIKOWSKI, BRAHMS UND MOZART. GEPFIFFEN HABEN: MUFFIN, BROWNIE.“
 - **Im Bass stehen die Wörter:** auf der Stiege C A F E, am Dachboden bei Brownie C H E F und bei Muffin D A C H. Solange der Bilch wach ist, reißt das Lied genau vor dem letzten Buchstaben ab.
 - **Es tickt nur, wenn die Uhr geht,** also ganz am Anfang und am Schluss.
 - **Pfeifen geht vor.** Sobald man pfeift, geht die Musik auf ein Viertel zurück und kommt zwei Sekunden danach wieder. Summt etwas seine Melodie vor, ist sie still.
 - Der Tonschalter gilt wie überall für Musik und Töne zusammen. Spielen kann man auch ohne.
 - **Rechte:** Alle sechs sind über hundert Jahre tot, die Stücke sind frei. Begleitung und Klang machen wir selbst, fremde Aufnahmen kommen keine vor. Das ist eine Einschätzung, keine Rechtsauskunft.
-- Noten: [stuecke.json](pfeifkonzert-musik/klassisch/stuecke.json), im Format der übrigen Musik. Neu sind im Klangerzeuger eine vierte Stimme für die Klangstäbe, das Weglassen fehlender Töne, das Leiserwerden, ein Stempel und ein Krächzen. Aufnehmen: `uv run konzept/offen/pfeifkonzert-musik/aufnehmen.py`.
+- Noten: [stuecke.json](pfeifkonzert-musik/klassisch/stuecke.json), im Format der übrigen Musik. Neu sind im Klangerzeuger eine vierte Stimme für die Klangstäbe, das Weglassen fehlender Töne, das Leiserwerden, ein Stempel und ein Krächzen. Aufnehmen: `uv run konzept/erledigt/pfeifkonzert-musik/aufnehmen.py`.
 
 ## Wer vorkommt
 
@@ -509,7 +517,7 @@ Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 
 ## So könnte es ausschauen
 
-Entwürfe in 320 x 180, dreifach vergrößert, erzeugt mit `python3 konzept/offen/pfeifkonzert-bilder/zeichnen/zeichnen.py`. Unten hängen die acht Klangstäbe, daneben stehen die vier Töne, die man gerade pfeift, ganz rechts liegt das Pfeifheft. Die goldenen Eckerl zeigen, worauf man pfeift.
+Entwürfe in 320 x 180, dreifach vergrößert, erzeugt mit `python3 konzept/erledigt/pfeifkonzert-bilder/zeichnen/zeichnen.py`. Unten hängen die acht Klangstäbe, daneben stehen die vier Töne, die man gerade pfeift, ganz rechts liegt das Pfeifheft. Die goldenen Eckerl zeigen, worauf man pfeift.
 
 | Muffin | Brownie |
 |---|---|

@@ -1,6 +1,6 @@
 # Offene Punkte
 
-Nächste Kennung: TD-20
+Nächste Kennung: TD-22
 
 Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum. *(Chat)*`. Kennungen zählen hinauf und werden nie wiederverwendet, beim Anlegen die nächste freie oben nachziehen. Erledigtes abhaken, Datum in eckigen Klammern ans Ende, dann unter „Erledigt“, das Neueste oben. Nichts löschen.
 
@@ -8,13 +8,12 @@ Aufbau: je Punkt eine Zeile `- [ ] TD-<n> - **Was:** Befehl oder Link – warum.
 
 - [ ] TD-17 - **Zoom am iPhone probieren:** [Saustall! in der Vorschau](https://tgd1975.github.io/MuffinUndBrownie/vorschau/saustall/), schnell auf die Knöpfe tippen, auch daneben und mit zwei Daumen – das Verhalten von Safari lässt sich am Computer nicht nachstellen. *(Zoom)*
 - [ ] TD-18 - **Querformat am echten Handy probieren:** [Heuhunger in der Vorschau](https://tgd1975.github.io/MuffinUndBrownie/vorschau/heuhunger/) hochkant öffnen, dann drehen. Am Android-Handy auch mit Drehsperre auf „Quer machen!“ tippen – Sperre und Drehen lassen sich am Computer nur nachstellen. *(Querformat)*
-
-## Pfeifkonzert
-
-- [ ] TD-19 - **Pfeifkonzert, alle Stufen auf einmal:** beide Figuren von der Küche bis zum Mai, dann Release, Konzept in [konzept/offen/pfeifkonzert.md](konzept/offen/pfeifkonzert.md). *(Pfeifkonzert)*
+- [ ] TD-20 - **Pfeifkonzert spielen, mit Ton:** [Pfeifkonzert](https://tgd1975.github.io/MuffinUndBrownie/pfeifkonzert/), einmal mit Muffin, einmal mit Brownie – ob die Rätsel Spaß machen, ob der Walzer genau vor dem Pling-Pling stehen bleibt und ob die Geräusche passen, kann nur ein Mensch beurteilen. *(Pfeifkonzert)*
+- [ ] TD-21 - **Pfeifkonzert am Handy und mit Gamepad probieren:** mit zwei Daumen pfeifen, am Gamepad mit gehaltener Schultertaste – beides ist nur am Computer nachgestellt. *(Pfeifkonzert)*
 
 ## Erledigt
 
+- [x] TD-19 - **Pfeifkonzert, alle Stufen auf einmal:** beide Figuren von der Küche bis zum Mai, Konzept in [konzept/erledigt/pfeifkonzert.md](konzept/erledigt/pfeifkonzert.md). *(Pfeifkonzert)* [2026-12-31]
 - [x] TD-16 - **Saustall!, die ganze Woche spielen, mit Ton:** passt. Im Abspann führt jetzt jeder Druck nur eine Zeile weiter. *(Saustall)* [2026-12-29]
 - [x] TD-15 - **Stufe 4c (Bestenlisten und Abspann):** Listen mit Namen, Abspann mit der Oma, Musik für den Endspurt, Konzept in [konzept/erledigt/saustall.md](konzept/erledigt/saustall.md). *(Saustall)* [2026-12-28]
 - [x] TD-14 - **Stufe 4b (Wochenende):** Luftballons, Einzelsocke, Möbel gehen zu, Finale. *(Saustall)* [2026-12-28]
