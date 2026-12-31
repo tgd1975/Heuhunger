@@ -705,7 +705,7 @@ Die übrigen „Beide“-Zeilen oben („AB IN DIE UHR DAMIT.“ und so weiter) 
 
 ## Überall, Ergänzung
 
-In den Wörtern gilt das hohe C genauso wie das tiefe. CAFE wirkt auf der ganzen Stiege, DACH und CHEF am ganzen Dachboden, egal, wer oder was gerade ausgewählt ist.
+CAFE wirkt auf der ganzen Stiege, DACH und CHEF am ganzen Dachboden, egal, wer oder was gerade ausgewählt ist.
 
 | Wann | Muffin | Brownie |
 |---|---|---|
