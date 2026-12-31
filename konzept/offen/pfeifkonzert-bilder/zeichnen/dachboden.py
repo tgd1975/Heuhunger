@@ -140,16 +140,24 @@ def dachboden():
     return im
 
 
-def dach_im_dach():
+STERNE = ((136, 106), (150, 92), (168, 88), (182, 104), (160, 100), (146, 112), (174, 114))
+
+
+def sterne_still(im):
+    d = ImageDraw.Draw(im)
+    d.point(STERNE, fill=(255, 226, 140))
+    d.point([(159, 87), (161, 87), (160, 86), (160, 88), (160, 87)], fill=(255, 240, 180))
+
+
+def dach_im_dach(himmel=sterne_still, gepfiffen="DACH"):
+    """himmel zeichnet, was unter dem kleinen Dach leuchtet."""
     im = raum(False)
     d = ImageDraw.Draw(im)
     im = beleuchte(im, (0.36, 0.33, 0.54), [(160, 112, 120, WARM, 0.75), (262, 132, 60, WARM, 0.7)])
     # das Innere: finster, eng und weich
     d = ImageDraw.Draw(im)
     d.polygon([(118, 146), (118, 104), (160, 72), (202, 104), (202, 146)], fill=(38, 28, 52))
-    for x, y in ((136, 106), (150, 92), (168, 88), (182, 104), (160, 100), (146, 112), (174, 114)):
-        d.point((x, y), fill=(255, 226, 140))
-    d.point([(159, 87), (161, 87), (160, 86), (160, 88), (160, 87)], fill=(255, 240, 180))
+    himmel(im)
     socken(im, 156, 146, 36, 10, 6, 54)
     setze(im, bilch("schlaeft"), 162, 137)
     d = ImageDraw.Draw(im)
@@ -164,10 +172,10 @@ def dach_im_dach():
     for x, y, b, f in ((100, 113, 40, (190, 78, 76)), (221, 113, 40, (84, 124, 176)), (124, 98, 42, (214, 164, 82)), (197, 98, 42, (150, 100, 160)), (146, 83, 40, (92, 150, 132)), (175, 83, 40, (214, 120, 90))):
         setze(im, schirm_offen(b, f), x, y)
     im.alpha_composite(magierhut(), (152, 50))
-    for x, y in ((92, 74), (226, 70), (134, 48), (190, 50)):
+    for x, y in ((92, 74), (226, 70), (134, 48), (190, 50)) if gepfiffen else ():
         note(im, x, y)
     setze(im, draw("muffin", "stehen"), 58, 148, schattig=38)
     setze(im, held("brownie", "maennchen"), 262, 148, schattig=24)
     im.alpha_composite(laterne(), (276, 136))
-    leiste(im, {0, 1, 2, 3, 4, 5, 6}, "DACH", "", {6})
+    leiste(im, {0, 1, 2, 3, 4, 5, 6}, gepfiffen, "", {6} if gepfiffen else ())
     return im

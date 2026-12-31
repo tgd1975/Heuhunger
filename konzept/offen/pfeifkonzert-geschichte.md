@@ -554,7 +554,13 @@ Er überlegte. Man sah, dass noch etwas übrig war, etwas Kleines, ganz unten.
 
 „Dann weck ich dich“, sagte Brownie.
 
-Da schlief er ein, noch im Stehen. Sie fing ihn auf, und Muffin schob ihm eine Socke unter den Kopf, dorthin, wo vorher das C gelegen war.
+Da schlief er ein, noch im Stehen. Sie fing ihn auf, und Muffin schob ihm eine Socke unter den Kopf, dorthin, wo vorher das C gelegen war. Dann gingen sie auf Zehenspitzen hinaus und lehnten die Tür an.
+
+Unter dem kleinen Dach fingen die Sterne zu rutschen an. Sie rückten zusammen, bis sie etwas Rundes waren, oben weiß wie angezuckert, und zwei davon blinkten. Das dauerte nicht lang. Dann flogen sie hinaus, hinter den Dachboden und hinter den Schnee, und wurden immer kleiner.
+
+Der Bilch drehte sich auf die andere Seite.
+
+![Unter dem kleinen Dach rücken die Sterne zusammen](pfeifkonzert-bilder/sterne.gif)
 
 ---
 
@@ -612,7 +618,7 @@ Im Mai ging die Tür vom Dachboden auf.
 
 Sie hatten sich abgewechselt, den ganzen Winter, jede Nacht einer. An diesem Tag waren sie beide da, denn der Marienkäfer war schon seit Wochen wach und hatte gesagt, es könne jetzt jederzeit so weit sein.
 
-Der Bilch kam heraus. Er hatte keine Ringe mehr unter den Augen. Sein Fell glänzte, sein Schwanz war doppelt so dick wie im Dezember, und am Kopf saß ihm ein blauer Hut mit Sternen. Den hielt er Muffin hin.
+Der Bilch kam heraus. Er hatte keine Ringe mehr unter den Augen. Sein Fell glänzte, sein Schwanz war doppelt so dick wie im Dezember, und am Kopf saß ihm ein blauer Hut. Sterne waren keine mehr darauf. Den hielt er Muffin hin.
 
 „Behalt ihn“, sagte Muffin.
 

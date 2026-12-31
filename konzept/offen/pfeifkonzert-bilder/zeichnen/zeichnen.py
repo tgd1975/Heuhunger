@@ -5,6 +5,7 @@ import dachboden
 import haus
 import heft
 import keller_garten as kg
+import sterne
 import titel
 
 ZIEL = Path(__file__).resolve().parents[1]
@@ -15,7 +16,10 @@ BILDER = {"titel": titel.titel, "leute": titel.leute,
 
 
 def main():
-    for name in sys.argv[1:] or BILDER:
+    for name in sys.argv[1:] or [*BILDER, "sterne"]:
+        if name == "sterne":
+            sterne.speichere(ZIEL / "sterne.gif")
+            continue
         im = BILDER[name]().convert("RGB")
         im.resize((im.width * 3, im.height * 3), 0).save(ZIEL / f"{name}.png", optimize=True)
 
