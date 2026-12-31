@@ -38,6 +38,14 @@
     "brownie": ["AN WEM PROBIER ICH DAS AUS?", "MUFFIN! HALT STILL!"],
     "loesung": "STELL DICH ZU MUFFIN. PFEIF {hell}."
   },
+  "hinaus": {
+    "brownie": ["DER KÄFER HAT GESAGT, DA GEHT ES HINAUS!", "UNTERM FENSTER, GANZ LINKS!"],
+    "loesung": "GEH IM VORZIMMER GANZ NACH LINKS."
+  },
+  "hinunter": {
+    "muffin": ["EIN KELLER HAT WENIGSTENS EINE DECKE.", "DIE KELLERTÜR IST EH OFFEN."],
+    "loesung": "GEH DURCH DIE KELLERTÜR."
+  },
   "licht": {
     "muffin": ["HABEN DIE KEIN LICHT?", "DA HÄNGT EINE GLÜHBIRNE."],
     "loesung": "PFEIF {hell}."
