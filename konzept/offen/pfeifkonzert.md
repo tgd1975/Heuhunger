@@ -1,6 +1,6 @@
-# Konzept: Fünf vor sechs (Arbeitstitel)
+# Konzept: Pfeifkonzert
 
-Stand: 2026-12-31 · Status: **in Diskussion** · betrifft einen neuen Ordner für das Spiel, `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
+Stand: 2026-12-31 · Status: **in Diskussion** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
 
 Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte**. Steuerung, Bilder und Zahlen kommen dazu, wenn sie steht.
 
@@ -271,7 +271,7 @@ Er schläft im Stehen ein. Sie fängt ihn auf. Und dann muss sie leise sein, zum
 
 ## Schluss: Es ist 18:00
 
-Der achte Stab hängt. Jetzt pfeift man einmal alle acht Töne hinauf, von C bis C, und die andere Figur pfeift mit. Das Pendel schwingt.
+Der achte Stab hängt. Jetzt pfeift man einmal alle acht Töne hinauf, von C bis C, und die andere Figur pfeift mit. Das ist das Pfeifkonzert, es dauert acht Töne. Das Pendel schwingt.
 
 Aber die Uhr wird gleich sechsmal schlagen, und oben schläft jemand.
 
@@ -316,10 +316,12 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 ## Entscheidungen
 
+Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung, Bilder und Zahlen.
+
 | Nr. | Frage | Entscheidung |
 |---|---|---|
-| E-1 (Vorbild) | Welche Mechanik? | **Die von Loom**, mit den Noten auf einer Oktave (2026-12-31) |
-| E-2 (Allein) | Zu zweit? | **Nein, für eine Person** (2026-12-31) |
-| E-3 (Figuren) | Wie unterscheiden sich die beiden? | **Wie Krieger und Magier** (2026-12-31). Offen: Wählt man am Anfang eine Figur, und das Abenteuer wird dadurch ein anderes? So ist es hier geschrieben. Oder hat man beide dabei und wechselt? |
-| E-4 (Titel) | Wie heißt es? | Offen. Vorschlag: „Fünf vor sechs“. Sonst: „Pfeifkonzert“ oder „Auf dem letzten Loch“ |
-| E-5 (Ton) | Darf es ein bisserl traurig sein? Der Gugelhupf kommt nicht wieder, und der Bilch hat auf ihn gewartet | Offen. Vorschlag: ja, aber niemand spricht es aus |
+| E-1 (Vorbild) | Welche Mechanik? | **Die von Loom**, mit den Noten auf einer Oktave |
+| E-2 (Allein) | Zu zweit? | **Nein, für eine Person** |
+| E-3 (Figuren) | Wie unterscheiden sich die beiden? | **Wie Krieger und Magier. Man wählt am Anfang eine Figur, und das Abenteuer wird dadurch ein anderes**, statt beide dabeizuhaben und zu wechseln |
+| E-4 (Titel) | Wie heißt es? | **Pfeifkonzert**, statt „Fünf vor sechs“ oder „Auf dem letzten Loch“ |
+| E-5 (Ton) | Darf es ein bisserl traurig sein? Der Gugelhupf kommt nicht wieder, und der Bilch hat auf ihn gewartet | **Ja**, aber niemand spricht es aus |
