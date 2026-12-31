@@ -149,7 +149,7 @@ def klangstab(buchstabe, lang, an=True, breit=7):
 
 
 TOENE = "CDEFGAHC"
-SCHRITT = 24  # so breit ist das Feld eines Klangstabs, am kleinen Handy sind das 50 Pixel
+SCHRITT = 28  # so breit ist das Feld eines Klangstabs, am Handy sind das 42 bis 56 Pixel
 
 
 def leiste(im, da, gepfiffen="", wort="", klingt=(), offen=False, pad=False):
@@ -161,7 +161,7 @@ def leiste(im, da, gepfiffen="", wort="", klingt=(), offen=False, pad=False):
     d.line((0, oben, B, oben), fill=(176, 122, 78))
     d.line((0, oben + 4, B, oben + 4), fill=(24, 16, 28))
     for i, z in enumerate(TOENE):
-        x, lang, an = 11 + i * SCHRITT, 23 - i, i in da
+        x, lang, an = 8 + i * SCHRITT, 23 - i, i in da
         d.line((x + 5, oben + 3, x + 5, oben + 5), fill=(196, 150, 92))
         if i in klingt:
             d.rounded_rectangle((x - 4, oben + 5, x + 14, oben + 6 + lang), 3, fill=(150, 104, 62))
@@ -170,14 +170,14 @@ def leiste(im, da, gepfiffen="", wort="", klingt=(), offen=False, pad=False):
             d.ellipse((x + 10, oben + 8, x + 20, oben + 18), fill=(250, 242, 222) if an else (96, 88, 108), outline=(30, 20, 34))
             schreibe(im, x + 15 + (i < 4), oben + 11, "◀▲▶▼XYBA"[i], TINTE, mitte=True)
     for i in range(4):
-        x = 208 + i * 14
+        x = 228 + i * 13
         d.rounded_rectangle((x, oben + 7, x + 11, oben + 19), 2, fill=(62, 46, 62), outline=(120, 92, 92))
         if i < len(gepfiffen):
             d.rounded_rectangle((x, oben + 7, x + 11, oben + 19), 2, fill=GOLD[2], outline=GOLD[0])
             schreibe(im, x + 5, oben + 11, gepfiffen[i], GOLD[0], mitte=True)
     if wort:
-        schreibe(im, 235, oben + 22, wort, GOLD[2], mitte=True)
-    heftknopf(im, 278, oben + 7, offen)
+        schreibe(im, 253, oben + 22, wort, GOLD[2], mitte=True)
+    heftknopf(im, 285, oben + 7, offen)
 
 
 def heftknopf(im, x, y, offen=False):

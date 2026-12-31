@@ -49,8 +49,8 @@ Man wählt am Anfang eine Figur und bleibt dabei. Beide pfeifen dieselben Melodi
 
 So spielt sich dasselbe Haus zweimal anders. Bei der Auswahl steht:
 
-> MUFFIN, MAGIER: AUF IHN HÖRT JEDE LADE. LEUTE EHER NICHT.
-> BROWNIE, KRIEGERIN: AUF SIE HÖRT JEDER MAGEN. LADEN HABEN KEINEN.
+> MUFFIN, MAGIER: AUF IHN HÖRT JEDE LADE.
+> BROWNIE, KRIEGERIN: AUF SIE HÖRT JEDER MAGEN.
 
 Woran man sie erkennt: Muffin trägt einen spitzen Hut aus blauem Geschenkpapier. Er setzt ihn in der Küche auf, weil ein Hut ein Dach ist, das mitgeht. Brownie fällt dabei eine halbe Nussschale auf den Kopf, und sie behält sie als Helm.
 
@@ -66,27 +66,32 @@ Drei Handgriffe, alle ohne Zeitdruck: **hingehen, stupsen, pfeifen.**
 | | Tastatur | Maus oder Finger | Gamepad |
 |---|---|---|---|
 | **Gehen** | ◀ ▶ | Hintippen, wohin | Stick |
-| **Anderes Ziel** | ▲ ▼ | Darauf tippen | Stick hinauf oder hinunter |
-| **Stupsen**, im Gespräch weiter | Leertaste | Noch einmal darauf tippen | A |
-| **Pfeifen** | **C D E F G A H tippen**, oder 1 bis 8 | Unten auf die Klangstäbe tippen | Schultertaste halten: Steuerkreuz ist C D E F, die vier Knöpfe sind G A H C |
-| **Letzten Ton zurücknehmen** | Rücktaste | Auf die vier Kasterl tippen | B |
+| **Anderes Ziel** | ▲ ▼ | Darauf tippen, man geht auch gleich hin | Stick hinauf oder hinunter |
+| **Stupsen**, im Gespräch weiter | Leertaste | Auf das Ding mit den goldenen Eckerln tippen | A |
+| **Pfeifen** | **C D E F G A H tippen**, oder 1 bis 8 | Unten auf die Klangstäbe tippen | Linke oder rechte Schultertaste halten: Steuerkreuz ist C D E F, die vier Knöpfe sind G A H C |
+| **Letzten Ton zurücknehmen** | Rücktaste | Irgendwo auf die vier Kasterl tippen | B |
 | **Pfeifheft** | Enter | Auf das Heft unten rechts tippen | Y |
-| **Pause** | Esc oder P | Pauseknopf | Start |
+| **Pause** | Esc oder P | Kleiner Pauseknopf im Bild oben rechts | Start |
 
 - **Die Töne sind Tasten.** Am Computer steht der Ton auf der Taste, man tippt also von Anfang an Buchstaben. Auf der Stiege merkt man dann, dass man damit schreiben kann: C-A-F-E. Niemand sagt es vorher. Laufen mit A und D wie in den anderen Spielen geht deshalb nicht, dafür sind die Pfeile da.
-- **Das hohe C** kommt nur am Schluss vor. Nach dem H ist die Taste C von selbst das hohe.
-- **Maus und Finger** machen dasselbe. Die Klangstäbe hängen weit genug auseinander: Am kleinen Handy ist jedes Feld 50 Pixel breit, 44 sind in der Reihe das Mindeste. Mehr Knöpfe braucht es nicht.
-- **Am Gamepad** steht auf den Klangstäben, was man drücken muss, solange man die Schultertaste hält. Es geht links und rechts im Kreis, von C bis C. Die Figur bleibt dabei stehen.
+- **Das hohe C** kommt in keiner Melodie vor. Die Taste C ist deshalb immer das tiefe, nur im Pfeifkonzert am Schluss ist der letzte Ton von selbst der hohe.
+- **Maus und Finger** machen dasselbe. Die acht Felder der Klangstäbe nehmen zwei Drittel der Breite ein und reichen ein Stück über die Leiste hinauf. Am Handy sind sie 47 bis 56 Pixel breit, am kleinsten mit sichtbarer Adresszeile 42. 44 sind in der Reihe das Mindeste, das kleinste gehört also am Gerät probiert.
+- **Am Gamepad** steht auf den Klangstäben, was man drücken muss, solange man die Schultertaste hält. Es geht links und rechts im Kreis, von C bis C. Die Figur bleibt dabei stehen. Ohne Schultertaste geht das Steuerkreuz wie der Stick.
+- **Stiege und Schneeflocken** geht man mit ◀ ▶ hinauf und hinunter wie einen Weg.
+- **Die Knöpfe am Bildrand** (Spiele, Hilfe, Ton) würden auf der Leiste liegen. Sie verschwinden beim Spielen und sind in der Pause da, wie bei Hatschi!. „Neu“ in der Pause fängt die Geschichte dieser Figur von vorn an und fragt vorher nach.
 
 ![Die Leiste, während man am Gamepad die Schultertaste hält](pfeifkonzert-bilder/leiste-gamepad.png)
 
 ### Worauf man pfeift
 
-Auf das, was am nächsten ist. **Goldene Eckerl** zeigen es an. Liegen mehrere Ziele nebeneinander, nimmt man mit ▲ ▼ ein anderes.
+Auf das, was am nächsten ist. **Goldene Eckerl** zeigen es an. Es zählt nur, wie weit es links oder rechts ist: Unter der Glühbirne ist die Glühbirne das Ziel, auch wenn sie an der Decke hängt. Liegen mehrere Ziele nebeneinander, nimmt man mit ▲ ▼ ein anderes.
 
 - Ziel ist alles, was eine Antwort hat, auch eine falsche. Muffin bei der Oberassel: „SIE HÖRT MICH. SIE TUT NUR NIX.“ Brownie bei einer Lade: „DIE HAT KEINEN HUNGER.“
-- **Brownie kann auch sich selbst nehmen**, als letztes in der Reihe oder mit einem Tipp auf sie. Das braucht sie im Vogelhaus.
-- Vor der Ladenwand ist die ganze Wand das Ziel. Klopft man, klingt die richtige Lade mit, je näher, desto lauter. Steht man davor, ist sie selbst das Ziel.
+- **Gruppen sind ein Ziel:** alle Spatzen, die drei Krähen im Schnee, die sechzig Asseln. Wenn am Schluss das ganze Haus jubelt, ist das ganze Bild das Ziel.
+- **Brownie trifft sich selbst,** wenn niemand neben ihr steht. Sonst ist sie das letzte Ziel in der Reihe, oder man tippt auf sie. Das lernt sie am Weg ins Vogelhaus.
+- **SCHWER hält sie nur dort fest,** wo sie sitzen bleiben soll. Woanders sagt sie „UFF“ und geht beim nächsten Schritt normal weiter.
+- **Vor der Ladenwand** ist zuerst die ganze Wand das Ziel. Stupsen heißt hier klopfen: Die richtige Lade klingt und wackelt, je näher man steht, desto lauter und stärker. Hat sie einmal geklungen, ist sie selbst das Ziel, wenn man davorsteht.
+- **CAFE, DACH und CHEF** wirken nur am richtigen Ort, dort aber auf jedes Ziel. Woanders gibt es einen Spruch.
 
 ### Pfeifen
 
@@ -96,9 +101,13 @@ Auf das, was am nächsten ist. **Goldene Eckerl** zeigen es an. Liegen mehrere Z
 4. Fehlt ein Klangstab, hängt dort ein grauer und bleibt stumm.
 5. Vier Töne, die keine Melodie sind, klingen schief. Mehr passiert nicht.
 
+Als **Fehlversuch** für die Hinweise zählt eine richtige Melodie, die hier nichts löst, und jede schiefe. Dieselbe zweimal hintereinander zählt einmal.
+
 ### Zuhören und das Pfeifheft
 
 Was summt, hat Noten über sich. Bleibt man daneben stehen, summt es langsam vor, und unten leuchten die Klangstäbe mit. Nach einem ganzen Durchgang steht die Melodie von selbst im Heft. Man kann also alles auch **ohne Ton** spielen.
+
+An einer Melodie, die man braucht, geht man nicht vorbei. Ohne HELL kommt niemand aus dem Haus: „IN DER KÜCHE SUMMT NOCH WAS.“ LEICHT, SCHWER und die übrigen summt jemand genau dort, wo man sie braucht, und LAUT und LEISE zupft Frau Masche, sobald ihr Netz aufgeht.
 
 ![Das offene Pfeifheft: links vorwärts, rechts rückwärts](pfeifkonzert-bilder/pfeifheft.png)
 
@@ -106,6 +115,8 @@ Was summt, hat Noten über sich. Bleibt man daneben stehen, summt es langsam vor
 - Das Bild daneben zeigt, was sie bei der eigenen Figur bewirkt hat.
 - Das Heft verdeckt die Klangstäbe nicht: Man kann ablesen und gleichzeitig pfeifen. **Es pfeift nie von selbst,** auch nicht, wenn man eine Zeile antippt.
 - Hinter „NUR WENN ES SEIN MUSS“ steht die Lösung (E-8).
+- Drei Melodien je Doppelseite, zwei Doppelseiten: AUF, HELL, LEICHT und HART, LAUT und die Wörter, die man gefunden hat.
+- ▲ ▼ blättert, die Leertaste öffnet „NUR WENN ES SEIN MUSS“, Enter oder Esc schließt. Am Gamepad Stick, A und Y, mit Maus und Finger tippt man darauf.
 
 ### Die erste Minute
 
@@ -113,7 +124,7 @@ Es gibt keine Erklärung am Anfang, man lernt es beim Tun:
 
 1. Alle acht Klangstäbe glänzen. C, E, D, E blinken der Reihe nach, man pfeift sie nach. Die Oma steht auf.
 2. Dann wird es still, und die Klangstäbe werden grau. Man drückt, die Figur macht das Maul auf, und es kommt nichts.
-3. Beim Uhrkasten stupst man die drei Klangstäbe an. Jeder klingt und hängt danach golden in der Leiste.
+3. Auf der untersten Stufe der Stiege stupst man die drei Klangstäbe an. Jeder klingt und hängt danach golden in der Leiste.
 
 ### Startwerte
 
@@ -122,12 +133,12 @@ Es gibt keine Erklärung am Anfang, man lernt es beim Tun:
 | Gehen | Muffin 82, Brownie 95 Pixel in der Sekunde | wie in Heuhunger, durchs ganze Bild rund vier Sekunden |
 | Ein Ton | 0,35 Sekunden | kurz genug zum schnellen Tippen |
 | Vorsummen | 0,6 Sekunden je Ton, 2 Sekunden Pause danach | langsam genug zum Mitlesen |
-| Ziel | ab 28 Pixel Abstand | etwa eine Figurenlänge |
+| Ziel | bis 28 Pixel links oder rechts, große Dinge weiter | etwa eine Figurenlänge |
 | Hinweis | nach 2 Fehlversuchen oder 45 Sekunden | siehe „Kommt man drauf?“ |
 
 **Melodien würfeln:** AUF ist immer C-E-D-E, das ist ja der Pfiff, den alle Meerschweinchen können. Die übrigen werden je Spielstand gewürfelt, nur aus Tönen, die man beim Lernen schon hat. Keine klingt rückwärts wie vorwärts, wie eine andere oder deren Rückseite, und keine ergibt eines der besonderen Wörter. Schon aus drei Tönen gibt es 36 solche Paare, gebraucht werden am Anfang drei.
 
-**Speichern:** von selbst, nach jedem gelösten Rätsel und in jedem neuen Raum. Je Figur ein Spielstand.
+**Speichern:** von selbst, nach jedem gelösten Rätsel und in jedem neuen Raum. Je Figur ein Spielstand: die Saat für die Melodien, was im Heft steht, welche Rätsel gelöst sind und in welchem Raum man ist. Dazu, mit wem man schon durch ist.
 
 ## Wer vorkommt
 
@@ -237,9 +248,10 @@ Der Schnee hängt in der Luft, jede Flocke auf ihrem Platz. Im Vogelhaus sitzen 
 > KRÄHE: WER FRAGT?
 > BROWNIE: DIE NEUE!
 
-1. Brownie schaut **FINSTER**. Zwei Krähen rücken weg, die große nicht.
-2. Ein Spatz summt beim Hüpfen **LEICHT**. Rückwärts macht Brownie sich selbst **SCHWER** und setzt sich mitten ins Vogelhaus. Drei Krähen ziehen an ihr, sie frisst inzwischen. Dann rutschen alle drei aus und sitzen am Hintern im Schnee, jede mit einem weißen Hauberl.
-3. Die Spatzen trauen sich nicht zu lachen. Bei **HELL** schon. Vor jemandem, über den alle lachen, fürchtet sich keiner mehr, und die große Krähe rückt das G heraus.
+1. Die Krähen sitzen Flügel an Flügel, da ist kein Platz. Brownie schaut **FINSTER**. Zwei rücken nach hinten, die große nicht.
+2. Das Brett ist zu hoch. Ein Spatz hüpft hinauf und summt dabei **LEICHT**. Brownie pfeift es sich selbst vor und hüpft hinterher.
+3. Sobald sie an die Körndln geht, packen die Krähen sie und heben sie hinaus: „DIE IST JA GANZ LEICHT.“ Also noch einmal hinauf und oben rückwärts: **SCHWER**. Die zwei anderen Krähen kommen helfen, alle drei ziehen, sie frisst inzwischen. Dann rutschen sie aus und sitzen am Hintern im Schnee, jede mit einem weißen Hauberl.
+4. Die Spatzen trauen sich nicht zu lachen. Bei **HELL** schon. Vor jemandem, über den alle lachen, fürchtet sich keiner mehr, und die große Krähe rückt das G heraus.
 
 Ab jetzt kassieren die Spatzen. Ganz oben am Haus, an der Dachrinne, sieht Brownie noch einen Stab, eingefroren in einem Eiszapfen. Zu hoch zum Hineinbeißen. Sie hat es probiert.
 
@@ -252,7 +264,9 @@ Beide hängen ihren Stab ein und pfeifen einander den neuen Ton vor. Unter dem Z
 
 > MUFFIN: IM KELLER IST NOCH EINER. DEN HAT DIE OBERASSEL. MIT DER MÜSSTE MAN REDEN.
 > BROWNIE: IM GARTEN AUCH! IM EIS! MIT DEM KANN MAN NICHT REDEN!
-> MUFFIN: DANN TAUSCHEN WIR.
+
+Sie schauen einander an.
+
 > BROWNIE: GIBT ES IM KELLER WAS ZUM FRESSEN?
 > MUFFIN: FORMULARE.
 
@@ -310,11 +324,13 @@ Die Stiege hat acht Stufen, und in jede hat der Gugelhupf einen Buchstaben gerit
 
 > FRAU MASCHE: FRÜHER IST ER LEISE GEGANGEN. JETZT GEHT ER MÜDE.
 
-An den Fäden vom Netz lernt man **LAUT** und **LEISE**. Das Netz ist schon leicht und schon weich, da hilft kein Pfeifen, und Frau Masche passt auf. Vorbei lässt sie nur, wer errät, was sie sich wünscht:
+Das Netz ist schon leicht und schon weich, da hilft kein Pfeifen, und Frau Masche passt auf. Vorbei lässt sie nur, wer errät, was sie sich wünscht:
 
 > FRAU MASCHE: KLEINE TISCHERL. WARMES LICHT. UND WER SICH HINSETZT, BLEIBT SITZEN.
 
 Ein CAFE. Und das kann man pfeifen: **C-A-F-E**. Hier merkt man zum ersten Mal, dass die Töne Buchstaben sind.
+
+Das Netz geht auf wie ein Vorhang. Frau Masche zupft dabei an zwei Fäden, einmal **LAUT** und einmal **LEISE**. Beides steht danach im Heft.
 
 ## Kapitel 4: Der Dachboden
 
@@ -356,11 +372,11 @@ Er schläft im Stehen ein. Sie fängt ihn auf. Und dann muss sie leise sein, zum
 
 ## Schluss: Es ist 18:00
 
-Der achte Stab hängt. Jetzt pfeift man einmal alle acht Töne hinauf, von C bis C, und die andere Figur pfeift mit. Das ist das Pfeifkonzert, es dauert acht Töne. Das Pendel schwingt.
+Der achte Stab hängt. Jetzt kommen alle acht Töne, von C bis C, und die beiden wechseln sich ab: Man pfeift C, E, G und H, die andere Figur antwortet von oben oder unten mit D, F und A. Das hohe C pfeifen alle. Kasterl gibt es dabei keine, der nächste Klangstab leuchtet, und wer danebengreift, probiert es einfach noch einmal. Das ist das Pfeifkonzert, es dauert acht Töne. Das Pendel schwingt.
 
 Aber die Uhr wird gleich sechsmal schlagen, und oben schläft jemand.
 
-> FRAU MASCHE: SECHS GONGS HAT SIE NOCH DRIN. UND OBEN SCHLÄFT WER.
+> FRAU MASCHE: SECHS GONGS HAT SIE NOCH DRIN.
 
 - **Muffin** pfeift der Uhr **LEISE**. Sie schlägt so zart, dass man es eher sieht als hört. So macht sie es ab jetzt jede Nacht.
 - **Brownie** steht mit der Laterne vor der Dachbodentür. Die Uhr dröhnt. „WER HAT DIENST?“, murmelt es drinnen. „ICH.“ „GUT.“ Er schläft weiter. Aber jetzt jubelt das ganze Haus: die Krähen, die Spatzen, sechzig Asseln auf der Stiege. Und ausgerechnet Brownie pfeift **LEISE**.
@@ -404,17 +420,19 @@ Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 | Muffin, Keller | **LEICHT** auf den Aktenberg | Die Assel summt es beim Schleppen | Der Berg steht vor den Laden, die Assel kommt nicht weiter | „DIE SINGT SICH DAS LEICHT.“ |
 | Muffin, Keller | An die Laden klopfen | Klangstäbe klingen, wenn man sie anstupst | Beim Schweben streift ein Blatt die Wand. Eine Lade klingt und wackelt, und das tut sie ab jetzt bei jeder Berührung | „DA HAT WAS GEKLUNGEN.“ |
 | Brownie, Garten | **FINSTER** auf die Krähen | HELL von der Kerze, rückwärts | Krähe: „DU SCHAUST ZU FREUNDLICH.“ | „ICH KANN AUCH ANDERS SCHAUEN.“ |
-| Brownie, Garten | Sich selbst **SCHWER** machen | Der Spatz summt LEICHT | Die Krähen heben sie aus dem Vogelhaus: „DIE IST JA GANZ LEICHT.“ | „MICH HEBT KEINER MEHR HINAUS!“ |
+| Brownie, Garten | Sich selbst **LEICHT** machen | Der Spatz summt es | Er hüpft dabei aufs Brett. Neben Brownie steht niemand, die Eckerl sitzen um sie selbst | „DEM SPATZEN GEHT DAS SO LEICHT.“ |
+| Brownie, Garten | Sich selbst **SCHWER** machen | LEICHT, gerade an sich selbst probiert | Die Krähen heben sie aus dem Vogelhaus: „DIE IST JA GANZ LEICHT.“ | „MICH HEBT KEINER MEHR HINAUS!“ |
 | Brownie, Garten | **HELL** auf die Spatzen | In der Küche hat Muffin davon kichern müssen, das Bild dazu steht im Heft | Ein Spatz prustet und hält sich schnell den Schnabel zu: „ÜBER EINE KRÄHE LACHT MAN NICHT.“ | Vom Spatzen: „PFEIF JETZT NUR JA NICHTS LUSTIGES!“ |
-| Muffin, Garten | **HART** auf die Flocken | Das Eis summt es | Unterm Eiszapfen hängt eine gefrorene Flocke, die klirrt und trägt. Die anderen geben nach | „EINE HÄLT. DIE ANDEREN NICHT.“ |
+| Muffin, Garten | **HART** auf die Flocken | Das Eis summt es | Unterm Eiszapfen hängt eine gefrorene Flocke, die klirrt und trägt. Die anderen geben nach | „EINE HÄLT.“ |
 | Muffin, Garten | **WEICH** auf den Eiszapfen | HART, rückwärts | Das H steckt sichtbar im Eis | „GATSCH WÄR MIR LIEBER.“ |
 | Brownie, Keller | **AUF** auf die Asseln | Vom Anfang | Hinter den Schaltern steigen Zs auf, es schnarcht | „DA SCHLÄFT WER IM DIENST.“ |
 | Brownie, Keller | **WEICH** auf die Oberassel | Sie summt HART beim Stempeln | Jeder Stempel sagt ABGELEHNT und summt es noch einmal | „DAS LIED HAT EINE RÜCKSEITE.“ |
 | Beide, Stiege | **C-A-F-E** | Buchstaben auf den Klangstäben | Dieselben Buchstaben auf den Stufen. „KLEINE TISCHERL. WARMES LICHT.“ | „WIE SCHREIBT MAN CAFE?“ |
-| Beide, Dachboden | **FINSTER, ZU, WEICH** | Alles schon verwendet | Der Bilch blinzelt ins Licht, die Luke klappert, das Nest knarrt | „BEI DEM LICHT KÖNNT ICH AUCH NICHT.“ |
-| Muffin, Dachboden | **D-A-C-H** | CAFE, dazu Muffins Lieblingswort | „ÜBER MIR IST SO VIEL LUFT.“ Koffer und Zelt wackeln, wenn man vorbeigeht | „DEN SATZ KENN ICH. DER IST VON MIR.“ |
+| Beide, Dachboden | **FINSTER, ZU, WEICH** | HELL, AUF und HART, rückwärts | Der Bilch blinzelt ins Licht, die Luke klappert, das Nest knarrt | „BEI DEM LICHT KÖNNT ICH AUCH NICHT.“ |
+| Muffin, Dachboden | **D-A-C-H** | CAFE, dazu Muffins Lieblingswort | „ÜBER MIR IST SO VIEL LUFT.“ Koffer und Zelt wackeln, wenn man vorbeigeht | „DEN SATZ KENN ICH.“ |
 | Brownie, Dachboden | **C-H-E-F** | CAFE, dazu Brownies Lieblingsfrage | „ABLÖSEN KANN MICH NUR DER CHEF.“ | „NACH DEM FRAG ICH SCHON DEN GANZEN TAG.“ |
-| Muffin, Schluss | **LEISE** auf die Uhr | Frau Masches Fäden | Frau Masche: „SECHS GONGS HAT SIE NOCH DRIN. UND OBEN SCHLÄFT WER.“ | „GANZ LAUT IST SIE. UND RÜCKWÄRTS?“ |
+| Beide, Schluss | **Pfeifkonzert**, acht Töne | Die Buchstaben auf der Stiege | Der nächste Klangstab leuchtet | Er leuchtet stärker |
+| Muffin, Schluss | **LEISE** auf die Uhr | Frau Masches Fäden | Frau Masche: „SECHS GONGS HAT SIE NOCH DRIN.“ Von oben schweben Zs die Stiege herunter | „UND OBEN SCHLÄFT WER.“ |
 | Brownie, Schluss | **LEISE** auf alle | Frau Masches Fäden | Alle jubeln, hinter der Tür hört das Schnarchen auf | „PSST! ALLE!“ |
 
 **Falsch, aber naheliegend.** Diese Versuche bekommen eine eigene Antwort, damit man nicht glaubt, man hätte sich vertippt:
@@ -424,10 +442,12 @@ Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 | AUF an der ganzen Ladenwand | Der Schneesturm aus Formularen |
 | AUF auf die Krähen im Schnee | „AUFSTEHEN? ICH SITZ GRAD SO GUT.“ |
 | LEICHT auf die Krähen | Sie heben kurz ab und sitzen wieder. „NOCH EINMAL!“ |
+| HELL auf die Spatzen, bevor die Krähen im Schnee sitzen | „NICHT, SOLANG DIE HERSCHAUEN.“ |
 | HELL auf die Krähe statt auf die Spatzen | „ICH FIND DAS NICHT LUSTIG.“ Daneben prustet ein Spatz |
 | Der großen Krähe das G einfach wegnehmen | „GEHÖRT UNS.“ |
 | SCHWER oder ZU auf die Uhr, damit sie nicht schlägt | „DIE IST LANG GENUG GESTANDEN.“ |
 | Auf der Stiege C-D-E-F, der Reihe nach | „DAS IST DIE STIEGE. DIE HAB ICH SCHON.“ |
+| CAFE, DACH oder CHEF am falschen Ort | „SCHÖNES WORT. ABER NICHT HIER.“ |
 | Für das Café ein K suchen | „EIN K HAB ICH NICHT. ES GEHT AUCH OHNE.“ |
 
 **Die Lieblingswörter** müssen wirklich überall fallen, sonst sind DACH und CHEF am Schluss geraten:
@@ -466,7 +486,7 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 ## Entscheidungen
 
-Entschieden am 2026-12-31. Offen ist die Steuerung: Der Abschnitt ist ein Vorschlag.
+Entschieden am 2026-12-31. Offen ist die Steuerung, der Abschnitt ist ein Vorschlag. Vor Stufe 1 fehlt noch der Wortlaut für Vorspiel und Keller: ein Raumplan, die Antworten je Ziel und Melodie, die zweiten Hinweise, die Lösungen im Heft, Hilfe und Kachel.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|

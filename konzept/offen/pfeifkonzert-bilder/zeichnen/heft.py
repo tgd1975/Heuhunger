@@ -54,7 +54,7 @@ def pfeifheft():
         d.line((x + 133 * (1 - i), 7, x + 133 * (1 - i), 140), fill=BLASS)
         d.line((x + 132 - 131 * i, 7, x + 132 - 131 * i, 140), fill=(230, 216, 194))
         schreibe(im, x + 67, 12, ("VORWÄRTS", "RÜCKWÄRTS")[i], (150, 70, 60), mitte=True)
-        for z in range(4):
+        for z in range(3):
             d.line((x + 8, 49 + z * 27, x + 125, 49 + z * 27), fill=(226, 210, 188))
     for z, (vor, melodie, zurueck, kennt) in enumerate(ZEILEN):
         y = 27 + z * 27
@@ -68,6 +68,7 @@ def pfeifheft():
         else:
             schreibe(im, 168, y + 8, "?", BRAUN)
             toene(im, 211, y, "")
+    schreibe(im, 92, 128, "▼ WEITER", BRAUN, mitte=True)
     # ganz hinten, zugeklebt
     d.rectangle((168, 124, 288, 136), fill=(236, 206, 150), outline=(176, 132, 84))
     schreibe(im, 228, 128, "NUR WENN ES SEIN MUSS", (132, 84, 56), mitte=True)
