@@ -106,7 +106,8 @@ function stupseUhr(w: Welt): Szene | void {
   if (w.wer === 'brownie') return w.sprich(w.wer, T.stupsen.brownie.uhr[0]);
   const haengen = STAEBE.filter((_, i) => w.haengt(i)).length;
   if (haengen === 0) w.sprich(w.wer, T.stupsen.muffin.uhr[0]);
-  else if (haengen <= 3) w.sprich(w.wer, T.stupsen.muffin.uhr_drei[0]);
+  else if (haengen < 3) w.sprich(w.wer, T.stupsen.muffin.uhr_wenige[0]);
+  else if (haengen === 3) w.sprich(w.wer, T.stupsen.muffin.uhr_drei[0]);
   else w.sprich(w.wer, T.stupsen.muffin.uhr_mehr[0]);
 }
 
@@ -120,7 +121,7 @@ function hinaus(w: Welt): Szene | void {
   } else {
     // In den Garten kommt Brownie erst, wenn alles gelernt ist.
     if (k === 2) return w.sprich('brownie', TREFFEN.garten_muffin);
-    if (!w.geloest('zu')) return;
+    if (!w.geloest('zu')) return w.sprich('kaefer', T.surrt);
     if (!w.kann('hell')) return w.sprich('brownie', T.summt_noch);
     if (!w.gemerkt('muffin-gekichert')) return w.sprich('brownie', T.erst_probieren);
   }
@@ -409,7 +410,7 @@ export const vorzimmer: Raum = {
   },
 
   raetsel: [
-    { id: 'klangstaebe', nr: 30, offen: (w) => w.geloest('hut'), fertig: (w) => w.geloest('klangstaebe'), vormachen: stupsVor('stab-c') },
+    { id: 'klangstaebe', nr: 30, offen: (w) => w.geloest('hut'), fertig: (w) => w.geloest('klangstaebe'), nurIn: 'vorzimmer', vormachen: stupsVor('stab-c') },
     { id: 'heft', nr: 40, offen: (w) => w.geloest('klangstaebe'), fertig: (w) => w.hatHeft, vormachen: stupsVor('heft') },
     { id: 'kellertuer', nr: 100, wer: 'muffin', offen: (w) => w.hatHeft, fertig: (w) => w.geloest('kellertuer') },
     { id: 'kaefer-auf', nr: 100, wer: 'brownie', offen: (w) => w.hatHeft, fertig: (w) => w.geloest('kaefer-auf') },
@@ -429,13 +430,16 @@ export const vorzimmer: Raum = {
   ],
 };
 
-/** Ohne Heft zeigt die andere Figur, dass man hingehen und stupsen kann. */
+/** Ohne Heft zeigt die andere Figur, dass man hingehen und stupsen kann. Von der Küche aus geht sie zur Tür. */
 function stupsVor(ding: string): (w: Welt) => Szene {
   return function* (w) {
+    const hier = w.raum.id === 'vorzimmer';
     const zurueck = w.figuren[w.andere].x;
-    yield geh(w.andere, w.dingDaten(ding).x - 8);
-    w.pose(w.andere, 'stupsen', 0.6);
-    w.klang('stupsen');
+    yield geh(w.andere, hier ? w.dingDaten(ding).x - 8 : w.dingDaten('tuer').x);
+    if (hier) {
+      w.pose(w.andere, 'stupsen', 0.6);
+      w.klang('stupsen');
+    }
     yield warte(0.9);
     yield geh(w.andere, zurueck);
   };

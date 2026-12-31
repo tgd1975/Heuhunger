@@ -195,10 +195,23 @@ export class Testspieler {
     this.muffinZurUhr();
   }
 
-  brownieBisZumGarten(): void {
+  brownieKaeferAuf(): void {
     this.waehle('kaefer');
     this.pfeife('auf');
+  }
+
+  brownieKaeferZu(): void {
+    this.waehle('kaefer');
     this.pfeife('zu');
+  }
+
+  brownieBisZumGarten(): void {
+    this.brownieKaeferAuf();
+    this.brownieKaeferZu();
+    this.brownieNachDemKaefer();
+  }
+
+  brownieNachDemKaefer(): void {
     this.lerneHell();
     this.stupse('tuer-kueche');
     this.waehle('begleiter');

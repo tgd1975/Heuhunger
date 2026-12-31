@@ -1,29 +1,15 @@
-import { Spielpad } from '../../../gemeinsam/eingabe/Spielpad';
+import { Spielpad, type Padbelegung } from '../../../gemeinsam/eingabe/Spielpad';
 import { Steuerung } from '../../../gemeinsam/eingabe/Steuerung';
-import { Tastatur } from '../../../gemeinsam/eingabe/Tastatur';
+import { Tastatur, type Tastenbelegung } from '../../../gemeinsam/eingabe/Tastatur';
+import BELEGUNG from '../../daten/belegung.json';
 
 let steuerung: Steuerung | undefined;
 
 /** Die Steuerung für Tafeln und Menüs: Pfeile, Enter, Esc oder Gamepad. Maus und Finger tippen direkt. */
 export function menuesteuerung(): Steuerung {
   steuerung ??= new Steuerung([
-    new Tastatur({
-      ArrowUp: ['hoch'],
-      ArrowDown: ['runter'],
-      ArrowLeft: ['links'],
-      ArrowRight: ['rechts'],
-      Enter: ['ok'],
-      NumpadEnter: ['ok'],
-      Space: ['ok'],
-      Escape: ['zurueck'],
-      KeyP: ['pause'],
-    }),
-    new Spielpad({
-      tasten: { '0': ['ok'], '1': ['zurueck'], '9': ['pause'], '12': ['hoch'], '13': ['runter'], '14': ['links'], '15': ['rechts'] },
-      stick: { 'x-': ['links'], 'x+': ['rechts'], 'y-': ['hoch'], 'y+': ['runter'] },
-      schwelleX: 0.5,
-      schwelleY: 0.5,
-    }),
+    new Tastatur(BELEGUNG.menue.tastatur as Tastenbelegung),
+    new Spielpad(BELEGUNG.menue.gamepad as Padbelegung),
   ]);
   return steuerung;
 }

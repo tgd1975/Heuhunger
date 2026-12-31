@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import VORZIMMER from '../daten/texte/vorzimmer.json';
 import { Testspieler } from './Testspieler';
 
 describe('Vorspiel', () => {
@@ -55,6 +56,16 @@ describe('Kapitel 1: Muffin im Keller', () => {
 });
 
 describe('Kapitel 1: Brownie bis zum Spalt', () => {
+  it('am Spalt redet der Käfer, solange er noch wach ist', () => {
+    const s = new Testspieler('brownie');
+    s.bisZumHeft();
+    s.brownieKaeferAuf();
+    const vorher = s.gesagt.length;
+    s.stupse('spalt');
+    expect(s.gesagt.slice(vorher)).toEqual([VORZIMMER.surrt]);
+    expect(s.welt.raum.id).toBe('vorzimmer');
+  });
+
   it('weckt den Käfer, lernt HELL, probiert es an Muffin aus und will in den Garten', () => {
     const s = new Testspieler('brownie');
     s.bisZumHeft();

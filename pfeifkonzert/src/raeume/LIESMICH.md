@@ -23,6 +23,8 @@ aus dem Stand: `w.geloest(id)` (einmal und für immer), `w.gemerkt(id)` (geht au
 - Rätsel: `{ id, nr, wer?, offen?, fertig, vormachen? }`. Das offene mit der kleinsten `nr` ist „das Rätsel,
   bei dem man ist“; unter `id` stehen in `daten/hinweise.json` zwei Sätze je Figur und die Lösung.
   Kapitel 1 liegt bei 100 bis 199, das nächste ab 200.
+  Passen die Sätze nur in einem Raum, steht er in `nurIn`. `vormachen` läuft auch anderswo: nie ein Ding
+  aus dem falschen Raum verlangen.
 - `summen(w)`: was eine Melodie vorsummt. Wer daneben stehen bleibt, lernt sie.
 
 ## Szene
@@ -51,4 +53,5 @@ Geräuschnamen (`w.klang`) stehen in `daten/geraeusche.json`. Die Treffen bei de
 
 `tests/Testspieler.ts` spielt nur über Eingaben: `stupse(id)`, `waehle(id)`, `pfeife(zauber)` (nur Gelerntes),
 `lerne(paar)`, `geh(x)`, `fertig()`. Je Kapitel einen Weg als Methode dazu und einen Test in `tests/`.
-`raeume.test.ts` prüft jedes Ziel mit jeder Melodie; neue Lagen kommen dort in die Liste.
+`raeume.test.ts` prüft jedes Ziel mit jeder Melodie und wartet in jeder Lage fünf Minuten; neue Schritte kommen
+dort in `WEGE`.

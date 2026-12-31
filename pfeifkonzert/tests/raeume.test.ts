@@ -19,7 +19,7 @@ type Schritt = keyof Testspieler & string;
 /** Die Geschichte bis zum Ende des ersten Kapitels, Schritt für Schritt */
 const WEGE: Record<Wer, Schritt[]> = {
   muffin: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'muffinKellertuer', 'lerneHell', 'muffinInDenKeller', 'muffinBerg', 'muffinLade', 'muffinZurUhr'],
-  brownie: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'brownieBisZumGarten'],
+  brownie: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'brownieKaeferAuf', 'brownieKaeferZu', 'brownieNachDemKaefer'],
 };
 
 const tu = (s: Testspieler, schritt: Schritt): void => (s[schritt] as () => void).call(s);
@@ -202,6 +202,56 @@ describe('Keine Sackgasse', () => {
       expect(lagen.size, 'Die Suche kommt nicht vom Fleck.').toBeGreaterThan(20);
       expect([...lagen.keys()].filter((l) => !fertig.has(l))).toEqual([]);
     }, 240_000);
+  }
+});
+
+describe('Wer lange stehen bleibt', () => {
+  /** Zu jedem Raum, in den man von hier aus kommt, ein Stand, der dort steht */
+  function raeumeVonHier(wer: Wer, stand: Stand): Stand[] {
+    const da = new Map<string, Stand>([[stand.raum, stand]]);
+    const offen = [stand];
+    while (offen.length) {
+      const hier = offen.pop()!;
+      const erster = ausStand(wer, hier);
+      const taten: ((s: Testspieler) => void)[] = [(s) => s.geh(-100), (s) => s.geh(erster.welt.raum.daten.breite + 100)];
+      for (const [id, stelle] of zieleImRaum(erster)) {
+        taten.push((s) => {
+          if (!hin(s, id, stelle)) return;
+          s.tu({ stupsen: true });
+          s.fertig();
+        });
+      }
+      for (const tat of taten) {
+        const s = ausStand(wer, hier);
+        tat(s);
+        const neu = s.gespeichert!;
+        if (!da.has(neu.raum)) {
+          da.set(neu.raum, neu);
+          offen.push(neu);
+        }
+      }
+    }
+    return [...da.values()];
+  }
+
+  for (const wer of ['muffin', 'brownie'] as const) {
+    it(`fünf Minuten lang, in jeder Lage und jedem Raum, passiert nichts Schlimmes (${wer})`, () => {
+      const gewartet = new Set<string>();
+      for (const { nach, stand } of staende(wer)) {
+        for (const dort of raeumeVonHier(wer, stand)) {
+          const lage = JSON.stringify([dort.raum, dort.geloest, dort.merker]);
+          if (gewartet.has(lage)) continue;
+          gewartet.add(lage);
+          const s = ausStand(wer, dort);
+          expect(() => {
+            for (let i = 0; i < 5 * 60 * 60; i++) s.tu(s.welt.wartetAufWeiter ? { weiter: true } : {});
+          }, `${dort.raum} nach ${nach}`).not.toThrow();
+          // Was nur im Vorzimmer glänzt, wird nur dort beredet.
+          if (dort.raum !== 'vorzimmer') expect(s.gesagt, `${dort.raum} nach ${nach}`).not.toContain('DAS GLÄNZT JA.');
+        }
+      }
+      expect(gewartet.size).toBeGreaterThan(5);
+    }, 60_000);
   }
 });
 
