@@ -259,12 +259,18 @@ export const stiege: Raum = {
   },
 
   betreten(w) {
-    w.merke('stiege-betreten');
     tritt(w, false);
   },
 
   raetsel: [
-    { id: 'hinauf', nr: 300, offen: (w) => w.geloest('treffen-2'), fertig: (w) => w.gemerkt('stiege-betreten') || offen(w) },
+    {
+      id: 'hinauf',
+      nr: 300,
+      offen: (w) => w.geloest('treffen-2'),
+      fertig: (w) => w.raum.id === 'stiege' || w.gemerkt('masche-gefragt') || offen(w),
+    },
+    // Auf der Stiege, bevor Frau Masche etwas gefragt hat
+    { id: 'stufen', nr: 305, offen: (w) => w.raum.id === 'stiege', fertig: (w) => w.gemerkt('masche-gefragt') || offen(w) },
     { id: 'cafe', nr: 310, offen: (w) => w.gemerkt('masche-gefragt'), fertig: offen },
   ],
 };

@@ -54,11 +54,14 @@ function dach(w: Welt): void {
   w.klang('eis-klirrt');
 }
 
+/** Mit den Pfeiltasten geht es von selbst hinauf. Wer etwas antippt, will nur dann hinauf, wenn es oben ist. */
+const hinaufGemeint = (w: Welt): boolean => !w.angetippt || w.angetippt.ziel === 'flocken' || w.angetippt.ziel === 'eiszapfen';
+
 function steige(w: Welt): void {
   if (w.x <= fuss(w)) {
     w.fluechtig.delete(AUF);
     w.fluechtig.add(AM_FUSS);
-  } else if (w.fluechtig.delete(AM_FUSS) && hart(w) && !weich(w)) w.fluechtig.add(AUF);
+  } else if (w.fluechtig.delete(AM_FUSS) && hart(w) && !weich(w) && hinaufGemeint(w)) w.fluechtig.add(AUF);
   if (!auf(w)) return;
   if (w.figuren.muffin.geht) dach(w);
   if (w.x >= spitze(w) - 4) w.merke('oben-gewesen');
@@ -134,6 +137,15 @@ function* holen(w: Welt): Szene {
   w.loese('h-geholt');
 }
 
+/** Die harten Flocken angestupst: Er geht an den Fuß und hinauf, bis er über den Krähen steht. So geht es auch mit dem Finger. */
+function* hinauf(w: Welt, text: string): Szene {
+  if (w.x > fuss(w)) yield geh('muffin', fuss(w) - 8);
+  w.sprich('muffin', text);
+  w.fluechtig.delete(AM_FUSS);
+  w.fluechtig.add(AUF);
+  yield geh('muffin', fuss(w) + 5 * FLOCKE);
+}
+
 /** Er steigt drauf, sie gibt nach. */
 function* einsinken(w: Welt, text: string): Szene {
   const zurueck = w.x;
@@ -163,6 +175,7 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
       return;
     case 'flocken':
       if (!hart(w)) return einsinken(w, s.flocken_weich[0]);
+      if (!auf(w) && !weich(w)) return hinauf(w, reihum(w, 'garten.flocken', s.flocken_hart));
       return sag('muffin', s.flocken_hart);
     case 'flocke':
       return traegt(w, s.flocke[0]);
@@ -322,6 +335,7 @@ export const muffin: Gartenteil = {
     { id: 'flocken-hart', nr: 210, wer: 'muffin', offen: (w) => w.gemerkt('muffin-im-garten'), fertig: (w) => hart(w) || hat(w) },
     { id: 'hinauf-flocken', nr: 220, wer: 'muffin', offen: hart, fertig: (w) => w.gemerkt('oben-gewesen') || weich(w) || hat(w) },
     { id: 'eis-weich', nr: 230, wer: 'muffin', offen: (w) => w.gemerkt('oben-gewesen'), fertig: (w) => weich(w) || hat(w) },
-    { id: 'h-holen', nr: 240, wer: 'muffin', offen: weich, fertig: hat },
+    { id: 'h-holen', nr: 240, wer: 'muffin', offen: (w) => weich(w) && auf(w), fertig: hat },
+    { id: 'h-unten', nr: 240, wer: 'muffin', offen: (w) => weich(w) && !auf(w), fertig: hat },
   ],
 };

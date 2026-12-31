@@ -15,7 +15,8 @@ const SCHALTER = ['schalter1', 'schalter2', 'schalter3'];
 const SCHNARCHEN = 7 * 60;
 
 const wach = (w: Welt): boolean => w.geloest('asseln');
-const bewilligt = (w: Welt): boolean => w.geloest('stab-a');
+/** Den Stab hat sie dann im Maul („a-geholt“). Klingen tut er erst in der Uhr („stab-a“). */
+const bewilligt = (w: Welt): boolean => w.geloest('a-geholt') || w.geloest('stab-a');
 const x = (w: Welt, ding: string): number => w.dingDaten(ding).x;
 
 /** Beim Hineinkommen: Sie finden nichts mehr. */
@@ -107,7 +108,7 @@ function* weich(w: Welt): Szene {
   w.haltung('brownie', 'tragen');
   yield warte(0.5);
   yield* gespraech(T.danke);
-  w.loese('stab-a');
+  w.loese('a-geholt');
 }
 
 function stupse(w: Welt, ziel: Ziel): Szene | void {
@@ -304,7 +305,7 @@ export const kellerBrownie: Raum = {
     // Nach dem Bewilligen ist es im Keller sehr still, bis man wieder hereinkommt.
     w.fluechtig.delete('amt-still');
     if (bewilligt(w)) {
-      if (!w.geloest('a-in-die-uhr') && !w.geloest('treffen-2')) w.haltung('brownie', 'tragen');
+      if (!w.geloest('stab-a') && !w.geloest('treffen-2')) w.haltung('brownie', 'tragen');
       return;
     }
     if (!w.gemerkt('amt-begruesst')) return hinein(w);

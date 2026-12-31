@@ -70,7 +70,8 @@ export class Hinweisleiter {
     if (pfeift || w.blase) return;
     this.neu();
     if (r.hilf) return r.hilf(w, this.stufe++);
-    const saetze = !r.nurIn || r.nurIn === w.raum.id ? eintrag(r.id)?.[w.wer] : undefined;
+    const passt = !r.nurIn || [r.nurIn].flat().includes(w.raum.id);
+    const saetze = passt ? eintrag(r.id)?.[w.wer] : undefined;
     if (this.stufe < 2 && saetze?.[this.stufe]) {
       const satz = saetze[this.stufe];
       this.stufe++;
