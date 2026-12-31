@@ -287,8 +287,51 @@ describe('Dachboden: die Hinweise', () => {
   it('der gesetzte Stand ist stimmig: davor ist nichts mehr offen', () => {
     for (const wer of FIGUREN) {
       const s = new Testspieler(wer, 1, vorDemDachboden(wer));
-      const offen = s.welt.raetselAlle().filter((r) => r.nr < 400 && (r.offen?.(s.welt) ?? true) && !r.fertig(s.welt));
+      // Ab 390 (die Tür oben) beginnt das Kapitel selbst.
+      const offen = s.welt.raetselAlle().filter((r) => r.nr < 390 && (r.offen?.(s.welt) ?? true) && !r.fertig(s.welt));
       expect(offen.map((r) => r.id)).toEqual([]);
     }
   });
+});
+
+describe('Dachboden: was schon getan ist', () => {
+  it('Muffin sagt etwas zur ausgelöschten Laterne und zur geschlossenen Luke', () => {
+    const s = aufDemDachboden('muffin');
+    for (const griff of DREI.muffin.slice(0, 2)) handgriff(s, griff);
+    s.warte(8);
+    s.stupse('laterne');
+    expect(s.gesagt.at(-1)).toBe(T.stupsen.muffin.laterne_aus);
+    s.warte(8);
+    s.stupse('luke');
+    expect(s.gesagt.at(-1)).toBe(T.stupsen.muffin.luke_zu);
+    s.warte(8);
+    expect(antwort(s, 'auf')).toEqual([T.pfeifen.muffin['luke.auf']]);
+  });
+
+  it('schläft der Bilch, redet er nicht mehr, auch nicht bei HELL auf die Laterne', () => {
+    const s = aufDemDachboden('muffin');
+    dachbodenKapitel(s);
+    s.warte(20);
+    s.waehle('laterne');
+    expect(antwort(s, 'hell')).toEqual([T.zzz]);
+  });
+});
+
+describe('Dachboden: die Tür oben auf der Stiege', () => {
+  for (const wer of FIGUREN) {
+    it(`${wer}: nach CAFE gibt es dazu Hinweise und die Lösung, bis man oben war`, () => {
+      const stand = vorDemDachboden(wer);
+      stand.raum = 'stiege';
+      stand.von = 'vorzimmer';
+      const s = new Testspieler(wer, stand.saat, stand);
+      s.fertig();
+      expect(s.welt.hinweise.aktuell()?.id).toBe('dachbodentuer');
+      expect(s.welt.hinweise.loesung()).toBe(HINWEISE.dachbodentuer.loesung);
+      s.warte(WERTE.hinweise.sekunden * 2 + 20);
+      for (const satz of HINWEISE.dachbodentuer[wer]) expect(s.gesagt).toContain(satz);
+      s.stupse('tuer');
+      expect(s.welt.raum.id).toBe('dachboden');
+      expect(s.welt.hinweise.aktuell()?.id).not.toBe('dachbodentuer');
+    });
+  }
 });

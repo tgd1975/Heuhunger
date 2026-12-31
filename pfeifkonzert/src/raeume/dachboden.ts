@@ -295,7 +295,10 @@ function pfeifeMuffin(w: Welt, ziel: Ziel | undefined, zauber: Zauber): Antwort 
     case 'laterne.hell':
       w.klang('tick');
       if (!laterneAus(w)) w.kurz('laterne', 'aus', 0.15);
-      return nein('laterne.hell', 'bilch');
+      if (!schlaeft(w)) return nein('laterne.hell', 'bilch');
+      // Schläft er, redet er nicht mehr.
+      w.sprich('bilch', T.zzz);
+      return 'nein';
     case 'luke.zu':
       if (lukeZu(w)) return nein('luke.schon_zu');
       w.klang('tuer-zu');
@@ -510,6 +513,8 @@ export const dachboden: Raum = {
   },
 
   raetsel: [
+    // Zwischen CAFE und dem Dachboden: die Tür oben auf der Stiege
+    { id: 'dachbodentuer', nr: 390, offen: (w) => w.geloest('cafe'), fertig: (w) => w.gemerkt('bilch-begruesst'), nurIn: 'stiege' },
     { id: 'dach-laterne', nr: 400, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: laterneAus, nurIn: 'dachboden' },
     { id: 'dach-luke', nr: 401, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: lukeZu, nurIn: 'dachboden' },
     { id: 'dach-nest', nr: 402, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: nestWeich, nurIn: 'dachboden' },

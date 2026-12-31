@@ -83,6 +83,33 @@ describe('Schluss: die Lösung', () => {
     });
   }
 
+  it('ein Heft, das beim Konzert offen ist, geht an seinem Ende zu', () => {
+    const s = mitDemC('muffin');
+    s.waehle('uhr');
+    s.tu({ stupsen: true });
+    for (let i = 0; i < 60 * 60 && s.welt.erwartet === undefined; i++) s.tu(s.welt.wartetAufWeiter ? { weiter: true } : {});
+    s.tu({ heft: true });
+    expect(s.welt.heft.offen).toBe(true);
+    // Weitergepfiffen wird auch bei offenem Heft.
+    for (let i = 0; i < 60 * 240 && s.welt.laeuftSzene; i++) {
+      const w = s.welt;
+      if (w.erwartet !== undefined) s.tu({ ton: w.erwartet });
+      else s.tu(w.wartetAufWeiter ? { weiter: true } : {});
+    }
+    expect(s.welt.geloest('pfeifkonzert')).toBe(true);
+    expect(s.welt.heft.offen).toBe(false);
+  });
+
+  it('beim Jubel steht Muffin frei vor der Uhr, auch nach dem Neuladen', () => {
+    const s = mitDemC('brownie');
+    bisZurLetztenStille(s);
+    const [muffin, asseln] = [s.welt.figuren.muffin.x, s.welt.ding('asselreihe')!];
+    // Die Asselreihe ist 300 breit, links von ihr muss er stehen.
+    expect(muffin + 18).toBeLessThan(asseln.x - 150);
+    s.neuLaden();
+    expect(s.welt.figuren.muffin.x).toBe(muffin);
+  });
+
   it('das tiefe C gilt auch als das hohe', () => {
     const s = mitDemC('muffin');
     s.waehle('uhr');

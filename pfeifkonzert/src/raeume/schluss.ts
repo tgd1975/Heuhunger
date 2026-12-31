@@ -72,6 +72,8 @@ function* konzert(w: Welt): Szene {
   }
   yield warte(2.4);
   STUFEN.delete(w);
+  // Ein offenes Heft läge über allem, was jetzt kommt.
+  w.heft = { ...w.heft, offen: false, loesung: false };
 }
 
 /** Der achte Stab kommt an seinen Haken, und alles Weitere in einem Zug bis zur Uhr, die auf LEISE wartet. */
@@ -105,6 +107,9 @@ function* finale(w: Welt): Szene {
 
 /** Brownie steht mit der Laterne vor der Dachbodentür, die Uhr dröhnt, und unten jubelt das Haus. */
 function* hinauf(w: Welt): Szene {
+  // Muffin geht vor die Uhr, dort verdeckt ihn nachher keine Assel.
+  yield geh('muffin', S.muffin_jubel);
+  w.figuren.muffin.blick = 1;
   yield geh('brownie', S.stufen[0][0] - 10);
   // Nicht ganz bis zur Tür: Kopf und Sprechblasen sollen unter keinem Knopf liegen.
   for (const [x, y] of S.stufen.filter(([x]) => x <= S.oben)) yield hupf('brownie', x, y, 0.26, 8);
@@ -328,7 +333,10 @@ export function mitSchluss(haus: Raum): Raum {
     },
 
     begleiter(w) {
-      if (gehaengt(w) && !w.geloest('schluss')) return { x: S.andere_uhr, blick: -1, ziel: false };
+      if (gehaengt(w) && !w.geloest('schluss')) {
+        const jubel = !muffin(w) && w.geloest('pfeifkonzert');
+        return { x: jubel ? S.muffin_jubel : S.andere_uhr, blick: jubel ? 1 : -1, ziel: false };
+      }
       return haus.begleiter?.(w) ?? null;
     },
 
@@ -391,10 +399,10 @@ export function mitSchluss(haus: Raum): Raum {
     sprecher(w, wer) {
       const orte: Record<string, { x: number; y: number }> = {
         uhr: { x: S.uhr_x, y: 44 },
-        bilch: { x: 600, y: 34 },
-        kraehen: { x: 546, y: 62 },
-        spatzen: { x: S.dinge.spatzen.x, y: 108 },
-        asseln: { x: 470, y: 124 },
+        bilch: { x: 578, y: 34 },
+        kraehen: { x: S.dinge.kraehe2.x, y: S.dinge.kraehe2.y - 40 },
+        spatzen: { x: S.dinge.spatzen.x, y: S.dinge.spatzen.y - 28 },
+        asseln: { x: 520, y: 124 },
       };
       return orte[wer] ?? haus.sprecher?.(w, wer);
     },

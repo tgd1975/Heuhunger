@@ -535,6 +535,7 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 - Der ganze Schluss spielt im Vorzimmer, auch Brownie vor der Dachbodentür und der Jubel: Stiege und Tür sind dort schon zu sehen.
 - Muffin holt das hohe C, bevor die Sterne zusammenrücken. So schaut man ihnen in Ruhe zu.
+- Solange die Sterne laufen, ist die Tür noch zu: Man kann am Dachboden herumgehen, nur noch nicht hinaus.
 - Wer D-A-C-H oder C-H-E-F zu früh pfeift, bekommt eine kleine Antwort (ein Koffer klappert, der Bilch steht stramm und sagt seinen Satz), sonst ändert sich nichts.
 - IM MAI speichert nie. „Von vorn“ in der Pause zeigt dort die Szene noch einmal und löscht nichts. Ob man mit beiden durch war, merkt sich das Spiel getrennt vom laufenden Stand, erst „Alles auf Anfang“ löscht es.
 

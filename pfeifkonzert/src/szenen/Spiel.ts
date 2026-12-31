@@ -8,6 +8,7 @@ import { Blase } from '../darstellung/Blase';
 import { BILD, Raumbild } from '../darstellung/Raumbild';
 import { frischeSteuerung, menuesteuerung } from '../eingabe/menue';
 import { Spieleingabe } from '../eingabe/Spieleingabe';
+import { NachDemLoslassen } from '../eingabe/tipp';
 import { geraeusch, haltMusikVorAntwort, musik, schieferTon, stabton } from '../klang';
 import { Heft, HEFTFELDER } from '../oberflaeche/Heft';
 import { LEISTE, Leiste } from '../oberflaeche/Leiste';
@@ -35,6 +36,8 @@ export class Spiel extends Phaser.Scene {
   private pausentafel?: Auswahl;
   private rueckfrage?: Frage;
   private pausiert = false;
+  /** Zum Abspann oder zur Wahl erst, wenn der Finger vom letzten Gesprächstipp wieder oben ist */
+  private wechsel = new NachDemLoslassen();
 
   constructor() {
     super('spiel');
@@ -55,6 +58,7 @@ export class Spiel extends Phaser.Scene {
     this.pausiert = false;
     this.pausentafel = undefined;
     this.rueckfrage = undefined;
+    this.wechsel = new NachDemLoslassen();
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.tippe(p.x, p.y));
     // Fenster gewechselt, Hilfe offen, Handy hochkant: Pause.
     const weg = (): void => this.pause();
@@ -91,6 +95,7 @@ export class Spiel extends Phaser.Scene {
     musik.stimme(this.welt.tonzahl);
     musik.stelle(this.time.now, this.welt.vorsummen.quelle !== undefined);
     this.zeichne();
+    this.wechsel.pruefe(this.input.activePointer.isDown);
   }
 
   private zeichne(): void {
@@ -124,8 +129,8 @@ export class Spiel extends Phaser.Scene {
         this.tweens.add({ targets: this.schwarz, alpha: 0, delay: 350, duration: 300 });
       } else if (e.art === 'durch') {
         merkeDurch(this.welt.wer);
-        this.scene.start('abspann', { wer: this.welt.wer });
-      } else if (e.art === 'hinaus') this.scene.start(e.nach);
+        this.wechsel.merke(() => this.scene.start('abspann', { wer: this.welt.wer }));
+      } else if (e.art === 'hinaus') this.wechsel.merke(() => this.scene.start(e.nach));
       else if (e.art === 'anschluss' && import.meta.env.DEV) console.info(`Den Raum „${e.raum}“ gibt es noch nicht.`);
     }
   }

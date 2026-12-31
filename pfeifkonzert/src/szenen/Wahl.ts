@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { Auswahl, type Punkt, type Richtung } from '../../../gemeinsam/oberflaeche/Auswahl';
+import { Auswahl } from '../../../gemeinsam/oberflaeche/Auswahl';
 import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Holztafel, maleHolz } from '../../../gemeinsam/oberflaeche/Holztafel';
 import { imSpiel } from '../../../gemeinsam/rahmen/imSpiel';
@@ -13,14 +13,10 @@ import { durch, letzte, loesche, loescheAlles, neueSaat, standVon } from '../spi
 import { neuerStand } from '../welt/stand';
 import type { Wer } from '../welt/typen';
 import { brich } from '../welt/zeilen';
+import { bretter, FIGUREN, KARTE, nachbar, type Brett } from './bretter';
 
-/** Unter den Figuren des Titelbilds: je ein Brett mit drei Zeilen. Die Ecken unten gehören den Knöpfen am Rand. */
-const KARTE = { y: 147, b: 126, h: 32, x: [33, 161] };
 /** Mitte der Figuren im Titelbild */
 const MITTE = [62, 254];
-const FIGUREN: Wer[] = ['muffin', 'brownie'];
-
-type Feld = Punkt & { spalte: number; reihe: number; text?: string };
 
 /** Wen man spielt, und wo man weitermacht oder von vorn anfängt */
 export class Wahl extends Phaser.Scene {
@@ -44,11 +40,12 @@ export class Wahl extends Phaser.Scene {
     const tafel = new Holztafel(this, 320, 180);
     tafel.grund.clear();
 
-    const felder: Feld[] = [];
+    const liste = bretter(staende.map(Boolean), fertig, raeumeFuer('muffin').mai !== undefined);
+    const felder = liste.map((brett) => {
+      maleHolz(tafel.grund, brett.x, brett.y, brett.b, brett.h);
+      return { ...brett, tue: () => this.tue(brett) };
+    });
     FIGUREN.forEach((wer, i) => {
-      const x = KARTE.x[i];
-      maleHolz(tafel.grund, x, KARTE.y, KARTE.b, KARTE.h);
-      felder.push({ x, y: KARTE.y, b: KARTE.b, h: KARTE.h, spalte: i, reihe: 1, tue: () => this.spiele(wer) });
       // Auch die Figur selbst lässt sich antippen.
       this.add
         .zone(MITTE[i] - 34, 34, 68, 96)
@@ -59,23 +56,11 @@ export class Wahl extends Phaser.Scene {
           klick();
           this.spiele(wer);
         });
-      if (staende[i]) {
-        const bx = i ? 248 : 4;
-        maleHolz(tafel.grund, bx, 134, 68, 14);
-        felder.push({ x: bx, y: 134, b: 68, h: 14, spalte: i, reihe: 0, text: ALLGEMEIN.menue.von_vorn, tue: () => this.fragVonVorn(wer) });
-      }
     });
-    const mitteBrett = (y: number, b: number, text: string, reihe: number, tue: () => void): void => {
-      const x = 160 - b / 2;
-      maleHolz(tafel.grund, x, y, b, 14);
-      felder.push({ x, y, b, h: 14, spalte: 0, reihe, text, tue });
-    };
-    if (fertig.length === 2 && raeumeFuer('muffin').mai) mitteBrett(118, 60, ALLGEMEIN.menue.mai, -1, () => this.imMai());
-    if (staende.some(Boolean)) mitteBrett(134, 108, ALLGEMEIN.menue.alles, 0, () => this.fragAlles());
 
-    const start = Math.max(0, felder.findIndex((p) => p.reihe === 1 && FIGUREN[p.spalte] === letzte()));
-    this.auswahl = new Auswahl(tafel, felder, () => this.scene.start('titel'), start, { nachbar: (nr, r) => nachbar(felder, nr, r) });
-    for (const p of felder) if (p.text) tafel.schreibe(p.y + 3, p.text).zentriere(p.x + p.b / 2);
+    const start = Math.max(0, liste.findIndex((p) => p.art === 'karte' && p.wer === letzte()));
+    this.auswahl = new Auswahl(tafel, felder, () => this.scene.start('titel'), start, { nachbar: (nr, r) => nachbar(liste, nr, r) });
+    for (const p of liste) if (p.art !== 'karte') tafel.schreibe(p.y + 3, ALLGEMEIN.menue[p.art]).zentriere(p.x + p.b / 2);
 
     FIGUREN.forEach((wer, i) => {
       const mitte = KARTE.x[i] + KARTE.b / 2;
@@ -94,6 +79,13 @@ export class Wahl extends Phaser.Scene {
         zeilen.forEach((zeile, z) => tafel.schreibe(105 + z * 9, zeile).zentriere(MITTE[i]));
       }
     });
+  }
+
+  private tue(brett: Brett): void {
+    if (brett.art === 'karte') this.spiele(brett.wer!);
+    else if (brett.art === 'von_vorn') this.fragVonVorn(brett.wer!);
+    else if (brett.art === 'alles') this.fragAlles();
+    else this.imMai();
   }
 
   private spiele(wer: Wer): void {
@@ -130,20 +122,4 @@ export class Wahl extends Phaser.Scene {
     s.lies();
     (this.rueckfrage?.auswahl ?? this.auswahl).lies(s);
   }
-}
-
-/** Zwei Spalten für die Figuren, die Mitte ist mit hinauf erreichbar. */
-function nachbar(felder: Feld[], nr: number, richtung: Richtung): number {
-  const p = felder[nr];
-  if (richtung === 'links' || richtung === 'rechts') {
-    const spalte = richtung === 'links' ? 0 : 1;
-    const ziel = felder.findIndex((q) => q.reihe === p.reihe && q.spalte === spalte);
-    return ziel < 0 ? nr : ziel;
-  }
-  // Hinauf und hinunter der Reihe nach, am liebsten in der eigenen Spalte.
-  const kandidaten = felder
-    .map((q, i) => ({ reihe: q.reihe, spalte: q.spalte, i }))
-    .filter((q) => (richtung === 'runter' ? q.reihe > p.reihe : q.reihe < p.reihe))
-    .sort((a, b) => Math.abs(a.reihe - p.reihe) - Math.abs(b.reihe - p.reihe) || Math.abs(a.spalte - p.spalte) - Math.abs(b.spalte - p.spalte));
-  return kandidaten[0]?.i ?? nr;
 }

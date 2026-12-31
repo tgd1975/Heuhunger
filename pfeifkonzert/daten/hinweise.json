@@ -140,6 +140,11 @@
     "brownie": ["AB IN DIE UHR DAMIT!", "DER HAKEN IST NOCH FREI!"],
     "loesung": "STUPS DIE UHR IM VORZIMMER AN."
   },
+  "dachbodentuer": {
+    "muffin": ["DA IST LICHT UNTER DER TÜR.", "EINMAL STUPSEN, DANN BIN ICH DRIN. LEIDER."],
+    "brownie": ["DA IST LICHT UNTER DER TÜR!", "DIE TÜR! DA MUSS ICH DURCH!"],
+    "loesung": "STUPS DIE TÜR OBEN AUF DER STIEGE AN."
+  },
   "dach-laterne": {
     "muffin": ["BEI DEM LICHT KÖNNT ICH AUCH NICHT.", "DIE LATERNE. ZUERST DIE LATERNE."],
     "loesung": "STELL DICH ZUR LATERNE. PFEIF {hell} RÜCKWÄRTS: {finster}."

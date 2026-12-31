@@ -6,6 +6,7 @@ import ORTE from '../../daten/raeume/schluss.json';
 import T from '../../daten/texte/schluss.json';
 import { figurbild, teil } from '../darstellung/laden';
 import { frischeSteuerung, menuesteuerung } from '../eingabe/menue';
+import { ganzerTipp } from '../eingabe/tipp';
 import { musik } from '../klang';
 import type { Wer } from '../welt/typen';
 import { brich } from '../welt/zeilen';
@@ -61,7 +62,8 @@ export class Abspann extends Phaser.Scene {
     });
     this.weiter = new Pixeltext(this, 0, 170, '▶', FARBE.gold);
     this.weiter.zentriere(310).setVisible(false);
-    this.input.on('pointerdown', () => this.druecke());
+    // Erst beim Loslassen, sonst trifft es die Figurenwahl dahinter.
+    ganzerTipp(this.input, () => this.druecke());
   }
 
   /** Alle Zeilen da? Sonst kommen sie auf einen Druck sofort. */
