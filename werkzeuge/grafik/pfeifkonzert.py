@@ -8,13 +8,17 @@ from pathlib import Path
 from PIL import Image
 from atlas import als_json
 from pfeifkonzert_figuren import FELD, figur
+import pfeifkonzert_dachboden
+import pfeifkonzert_garten
 from pfeifkonzert_mittel import beleuchte, neu
 import pfeifkonzert_keller
 import pfeifkonzert_kueche
 import pfeifkonzert_leiste
+import pfeifkonzert_stiege
+import pfeifkonzert_titel
 import pfeifkonzert_vorzimmer
 
-RAEUME = [pfeifkonzert_kueche, pfeifkonzert_vorzimmer, pfeifkonzert_keller]
+RAEUME = [pfeifkonzert_kueche, pfeifkonzert_vorzimmer, pfeifkonzert_keller, pfeifkonzert_garten, pfeifkonzert_stiege, pfeifkonzert_dachboden]
 DATEN = Path(__file__).resolve().parents[2] / "pfeifkonzert" / "daten"
 BREITE, LUFT = 1024, 2
 
@@ -51,10 +55,10 @@ def raumbilder(modul):
 
 
 def pruefe(rahmen, daten):
-    da = {o["bild"] for m in RAEUME for o in lies(f"raeume/{m.NAME}.json")["dinge"].values()}
-    daten = dict(daten, dinge={b: [a for a in z if not (b == "stab" and a in ("c2", "g", "h"))] for b, z in daten["dinge"].items() if b in da})
     soll = {f"{b}-{z}" for teil in ("dinge", "leisten") for b, liste in daten[teil].items() for z in liste} | set(daten["einzeln"])
     fehler = [f"{n} fehlt" for n in sorted(soll - set(rahmen))] + [f"{n} steht nicht in bilder.json" for n in sorted(set(rahmen) - soll)]
+    fehler += [f"raeume/{m.NAME}.json, {key}: {o['bild']}-{o['zustand']} gibt es nicht"
+               for m in RAEUME for key, o in lies(f"raeume/{m.NAME}.json")["dinge"].items() if f"{o['bild']}-{o['zustand']}" not in rahmen]
     fehler += [f"{n}: ungerade Breite {im.width}" for n, im in rahmen.items() if im.width % 2]
     if fehler:
         raise SystemExit("Pfeifkonzert, Grafik passt nicht zu bilder.json:\n  " + "\n  ".join(fehler))
@@ -95,6 +99,7 @@ def baue(ziel):
         for name, im in modul.kulissen().items():
             im.convert("RGB").save(ziel / f"pfeifkonzert-{name}.png")
         rahmen.update(raumbilder(modul))
+    pfeifkonzert_titel.titel().save(ziel / "pfeifkonzert-titel.png")
     pfeifkonzert_leiste.grund().convert("RGB").save(ziel / "pfeifkonzert-leiste.png")
     rahmen.update(pfeifkonzert_leiste.bilder(daten["leisten"]))
     pruefe(rahmen, daten)

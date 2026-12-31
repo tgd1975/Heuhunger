@@ -1,7 +1,7 @@
 """Das Amt der Kellerasseln, 480 x 150, einmal hell und einmal finster."""
 from PIL import ImageDraw
 from figuren import h as rausch
-from pfeifkonzert_leute import ASSEL, BEIN, SCHIRM, assel, oberassel
+from pfeifkonzert_leute import BEIN, assel, oberassel
 from pfeifkonzert_mittel import CREME, GOLD, TINTE, beleuchte, breite, dunkler, liegender_stab, misch, neu, note, schreibe, zustaende
 
 NAME = "keller"

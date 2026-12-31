@@ -4,7 +4,7 @@ Die Körper kommen aus figuren.draw, dazu eigene Stützpunkte, Gesicht und Ausr�
 """
 from PIL import ImageDraw
 from figuren import C, POSE, draw
-from pfeifkonzert_mittel import TINTE, klangstab, neu
+from pfeifkonzert_mittel import klangstab, neu
 
 FELD = 44
 
@@ -144,6 +144,19 @@ def _gesicht(tier, wer, pose, art):
         d.line((nx - 3, ny + 3, nx - 1, ny + 2), fill=(96, 56, 62))
 
 
+def hutplatz(wer, name):
+    """Wo Hut oder Helm im Feld sitzt (links oben): über das Ohr gesetzt, aber nie über die Augen."""
+    haltung = HALTUNG[name][0 if wer == "muffin" else 1]
+    art = HALTUNG[name][2]
+    p = POSE[haltung] if isinstance(haltung, str) else haltung
+    breit, hoch = (magierhut() if wer == "muffin" else nusshelm()).size
+    ox, oy = (FELD - p["sz"][0]) // 2, FELD - p["sz"][1]
+    ex, ey = p["ear"]
+    x = ex + 3 + ox - breit // 2
+    unten = min(ey + 2, p["eye"][1] - (1 if art in ("staunen", "stumm", "finster") else 0)) + oy
+    return min(FELD - breit, max(0, x)), max(0, unten - hoch)
+
+
 def figur(wer, name):
     """Ein Feld 44 x 44, Füße unten mittig."""
     haltung = HALTUNG[name][0 if wer == "muffin" else 1]
@@ -170,12 +183,7 @@ def figur(wer, name):
         for a, b in ((8, 42), (13, 43), (34, 43), (38, 41)):
             d.line((a, b, a + 2, b), fill=(236, 226, 214))
     if not name.startswith("ohne-"):
-        teil = magierhut() if wer == "muffin" else nusshelm()
-        ex, ey = p["ear"]
-        # über das Ohr gesetzt, aber nie über die Augen
-        x, unten = ex + 3 + ox - teil.width // 2, min(ey + 2, p["eye"][1] - (1 if art in ("staunen", "stumm", "finster") else 0)) + oy
-        oben = max(0, unten - teil.height)
         ganz = neu(FELD, FELD)
-        ganz.paste(teil, (min(FELD - teil.width, max(0, x)), oben))
+        ganz.paste(magierhut() if wer == "muffin" else nusshelm(), hutplatz(wer, name))
         im.alpha_composite(ganz)
     return im

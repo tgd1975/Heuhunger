@@ -1,9 +1,8 @@
 """Die Küche um 17:55. Kulisse 480 x 150, alles Bewegliche und alles, worauf man pfeift, als eigenes Ding."""
-import math
 from PIL import ImageDraw
 from figuren import h as rausch
 from pfeifkonzert_mittel import (HOLZ, HOLZ_HELL, HOLZ_TIEF, KALT, TINTE, WARM, beleuchte, flocken, funkel, misch,
-                                 neu, note, schreibe, verlauf, zustaende)
+                                 neu, schreibe, verlauf, zustaende)
 import pfeifkonzert_oma as oma
 
 NAME = "kueche"

@@ -13,8 +13,8 @@
     "stab-c2": { "bild": "stab", "x": 222, "y": 132, "ebene": 5, "zustand": "c2" },
     "bilch": { "bild": "bilch", "x": 306, "y": 144, "ebene": 5, "zustand": "wach" },
     "laterne": { "bild": "laterne", "x": 278, "y": 145, "ebene": 6, "zustand": "steht" },
-    "dach": { "bild": "dach", "x": 245, "y": 148, "ebene": 7, "zustand": "weg" },
-    "sterne": { "bild": "sterne", "x": 245, "y": 122, "ebene": 8, "zustand": "weg" },
+    "dach": { "bild": "dach", "x": 245, "y": 148, "ebene": 3, "zustand": "weg" },
+    "sterne": { "bild": "sterne", "x": 245, "y": 122, "ebene": 4, "zustand": "weg" },
     "zzz": { "bild": "zzz", "x": 284, "y": 112, "ebene": 12, "zustand": "weg" }
   }
 }

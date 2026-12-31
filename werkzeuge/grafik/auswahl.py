@@ -6,6 +6,7 @@ import json
 from PIL import Image, ImageDraw
 import hatschi
 import kuckuck
+import pfeifkonzert_keller
 import pfoten
 import saustall
 import stibitzt
@@ -16,6 +17,7 @@ from hatschi_figuren import lurch
 from futter import futter
 from hintergruende import garten
 from kacheln import kacheln
+from pfeifkonzert_figuren import figur, hutplatz, magierhut
 from saustall_dinge import DINGE
 from saustall_zimmer import MOEBEL, zimmer
 from stift import FARBEN as F, neu, heuhaufen
@@ -150,7 +152,52 @@ def stibitzt_szene(phase):
     return im
 
 
-SZENEN = {"heuhunger": heuhunger, "kuckuck-im-heu": kuckuck_im_heu, "zehn-pfoten": zehn_pfoten, "hatschi": hatschi_szene, "stibitzt": stibitzt_szene, "saustall": saustall_szene}
+def pfeifkonzert(phase):
+    """Muffin mit Hut vor einer Lade. Beim Zeigen ist sie offen, es glänzt heraus, und der Hut hupft."""
+    im = pfeifkonzert_keller.kulissen()["keller-hell"].crop((40, 80, 40 + B, 80 + H)).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    holz, hell, tief, knopf = (164, 112, 78), (206, 156, 108), (92, 56, 42), (244, 196, 84)
+    schatten(im, 70, 57, 52)
+    d = ImageDraw.Draw(im)
+    for x in (48, 87):  # Füße
+        d.rectangle((x, 54, x + 4, 58), fill=tief)
+    d.rectangle((46, 20, 93, 54), fill=holz, outline=tief)
+    d.rectangle((44, 17, 95, 21), fill=hell, outline=tief)
+    for y in (24, 39):  # zwei Laden
+        d.rectangle((50, y, 89, y + 12), fill=(150, 100, 70), outline=tief)
+        d.line((51, y + 1, 88, y + 1), fill=hell)
+        d.rectangle((67, y + 5, 72, y + 7), fill=knopf, outline=(112, 70, 34))
+    if phase:
+        strahlen = neu(B, H)
+        s = ImageDraw.Draw(strahlen)
+        for x0, x1 in ((40, 52), (60, 68), (78, 86), (94, 100)):
+            s.polygon([(62, 30), (76, 30), (x1, 0), (x0, 0)], fill=(255, 232, 150, 72))
+        im.alpha_composite(strahlen)
+        d = ImageDraw.Draw(im)
+        d.rectangle((50, 24, 89, 36), fill=(52, 32, 34), outline=tief)  # das Loch
+        d.polygon([(46, 33), (50, 26), (89, 26), (93, 33)], fill=(255, 214, 110), outline=tief)
+        d.polygon([(52, 32), (55, 28), (84, 28), (87, 32)], fill=(255, 246, 200))
+        d.rectangle((46, 33, 93, 46), fill=(164, 112, 78), outline=tief)  # herausgezogen
+        d.line((47, 34, 92, 34), fill=hell)
+        d.rectangle((67, 39, 72, 41), fill=knopf, outline=(112, 70, 34))
+        for x, y in ((48, 20), (90, 14), (70, 8), (56, 12)):
+            d.line((x - 2, y, x + 2, y), fill=(255, 246, 190))
+            d.line((x, y - 2, x, y + 2), fill=(255, 246, 190))
+    schatten(im, 23, 59, 34)
+    name = "ohne-staunen" if phase else "ohne-stehen"
+    setze(im, figur("muffin", name), 23, 61)
+    x, y = hutplatz("muffin", name)
+    ganz = neu(B, H)
+    ganz.paste(magierhut(), (23 - 22 + x, 61 - 44 + y - (7 if phase else 0)))
+    im.alpha_composite(ganz)
+    if phase:  # der Hut hupft
+        d = ImageDraw.Draw(im)
+        for dx in (3, 13):
+            d.line((23 - 22 + x + dx, 61 - 44 + y + 8, 23 - 22 + x + dx, 61 - 44 + y + 10), fill=(236, 226, 214))
+    return im
+
+
+SZENEN = {"heuhunger": heuhunger, "kuckuck-im-heu": kuckuck_im_heu, "zehn-pfoten": zehn_pfoten, "hatschi": hatschi_szene, "stibitzt": stibitzt_szene, "saustall": saustall_szene, "pfeifkonzert": pfeifkonzert}
 
 
 def baue(ziel):

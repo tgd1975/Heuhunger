@@ -1,7 +1,7 @@
 """Der Bilch, die Asseln, Frau Masche und der Gugelhupf im Rahmen."""
 import math
 from PIL import ImageDraw
-from pfeifkonzert_mittel import GOLD, TINTE, Fell, dunkler, klangstab, neu, rampe, umrande, zustaende  # noqa: F401
+from pfeifkonzert_mittel import GOLD, TINTE, Fell, dunkler, klangstab, neu, rampe, umrande
 
 BILCH = ((104, 104, 124), (146, 146, 164), (180, 180, 194), (206, 206, 216))
 BAUCH = ((206, 194, 186), (238, 230, 218), (250, 246, 236), (255, 252, 246))
