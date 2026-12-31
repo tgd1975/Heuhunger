@@ -122,11 +122,31 @@ def _lampion(im, d, name):
 
 
 def _lampion_glut(im, d, name):
-    d.ellipse((1, 7, 17, 22), fill=(255, 210, 110), outline=(170, 96, 56))
+    """brennt, hell (mit Hof) und dunkel (fast aus): Muffin dreht am Licht."""
+    grund, rand, rippe = {"brennt": ((255, 210, 110), (170, 96, 56), (236, 170, 80)),
+                          "hell": ((255, 244, 190), (236, 170, 80), (255, 214, 120)),
+                          "dunkel": ((132, 92, 84), (92, 56, 56), (112, 74, 70))}[name]
+    d.ellipse((1, 7, 17, 22), fill=grund, outline=rand)
     for x in (5, 9, 13):
-        d.line((x, 9, x, 20), fill=(236, 170, 80))
+        d.line((x, 9, x, 20), fill=rippe)
     d.rectangle((6, 6, 12, 7), fill=(150, 70, 56))
     d.rectangle((7, 22, 11, 23), fill=(150, 70, 56))
+    if name == "hell":  # Strahlen rundherum
+        for a, b, c, e in ((0, 8, 1, 9), (17, 9, 17, 8), (0, 22, 1, 21), (17, 21, 17, 22), (0, 15, 0, 14), (17, 14, 17, 15)):
+            d.line((a, b, c, e), fill=(255, 250, 220))
+
+
+def _stufenlicht(im, d, name):
+    """34 x 6: eine Stufe leuchtet, unten mittig drei Bildpunkte unter dem Tritt."""
+
+
+def _stufenlicht_glut(im, d, name):
+    if name == "weg":
+        return
+    d.rectangle((0, 2, 33, 4), fill=GOLD[3])
+    d.line((0, 3, 33, 3), fill=(255, 250, 220))
+    for x in range(2, 34, 5):
+        d.point([(x, 0), (x + 2, 1), (x + 1, 5)], fill=GOLD[2])
 
 
 def _faden(im, d, name):
@@ -159,7 +179,8 @@ def dinge():
     return {
         "tuer-stiege": zustaende(34, 48, _tuer, ("zu", "offen", "spalt"), _tuer_glut),
         "netz": zustaende(NETZ_B, NETZ_H, _netz, ("ganz", "offen1", "offen2")),
-        "lampion": zustaende(18, 24, _lampion, ("brennt",), _lampion_glut),
+        "lampion": zustaende(18, 24, _lampion, ("brennt", "hell", "dunkel"), _lampion_glut),
+        "stufenlicht": zustaende(34, 6, _stufenlicht, ("an", "weg"), _stufenlicht_glut),
         "faden": zustaende(24, 74, _faden, ("ruhig", "laut", "leise"), _faden_glut),
         "masche": spinne,
     }

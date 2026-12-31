@@ -302,6 +302,7 @@ export const vorzimmer: Raum = {
   ankunft(w, von) {
     if (von === 'keller') return w.dingDaten('kellertuer').x;
     if (von === 'garten') return w.dingDaten('spalt').x + 10;
+    if (von === 'stiege') return w.dingDaten('stiege').x - 40;
     return w.dingDaten('tuer-kueche').x;
   },
 
