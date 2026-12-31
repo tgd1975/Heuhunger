@@ -155,8 +155,8 @@ export class Raumbild {
     const oben = Math.round(Math.max(1, k[1] - 2));
     const unten = Math.round(Math.min(BILD.hoehe - 1, k[1] + k[3] + 2));
     this.ecken.forEach((e, i) => e.setPosition(i % 2 ? rechts : links, i < 2 ? oben : unten));
-    // Solange man das Heft noch nicht hat, steht dabei, was man drückt.
-    if (!w.hatHeft) {
+    // Solange man das Heft noch nicht hat, steht dabei, was man drückt. Sich selbst stupst man nicht.
+    if (!w.hatHeft && ziel?.id !== 'selbst') {
       this.druecken.setVisible(true).setze(hinweistaste);
       const mitte = Math.max(sicht + this.druecken.breite / 2 + 2, Math.min(sicht + BILD.breite - this.druecken.breite / 2 - 2, (links + rechts) / 2));
       this.druecken.zentriere(mitte).setY(oben > 11 ? oben - 10 : unten + 2);

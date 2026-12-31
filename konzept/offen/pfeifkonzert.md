@@ -116,7 +116,7 @@ An einer Melodie, die man braucht, geht man nicht vorbei. Ohne HELL kommt nieman
 - Das Heft verdeckt die Klangstäbe nicht: Man kann ablesen und gleichzeitig pfeifen. **Es pfeift nie von selbst,** auch nicht, wenn man eine Zeile antippt.
 - Hinter „NUR WENN ES SEIN MUSS“ steht die Lösung (E-8).
 - Drei Melodien je Doppelseite, zwei Doppelseiten: AUF, HELL, LEICHT und HART, LAUT und die Wörter, die man gefunden hat.
-- ▲ ▼ blättert, die Leertaste öffnet „NUR WENN ES SEIN MUSS“, Enter oder Esc schließt. Am Gamepad Stick, A und Y, mit Maus und Finger tippt man darauf.
+- ▲ ▼ blättert (◀ ▶ auch), die Leertaste öffnet „NUR WENN ES SEIN MUSS“, Enter oder Esc schließt. Am Gamepad Stick, A und Y, mit Maus und Finger tippt man darauf.
 
 ### Die erste Minute
 

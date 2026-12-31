@@ -4,5 +4,6 @@
   { "id": "zehn-pfoten", "titel": "ZEHN PFOTEN", "text": ["TIPPEN LERNEN", "UND HEU BESTELLEN"] },
   { "id": "hatschi", "titel": "HATSCHI!", "text": ["SEIFENBLASEN GEGEN DEN LURCH", "ALLEIN ODER ZU ZWEIT"] },
   { "id": "stibitzt", "titel": "STIBITZT!", "text": ["GEMÜSE HOLEN MIT DER MAUS", "LEISE, BITTE"] },
-  { "id": "saustall", "titel": "SAUSTALL!", "text": ["KINDERZIMMER AUFRÄUMEN", "UNTERS BETT ZÄHLT AUCH"] }
+  { "id": "saustall", "titel": "SAUSTALL!", "text": ["KINDERZIMMER AUFRÄUMEN", "UNTERS BETT ZÄHLT AUCH"] },
+  { "id": "pfeifkonzert", "titel": "PFEIFKONZERT", "text": ["ES IST 17:55. SCHON LANG.", "PFEIF, DASS WAS WEITERGEHT"] }
 ]
