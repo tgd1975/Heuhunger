@@ -85,6 +85,8 @@ function* finale(w: Welt): Szene {
   w.ereignis({ art: 'summ', nr: 7 });
   yield warte(0.9);
   if (!w.figuren[w.andere].da) w.stelle(w.andere, S.stufen[0][0], -1);
+  // Vom Pendel weg: nicht im Sitzen dahinrutschen.
+  w.haltung(w.andere, undefined);
   yield geh(w.andere, S.andere_uhr);
   w.figuren[w.andere].blick = -1;
   // Die andere Figur lässt das Pendel aus, und es bewegt sich nicht.
