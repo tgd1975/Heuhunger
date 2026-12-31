@@ -2,7 +2,9 @@
 
 Stand: 2026-12-31 · Status: **in Diskussion** · betrifft `pfeifkonzert/` (neu), `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
 
-Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte**. Steuerung, Bilder und Zahlen kommen dazu, wenn sie steht.
+Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md). Steuerung und Zahlen kommen noch, die Bilder sind Entwürfe.
+
+![Titelbild mit Muffin, dem Magier, und Brownie, der Kriegerin](pfeifkonzert-bilder/titel.png)
 
 ## Ziel
 
@@ -50,6 +52,8 @@ So spielt sich dasselbe Haus zweimal anders. Bei der Auswahl steht:
 > MUFFIN, MAGIER: KANN ES MIT DINGEN. MIT LEUTEN WENIGER.
 > BROWNIE, KRIEGERIN: KANN ES MIT LEUTEN. OB DIE WOLLEN ODER NICHT.
 
+Woran man sie erkennt: Muffin trägt einen spitzen Hut aus blauem Geschenkpapier. Er setzt ihn in der Küche auf, weil ein Hut ein Dach ist, das mitgeht. Brownie fällt dabei eine halbe Nussschale auf den Kopf, und sie behält sie als Helm.
+
 Zwei Regeln gelten überall, und man hört sie, sobald man dagegen anpfeift:
 
 - **Klangstäbe folgen keiner Melodie.** Muffin kann also keinen herbeischweben lassen. „DER FOLGT NICHT. DER GIBT DEN TON AN.“
@@ -67,6 +71,8 @@ Zwei Regeln gelten überall, und man hört sie, sobald man dagegen anpfeift:
 | **Drei Nebelkrähen** | Haben das Vogelhaus besetzt und verlangen von den Spatzen Eintritt | Frische Körndln |
 | **Frau Masche** | Eine Spinne auf der Stiege. Strickt, spannt Netze, weiß alles | Eine Fliege. Im Dezember |
 | **Der Bilch** | Ein Siebenschläfer am Dachboden, in Filzpatschen. Er hat die Töne gestohlen | Dass es endlich Nacht wird |
+
+![Alle Figuren und die acht Klangstäbe](pfeifkonzert-bilder/leute.png)
 
 **Warum die einen stehen und die anderen gehen:** Stehen geblieben ist, was sich nach der Uhr richtet: die Menschen, der Geschirrspüler, sogar der Schnee, denn der war für 17:00 angesagt. Tiere richten sich nach dem Magen, auch wenn sie die Uhr lesen können. Sie gehen herum und merken bloß, dass nix weitergeht. Wer die Oma anpfeift, bekommt je Melodie einen Spruch, sonst passiert nichts. Bei AUF: „DIE OMA STEHT EH SCHON.“
 
@@ -163,7 +169,7 @@ Der Schnee hängt in der Luft, jede Flocke auf ihrem Platz. Im Vogelhaus sitzen 
 2. Ein Spatz summt beim Hüpfen **LEICHT**. Rückwärts macht Brownie sich selbst **SCHWER** und setzt sich mitten ins Vogelhaus. Drei Krähen ziehen an ihr, sie frisst inzwischen. Dann rutschen alle drei aus und liegen am Rücken im Schnee.
 3. Die Spatzen trauen sich nicht zu lachen. Bei **HELL** schon. Vor jemandem, über den alle lachen, fürchtet sich keiner mehr, und die große Krähe rückt das G heraus.
 
-Ab jetzt kassieren die Spatzen. Über dem Schuppen sieht Brownie noch einen Stab, eingefroren in einem Eiszapfen. Zu hoch zum Hineinbeißen. Sie hat es probiert.
+Ab jetzt kassieren die Spatzen. Ganz oben am Haus, an der Dachrinne, sieht Brownie noch einen Stab, eingefroren in einem Eiszapfen. Zu hoch zum Hineinbeißen. Sie hat es probiert.
 
 ## Treffen bei der Uhr
 
@@ -192,7 +198,7 @@ Das H steckt im Eiszapfen an der Dachrinne, ganz oben. Dazwischen ist nur Luft, 
 
 1. Das Eis summt **HART**. Damit werden aus den hängenden Schneeflocken Stufen.
 2. Er steigt hinauf. Unter ihm nichts, über ihm nichts. Bei jeder Flocke murmelt er dasselbe Wort: „DACH. DACH. DACH.“
-3. Oben rückwärts: **WEICH**. Der Eiszapfen wird Gatsch, das H fällt in den Schnee. Die Flocken bleiben hart, er muss also auch wieder hinunter.
+3. Oben rückwärts: **WEICH**. Der Eiszapfen wird Gatsch, das H fällt in den Schnee. Aus der Dachluke schaut ihm jemand mit Schlafhaube zu, sagt „ENTSCHULDIGUNG“ und ist weg. Die Flocken bleiben hart, Muffin muss also auch wieder hinunter.
 
 > SPATZ: WAR'S SCHÖN OBEN?
 > MUFFIN: ES WAR OBEN.
@@ -253,7 +259,7 @@ Er gibt den Stab nicht her, solange er wach ist. Er ist aber auch nicht böse. E
 
 Den Satz kennt Muffin. Er hat ihn selbst schon oft gesagt. Und im Heft steht: „Du sagst sie eh den ganzen Tag.“
 
-Pfeift man **D-A-C-H**, lehnen sich die Koffer aneinander, die Schirme gehen auf, das Zelt legt sich darüber. Unter dem Dach steht jetzt noch ein Dach, ein kleines, genau so groß wie ein Siebenschläfer. Drinnen ist es nicht mehr 17:55, drinnen ist einfach Nacht. Der Bilch will nur kurz schauen, ob es hält. Er schläft, bevor der letzte Schirm sitzt.
+Pfeift man **D-A-C-H**, lehnen sich die Koffer aneinander, die Schirme gehen auf, das Zelt legt sich darüber. Unter dem Dach steht jetzt noch ein Dach, ein kleines, genau so groß wie ein Siebenschläfer. Drinnen ist es nicht mehr 17:55, drinnen ist einfach Nacht. Der Bilch will nur kurz schauen, ob es hält. Ganz oben bleibt ein Loch, und Muffin gibt seinen Hut dafür her. Der Bilch schläft, bevor der Hut sitzt.
 
 > MUFFIN: MAN KANN EINES MACHEN. DAS HÄTTE MIR WER SAGEN KÖNNEN.
 
@@ -266,6 +272,8 @@ Pfeift man **C-H-E-F**, steht der Bilch stramm. Brownie nimmt ihm die Laterne ab
 > BROWNIE: DIENSTSCHLUSS. AB JETZT PASS ICH AUF.
 > BILCH: DIE GANZE NACHT?
 > BROWNIE: DIE GANZE NACHT.
+> BILCH: UND WENN ER KOMMT?
+> BROWNIE: DANN WECK ICH DICH.
 
 Er schläft im Stehen ein. Sie fängt ihn auf. Und dann muss sie leise sein, zum ersten Mal in ihrem Leben, und es ist das Schwerste im ganzen Spiel.
 
@@ -292,6 +300,8 @@ Der Tropfen fällt. Der Schnee fällt. Die Asseln gehen heim, auf Zehenspitzen, 
 > BILCH: GUTEN MORGEN! WER TURNT MIT?
 > BROWNIE: WIE GEHT DIE MELODIE FÜR ZU?
 
+In der [Erzählung](pfeifkonzert-geschichte.md) gehen beide auf den Dachboden, und der Bilch braucht beides, das Dach und die Ablöse. Im Spiel sieht man das erst, wenn man mit beiden durch ist.
+
 ## Drei Wörter
 
 C, D, E, F, G, A und H sind Buchstaben, also kann man mit ihnen schreiben. Drei Melodien sind deshalb immer gleich, und niemand pfeift sie vor:
@@ -300,6 +310,17 @@ C, D, E, F, G, A und H sind Buchstaben, also kann man mit ihnen schreiben. Drei 
 - **DACH** und **CHEF** am Dachboden muss man selbst finden. Beide brauchen das H, vorher gehen sie sich nicht aus. Damit man draufkommt, sagt Muffin an jedem Ort einmal DACH und Brownie einmal CHEF. Wer hängen bleibt, bekommt es von der Figur immer deutlicher gesagt.
 
 Gewürfelt werden diese Wörter nie, sonst wäre die Überraschung weg. Wer auf eigene Faust **HAHA**, **AFFE** oder **GAGA** pfeift, soll auch etwas davon haben.
+
+## So könnte es ausschauen
+
+Entwürfe in 320 x 180, dreifach vergrößert, erzeugt mit `python3 konzept/offen/pfeifkonzert-bilder/zeichnen/zeichnen.py`. Unten hängen die acht Klangstäbe, rechts daneben stehen die vier Töne, die man gerade pfeift. Wie man sie bedient, ist noch offen.
+
+| Muffin | Brownie |
+|---|---|
+| ![Muffin im Keller](pfeifkonzert-bilder/keller.png) | ![Brownie im Keller](pfeifkonzert-bilder/keller-brownie.png) |
+| ![Muffin im Garten](pfeifkonzert-bilder/garten-muffin.png) | ![Brownie im Garten](pfeifkonzert-bilder/garten-brownie.png) |
+
+Die übrigen Bilder stehen in der Erzählung.
 
 ## Umfang
 
@@ -316,7 +337,7 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 ## Entscheidungen
 
-Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung, Bilder und Zahlen.
+Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung und Zahlen, dazu das Urteil über die Bilder.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
