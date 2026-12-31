@@ -113,7 +113,7 @@ Es gelten dieselben Regeln wie dort: höchstens drei Zeilen zu 26 Zeichen, in Kl
 | | LEICHT | Sie heben kurz ab und sitzen wieder | Kleine Krähe: „NOCH EINMAL!“ |
 | | SCHWER | Das Vogelhaus knarrt | Krähe: „WIR WOLLTEN EH NICHT WEG.“ |
 | Krähen im Schnee | AUF | – | Krähe: „AUFSTEHEN? ICH SITZ GRAD SO GUT.“ |
-| | HELL | Daneben prustet ein Spatz | Krähe: „ICH FIND DAS NICHT LUSTIG.“ |
+| | HELL | Daneben prustet ein Spatz und hält sich den Schnabel zu | Krähe: „ICH LACH NICHT. UND DIE DORT AUCH NICHT.“ |
 | | sonst | – | Krähe: „WIR HABEN PAUSE.“ |
 | Spatzen | HELL, bevor die Krähen im Schnee sitzen | – | Spatz: „NICHT, SOLANG DIE HERSCHAUEN.“ |
 | | FINSTER | Alle rücken ein Stück | Spatz: „NOCH EINE KRÄHE!“ |
@@ -121,7 +121,8 @@ Es gelten dieselben Regeln wie dort: höchstens drei Zeilen zu 26 Zeichen, in Kl
 | | ZU | Alle nicken ein und fallen fast um | Spatz: „NICHT! SONST FRIER ICH AN!“ |
 | | LEICHT | Alle hüpfen höher | Spatz: „DAS KÖNNEN WIR SELBER.“ |
 | | SCHWER | Sie sitzen tief im Schnee | Spatz: „SCHAUT NOCH WER HERAUS?“ |
-| Sie selbst am Boden | SCHWER | Sie sinkt bis zum Helm ein | „UFF.“ |
+| Sie selbst am Boden | SCHWER | Sie sinkt bis zum Helm ein | „UFF! SO KOMM ICH NIE HINAUF!“ |
+| | FINSTER, beim Vogelhaus, solange kein Platz ist | Gilt wie FINSTER auf die Krähen | – |
 | | LEICHT, solange kein Platz ist | Sie hüpft und wird wieder hinuntergeschubst | Krähe: „BESETZT.“ |
 | Sie selbst im Vogelhaus | LEICHT | Sie hüpft und stößt sich den Helm | „TOCK!“ |
 | Schneeflocken, Eiszapfen | alle | – | „DAS HAT KEINEN HUNGER!“ |
@@ -233,6 +234,8 @@ Spielt man Muffin, sagt er beim Spalt:
 | | SCHWER | Er knarrt | „NICHT, WENN ICH DRUNTER STEH.“ |
 | Eiszapfen von oben | HART | Es knackt | „DAS WAR ER SCHON.“ |
 | | AUF | – | „EIN EISZAPFEN HAT KEINE TÜR.“ |
+| | SCHWER | Er knarrt | „DANN FÄLLT ER GANZ HINUNTER. SAMT DEM H.“ |
+| | LEICHT | Er klirrt | „DER IST ANGEFROREN.“ |
 | Vogelhaus | LEICHT | Es hebt sich, die Körndln rutschen | Spatz: „HE! DIE KASSA!“ |
 | | HELL | – | „DIE HABEN KEINE LAMPE.“ |
 | Krähen, Spatzen | alle | – | „DIE SCHAUEN MICH NUR AN.“ |
@@ -420,7 +423,7 @@ Danach:
 |---|---|---|
 | Stufen | „DA IST WAS EINGERITZT. MAN MUSS NUR NIEDRIG SEIN.“ | „DA HAT WER HINEINGEBISSEN! ... NEIN. GESCHRIEBEN.“ |
 | Netz | „HÄLT.“ | „KLEBT! KLEBT IMMER NOCH!“ |
-| Frau Masche, vor CAFE | „KLEINE TISCHERL. WARMES LICHT.“ | genauso |
+| Frau Masche, vor CAFE | „KLEINE TISCHERL. WARMES LICHT.“ / „GESAGT HAST DU ES JA SCHON.“ | genauso |
 | Frau Masche, danach | „ICH STRICK SCHON AM NÄCHSTEN PAAR.“ | genauso |
 | Tür zum Dachboden | „DAHINTER IST ER.“ | „AUFGEHT'S!“ |
 
@@ -556,6 +559,8 @@ Dann bei beiden:
 | Muffin, Schirme | AUF | Einer geht auf und wieder zu | „IM HAUS BRINGT DAS UNGLÜCK. SAGT MAN.“ |
 | Muffin, Zelt | AUF | Es bläht sich und fällt zusammen | „ALLEIN STEHT DAS NICHT.“ |
 | Muffin, Bilch | alle | – | Bilch: „HÜBSCH. NOCH EINMAL?“ |
+| Muffin, Luke | ZU, schon zu | – | „ZU IST SIE SCHON.“ |
+| Brownie, sie selbst, vor CHEF | FINSTER | Sie schaut sehr streng | Bilch: „STRENG BIN ICH SELBER. DER CHEF BIST DU NICHT.“ |
 | Brownie, Bilch | AUF | – | Bilch: „DAS KANN ICH SCHON.“ |
 | Brownie, Bilch | HELL | Er lacht kurz und hält sich den Kopf | Bilch: „DAS WAR SCHÖN. JETZT BIN ICH NOCH MÜDER.“ |
 | Brownie, Bilch | LEICHT | Er hüpft und bleibt mit den Patschen hängen | Bilch: „FRÜHER GING DAS HÖHER.“ |
@@ -699,6 +704,8 @@ Regeln wie in den ersten Texten: der erste nach zwei Fehlversuchen oder 45 Sekun
 Die übrigen „Beide“-Zeilen oben („AB IN DIE UHR DAMIT.“ und so weiter) sagt Brownie mit Rufzeichen.
 
 ## Überall, Ergänzung
+
+In den Wörtern gilt das hohe C genauso wie das tiefe. CAFE wirkt auf der ganzen Stiege, DACH und CHEF am ganzen Dachboden, egal, wer oder was gerade ausgewählt ist.
 
 | Wann | Muffin | Brownie |
 |---|---|---|
