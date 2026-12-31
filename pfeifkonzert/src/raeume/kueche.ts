@@ -59,6 +59,20 @@ function* hut(w: Welt): Szene {
   w.pose(w.andere, 'staunen', 0.8);
   yield warte(0.4);
   yield* gespraech(T.hut);
+  // Ohne Worte: Mit Dach geht es zur Tür hinaus.
+  yield* zurTuer(w);
+}
+
+/** Die andere Figur läuft zur Tür ins Vorzimmer, wartet dort und kommt zurück. */
+function* zurTuer(w: Welt): Szene {
+  const zurueck = w.figuren[w.andere].x;
+  // Die Tür soll ganz im Bild sein.
+  w.blick = w.dingDaten('tuer').x;
+  yield geh(w.andere, w.dingDaten('tuer').x + 14);
+  w.pose(w.andere, 'staunen', 0.9);
+  yield warte(0.9);
+  w.blick = undefined;
+  yield geh(w.andere, zurueck);
 }
 
 /** Wer nach zwei Hinweisen noch hängt, sieht es bei der anderen Figur. */
@@ -92,6 +106,8 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
   if (ziel.id === 'papier' && !w.geloest('hut')) return hut(w);
   let id = ziel.id;
   if (id === 'kranz' && kerzeSummt(w)) id = 'kranz_summt';
+  // Solange kein Ton da ist, soll er nicht nach einem Rätsel ausschauen.
+  if (id === 'kuehlschrank' && !w.geloest('klangstaebe')) id = 'kuehlschrank_zeit';
   if (id === 'lampe' && w.wer === 'muffin' && w.geloest('hut')) id = 'lampe_hut';
   if (id === 'wasserhahn' && w.wer === 'brownie') w.pose(w.wer, 'pfeifen', 1.5);
   const liste = meine[id];
@@ -313,6 +329,7 @@ export const kueche: Raum = {
   raetsel: [
     { id: 'pfiff', nr: 10, fertig: (w) => w.geloest('pfiff'), vormachen: pfeifVor },
     { id: 'hut', nr: 20, offen: (w) => w.geloest('pfiff'), fertig: (w) => w.geloest('hut'), vormachen: zupfVor },
+    { id: 'ins-vorzimmer', nr: 25, offen: (w) => w.geloest('hut'), fertig: (w) => w.gemerkt('vorzimmer-begruesst') || w.geloest('klangstaebe'), nurIn: 'kueche', vormachen: zurTuer },
     { id: 'hell', nr: 120, offen: (w) => w.hatHeft, fertig: (w) => w.kann('hell') },
     { id: 'hell-probiert', nr: 125, wer: 'brownie', offen: (w) => w.kann('hell'), fertig: (w) => w.gemerkt('muffin-gekichert') },
   ],

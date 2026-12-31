@@ -8,6 +8,7 @@ Umgesetzt am 2026-12-31, alle Stufen auf einmal. Abweichungen von der Planung:
 - Die harten Schneeflocken steigt Muffin von selbst hinauf, wenn er darübergeht oder sie anstupst. Einen eigenen Knopf zum Hupfen gibt es nicht.
 - Wer ein Ding antippt und schon im Hingehen pfeift, verliert keinen Ton: Die Melodie wirkt bei der Ankunft.
 - Im offenen Pfeifheft blättern auch die Pfeile zur Seite.
+- Nach dem ersten Probespielen (jemand stand mit dem Hut beim Kühlschrank und wollte die Figur wechseln): Nach dem Papier läuft die andere Figur zur Tür, in der Küche gibt es dafür zwei eigene Hinweise, der Kühlschrank sagt am Anfang, dass er erst um 18:00 aufgeht, und bei der Figurenwahl steht „NEU: SEINE GESCHICHTE“ oder „NEU: IHRE GESCHICHTE“.
 - Was am Dachboden und beim Schluss dazugekommen ist, steht im [eigenen Abschnitt](#beim-bauen-dazugekommen-dachboden-und-schluss).
 
 Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md), der Wortlaut für die ersten Räume steht in den [Texten](pfeifkonzert-texte.md). Die Zahlen sind Startwerte, die Bilder Entwürfe.
@@ -469,6 +470,7 @@ Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 | Wer, wo | Zu tun | Schon gelernt | Spuren am Ort | Wer hängt, hört |
 |---|---|---|---|---|
 | Beide, Küche | Das blaue Papier anstupsen | – | Muffin geht nicht hinaus: „DA VORN IST KEIN DACH MEHR.“ Brownie: „DANN NIMM EINS MIT!“ Das Papier hängt über die Tischkante | „AM TISCH LIEGT WAS BLAUES.“ |
+| Beide, Küche | Mit Dach nach links ins Vorzimmer | – | Die andere Figur läuft zur Tür und wartet dort kurz. Die Tür steht offen. Der Kühlschrank sagt, dass er erst um 18:00 aufgeht | „UNTERM HUT GEHT ES AUCH OHNE TISCH.“ |
 | Beide, Vorzimmer | Klangstäbe anstupsen | – | Drei Stäbe blinken im grauen Bild, sonst nichts | „DAS GLÄNZT JA.“ |
 | Beide, Vorzimmer | **AUF**, dann **ZU** | Den Kühlschrankpfiff pfeift man gleich am Anfang selbst, danach steht er im Heft | Bei Muffin zieht es, der Staub wandert. Bei Brownie schimpft der Käfer: „ICH WILL SCHLAFEN!“ | „WIE WAR DAS MIT DEM RÜCKWÄRTS?“ |
 | Muffin, Keller | **HELL** | Kerze in der Küche | Ganz finsteres Bild, nur eine Glühbirne spiegelt ein bisserl | „HABEN DIE KEIN LICHT?“ |

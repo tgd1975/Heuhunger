@@ -4,6 +4,10 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+### Behoben
+
+- Pfeifkonzert: Mit Hut oder Helm auf dem Kopf merkt man jetzt, wo es hinausgeht. Und bei der Figurenwahl steht, dass jede Figur ihre eigene Geschichte hat.
+
 ## 0.12.0 – 2026-12-31
 
 ### Neu
