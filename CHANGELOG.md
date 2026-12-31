@@ -6,7 +6,7 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ### Neu
 
-- Pfeifkonzert, ein neues Spiel: Es ist 17:55, und zwar schon sehr lang. Muffin oder Brownie pfeift die Töne zurück in die Uhr, mit Melodien, die im Haus was bewirken. Zum Rätseln, ohne Zeitdruck, mit Tastatur, Maus, Finger oder Gamepad.
+- Pfeifkonzert, ein neues Spiel: Es ist 17:55, und zwar schon sehr lang. Muffin oder Brownie pfeift die Töne zurück in die Uhr. Auf ihn hört jede Lade, auf sie jeder Magen. Zum Rätseln, ohne Zeitdruck, mit Tastatur, Maus, Finger oder Gamepad.
 
 ## 0.11.0 – 2026-12-30
 
