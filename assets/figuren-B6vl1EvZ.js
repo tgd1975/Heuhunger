@@ -1,0 +1,1 @@
+var e={bild:{breite:44,hoehe:36},posen:[`stehen`,`laufen`,`kriechen`,`schnuppern`,`maennchen`,`popcornen`,`laufen2`,`kriechen2`,`springen`,`fressen`,`schreck`,`rund`],muffin:{pfiff:{von:700,bis:1900,dauer:.28,anzahl:2}},brownie:{pfiff:{von:900,bis:2600,dauer:.22,anzahl:3}}};export{e as t};
