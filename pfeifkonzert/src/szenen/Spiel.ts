@@ -8,7 +8,7 @@ import { Blase } from '../darstellung/Blase';
 import { BILD, Raumbild } from '../darstellung/Raumbild';
 import { frischeSteuerung, menuesteuerung } from '../eingabe/menue';
 import { Spieleingabe } from '../eingabe/Spieleingabe';
-import { geraeusch, haltMusikVorAntwort, musik, schieferTon, stabton, stimmeKlangstaebe } from '../klang';
+import { geraeusch, haltMusikVorAntwort, musik, schieferTon, stabton } from '../klang';
 import { Heft, HEFTFELDER } from '../oberflaeche/Heft';
 import { LEISTE, Leiste } from '../oberflaeche/Leiste';
 import { frage, type Frage } from '../oberflaeche/Rueckfrage';
@@ -62,6 +62,7 @@ export class Spiel extends Phaser.Scene {
     this.events.once('shutdown', () => {
       for (const art of ['blur', 'hidden']) this.game.events.off(art, weg);
       this.eingabe.ende();
+      musik.loese();
       imSpiel(false);
     });
     this.verarbeite(this.welt.schritt());
@@ -87,7 +88,7 @@ export class Spiel extends Phaser.Scene {
       this.verarbeite(this.welt.schritt(this.eingabe.naechste()));
     }
     musik.spiele(this.welt.musik());
-    stimmeKlangstaebe(this.welt.tonzahl);
+    musik.stimme(this.welt.tonzahl);
     musik.stelle(this.time.now, this.welt.vorsummen.quelle !== undefined);
     this.zeichne();
   }

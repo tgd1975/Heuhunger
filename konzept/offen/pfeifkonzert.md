@@ -372,7 +372,7 @@ Das Netz ist schon leicht und schon weich, da hilft kein Pfeifen, und Frau Masch
 
 Ein CAFE. Und das kann man pfeifen: **C-A-F-E**. Hier merkt man zum ersten Mal, dass die Töne Buchstaben sind.
 
-Das Netz geht auf wie ein Vorhang. Frau Masche zupft dabei an zwei Fäden, einmal **LAUT** und einmal **LEISE**. Beides steht danach im Heft.
+Das Netz geht auf wie ein Vorhang. Frau Masche zupft dabei an zwei Fäden, einmal **LAUT** und einmal **LEISE**. Im Heft steht danach LAUT, die Rückseite bleibt leer, bis man sie selbst pfeift.
 
 ## Kapitel 4: Der Dachboden
 

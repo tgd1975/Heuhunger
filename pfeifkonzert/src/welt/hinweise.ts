@@ -65,11 +65,12 @@ export class Hinweisleiter {
     if (!r) return;
     this.seit++;
     if (this.fehl < WERTE.hinweise.fehlversuche && this.seit < WERTE.hinweise.sekunden * 60) return;
-    // Nicht mitten ins Pfeifen oder in einen Spruch hineinreden
-    if (w.kasterl.toene.length || w.blase) return;
+    // Nicht mitten ins Pfeifen oder in einen Spruch hineinreden. Ein liegen gebliebener Ton hält nicht ewig auf.
+    const pfeift = w.kasterl.toene.length > 0 && w.t - w.letzterTon < WERTE.hinweise.nach_ton * 60;
+    if (pfeift || w.blase) return;
     this.neu();
     if (r.hilf) return r.hilf(w, this.stufe++);
-    const saetze = eintrag(r.id)?.[w.wer];
+    const saetze = !r.nurIn || r.nurIn === w.raum.id ? eintrag(r.id)?.[w.wer] : undefined;
     if (this.stufe < 2 && saetze?.[this.stufe]) {
       const satz = saetze[this.stufe];
       this.stufe++;

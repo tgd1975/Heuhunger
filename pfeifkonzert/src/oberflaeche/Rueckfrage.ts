@@ -17,7 +17,11 @@ export function frage(szene: Phaser.Scene, zeilen: string[], ja: string, tue: { 
   const tafel = new Holztafel(szene, B, unten + 22);
   tafel.setDepth(950);
   zeilen.forEach((zeile, i) => tafel.schreibe(8 + i * 11, zeile, FARBE.tafel));
+  // Was hinter der Frage liegt, bekommt weder Klick noch Finger ab.
+  const { width, height } = szene.scale;
+  const sperre = szene.add.zone(0, 0, width, height).setOrigin(0).setScrollFactor(0).setDepth(940).setInteractive();
   const schliesse = (was: () => void) => (): void => {
+    sperre.destroy();
     tafel.destroy();
     was();
   };

@@ -13,6 +13,7 @@ import {
   stoppeMusik,
   type Zusaetze,
 } from '../../gemeinsam/ton';
+import { KLANGSTAEBE } from '../../gemeinsam/ton/partitur';
 
 /** Alles, was Pfeifkonzert vom Ton braucht, läuft hier durch. */
 ergaenzeMusik(MUSIK as unknown as Parameters<typeof ergaenzeMusik>[0]);
@@ -23,7 +24,7 @@ const WANN = MUSIK.wann as unknown as Record<string, Zusaetze & { stueck: string
 /** So lange bleibt die Musik nach dem Pfeifen leise. */
 const DAEMPFEN_MS = 2000;
 
-export { geraeusch, haltMusikVorAntwort, schieferTon, stabton, stimmeKlangstaebe };
+export { geraeusch, haltMusikVorAntwort, schieferTon, stabton };
 
 /**
  * Die Musik zum Ort, und wie leise sie gerade ist: beim Pfeifen auf ein Viertel, solange etwas vorsummt ganz still.
@@ -32,6 +33,7 @@ export class Musikregie {
   private ort?: string | null;
   private bisLaut = 0;
   private gedaempft: 'nein' | 'leise' | 'still' = 'nein';
+  private staebe = KLANGSTAEBE.length;
 
   spiele(ort: string | null): void {
     if (ort === this.ort) return;
@@ -39,6 +41,23 @@ export class Musikregie {
     const e = ort ? WANN[ort] : undefined;
     if (e) starteMusik(e.stueck, e);
     else stoppeMusik();
+  }
+
+  /** Nur die Stäbe, die in der Uhr hängen, klingen mit. */
+  stimme(anzahl: number): void {
+    if (anzahl === this.staebe) return;
+    this.staebe = anzahl;
+    stimmeKlangstaebe(anzahl);
+  }
+
+  /** Beim Verlassen des Spiels: Was nur dort gilt, kommt nicht mit in Titel und Figurenwahl. */
+  loese(): void {
+    // Auch dasselbe Stück beginnt danach neu, nach dem Anhalten liefe es sonst nicht mehr.
+    this.ort = undefined;
+    this.bisLaut = 0;
+    this.gedaempft = 'nein';
+    daempfeMusik(false);
+    this.stimme(KLANGSTAEBE.length);
   }
 
   /** Nach dem Anhalten beginnt dasselbe Stück nicht von selbst wieder. */
@@ -56,13 +75,6 @@ export class Musikregie {
     this.gedaempft = soll;
     if (soll === 'still') daempfeMusik(true, 0);
     else daempfeMusik(soll === 'leise');
-  }
-
-  stille(): void {
-    this.ort = undefined;
-    this.gedaempft = 'nein';
-    daempfeMusik(false);
-    stoppeMusik();
   }
 }
 

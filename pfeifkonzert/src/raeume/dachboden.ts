@@ -504,11 +504,11 @@ export const dachboden: Raum = {
   },
 
   raetsel: [
-    { id: 'dach-laterne', nr: 400, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: laterneAus },
-    { id: 'dach-luke', nr: 401, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: lukeZu },
-    { id: 'dach-nest', nr: 402, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: nestWeich },
-    { id: 'bilch-drei', nr: 400, wer: 'brownie', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: (w) => schlaeft(w) || drei(w) },
-    { id: 'dach', nr: 403, wer: 'muffin', offen: drei, fertig: schlaeft },
-    { id: 'chef', nr: 403, wer: 'brownie', offen: drei, fertig: schlaeft },
+    { id: 'dach-laterne', nr: 400, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: laterneAus, nurIn: 'dachboden' },
+    { id: 'dach-luke', nr: 401, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: lukeZu, nurIn: 'dachboden' },
+    { id: 'dach-nest', nr: 402, wer: 'muffin', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: nestWeich, nurIn: 'dachboden' },
+    { id: 'bilch-drei', nr: 400, wer: 'brownie', offen: (w) => w.gemerkt('bilch-begruesst'), fertig: (w) => schlaeft(w) || drei(w), nurIn: 'dachboden' },
+    { id: 'dach', nr: 403, wer: 'muffin', offen: drei, fertig: schlaeft, nurIn: 'dachboden' },
+    { id: 'chef', nr: 403, wer: 'brownie', offen: drei, fertig: schlaeft, nurIn: 'dachboden' },
   ],
 };
