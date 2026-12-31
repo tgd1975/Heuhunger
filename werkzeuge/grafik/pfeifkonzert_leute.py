@@ -70,8 +70,8 @@ def _augen(d, art, dy=0, dx=0):
             d.point((x + 1, lid + 1), fill=(255, 255, 255))
 
 
-def _bilch_sitzt(augen="muede", kopf=0, hut="haube", pfote="seite", mund="zu"):
-    """Aufrecht auf dem Hinterteil, schaut nach links, 44 x 48 (oben 4 Pixel Luft). kopf: nickt nach unten."""
+def _bilch_sitzt(augen="muede", kopf=0, hut="haube", pfote="seite", mund="zu", bloss=False):
+    """Aufrecht auf dem Hinterteil, schaut nach links, 44 x 48 (oben 4 Pixel Luft). kopf: nickt nach unten. bloss: ohne Patschen."""
     im = neu(44, 48)
     schwanz = Fell(44, 48)
     for x, y, rx, ry in ((29, 41, 6, 4), (35, 37, 5.4, 5.4), (37.5, 30, 5, 6), (36.5, 23, 5, 6), (33.5, 18, 4, 4.4)):
@@ -100,10 +100,13 @@ def _bilch_sitzt(augen="muede", kopf=0, hut="haube", pfote="seite", mund="zu"):
         d.line(((a[0], a[1] + oben), (b[0], b[1] + oben)), fill=(222, 220, 228))
     if hut == "haube":
         _haube(d, oben)
-    else:
+    elif hut == "hut":
         _hut(d, oben)
-    patschen(d, 9, 47, 11)
-    patschen(d, 20, 47, 11)
+    for x in (9, 20):
+        if bloss:
+            d.ellipse((x + 1, 44, x + 9, 47), fill=ROSA[1], outline=ROSA[0])
+        else:
+            patschen(d, x, 47, 11)
 
     def arm(punkte, hand):
         d.line(punkte, fill=dunkler(BILCH[1], 0.5), width=4, joint="curve")
@@ -116,12 +119,24 @@ def _bilch_sitzt(augen="muede", kopf=0, hut="haube", pfote="seite", mund="zu"):
         arm([(14, 33), (5, 27), (8, 17 + oben)], (9, 17 + oben))
     elif pfote == "deutet":
         arm([(14, 33), (4, 31)], (3, 30))
+    elif pfote == "reicht":
+        arm([(14, 34), (9, 40), (4, 39)], (4, 39))
     elif pfote == "hoch":
         arm([(14, 33), (4, 22), (4, 8)], (4, 7))
         arm([(27, 33), (40, 22), (40, 8)], (40, 7))
     elif pfote == "breit":
         arm([(14, 33), (2, 34)], (2, 34))
         arm([(27, 33), (42, 28)], (41, 28))
+    return im
+
+
+def _bilch_reicht():
+    """Er hält Muffin den Hut hin."""
+    im = _bilch_sitzt("froh", hut=None, pfote="reicht", mund="froh")
+    hut = neu(44, 20)
+    _hut(ImageDraw.Draw(hut), 4)
+    im.alpha_composite(hut.crop((8, 0, 30, 18)), (0, 24))
+    ImageDraw.Draw(im).ellipse((2, 37, 6, 41), fill=ROSA[1], outline=ROSA[0])
     return im
 
 
@@ -179,8 +194,11 @@ def bilch_zustaende():
         "schlaeft": auf(_bilch_kugel(), ((42, 22, False), (47, 12, True))),
         "schlaeft-steht": auf(_bilch_sitzt("zu", kopf=4), ((43, 14, False), (48, 4, True))),
         "deutet": auf(_bilch_sitzt(pfote="deutet", mund="offen")),
-        "turnt1": auf(_bilch_sitzt("froh", hut="hut", pfote="hoch", mund="froh")),
-        "turnt2": auf(_bilch_sitzt("froh", hut="hut", pfote="breit", mund="offen")),
+        "froh": auf(_bilch_sitzt("froh", hut="hut", mund="froh")),
+        "reicht": auf(_bilch_reicht()),
+        "bloss": auf(_bilch_sitzt("froh", hut="hut", mund="froh", bloss=True)),
+        "turnt1": auf(_bilch_sitzt("froh", hut="hut", pfote="hoch", mund="froh", bloss=True)),
+        "turnt2": auf(_bilch_sitzt("froh", hut="hut", pfote="breit", mund="offen", bloss=True)),
     }
 
 

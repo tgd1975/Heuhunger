@@ -66,6 +66,15 @@ HALTUNG = {
     "ohne-pfeifen2": (PFEIFEN_HOCH, PFEIFEN_HOCH, "pfeifen2"),
     "ohne-stumm": (MAENNCHEN_VOR, MAENNCHEN_VOR, "stumm"),
     "ohne-staunen": (STAUNEN_4, PFEIFEN_HOCH, "staunen"),
+    "ohne-ducken": (DUCKEN, DUCKEN, "ducken"),
+    "ohne-hupfen": ("popcornen", "popcornen", "hupfen"),
+    "ohne-sitzen": (SITZEN, SITZEN, None),
+    "ohne-schlafen": (SCHLAFEN, SCHLAFEN, "schlafen"),
+    "ohne-fressen": ("fressen", "fressen", "fressen"),
+    "ohne-lachen": (MAENNCHEN, PFEIFEN_HOCH, "lachen"),
+    "ohne-finster": ("stehen", MAENNCHEN_VOR, "finster"),
+    "ohne-stupsen": ("schnuppern", "schnuppern", None),
+    "ohne-tragen": ("stehen", "stehen", "tragen"),
 }
 
 

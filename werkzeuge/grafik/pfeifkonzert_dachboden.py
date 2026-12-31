@@ -3,7 +3,7 @@ import random
 from PIL import ImageDraw
 from figuren import h as rausch
 from pfeifkonzert_figuren import magierhut
-from pfeifkonzert_leute import bilch_zustaende, laterne
+from pfeifkonzert_leute import bilch_zustaende, laterne, patschen
 from pfeifkonzert_mittel import (GOLD, KALT, WARM, beleuchte, dunkler, flocken, liegender_stab, misch, neu, schreibe, verlauf,
                                  zustaende)
 from pfeifkonzert_sterne import ANZAHL, sternbild
@@ -13,7 +13,7 @@ B, H = 480, 150
 LICHT = dict(umgebung=(0.5, 0.46, 0.66), lampen=[(262, 128, 90, WARM, 0.75), (225, 20, 74, KALT, 0.5)])
 FINSTER = dict(umgebung=(0.2, 0.19, 0.34), lampen=[(225, 20, 44, KALT, 0.25)])
 MAI = dict(umgebung=(1.0, 0.98, 0.94), lampen=[])
-LICHT_JE = {"bilch-turnt1": MAI, "bilch-turnt2": MAI}
+LICHT_JE = {**{f"bilch-{z}": MAI for z in ("froh", "reicht", "bloss", "turnt1", "turnt2")}, "patschen": MAI}
 OHNE_LICHT = {"licht", "flocken-boden", "sterne", "zzz"}
 
 BRETT, BALKEN, BALKEN_HELL, BALKEN_TIEF = (104, 80, 76), (138, 98, 74), (182, 134, 96), (76, 52, 50)
@@ -215,9 +215,9 @@ def _nest(im, d, name):
 
 
 def _laterne(im, d, name):
-    """16 x 22. steht am Boden oder wird am Bügel getragen."""
-    a = laterne()
-    if name == "steht":
+    """16 x 22. steht am Boden, brennt oder ist aus, oder wird am Bügel getragen."""
+    a = laterne(name != "aus")
+    if name != "getragen":
         im.alpha_composite(a, (3, 10))
     else:  # an einer Pfote hochgehalten, mit Schein
         d.line((2, 2, 7, 5), fill=(150, 120, 100), width=2)
@@ -227,8 +227,21 @@ def _laterne(im, d, name):
 
 
 def _laterne_glut(im, d, name):
-    a = laterne()
-    im.alpha_composite(a, (3, 10 if name == "steht" else 4))
+    if name != "aus":
+        im.alpha_composite(laterne(), (3, 10 if name == "steht" else 4))
+
+
+def _hut(im, d, name):
+    """18 x 16: Muffins Hut auf dem Weg nach oben."""
+    if name == "da":
+        im.alpha_composite(magierhut(), (0, 0))
+
+
+def _patschen(im, d, name):
+    """26 x 6: ordentlich nebeneinander, die Spitzen nach vorne."""
+    if name == "da":
+        patschen(d, 1, 5, 11)
+        patschen(d, 14, 5, 11)
 
 
 def _dach(im, d, name):
@@ -296,7 +309,9 @@ def dinge():
         "zelt": zustaende(44, 36, _zelt, ("liegt", "wackelt")),
         "nest": zustaende(76, 28, _nest, ("hart", "weich")),
         "bilch": bilch_zustaende(),
-        "laterne": zustaende(16, 22, _laterne, ("steht", "getragen"), _laterne_glut),
+        "laterne": zustaende(16, 22, _laterne, ("steht", "getragen", "aus"), _laterne_glut),
+        "hut": zustaende(18, 16, _hut, ("weg", "da")),
+        "patschen": zustaende(26, 6, _patschen, ("weg", "da")),
         "dach": zustaende(172, 104, _dach, ("weg", "ohne", "hut")),
         "sterne": {"weg": neu(72, 48), **{str(i): sternbild(i) for i in range(ANZAHL)}},
         "zzz": zustaende(24, 26, _zzz, ("weg", "1", "2", "3")),

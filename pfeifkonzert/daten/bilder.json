@@ -1,5 +1,5 @@
 {
-  "figuren": {"breite": 44, "hoehe": 44, "posen": ["stehen", "gehen1", "gehen2", "gehen3", "pfeifen1", "pfeifen2", "stumm", "staunen", "ducken", "hupfen", "sitzen", "schlafen", "fressen", "lachen", "finster", "stupsen", "tragen", "ohne-stehen", "ohne-gehen1", "ohne-gehen2", "ohne-gehen3", "ohne-pfeifen1", "ohne-pfeifen2", "ohne-stumm", "ohne-staunen"]},
+  "figuren": {"breite": 44, "hoehe": 44, "posen": ["stehen", "gehen1", "gehen2", "gehen3", "pfeifen1", "pfeifen2", "stumm", "staunen", "ducken", "hupfen", "sitzen", "schlafen", "fressen", "lachen", "finster", "stupsen", "tragen", "ohne-stehen", "ohne-gehen1", "ohne-gehen2", "ohne-gehen3", "ohne-pfeifen1", "ohne-pfeifen2", "ohne-stumm", "ohne-staunen", "ohne-ducken", "ohne-hupfen", "ohne-sitzen", "ohne-schlafen", "ohne-fressen", "ohne-lachen", "ohne-finster", "ohne-stupsen", "ohne-tragen"]},
   "leiste": {"y": 150, "hoehe": 30, "feld": 28, "kasterlX": 228, "kasterlSchritt": 13, "heftX": 286},
   "kulissen": {
     "kueche": ["kueche"],
@@ -94,11 +94,13 @@
     "koffer2": ["liegt", "wackelt"],
     "zelt": ["liegt", "wackelt"],
     "nest": ["hart", "weich"],
-    "bilch": ["wach", "blinzelt", "faellt-zu", "stramm", "schlaeft", "schlaeft-steht", "deutet", "turnt1", "turnt2"],
-    "laterne": ["steht", "getragen"],
+    "bilch": ["wach", "blinzelt", "faellt-zu", "stramm", "schlaeft", "schlaeft-steht", "deutet", "froh", "reicht", "bloss", "turnt1", "turnt2"],
+    "laterne": ["steht", "getragen", "aus"],
     "dach": ["weg", "ohne", "hut"],
     "sterne": ["weg", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"],
-    "zzz": ["weg", "1", "2", "3"]
+    "zzz": ["weg", "1", "2", "3"],
+    "hut": ["weg", "da"],
+    "patschen": ["weg", "da"]
   },
   "leisten": {
     "stange-c": ["gold", "grau", "leuchtet", "schein"],
