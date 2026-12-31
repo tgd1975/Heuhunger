@@ -31,7 +31,7 @@ Für jedes Rätsel eine Zeile, im Konzept oder beim Level. **Ein leeres Feld ist
 - **Auch die Wirkung muss man kennen,** nicht nur das Werkzeug. Wer HELL nur von einer Kerze kennt, weiß nicht, dass Spatzen davon lachen. Also vorher einmal harmlos zeigen.
 - **Der erste Schritt zählt mit.** Oft ist klar, was etwas bewirkt, aber nicht, dass man hier klopfen, warten oder sich selbst meinen kann.
 - **Auch das Falsche antwortet.** Jeder naheliegende Fehlversuch bekommt eine eigene Antwort, die ihn ausschließt oder näher hinführt: „DER FOLGT NICHT. DER GIBT DEN TON AN.“ Passiert gar nichts, glaubt man, falsch gedrückt zu haben.
-- Eine falsche Fährte braucht eine Antwort, die sie beendet.
+- Eine falsche Fährte braucht eine Antwort, die sie beendet. Auch ein lustiger Spruch kann eine legen: Wer „SPÄTESTENS BEIM ZWEITEN PFIFF“ liest, pfeift überall zweimal dasselbe.
 
 ### Holzhammer oder Hinweis?
 
@@ -109,7 +109,7 @@ Level mit fester Karte und Rekorden lernen nicht mit: Hatschi!, Saustall!, Heuhu
 - Kein Meister als Maßstab: Bei Hatschi! müssen dem Testspieler vier von sechs Versuchen gelingen.
 - Rätsel: Ein Test geht alle durch und verlangt, dass jede Lösung nur braucht, was man bis dahin gelernt hat, und dass alle Stufen der Leiter einen Text haben.
 
-**Kaltprobe** für Rätsel: Einen frischen Agenten (`general-purpose`) starten, der weder Konzept noch Code kennt und nichts lesen darf. Er bekommt der Reihe nach nur, was man im Spiel sieht und hört, und sagt, was er als Nächstes versucht und warum. Kommt er nicht drauf, fehlt eine Spur. Kommt er drauf, beweist das wenig: Er ist geduldiger als jedes Kind. Seine falschen Vermutungen sind die Fehlversuche, die eine Antwort brauchen.
+**Kaltprobe** für Rätsel: Einen frischen Agenten (`general-purpose`) starten, der weder Konzept noch Code kennt und nichts lesen darf. Er bekommt der Reihe nach nur, was man im Spiel sieht und hört, und sagt, was er als Nächstes versucht und warum. Kommt er nicht drauf, fehlt eine Spur. Kommt er drauf, beweist das wenig: Er ist geduldiger als jedes Kind. Seine falschen Vermutungen sind die Fehlversuche, die eine Antwort brauchen. Nach einer Änderung einen neuen Agenten nehmen, der alte kennt die Stelle schon.
 
 **Mit Menschen:** Was nur beim Spielen auffällt (macht es Spaß, wo wird es zäh), kommt als eine Zeile unter „Für dich“. Beim Zuschauen nichts sagen: Jede Stelle, an der man gern helfen würde, braucht eine Spur.
 
