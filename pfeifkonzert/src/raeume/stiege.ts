@@ -122,7 +122,7 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
     case 'stufen':
       return w.sprich(w.wer, s.stufen[w.wer]);
     case 'netz':
-      return w.sprich(w.wer, s.netz[w.wer]);
+      return w.sprich(w.wer, (offen(w) ? s.netz_offen : s.netz)[w.wer]);
     case 'masche':
       w.kurz('masche', 'schaut', 2);
       return w.sprich('masche', offen(w) ? s.masche_danach : reihum(w, 'stiege.masche', s.masche));

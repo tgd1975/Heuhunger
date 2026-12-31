@@ -43,6 +43,7 @@
       "brownie": "DA HAT WER HINEINGEBISSEN! ... NEIN. GESCHRIEBEN."
     },
     "netz": { "muffin": "HÄLT.", "brownie": "KLEBT! KLEBT IMMER NOCH!" },
+    "netz_offen": { "muffin": "WIE EIN VORHANG. NUR KLEBRIGER.", "brownie": "JETZT KLEBT NUR NOCH DER RAND!" },
     "masche": ["KLEINE TISCHERL. WARMES LICHT.", "GESAGT HAST DU ES JA SCHON."],
     "masche_danach": "ICH STRICK SCHON AM NÄCHSTEN PAAR.",
     "tuer": { "muffin": "DAHINTER IST ER.", "brownie": "AUFGEHT'S!" }
