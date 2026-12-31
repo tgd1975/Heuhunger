@@ -1,5 +1,5 @@
 {
-  "titel": "Pfeifkonzert.",
+  "titel": "Pfeifkonzert",
   "einleitung": "Es ist 17:55, und zwar schon sehr lang. Hol die Töne zurück, dann gibt es Heu.",
   "abschnitte": [
     {
@@ -29,6 +29,8 @@
         ["Pfeifen", "C D E F G A H oder 1 bis 8", "auf die Klangstäbe tippen", "Schultertaste halten, dann Steuerkreuz und Knöpfe"],
         ["Ton zurücknehmen", "Rücktaste", "auf die vier Kasterl tippen", "B"],
         ["Pfeifheft", "Enter", "aufs Heft tippen", "Y"],
+        ["Im Heft blättern", "← und →", "auf „WEITER“ tippen", "Stick"],
+        ["Lösung im Heft", "Leertaste", "auf „NUR WENN ES SEIN MUSS“ tippen", "A"],
         ["Pause", "Esc oder P", "Pauseknopf oben rechts", "Start"]
       ]
     }
