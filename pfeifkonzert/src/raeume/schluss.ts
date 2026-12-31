@@ -106,7 +106,8 @@ function* finale(w: Welt): Szene {
 /** Brownie steht mit der Laterne vor der Dachbodentür, die Uhr dröhnt, und unten jubelt das Haus. */
 function* hinauf(w: Welt): Szene {
   yield geh('brownie', S.stufen[0][0] - 10);
-  for (const [x, y] of S.stufen) yield hupf('brownie', x, y, 0.26, 8);
+  // Nicht ganz bis zur Tür: Kopf und Sprechblasen sollen unter keinem Knopf liegen.
+  for (const [x, y] of S.stufen.filter(([x]) => x <= S.oben)) yield hupf('brownie', x, y, 0.26, 8);
   w.figuren.brownie.blick = -1;
   yield warte(0.8);
   yield* gongs(w, 'gong');
@@ -391,7 +392,7 @@ export function mitSchluss(haus: Raum): Raum {
       const orte: Record<string, { x: number; y: number }> = {
         uhr: { x: S.uhr_x, y: 44 },
         bilch: { x: 600, y: 34 },
-        kraehen: { x: 556, y: 72 },
+        kraehen: { x: 546, y: 62 },
         spatzen: { x: S.dinge.spatzen.x, y: 108 },
         asseln: { x: 470, y: 124 },
       };

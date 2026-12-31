@@ -122,6 +122,8 @@ describe('Dachboden: die Lösung', () => {
 
 describe('Dachboden: die Sterne', () => {
   for (const wer of FIGUREN) {
+    // Bei Muffin unter dem kleinen Dach, bei Brownie in der Luke
+    const sterne = wer === 'muffin' ? 'sterne' : 'sterne-luke';
     it(`${wer} sieht sie stumm blinken und verschwinden, und vorher geht es nicht hinaus`, () => {
       const s = aufDemDachboden(wer);
       dachbodenKapitel(s);
@@ -131,14 +133,15 @@ describe('Dachboden: die Sterne', () => {
       const bilder = new Set<string>();
       for (let i = 0; i < 60 * 3; i++) {
         s.tu();
-        bilder.add(s.welt.ding('sterne')!.zustand!);
+        bilder.add(s.welt.ding(sterne)!.zustand!);
       }
       expect(bilder.size).toBeGreaterThan(5);
       s.geh(0);
       expect(s.ereignisse.some((e) => e.art === 'anschluss' && e.raum === 'stiege')).toBe(false);
       s.warte(20);
       expect(s.welt.gemerkt('sterne-weg')).toBe(true);
-      expect(s.welt.ding('sterne')).toBeUndefined();
+      // Unter dem Dach sind sie dann fort, in der Luke bleiben ein paar gewöhnliche.
+      expect(s.welt.ding(sterne)?.zustand).toBe(wer === 'muffin' ? undefined : 'danach');
       // Dazu fällt kein Wort.
       expect(s.gesagt.length).toBe(gesagt);
       expect(s.welt.musik()).toBe(`dachboden-${wer}-schlaeft`);
@@ -152,7 +155,7 @@ describe('Dachboden: die Sterne', () => {
       s.warte(3);
       s.neuLaden();
       expect(s.welt.gemerkt('sterne-weg')).toBe(false);
-      expect(s.welt.ding('sterne')!.zustand).toBe('0');
+      expect(s.welt.ding(sterne)!.zustand).toBe('0');
       s.warte(20);
       expect(s.welt.gemerkt('sterne-weg')).toBe(true);
     });

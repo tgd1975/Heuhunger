@@ -6,15 +6,16 @@ from pfeifkonzert_figuren import magierhut
 from pfeifkonzert_leute import bilch_zustaende, laterne, patschen
 from pfeifkonzert_mittel import (GOLD, KALT, WARM, beleuchte, dunkler, flocken, liegender_stab, misch, neu, schreibe, verlauf,
                                  zustaende)
-from pfeifkonzert_sterne import ANZAHL, sternbild
+from pfeifkonzert_sterne import ANZAHL, LUKE_FOLGE, sternbild
 
 NAME = "dachboden"
 B, H = 480, 150
 LICHT = dict(umgebung=(0.5, 0.46, 0.66), lampen=[(262, 128, 90, WARM, 0.75), (225, 20, 74, KALT, 0.5)])
-FINSTER = dict(umgebung=(0.2, 0.19, 0.34), lampen=[(225, 20, 44, KALT, 0.25)])
+# Nacht, aber auf dem Handy muss man Koffer und Schirme noch sehen
+FINSTER = dict(umgebung=(0.36, 0.35, 0.58), lampen=[(225, 20, 60, KALT, 0.3)])
 MAI = dict(umgebung=(1.0, 0.98, 0.94), lampen=[])
 LICHT_JE = {**{f"bilch-{z}": MAI for z in ("froh", "reicht", "bloss", "turnt1", "turnt2")}, "patschen": MAI}
-OHNE_LICHT = {"licht", "flocken-boden", "sterne", "zzz"}
+OHNE_LICHT = {"licht", "flocken-boden", "sterne", "sterne-luke", "zzz"}
 
 BRETT, BALKEN, BALKEN_HELL, BALKEN_TIEF = (104, 80, 76), (138, 98, 74), (182, 134, 96), (76, 52, 50)
 SOCKEN = ((214, 92, 84), (92, 134, 190), (236, 190, 96), (124, 168, 116), (180, 132, 186), (232, 224, 210), (226, 142, 96))
@@ -314,6 +315,8 @@ def dinge():
         "patschen": zustaende(26, 6, _patschen, ("weg", "da")),
         "dach": zustaende(172, 104, _dach, ("weg", "ohne", "hut")),
         "sterne": {"weg": neu(72, 48), **{str(i): sternbild(i) for i in range(ANZAHL)}},
+        # Bei Brownie stehen sie in der offenen Luke, „danach“ bleibt
+        "sterne-luke": {"weg": neu(52, 30), **{str(i): b for i, b in enumerate(LUKE_FOLGE)}, "danach": LUKE_FOLGE[-1]},
         "zzz": zustaende(24, 26, _zzz, ("weg", "1", "2", "3")),
         "stab": {"c2": liegender_stab("c2")},
     }

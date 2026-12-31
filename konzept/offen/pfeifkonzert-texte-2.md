@@ -529,7 +529,7 @@ Dann bei beiden:
 > BILCH: UND WENN ER KOMMT?  
 > BROWNIE: DANN WECK ICH DICH.
 
-(Er schläft im Stehen ein, sie fängt ihn auf. Die Sterne stehen in der offenen Luke. Sie nimmt das hohe C. Ab jetzt sind ihre Sprechblasen kleiner, und bis zum Heu fehlt das Rufzeichen.)
+(Er schläft im Stehen ein, sie fängt ihn auf. Die Sterne stehen in der offenen Luke: Der Himmel dort wird zuerst leer und dunkel, erst dann rücken neue hell zusammen, und nachher bleiben ein paar wenige. Sie nimmt das hohe C. Ab jetzt sind ihre Sprechblasen kleiner, und bis zum Heu fehlt das Rufzeichen.)
 
 > BROWNIE: PSST.
 
@@ -543,6 +543,8 @@ Dann bei beiden:
 | Das hohe C | „DARAUF LIEGT WER.“ | „DAS IST SEIN POLSTER.“ |
 | Laterne | „DIE BRENNT SCHON LANG.“ | „DIE GIBT ER NICHT HER!“ |
 | Luke | „ALLES OFFEN. DAS KANN NIX WERDEN.“ | „DA FLIEGT MAN JA HINAUS!“ |
+| Laterne, wenn sie aus ist | „AUS IST AUS.“ | – |
+| Luke, wenn sie zu ist | „ZU. SO GEHÖRT DAS.“ | – |
 | Koffer | „LEER. ABER GUT GEBAUT.“ | „DA PASST VIEL HEU HINEIN!“ |
 | Schirme | „LAUTER KLEINE ... HM.“ | „DAMIT KANN MAN FECHTEN!“ |
 | Zelt | „FRÜHER WAR DAS EIN URLAUB.“ | „RIECHT NACH SOMMER!“ |
@@ -562,6 +564,7 @@ Dann bei beiden:
 | Muffin, Zelt | AUF | Es bläht sich und fällt zusammen | „ALLEIN STEHT DAS NICHT.“ |
 | Muffin, Bilch | alle | – | Bilch: „HÜBSCH. NOCH EINMAL?“ |
 | Muffin, Luke | ZU, schon zu | – | „ZU IST SIE SCHON.“ |
+| Muffin, Luke | AUF, wenn sie zu ist | – | „NEIN. DIE BLEIBT JETZT ZU.“ |
 | Brownie, sie selbst, vor CHEF | FINSTER | Sie schaut sehr streng | Bilch: „STRENG BIN ICH SELBER.“ |
 | Brownie, Bilch | AUF | – | Bilch: „DAS KANN ICH SCHON.“ |
 | Brownie, Bilch | HELL | Er lacht kurz und hält sich den Kopf | Bilch: „DAS WAR SCHÖN. JETZT BIN ICH NOCH MÜDER.“ |

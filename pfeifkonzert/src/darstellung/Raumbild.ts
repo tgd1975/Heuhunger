@@ -13,7 +13,7 @@ const FIGURKASTEN = { breite: 26, hoehe: 28 };
 /** Dinge, die selber leuchten und im Finstern nicht zum Schatten werden */
 const LEUCHTET = new Set(['birne-glanz']);
 /** Dinge, die in jedem Zustand selber leuchten */
-const LEUCHTET_IMMER = new Set(['sterne', 'zzz']);
+const LEUCHTET_IMMER = new Set(['sterne', 'sterne-luke', 'zzz']);
 
 export type Kasten = [number, number, number, number];
 

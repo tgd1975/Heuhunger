@@ -42,7 +42,8 @@ function sternbild(w: Welt): string | undefined {
   const seit = STERNE.get(w);
   if (seit === undefined || w.gemerkt('sterne-weg')) return undefined;
   let ms = (w.t - seit) * SCHRITT * 1000;
-  for (const [nr, dauer] of BILDER.sterne.dauer.entries()) {
+  // In der Luke brauchen sie eigene Bilder, und bis der Himmel dort ruhig ist, länger.
+  for (const [nr, dauer] of BILDER[muffin(w) ? 'sterne' : 'sterne-luke'].dauer.entries()) {
     if (ms < dauer) return String(nr);
     ms -= dauer;
   }
@@ -238,8 +239,9 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
     if (schlaeft(w)) return muffin(w) ? w.sprich('bilch', T.zzz) : w.sprich('brownie', T.psst);
     return w.sprich('bilch', meine[drei(w) ? 'bilch_danach' : 'bilch']!);
   }
-  // Eine Laterne, die aus ist, brennt nicht mehr lang, und eine Luke, die zu ist, ist nicht offen.
-  if ((id === 'laterne' && laterneAus(w)) || (id === 'luke' && lukeZu(w))) return w.klang('klopfen');
+  // Was schon getan ist, hat seinen eigenen Satz.
+  if (id === 'laterne' && laterneAus(w)) return w.sprich(w.wer, T.stupsen.muffin.laterne_aus);
+  if (id === 'luke' && lukeZu(w)) return w.sprich(w.wer, T.stupsen.muffin.luke_zu);
   const text = meine[id];
   if (text) w.sprich(w.wer, text);
 }
@@ -298,6 +300,8 @@ function pfeifeMuffin(w: Welt, ziel: Ziel | undefined, zauber: Zauber): Antwort 
       if (lukeZu(w)) return nein('luke.schon_zu');
       w.klang('tuer-zu');
       return getan(w, 'dach-luke', 'bilch', texte['luke.zu']!, (s) => legtSich(w, s));
+    case 'luke.auf':
+      return lukeZu(w) ? nein('luke.auf') : undefined;
     case 'luke.finster':
       if (!lukeZu(w)) w.kurz('licht', 'aus', 1.2);
       return nein('luke.finster');
@@ -413,11 +417,12 @@ function dinge(w: Welt): Record<string, Dingstand> {
     const f = w.figuren.brownie;
     liste.laterne = { zustand: 'getragen', x: Math.round(f.x + f.blick * 14), y: Math.round(w.fuss('brownie') - 2) };
   }
+  // Bei Muffin unter dem kleinen Dach, bei Brownie in der offenen Luke. Dort stehen danach nur noch ein paar.
   const stern = sternbild(w);
-  if (stern !== undefined && stern !== 'weg') {
-    // Bei Muffin unter dem kleinen Dach, bei Brownie in der offenen Luke
-    liste.sterne = muffin(w) ? stern : { zustand: stern, x: x('luke'), y: daten.dinge.luke.y + 2 };
-  }
+  if (muffin(w)) {
+    if (stern !== undefined && stern !== 'weg') liste.sterne = stern;
+  } else if (w.gemerkt('sterne-weg') || stern === 'weg') liste['sterne-luke'] = 'danach';
+  else if (stern !== undefined) liste['sterne-luke'] = stern;
   return liste;
 }
 

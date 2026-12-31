@@ -6,16 +6,16 @@
   "andere_uhr": 462,
   "kamera": 480,
   "muffin_bereich": [390, 480],
-  "oben": 614,
+  "oben": 607,
   "dinge": {
     "masche": { "bild": "masche", "x": 566, "y": 104, "ebene": 6, "zustand": "weg" },
     "laterne": { "bild": "laterne", "x": 610, "y": 40, "ebene": 12, "zustand": "weg" },
     "zzz": { "bild": "zzz", "x": 596, "y": 26, "ebene": 12, "zustand": "weg" },
     "asselreihe": { "bild": "asselreihe", "x": 494, "y": 150, "ebene": 12, "zustand": "weg" },
     "spatzen": { "bild": "spatzen", "x": 516, "y": 138, "ebene": 6, "zustand": "weg" },
-    "kraehe1": { "bild": "kraehe", "x": 548, "y": 124, "ebene": 6, "zustand": "weg" },
-    "kraehe2": { "bild": "kraehe", "x": 574, "y": 100, "ebene": 7, "zustand": "weg" },
-    "kraehe3": { "bild": "kraehe", "x": 600, "y": 76, "ebene": 8, "zustand": "weg" }
+    "kraehe1": { "bild": "kraehe", "x": 536, "y": 146, "ebene": 6, "zustand": "weg" },
+    "kraehe2": { "bild": "kraehe", "x": 562, "y": 112, "ebene": 7, "zustand": "weg" },
+    "kraehe3": { "bild": "kraehe", "x": 362, "y": 144, "ebene": 8, "zustand": "weg" }
   },
   "abspann": {
     "tuer": [300, 48],

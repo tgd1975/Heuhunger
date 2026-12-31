@@ -414,7 +414,7 @@ Pfeift man **C-H-E-F**, steht der Bilch stramm. Brownie nimmt ihm die Laterne ab
 > BILCH: UND WENN ER KOMMT?  
 > BROWNIE: DANN WECK ICH DICH.
 
-Er schläft im Stehen ein. Sie fängt ihn auf. Die Sterne mit dem Gugelhupf stehen bei ihr in der offenen Dachluke. Und dann muss sie leise sein, zum ersten Mal in ihrem Leben, und es ist das Schwerste im ganzen Spiel.
+Er schläft im Stehen ein. Sie fängt ihn auf. Die Sterne mit dem Gugelhupf stehen bei ihr in der offenen Dachluke, groß und hell vor leerem Himmel. Und dann muss sie leise sein, zum ersten Mal in ihrem Leben, und es ist das Schwerste im ganzen Spiel.
 
 ## Schluss: Es ist 18:00
 

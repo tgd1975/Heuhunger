@@ -67,8 +67,8 @@
       "bilch_danach": "SO VIEL LUFT.",
       "nest": "LAUTER SOCKEN. VON JEDEM PAAR EINE.",
       "stab-c2": "DARAUF LIEGT WER.",
-      "laterne": "DIE BRENNT SCHON LANG.",
-      "luke": "ALLES OFFEN. DAS KANN NIX WERDEN.",
+      "laterne": "DIE BRENNT SCHON LANG.", "laterne_aus": "AUS IST AUS.",
+      "luke": "ALLES OFFEN. DAS KANN NIX WERDEN.", "luke_zu": "ZU. SO GEHÖRT DAS.",
       "koffer": "LEER. ABER GUT GEBAUT.",
       "schirme": "LAUTER KLEINE ... HM.",
       "zelt": "FRÜHER WAR DAS EIN URLAUB."
@@ -90,6 +90,7 @@
       "laterne.finster": "BESSER.",
       "laterne.hell": "BITTE NICHT.",
       "luke.zu": "ES ZIEHT NICHT MEHR.",
+      "luke.auf": "NEIN. DIE BLEIBT JETZT ZU.",
       "luke.finster": "DAFÜR BIN ICH NICHT ZUSTÄNDIG.",
       "luke.hell": "NOCH HELLER WILL ES KEINER.",
       "luke.schon_zu": "ZU IST SIE SCHON.",
