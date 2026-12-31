@@ -91,7 +91,7 @@ Es gelten dieselben Regeln wie dort: höchstens drei Zeilen zu 26 Zeichen, in Kl
 | Was | Spruch |
 |---|---|
 | Schneeflocken | (Sie frisst eine.) „NIX.“ / „WIEDER NIX!“ / „DIE WAR GUT!“ |
-| Spatzen, am Anfang | „WIR STEHEN AN.“ / „SEIT GESTERN. ALSO SEIT 17:55.“ |
+| Spatzen, am Anfang | „WIR STEHEN AN.“ / „SEIT 17:55. ES GEHT NIX WEITER.“ |
 | Spatzen, wenn die Krähen im Schnee sitzen | „PFEIF JETZT NUR JA NICHTS LUSTIGES!“ |
 | Spatzen, danach | „WER FRISST, ZAHLT. DU NICHT.“ |
 | Krähen im Vogelhaus | „EINTRITT.“ / „DU SCHAUST ZU FREUNDLICH.“ |
@@ -109,7 +109,7 @@ Es gelten dieselben Regeln wie dort: höchstens drei Zeilen zu 26 Zeichen, in Kl
 | Krähen im Vogelhaus | AUF | – | Krähe: „WIR SIND MUNTER. SEHR.“ |
 | | ZU | – | Krähe: „WER AUFPASST, DEM FÄLLT KEIN AUGE ZU.“ |
 | | HELL | Daneben prustet ein Spatz | Krähe: „ICH FIND DAS NICHT LUSTIG.“ |
-| | FINSTER, schon Platz | – | Krähe: „DAS HAB ICH VON MEINER MUTTER GESEHEN.“ |
+| | FINSTER, schon Platz | – | Krähe: „MEINE MUTTER HAT FINSTERER GESCHAUT.“ |
 | | LEICHT | Sie heben kurz ab und sitzen wieder | Kleine Krähe: „NOCH EINMAL!“ |
 | | SCHWER | Das Vogelhaus knarrt | Krähe: „WIR WOLLTEN EH NICHT WEG.“ |
 | Krähen im Schnee | AUF | – | Krähe: „AUFSTEHEN? ICH SITZ GRAD SO GUT.“ |
@@ -149,9 +149,9 @@ Dann bei beiden (die Scheibe unter dem Zifferblatt ruckt: Ein Meerschweinchen au
 > BROWNIE: UND WER HÄLT DA DIE LEITER?  
 > MUFFIN: EINER MIT PATSCHEN.
 
-> MUFFIN: IM KELLER IST NOCH EINER. DEN HAT DIE OBERASSEL.  
+> MUFFIN: IM KELLER IST NOCH EIN STAB. DEN HAT DIE OBERASSEL.  
 > MUFFIN: MIT DER MÜSSTE MAN REDEN.  
-> BROWNIE: IM GARTEN AUCH! IM EIS!  
+> BROWNIE: IM GARTEN AUCH! IM EIS! EIN BISSERL HOCH!  
 > BROWNIE: MIT DEM KANN MAN NICHT REDEN!  
 > (Sie schauen einander an.)  
 > BROWNIE: GIBT ES IM KELLER WAS ZUM FRESSEN?  
@@ -215,7 +215,8 @@ Spielt man Muffin, sagt er beim Spalt:
 | Spatzen | „WIR HABEN JETZT KASSA.“ / „KÖRNDLN ODER WITZE. WIR NEHMEN BEIDES.“ |
 | Krähen | „DIE MIT DER NUSS. KOMMT DIE WIEDER?“ / „FRAGEN DARF MAN JA.“ |
 | Vogelhaus | „EIN DACH. ABER BESETZT.“ |
-| Luke, von oben | „DA IST KEINER. DAS SAGT ER AUCH.“ |
+| Luke, von oben, vor dem Bilch | „OFFEN. WIE ALLES HIER.“ |
+| Luke, von oben, danach | „DA IST KEINER. DAS SAGT ER AUCH.“ |
 | Gang im Schnee | „SOGAR DER HELM IST DRAUF.“ |
 
 ### Pfeifen
@@ -234,7 +235,7 @@ Spielt man Muffin, sagt er beim Spalt:
 | | SCHWER | Er knarrt | „NICHT, WENN ICH DRUNTER STEH.“ |
 | Eiszapfen von oben | HART | Es knackt | „DAS WAR ER SCHON.“ |
 | | AUF | – | „EIN EISZAPFEN HAT KEINE TÜR.“ |
-| | SCHWER | Er knarrt | „DANN FÄLLT ER GANZ HINUNTER. SAMT DEM H.“ |
+| | SCHWER | Er knarrt | „DA UNTEN STEHEN SPATZEN.“ |
 | | LEICHT | Er klirrt | „DER IST ANGEFROREN.“ |
 | Vogelhaus | LEICHT | Es hebt sich, die Körndln rutschen | Spatz: „HE! DIE KASSA!“ |
 | | HELL | – | „DIE HABEN KEINE LAMPE.“ |
@@ -358,7 +359,7 @@ Dann bei beiden (die Scheibe ruckt weiter: Das Meerschweinchen geht einen Weg en
 > BROWNIE: WOHIN GEHT ER?  
 > MUFFIN: DAS STEHT NICHT DA.  
 > (Sie schauen die Stiege hinauf.)  
-> MUFFIN: EINER MUSS DAS PENDEL HALTEN. SONST GEHT SIE ZU FRÜH LOS.
+> MUFFIN: EINER MUSS DAS PENDEL HALTEN. SONST GEHT DIE UHR ZU FRÜH LOS.
 
 Spielt man **Muffin**:
 
@@ -433,17 +434,18 @@ Danach:
 |---|---|---|---|
 | Netz (Muffin) | LEICHT, WEICH | – | Frau Masche: „DAS IST ES SCHON. ES HÄLT TROTZDEM.“ |
 | | AUF | Es zittert | Frau Masche: „NETZE HABEN KEINE SCHNALLE.“ |
-| | HART, SCHWER | Es klirrt kurz | Frau Masche: „DAS STRICKST DU MIR ABER WIEDER AUF.“ |
+| | HART, SCHWER | Es klirrt kurz | Frau Masche: „DAS SOLL EIN NETZ SEIN, KEIN ZAUN.“ |
 | | HELL | Der Lampion wird heller | Frau Masche: „DANKE. DIE MASCHEN SIND KLEIN.“ |
 | | FINSTER | Der Lampion wird dunkler | Frau Masche: „ICH KANN DAS AUCH BLIND.“ |
 | Frau Masche (Brownie) | ZU | – | Frau Masche: „ICH PASS HIER AUF. UND ICH HAB ACHT AUGEN.“ |
 | | AUF | – | Frau Masche: „ICH BIN AUF, SCHATZERL.“ |
 | | HELL | Sie lacht und lässt eine Masche fallen | Frau Masche: „JETZT MUSS ICH ZÄHLEN.“ |
-| | FINSTER | – | Frau Masche: „MIT DER BRILLE SEH ICH DAS NICHT SO GENAU.“ |
+| | FINSTER | – | Frau Masche: „DA MÜSST ICH ERST DIE BRILLE PUTZEN.“ |
 | | LEICHT | Sie wippt im Netz | Frau Masche: „HUI. ABER VORBEI DARFST DU NICHT.“ |
 | | WEICH | – | Frau Masche: „WEICHER ALS WOLLE WERD ICH NICHT.“ |
 | | HART, SCHWER | – | Frau Masche: „VON MIR AUS KÖNNEN WIR WARTEN.“ |
 | Irgendwas | C-D-E-F | Die Stufen leuchten der Reihe nach | Muffin: „DAS IST DIE STIEGE. DIE HAB ICH SCHON.“ Brownie: „DAS IST DIE STIEGE! DIE STEHT SCHON DA!“ |
+| Irgendwas, wenn Frau Masche gefragt hat | Taste K | – | Frau Masche: „EIN K HAB ICH NICHT. ES GEHT AUCH OHNE.“ |
 | Irgendwas, wenn Frau Masche gefragt hat | drei Töne aus CAFE und ein anderer | Sie horcht auf | Frau Masche: „FAST. DER KAFFEE IST NOCH DÜNN.“ |
 
 ## Dachboden
@@ -470,7 +472,7 @@ Dann bei beiden:
 
 > BILCH: SIEBEN MONATE HAB ICH BESTELLT.  
 > BILCH: BEKOMMEN HAB ICH JEDE STUNDE EINEN GONG.  
-> BILCH: NUR EINE NACHT, HAB ICH MIR GEDACHT. NUR EINMAL OHNE.  
+> BILCH: NUR EINE NACHT OHNE GONG, HAB ICH MIR GEDACHT.  
 > BILCH: JETZT IST ES STILL. JETZT HÖR ICH MICH DENKEN.  
 > BILCH: DAS IST LAUTER ALS DIE UHR.  
 > BILCH: UND UM 17:55 KANN DOCH KEIN MENSCH SCHLAFEN.
@@ -494,7 +496,7 @@ Dann bei beiden:
 > BILCH: DA OBEN IST NOCH EIN LOCH.  
 > (Muffin schaut hinauf. Er nimmt den Hut ab. Der Hut steigt hinauf und passt.)  
 > BILCH: UND WER PASST AUF?  
-> MUFFIN: DIE UHR. AB HEUTE GANZ LEISE.  
+> MUFFIN: DAS DACH.  
 > BILCH: ZZZ.  
 > MUFFIN: MAN KANN EINES MACHEN. DAS HÄTTE MIR WER SAGEN KÖNNEN.
 
@@ -510,7 +512,7 @@ Dann bei beiden:
 
 (Nach allen dreien.)
 
-> BROWNIE: WER?  
+> BROWNIE: WER HAT DICH EINGETEILT?  
 > BILCH: DER GUGELHUPF.  
 > BROWNIE: WANN WAR DAS?  
 > BILCH: IM HERBST.  
@@ -527,7 +529,7 @@ Dann bei beiden:
 > BILCH: UND WENN ER KOMMT?  
 > BROWNIE: DANN WECK ICH DICH.
 
-(Er schläft im Stehen ein, sie fängt ihn auf. Die Sterne stehen in der offenen Luke. Sie nimmt das hohe C. Ab jetzt sind ihre Sprechblasen kleiner, und das Rufzeichen fehlt.)
+(Er schläft im Stehen ein, sie fängt ihn auf. Die Sterne stehen in der offenen Luke. Sie nimmt das hohe C. Ab jetzt sind ihre Sprechblasen kleiner, und bis zum Heu fehlt das Rufzeichen.)
 
 > BROWNIE: PSST.
 
@@ -560,10 +562,10 @@ Dann bei beiden:
 | Muffin, Zelt | AUF | Es bläht sich und fällt zusammen | „ALLEIN STEHT DAS NICHT.“ |
 | Muffin, Bilch | alle | – | Bilch: „HÜBSCH. NOCH EINMAL?“ |
 | Muffin, Luke | ZU, schon zu | – | „ZU IST SIE SCHON.“ |
-| Brownie, sie selbst, vor CHEF | FINSTER | Sie schaut sehr streng | Bilch: „STRENG BIN ICH SELBER. DER CHEF BIST DU NICHT.“ |
+| Brownie, sie selbst, vor CHEF | FINSTER | Sie schaut sehr streng | Bilch: „STRENG BIN ICH SELBER.“ |
 | Brownie, Bilch | AUF | – | Bilch: „DAS KANN ICH SCHON.“ |
 | Brownie, Bilch | HELL | Er lacht kurz und hält sich den Kopf | Bilch: „DAS WAR SCHÖN. JETZT BIN ICH NOCH MÜDER.“ |
-| Brownie, Bilch | LEICHT | Er hüpft und bleibt mit den Patschen hängen | Bilch: „FRÜHER GING DAS HÖHER.“ |
+| Brownie, Bilch | LEICHT | Er hüpft und bleibt mit den Patschen hängen | Bilch: „FRÜHER IST DAS HÖHER GEGANGEN.“ |
 | Brownie, Bilch | SCHWER | – | Bilch: „DAS SIND DIE AUGEN SCHON.“ |
 | Brownie, Bilch | HART | Er steht noch gerader | Bilch: „HALT. WER DA.“ |
 | Brownie, Bilch | LAUT | Er erzählt alles auf einmal | Bilch: „UND EIN GONG! UND NOCH EINER! UND NOCH EINER!“ |
@@ -573,7 +575,7 @@ Dann bei beiden:
 
 ## Schluss
 
-Man geht hinunter. Frau Masche hält jetzt die Tür zu, damit sie nicht klappert: „LEISE. ER HAT EINEN LEICHTEN SCHLAF. NOCH.“ Man hängt das hohe C an den achten Haken. Die andere Figur lässt das Pendel aus, es bewegt sich nicht.
+Man geht hinunter. Frau Masche hält jetzt die Tür zu, damit sie nicht klappert: „AUF DEN ZEHENSPITZEN, BITTE. ER SCHLÄFT NOCH DÜNN.“ Man hängt das hohe C an den achten Haken. Die andere Figur lässt das Pendel aus, es bewegt sich nicht.
 
 > BROWNIE: NIX.  
 > MUFFIN: SIE WARTET AUF WAS.
@@ -590,7 +592,7 @@ Man geht hinunter. Frau Masche hält jetzt die Tür zu, damit sie nicht klappert
 
 | Worauf | Melodie | Was passiert | Spruch |
 |---|---|---|---|
-| Uhr | LAUT | Sie holt Luft | „DAS ANDERE. DAS ANDERE!“ |
+| Uhr | LAUT | Sie holt Luft | „FALSCHES ENDE VOM FADEN.“ |
 | | SCHWER, ZU | – | „DIE IST LANG GENUG GESTANDEN.“ |
 | | WEICH | Das Pendel wird kurz gummiartig | „DANN SCHLÄGT SIE KNÖDEL.“ |
 | | sonst | – | „DARUM GEHT ES GERADE NICHT.“ |
@@ -614,7 +616,7 @@ LEISE auf alle:
 
 | Worauf | Melodie | Was passiert | Spruch |
 |---|---|---|---|
-| Alle | LAUT | Noch lauter | „NICHT DAS! DAS ANDERE!“ |
+| Alle | LAUT | Noch lauter | „NICHT DAS. DAS ANDERE.“ |
 | | ZU | Alle gähnen und jubeln weiter | „SO MÜDE IST HEUTE KEINER.“ |
 | | FINSTER | Alle einen Schritt zurück, aber laut | „JETZT JUBELN SIE WEITER HINTEN.“ |
 | | sonst | – | Krähen: „KRAAAH!“ |
@@ -673,22 +675,22 @@ Regeln wie in den ersten Texten: der erste nach zwei Fehlversuchen oder 45 Sekun
 | Brownie: hinunter | „FORMULARE! DIE KOST ICH!“ | „DIE KELLERTÜR IST EH OFFEN!“ | GEH DURCH DIE KELLERTÜR. |
 | Muffin: HART auf die Flocken | „EINE HÄLT.“ | „DAS EIS SUMMT. DEN FLOCKEN SUMMT KEINER WAS.“ | HÖR DEM EISZAPFEN ZU. STELL DICH ZU DEN FLOCKEN. PFEIF HART. |
 | Muffin: hinaufsteigen | „ES IST NUR SCHNEE. HOHER SCHNEE.“ | „ICH SCHAU EINFACH NICHT HINUNTER.“ | GEH ÜBER DIE FLOCKEN NACH RECHTS HINAUF. |
-| Muffin: WEICH auf das Eis | „GATSCH WÄR MIR LIEBER.“ | „HART KANN MAN AUCH VON HINTEN LESEN.“ | STELL DICH OBEN ZUM EISZAPFEN. PFEIF HART RÜCKWÄRTS. |
+| Muffin: WEICH auf das Eis | „GATSCH WÄR MIR LIEBER.“ | „HART. UND JETZT DAS GANZE RÜCKWÄRTS.“ | STELL DICH OBEN ZUM EISZAPFEN. PFEIF HART RÜCKWÄRTS. |
 | Muffin: H holen | „ES LIEGT UNTEN. ICH BIN OBEN.“ | „HINUNTER IST AUCH EIN WEG.“ | GEH HINUNTER UND STUPS DAS H AN. |
 | Brownie: Asseln wecken | „DA SCHLÄFT WER IM DIENST!“ | „AUFSTEHEN SOLLEN DIE!“ | STELL DICH ZU DEN SCHLAFENDEN ASSELN. PFEIF C E D E. |
-| Brownie: WEICH auf die Oberassel | „DAS LIED HAT EINE RÜCKSEITE!“ | „DIE IST SO HART. ANDERSRUM WÄR BESSER!“ | HÖR DER OBERASSEL BEIM STEMPELN ZU. PFEIF ES RÜCKWÄRTS. |
+| Brownie: WEICH auf die Oberassel | „DAS LIED HAT EINE RÜCKSEITE!“ | „DIE IST SO HART! ICH PFEIF IHR DAS GEGENTEIL!“ | HÖR DER OBERASSEL BEIM STEMPELN ZU. PFEIF ES RÜCKWÄRTS. |
 | Beide: hinauf | Muffin: „ZULETZT IST JETZT.“ Brownie: „HINAUF! ENDLICH!“ | Muffin: „ACHT STUFEN.“ Brownie: „DIE STIEGE! DA!“ | GEH IM VORZIMMER GANZ NACH RECHTS. |
 | Beide: CAFE | Muffin: „WIE SCHREIBT MAN CAFE?“ Brownie: „WIE SCHREIBT MAN CAFE?!“ | Muffin: „DIE STUFEN HABEN BUCHSTABEN. DIE TÖNE AUCH.“ Brownie: „C HAB ICH! A HAB ICH AUCH!“ | PFEIF C A F E. |
 | Muffin: Bilch, FINSTER | „BEI DEM LICHT KÖNNT ICH AUCH NICHT.“ | „DIE LATERNE. ZUERST DIE LATERNE.“ | STELL DICH ZUR LATERNE. PFEIF HELL RÜCKWÄRTS. |
 | Muffin: Bilch, ZU | „ES ZIEHT.“ | „OBEN IST NOCH WAS OFFEN.“ | STELL DICH UNTER DIE LUKE. PFEIF E D E C. |
 | Muffin: Bilch, WEICH | „DAS NEST KNARRT.“ | „AUF GEFRORENEN SOCKEN SCHLÄFT KEINER.“ | STELL DICH ZUM NEST. PFEIF HART RÜCKWÄRTS. |
-| Brownie: Bilch, FINSTER, ZU, WEICH | „WAS KANN ICH NOCH ALLES?“ | „ICH PFEIF IHM MEIN GANZES HEFT VOR!“ | STELL DICH ZUM BILCH. PFEIF ALLES RÜCKWÄRTS, WAS DU NOCH NICHT PROBIERT HAST. |
-| Muffin: DACH | „DEN SATZ KENN ICH.“ | „WAS SAG ICH DEN GANZEN TAG?“ | PFEIF D A C H. |
+| Brownie: Bilch, FINSTER, ZU, WEICH | „WAS KANN ICH NOCH ALLES?“ | „ICH PFEIF IHM MEIN GANZES HEFT VOR!“ | STELL DICH ZUM BILCH. PFEIF RÜCKWÄRTS: HELL, AUF UND HART. DIE REIHENFOLGE IST EGAL. |
+| Muffin: DACH | „MIR HAT EIN HUT GEREICHT.“ | „WAS SAG ICH DEN GANZEN TAG?“ | PFEIF D A C H. |
 | Brownie: CHEF | „NACH DEM FRAG ICH SCHON DEN GANZEN TAG!“ | „VIER BUCHSTABEN HAT DER!“ | PFEIF C H E F. |
 | Beide: das hohe C in die Uhr | „AB IN DIE UHR DAMIT.“ | „DER LETZTE HAKEN.“ | STUPS DIE UHR IM VORZIMMER AN. |
 | Beide: Pfeifkonzert | (Der nächste Klangstab leuchtet stärker.) | (Die andere Figur pfeift ihn vor.) | PFEIF, WAS LEUCHTET. |
 | Muffin: LEISE auf die Uhr | „UND OBEN SCHLÄFT WER.“ | „FRAU MASCHE HAT ZWEI FÄDEN GEZUPFT.“ | STELL DICH ZUR UHR. PFEIF LAUT RÜCKWÄRTS. |
-| Brownie: LEISE auf alle | „PSST! ALLE!“ | „DER ZWEITE FADEN!“ | PFEIF LAUT RÜCKWÄRTS. |
+| Brownie: LEISE auf alle | „PSST. ALLE.“ | „DER ZWEITE FADEN.“ | PFEIF LAUT RÜCKWÄRTS. |
 
 **Brownies Wortlaut für „Beide“ in Küche und Vorzimmer:**
 
@@ -698,10 +700,10 @@ Regeln wie in den ersten Texten: der erste nach zwei Fehlversuchen oder 45 Sekun
 | Hut holen | „AM TISCH LIEGT WAS BLAUES!“ | „ZIEH AN DER ECKE!“ |
 | Klangstäbe | „DAS GLÄNZT JA!“ | „DA STUPS ICH HIN!“ |
 | Heft nehmen | „IM UHRKASTEN GLÄNZT NOCH WAS!“ | „EIN HEFT! KANN MAN DAS FRESSEN?“ |
-| ZU | „VON HINTEN GEHT DAS SICHER AUCH!“ | „DIE ZEILE IM HEFT, NUR VERKEHRT!“ |
+| ZU | „RÜCKWÄRTS GEHT DAS SICHER AUCH!“ | „DIE ZEILE IM HEFT, NUR VERKEHRT!“ |
 | HELL lernen | „IN DER KÜCHE SUMMT NOCH WAS!“ | „DIE KERZE! ICH STELL MICH DAZU!“ |
 
-Die übrigen „Beide“-Zeilen oben („AB IN DIE UHR DAMIT.“ und so weiter) sagt Brownie mit Rufzeichen.
+Die übrigen „Beide“-Zeilen oben („AB IN DIE UHR DAMIT.“ und so weiter) sagt Brownie mit Rufzeichen, außer beim hohen C, da ist sie schon leise.
 
 ## Überall, Ergänzung
 
@@ -719,7 +721,7 @@ CAFE wirkt auf der ganzen Stiege, DACH und CHEF am ganzen Dachboden, egal, wer o
 
 ## Hilfe, Ergänzung
 
-**Muffin oder Brownie?** Muffin pfeift, und die Dinge folgen. Brownie pfeift, und wer Hunger hat, hört hin. Dasselbe Haus, zwei Abenteuer. Bleibt man bei einer Figur, wartet der Stand der anderen.
+**Muffin oder Brownie?** Muffin pfeift, und die Dinge folgen. Brownie pfeift, und wer Hunger hat, hört hin. Wechseln kannst du in der Pause, beide Spielstände bleiben.
 
 | | Gamepad |
 |---|---|

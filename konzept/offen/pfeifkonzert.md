@@ -476,7 +476,7 @@ Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 | Brownie, Keller | **WEICH** auf die Oberassel | Sie summt HART beim Stempeln | Jeder Stempel sagt ABGELEHNT und summt es noch einmal | „DAS LIED HAT EINE RÜCKSEITE.“ |
 | Beide, Stiege | **C-A-F-E** | Buchstaben auf den Klangstäben | Dieselben Buchstaben auf den Stufen. „KLEINE TISCHERL. WARMES LICHT.“ | „WIE SCHREIBT MAN CAFE?“ |
 | Beide, Dachboden | **FINSTER, ZU, WEICH** | HELL, AUF und HART, rückwärts | Der Bilch blinzelt ins Licht, die Luke klappert, das Nest knarrt | „BEI DEM LICHT KÖNNT ICH AUCH NICHT.“ |
-| Muffin, Dachboden | **D-A-C-H** | CAFE, dazu Muffins Lieblingswort | „ÜBER MIR IST SO VIEL LUFT.“ Koffer und Zelt wackeln, wenn man vorbeigeht | „DEN SATZ KENN ICH.“ |
+| Muffin, Dachboden | **D-A-C-H** | CAFE, dazu Muffins Lieblingswort | „ÜBER MIR IST SO VIEL LUFT.“ Koffer und Zelt wackeln, wenn man vorbeigeht | „MIR HAT EIN HUT GEREICHT.“ |
 | Brownie, Dachboden | **C-H-E-F** | CAFE, dazu Brownies Lieblingsfrage | „ABLÖSEN KANN MICH NUR DER CHEF.“ | „NACH DEM FRAG ICH SCHON DEN GANZEN TAG.“ |
 | Beide, Schluss | **Pfeifkonzert**, acht Töne | Die Buchstaben auf der Stiege | Der nächste Klangstab leuchtet | Er leuchtet stärker |
 | Muffin, Schluss | **LEISE** auf die Uhr | Frau Masches Fäden | Frau Masche: „SECHS GONGS HAT SIE NOCH DRIN.“ Von oben schweben Zs die Stiege herunter | „UND OBEN SCHLÄFT WER.“ |
