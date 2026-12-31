@@ -45,6 +45,7 @@ Maßstab ist die 1. Klasse Unterstufe, und dort das Viertel, das langsamer liest
 - Bleibt ein Text bis zu einer Taste, einem Wort oder Ereignis stehen: Schätze, wie bald das kommt. Auch das kann zu kurz sein, etwa wenn schon der nächste Buchstabe beim Tippen den Text löscht.
 - Was in jeder Runde wiederkommt und man bald auswendig kennt, darf kürzer sein. Was nur einmal kommt, nicht.
 - Kostet mehr Lesezeit Spieltempo oder verlängert sie eine Strafe, entscheidet der Besitzer.
+- Vor dem Kürzen oder Streichen: Braucht man den Satz, um weiterzukommen? Dann bleibt die Auskunft drin (Skill `schwierigkeit`, „Holzhammer oder Hinweis?“).
 - Vorschlag: zuerst den Text kürzen, sonst die Zeit nennen, die er braucht.
 
 Ob man im Getümmel wirklich zum Lesen kommt, kannst du nur vermuten. Schreib es als Vermutung hin.

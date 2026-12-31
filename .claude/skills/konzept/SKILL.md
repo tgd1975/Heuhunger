@@ -50,6 +50,7 @@ Entschieden am <Datum>. Offen ist <nichts mehr | was>.
 - **Entscheidungen** heißen E-1, E-2 … je Konzept, fortlaufend, nie wiederverwendet. Eine geänderte behält ihre Nummer und trägt kursiv dazu: *(Geändert am <Datum>, vorher: …; Grund)*.
 - **Stufen**: jede für sich spielbar und einzeln nach `main` zu bringen. „Fertig, wenn“ muss man prüfen können: Lösungstest, Blick auf den Bildschirm, Probespiel. Bei einem neuen Spiel ist Stufe 1 eine Probe mit wenigen Leveln, bevor viel gezeichnet wird.
 - **Was hineingehört:** was das Spiel tut und warum, Wortlaut der Sprüche, Zahlen als Startwerte, eine Skizze des Bilds, Geräte (Tastatur, Gamepad, Berührung), Folgen für Spielstände und Rekorde. **Was nicht:** fertiger Code, Testbefehle, Versionsnummern.
+- **Schaffbar:** wie schwer es sein soll, bei Rätseln die Tabelle mit den Spuren (Skill `schwierigkeit`).
 - Bei einem neuen Spiel auch: Kachel samt Szene in der Auswahl, Hilfe, ob das Impressum etwas braucht (Tabelle in `CLAUDE.md`).
 
 Ein älteres Konzept mit anderem Aufbau wird nicht umgebaut, nur Ordner und Statuszeile kommen in diese Form.
