@@ -1,0 +1,21 @@
+{
+  "breite": 480, "boden": 146,
+  "dinge": {
+    "kellerstiege": { "bild": "kellerstiege", "x": 24, "y": 132, "ebene": 1, "zustand": "da" },
+    "wand": { "bild": "wand", "x": 325, "y": 112, "ebene": 1, "zustand": "ordentlich" },
+    "lade": { "bild": "lade", "x": 332, "y": 68, "ebene": 2, "zustand": "zu" },
+    "asselreihe": { "bild": "asselreihe", "x": 325, "y": 103, "ebene": 2, "zustand": "schlaeft" },
+    "schild": { "bild": "schild", "x": 255, "y": 86, "ebene": 3, "zustand": "da" },
+    "schalter1": { "bild": "schalter1", "x": 215, "y": 136, "ebene": 3, "zustand": "zu" },
+    "schalter2": { "bild": "schalter2", "x": 295, "y": 136, "ebene": 3, "zustand": "zu" },
+    "schalter3": { "bild": "schalter3", "x": 375, "y": 136, "ebene": 3, "zustand": "zu" },
+    "oberassel": { "bild": "oberassel", "x": 448, "y": 140, "ebene": 3, "zustand": "weg" },
+    "birne": { "bild": "birne", "x": 90, "y": 36, "ebene": 3, "zustand": "an" },
+    "gelb": { "bild": "gelb", "x": 256, "y": 146, "ebene": 5, "zustand": "weg" },
+    "assel1": { "bild": "assel", "x": 150, "y": 141, "ebene": 5, "zustand": "sitzt" },
+    "assel2": { "bild": "assel", "x": 164, "y": 147, "ebene": 6, "zustand": "sitzt" },
+    "assel3": { "bild": "assel", "x": 178, "y": 141, "ebene": 5, "zustand": "sitzt" },
+    "stab-a": { "bild": "stab", "x": 428, "y": 144, "ebene": 5, "zustand": "weg" },
+    "formular": { "bild": "formular", "x": 372, "y": 74, "ebene": 12, "zustand": "weg" }
+  }
+}

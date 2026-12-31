@@ -1,0 +1,75 @@
+{
+  "name": "STIEGE",
+  "gestaunt": { "muffin": "UNTER DER STIEGE WÄR EIN DACH.", "brownie": "DIE STUFEN SINGEN!" },
+  "patschen": [
+    ["masche", "DIE PATSCHEN SIND VON MIR. FALLS WER FRAGEN WILL."],
+    ["masche", "FRÜHER IST ER LEISE GEGANGEN. JETZT GEHT ER MÜDE."]
+  ],
+  "vorbei": {
+    "muffin": [["muffin", "DÜRFTE ICH VORBEI?"]],
+    "brownie": [
+      ["brownie", "UND WER IST HIER DER CHEF?"],
+      ["masche", "HIER GIBT ES NUR MICH, SCHATZERL."]
+    ]
+  },
+  "wunsch": [
+    ["masche", "WER WEISS, WAS ICH MIR WÜNSCH, DARF VORBEI."],
+    ["masche", "KLEINE TISCHERL. WARMES LICHT."],
+    ["masche", "UND WER SICH HINSETZT, BLEIBT SITZEN."]
+  ],
+  "geraten": {
+    "muffin": [
+      ["muffin", "EIN CAFE."],
+      ["masche", "GESAGT IST ES SCHNELL. HIER WIRD GEPFIFFEN."]
+    ],
+    "brownie": [
+      ["brownie", "EIN NETZ!"],
+      ["masche", "HAB ICH."],
+      ["brownie", "DANN EIN CAFE!"],
+      ["masche", "GESAGT IST ES SCHNELL. HIER WIRD GEPFIFFEN."]
+    ]
+  },
+  "auf": [
+    ["masche", "NA ALSO."],
+    ["masche", "DER GUGELHUPF HAT DAFÜR ZWEI WINTER GEBRAUCHT."]
+  ],
+  "faeden": [
+    ["masche", "ZWEI FÄDEN FÜR DEN WEG. DIE TUN NICHT WEH."],
+    ["masche", "UND SEI NETT ZU IHM."]
+  ],
+  "stupsen": {
+    "stufen": {
+      "muffin": "DA IST WAS EINGERITZT. MAN MUSS NUR NIEDRIG SEIN.",
+      "brownie": "DA HAT WER HINEINGEBISSEN! ... NEIN. GESCHRIEBEN."
+    },
+    "netz": { "muffin": "HÄLT.", "brownie": "KLEBT! KLEBT IMMER NOCH!" },
+    "netz_offen": { "muffin": "WIE EIN VORHANG. NUR KLEBRIGER.", "brownie": "JETZT KLEBT NUR NOCH DER RAND!" },
+    "masche": ["KLEINE TISCHERL. WARMES LICHT.", "GESAGT HAST DU ES JA SCHON."],
+    "masche_danach": "ICH STRICK SCHON AM NÄCHSTEN PAAR.",
+    "tuer": { "muffin": "DAHINTER IST ER.", "brownie": "AUFGEHT'S!" }
+  },
+  "pfeifen": {
+    "netz": {
+      "leicht": "DAS IST ES SCHON. ES HÄLT TROTZDEM.",
+      "weich": "DAS IST ES SCHON. ES HÄLT TROTZDEM.",
+      "auf": "NETZE HABEN KEINE SCHNALLE.",
+      "hart": "DAS SOLL EIN NETZ SEIN, KEIN ZAUN.",
+      "schwer": "DAS SOLL EIN NETZ SEIN, KEIN ZAUN.",
+      "hell": "DANKE. DIE MASCHEN SIND KLEIN.",
+      "finster": "ICH KANN DAS AUCH BLIND."
+    },
+    "masche": {
+      "zu": "ICH PASS HIER AUF. UND ICH HAB ACHT AUGEN.",
+      "auf": "ICH BIN AUF, SCHATZERL.",
+      "hell": "JETZT MUSS ICH ZÄHLEN.",
+      "finster": "DA MÜSST ICH ERST DIE BRILLE PUTZEN.",
+      "leicht": "HUI. ABER VORBEI DARFST DU NICHT.",
+      "weich": "WEICHER ALS WOLLE WERD ICH NICHT.",
+      "hart": "VON MIR AUS KÖNNEN WIR WARTEN.",
+      "schwer": "VON MIR AUS KÖNNEN WIR WARTEN."
+    }
+  },
+  "cdef": { "muffin": "DAS IST DIE STIEGE. DIE HAB ICH SCHON.", "brownie": "DAS IST DIE STIEGE! DIE STEHT SCHON DA!" },
+  "k": "EIN K HAB ICH NICHT. ES GEHT AUCH OHNE.",
+  "fast": "FAST. DER KAFFEE IST NOCH DÜNN."
+}

@@ -10,6 +10,7 @@ Kleine Reihe von Browserspielen mit den Meerschweinchen Muffin (vorsichtig, krie
 | `hatschi/` | Seifenblasen gegen den Lurch, ein Bild je Level, Feld 8 Pixel. 20 Level in vier Zimmern. Zeichenlegende in `hatschi/src/welt/Karte.ts` |
 | `stibitzt/` | Maustrainer in Runden zu 60 Sekunden, sechs Spielarten und der große Coup (alle gemischt). `src/regeln/` ohne Phaser, je Spielart eine Klasse; `tests/Testhand.ts` spielt sie mit menschlichem Tempo |
 | `saustall/` | Aufräumspiel: fangen und in der richtigen Reihenfolge einräumen. Zehn Tage, allein, miteinander und gegeneinander. `src/welt/` ohne Phaser, Regen aus fester Saat; Störenfriede (Saugroboter, Pölster, besetzte Möbel) in `src/welt/stoerer/`; `tests/Testspieler.ts` löst jeden Tag |
+| `pfeifkonzert/` | Point-and-Click-Adventure: Melodien pfeifen, zwei Figuren mit eigener Geschichte. `src/welt/` ohne Phaser, Melodien aus fester Saat; je Raum eine Datei, Anleitung in `pfeifkonzert/src/raeume/LIESMICH.md` |
 | `gemeinsam/` | Figuren, Schrift, Töne, Grafiklader, Speicher und Rahmen für alle |
 | `start/`, `index.html` | Auswahl der Spiele, Liste in `start/spiele.json`, Kachelbilder aus `werkzeuge/grafik/auswahl.py`. Muffin und Brownie klettern dort herum: `start/besuch/`, Werte in `start/besuch.json` |
 | `impressum/` | Impressum und Datenschutz, kein Spiel. Merkt sich ein Spiel etwas Neues oder lädt etwas von anderswo, gehört das dort hinein |
@@ -45,6 +46,7 @@ Ein Ordner mit `index.html` ist ein eigenes Spiel (außer `impressum/`) und wird
 ## Konzepte und Umsetzung
 
 - Größeres (neues Spiel, neue Spielart, neue Welt) beginnt mit einem Konzept in `konzept/offen/`, Skill `konzept`. Offene Fragen: Skill `entscheidungsrunde`. Bis „umsetzen“ ändert sich nur die Konzeptdatei.
+- Wie schwer etwas ist und ob man draufkommt: Skill `schwierigkeit`, auch bevor ein Hinweis gestrichen wird.
 - Nach „umsetzen“ führt der Haupt-Chat Regie, Skill `regie`: Agent `umsetzer` baut je Stufe einen Zweig, Agent `code-pruefer` prüft ihn. Vor der Entscheidungsrunde liest Agent `konzept-pruefer` gegen.
 - Mehrere Chats arbeiten gleichzeitig: jeder in einem eigenen Worktree unter `../_temp_worktrees/mub-<kurzname>`.
 

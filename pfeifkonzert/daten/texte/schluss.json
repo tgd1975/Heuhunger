@@ -1,0 +1,58 @@
+{
+  "nix": [
+    ["brownie", "NIX."],
+    ["muffin", "SIE WARTET AUF WAS."]
+  ],
+  "tick": "TICK.",
+  "gongs": "SECHS GONGS HAT SIE NOCH DRIN.",
+  "muffin": {
+    "jede_nacht": "SO MACHST DU DAS JETZT JEDE NACHT.",
+    "uhr": {
+      "laut": "FALSCHES ENDE VOM FADEN.",
+      "schwer": "DIE IST LANG GENUG GESTANDEN.",
+      "zu": "DIE IST LANG GENUG GESTANDEN.",
+      "weich": "DANN SCHLÄGT SIE KNÖDEL.",
+      "sonst": "DARUM GEHT ES GERADE NICHT."
+    }
+  },
+  "brownie": {
+    "dienst": [
+      ["bilch", "WER HAT DIENST?"],
+      ["brownie", "ICH."],
+      ["bilch", "GUT."]
+    ],
+    "jubel": [
+      ["kraehen", "KRAAAH!"],
+      ["spatzen", "SECHS! ES IST SECHS!"],
+      ["asseln", "DIENSTSCHLUSS!"]
+    ],
+    "psst": [
+      ["brownie", "PSST."],
+      ["muffin", "DAS WAR DAS LEISESTE, WAS DU JE GESAGT HAST."]
+    ],
+    "alle": {
+      "laut": "NICHT DAS. DAS ANDERE.",
+      "zu": "SO MÜDE IST HEUTE KEINER.",
+      "finster": "JETZT JUBELN SIE WEITER HINTEN.",
+      "sonst": "KRAAAH!"
+    }
+  },
+  "heu": [
+    ["muffin", "HEU."],
+    ["brownie", "HEU!"],
+    ["muffin", "WANN GIBT ES WIEDER WAS?"],
+    ["brownie", "IN DER FRÜH."],
+    ["muffin", "DAS IST LANG."],
+    ["brownie", "KANN MAN DIE UHR AUCH VORSTELLEN?"]
+  ],
+  "abspann": [
+    "PFEIFKONZERT",
+    "GEPFIFFEN HABEN: MUFFIN, BROWNIE",
+    "UND, SCHIEF: DREI KRÄHEN",
+    "GESTEMPELT HABEN: SECHZIG ASSELN",
+    "GESTRICKT HAT: FRAU MASCHE",
+    "MUSIK: STRAUSS, HAYDN, ROSSINI, TSCHAIKOWSKI, BRAHMS UND MOZART",
+    "AUFGEPASST HAT: DER BILCH",
+    "BITTE LEISE HINAUSGEHEN"
+  ]
+}

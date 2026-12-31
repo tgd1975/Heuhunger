@@ -1,0 +1,309 @@
+{
+  "hinweis": "Musik zu Pfeifkonzert, im Format von gemeinsam/daten/musik.json: ein Text je Takt, \"C5:4\" = Note und Länge in Sechzehnteln, \"-\" = Pause, B = deutsches H. Die Stimme klangstaebe spielt nur, was in der Uhr hängt, C5 bis C6. Melodien nach den Vorlagen, Begleitung selbst gesetzt. Unter wann steht, welches Stück wo mit welchen Zusätzen läuft (ab in Sechzehnteln oder halt, bis in Takten).",
+  "instrumente": {
+    "klangstab": {
+      "form": "triangle",
+      "laut": 1,
+      "an": 0.003,
+      "halten": 0.12,
+      "hoechstens": 0.9
+    }
+  },
+  "schlagwerk": {
+    "st": {
+      "laut": 0.95,
+      "schichten": [{"form": "triangle", "laut": 1, "dauer": 0.26, "tonhoehe": [120, 42]}, {"form": "rauschen", "laut": 0.55, "dauer": 0.09, "filter": {"art": "lowpass", "hoehe": [2400, 500]}}]
+    },
+    "kr": {
+      "laut": 0.4,
+      "streuung": 0.12,
+      "schichten": [{"form": "sawtooth", "laut": 0.7, "dauer": 0.17, "tonhoehe": [360, 400, 270], "zittern": {"tempo": 34, "tiefe": 130}, "filter": {"art": "bandpass", "hoehe": [1300, 900], "guete": 1.1}, "mal": {"anzahl": 2, "abstand": 0.23}}]
+    }
+  },
+  "stuecke": {
+    "donauwalzer": {
+      "von": "Johann Strauss Sohn, An der schönen blauen Donau, 1867",
+      "tempo": 152,
+      "takt": 12,
+      "akkorde": [
+        "-", "C", "C", "C",
+        "C", "C", "G7", "G7",
+        "G7", "G7", "G7", "G7",
+        "G7", "G7", "C", "C",
+        "C", "C", "C/E", "C/E",
+        "C/E", "C/E", "Dm", "Dm",
+        "Dm", "Dm", "G", "G",
+        "C", "C/E", "F", "G",
+        "C"
+      ],
+      "instrumente": {"melodie": "floete", "begleitung": "zupf", "bass": "bass", "klangstaebe": "klangstab"},
+      "melodie": [
+        "-:8 C4:4", "C4:4 E4:4 G4:4", "G4:8 -:4", "-:12",
+        "-:8 C4:4", "C4:4 E4:4 G4:4", "G4:8 -:4", "-:12",
+        "-:8 B3:4", "B3:4 D4:4 A4:4", "A4:8 -:4", "-:12",
+        "-:8 B3:4", "B3:4 D4:4 A4:4", "A4:8 -:4", "-:12",
+        "-:8 C4:4", "C4:4 E4:4 G4:4", "C5:8 -:4", "-:12",
+        "-:8 C4:4", "C4:4 E4:4 G4:4", "C5:8 -:4", "-:12",
+        "-:8 D4:4", "D4:4 F4:4 A4:4", "A4:12", "-:4 F#4:4 G4:4",
+        "E5:12", "-:4 C5:4 E4:4", "E4:8 D4:4", "A4:8 G4:4",
+        "C4:10 -:2"
+      ],
+      "begleitung": [
+        "-:12", "-:4 E4:4 G4:4", "-:4 E4:4 G4:4", "-:4 E4:4 G4:4",
+        "-:4 E4:4 G4:4", "-:4 E4:4 G4:4", "-:4 F4:4 G4:4", "-:4 F4:4 G4:4",
+        "-:4 F4:4 G4:4", "-:4 F4:4 G4:4", "-:4 F4:4 G4:4", "-:4 F4:4 G4:4",
+        "-:4 F4:4 G4:4", "-:4 F4:4 G4:4", "-:4 E4:4 G4:4", "-:4 E4:4 G4:4",
+        "-:4 E4:4 G4:4", "-:4 E4:4 G4:4", "-:4 G4:4 C4:4", "-:4 G4:4 C4:4",
+        "-:4 G4:4 C4:4", "-:4 G4:4 C4:4", "-:4 D4:4 A3:4", "-:4 D4:4 A3:4",
+        "-:4 D4:4 A3:4", "-:4 D4:4 A3:4", "-:4 B3:4 F4:4", "-:4 B3:4 F4:4",
+        "-:4 E4:4 G4:4", "-:4 G4:4 C4:4", "-:4 A3:4 C4:4", "-:4 B3:4 F4:4",
+        "-:4 E4:4 -:4"
+      ],
+      "bass": [
+        "-:12", "C3:4 -:8", "C3:4 -:8", "C3:4 -:8",
+        "C3:4 -:8", "C3:4 -:8", "D3:4 -:8", "D3:4 -:8",
+        "D3:4 -:8", "D3:4 -:8", "D3:4 -:8", "D3:4 -:8",
+        "D3:4 -:8", "D3:4 -:8", "C3:4 -:8", "C3:4 -:8",
+        "C3:4 -:8", "C3:4 -:8", "E3:4 -:8", "E3:4 -:8",
+        "E3:4 -:8", "E3:4 -:8", "F3:4 -:8", "F3:4 -:8",
+        "F3:4 -:8", "F3:4 -:8", "G2:4 -:8", "G2:4 -:8",
+        "C3:4 -:8", "E3:4 -:8", "F3:4 -:8", "G2:4 -:8",
+        "C3:4 -:8"
+      ],
+      "klangstaebe": [
+        "-:12", "-:12", "-:8 G5:4", "G5:4 -:4 E5:4",
+        "E5:4 -:8", "-:12", "-:8 G5:4", "G5:4 -:4 F5:4",
+        "F5:4 -:8", "-:12", "-:8 A5:4", "A5:4 -:4 F5:4",
+        "F5:4 -:8", "-:12", "-:8 A5:4", "A5:4 -:4 E5:4",
+        "E5:4 -:8", "-:12", "-:8 C6:4", "C6:4 -:4 G5:4",
+        "G5:4 -:8", "-:12", "-:8 C6:4", "C6:4 -:4 A5:4",
+        "A5:4 -:8", "-:12", "-:12", "-:12",
+        "-:12", "-:12", "-:8 C5:2 D5:2", "E5:2 F5:2 G5:2 A5:2 B5:4",
+        "C6:10 -:2"
+      ],
+      "schlagwerk": [
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4", "h:4 h:4 h:4",
+        "h:4 h:4 h:4"
+      ]
+    },
+    "paukenschlag": {
+      "von": "Joseph Haydn, Sinfonie Nr. 94, 2. Satz, 1791",
+      "tempo": 58,
+      "takt": 8,
+      "akkorde": ["C", "C", "G7", "G", "C", "C", "D7", "G", "C", "C", "G7", "G", "C", "C", "D7", "G"],
+      "instrumente": {"melodie": "zupf", "begleitung": "floete", "bass": "bass_kurz"},
+      "melodie": [
+        "C4:2 C4:2 E4:2 E4:2", "G4:2 G4:2 E4:4", "F4:2 F4:2 D4:2 D4:2", "B3:2 B3:2 G3:4",
+        "C4:2 C4:2 E4:2 E4:2", "G4:2 G4:2 E4:4", "C5:2 C5:2 F#4:2 F#4:2", "G4:4 G3:2 -:2",
+        "C4:2 C4:2 E4:2 E4:2", "G4:2 G4:2 E4:4", "F4:2 F4:2 D4:2 D4:2", "B3:2 B3:2 G3:4",
+        "C4:2 C4:2 E4:2 E4:2", "G4:2 G4:2 E4:4", "C5:2 C5:2 F#4:2 F#4:2", "G4:2 -:2 G4:4"
+      ],
+      "begleitung": [
+        "-:2 G3:2 -:2 G3:2", "-:2 E4:2 -:2 G3:2", "-:2 B3:2 -:2 G3:2", "-:2 D4:2 -:4",
+        "-:2 G3:2 -:2 G3:2", "-:2 E4:2 -:2 G3:2", "-:2 E4:2 -:2 A3:2", "-:8",
+        "-:8", "-:8", "-:8", "-:8",
+        "-:8", "-:8", "-:8", "-:4 B4:4"
+      ],
+      "bass": [
+        "C3:2 -:2 C3:2 -:2", "C3:2 -:2 C3:2 -:2", "D3:2 -:2 D3:2 -:2", "G2:2 -:2 G2:2 -:2",
+        "C3:2 -:2 C3:2 -:2", "C3:2 -:2 C3:2 -:2", "A2:2 -:2 D3:2 -:2", "G2:2 -:6",
+        "-:8", "-:8", "-:8", "-:8",
+        "-:8", "-:8", "-:8", "-:4 G2:4"
+      ],
+      "schlagwerk": ["-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:8", "-:4 st:4"]
+    },
+    "diebische-elster": {
+      "von": "Gioachino Rossini, Ouvertüre zu La gazza ladra (Die diebische Elster), 1817",
+      "tempo": 432,
+      "takt": 36,
+      "einheit": "12 je Viertel, wegen der Triolen",
+      "akkorde": ["-", "-", "-", "G", "G", "G", "G", "G", "Em", "A7", "D7", "D", "D7", "D", "D7", "D7", "D7", "D7", "G"],
+      "instrumente": {"melodie": "glocke", "begleitung": "zupf", "bass": "bass_kurz"},
+      "melodie": [
+        "-:36", "-:36", "-:24 D5:4 E5:4 D5:4", "C#5:24 D5:12",
+        "G5:12 -:12 D5:4 E5:4 D5:4", "C#5:24 D5:12", "B5:12 -:12 D6:3 -:3 D6:3 -:3", "C#6:3 -:3 C#6:3 -:3 C6:3 -:3 C6:3 -:3 B5:3 -:3 B5:3 -:3",
+        "A#5:3 -:3 A#5:3 -:3 A5:3 -:3 A5:3 -:3 G5:3 -:3 G5:3 -:3", "F#5:3 -:3 F#5:3 -:3 E5:3 -:3 E5:3 -:3 D#5:3 -:3 D#5:3 -:3", "D5:3 E5:3 F#5:3 G5:3 A5:6 -:6 D5:4 E5:4 D5:4", "C#5:24 D5:12",
+        "F#5:12 -:12 D5:4 E5:4 D5:4", "C#5:24 D5:12", "A5:12 -:12 E6:3 -:3 E6:3 -:3", "D#6:3 -:3 D#6:3 -:3 D6:3 -:3 D6:3 -:3 C#6:3 -:3 C#6:3 -:3",
+        "C6:3 -:3 C6:3 -:3 B5:3 -:3 B5:3 -:3 A#5:3 -:3 A#5:3 -:3", "A5:3 -:3 A5:3 -:3 E5:3 -:3 E5:3 -:3 F#5:3 -:3 F#5:3 -:3", "G5:3 A5:3 B5:3 C6:3 D6:6 -:18"
+      ],
+      "begleitung": [
+        "-:36", "-:36", "-:36", "-:12 B3:12 D4:12",
+        "-:12 B3:12 D4:12", "-:12 B3:12 D4:12", "-:12 B3:12 D4:12", "-:12 B3:12 D4:12",
+        "-:12 B3:12 E4:12", "-:12 C#4:12 G4:12", "-:12 C4:12 F#4:12", "-:12 A3:12 F#4:12",
+        "-:12 C4:12 F#4:12", "-:12 A3:12 F#4:12", "-:12 C4:12 F#4:12", "-:12 C4:12 F#4:12",
+        "-:12 C4:12 F#4:12", "-:12 C4:12 F#4:12", "-:12 B3:12 D4:12"
+      ],
+      "bass": [
+        "-:36", "-:36", "-:36", "G2:12 -:24",
+        "G2:12 -:24", "G2:12 -:24", "G2:12 -:24", "G2:12 -:24",
+        "E2:12 -:24", "A2:12 -:24", "D3:12 -:24", "D3:12 -:24",
+        "D3:12 -:24", "D3:12 -:24", "D3:12 -:24", "D3:12 -:24",
+        "D3:12 -:24", "D3:12 -:24", "G2:12 -:24"
+      ],
+      "schlagwerk": [
+        "s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:14", "s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:2 s:14", "-:36", "-:36",
+        "-:12 kr:24", "-:36", "-:12 kr:24", "-:36",
+        "-:36", "-:36", "-:36", "-:36",
+        "-:12 kr:24", "-:36", "-:12 kr:24", "-:36",
+        "-:36", "-:36", "-:36"
+      ]
+    },
+    "schwanensee": {
+      "von": "Pjotr Iljitsch Tschaikowski, Schwanensee, Szene aus dem 2. Akt, 1876",
+      "tempo": 92,
+      "takt": 16,
+      "akkorde": ["Am", "Am", "F", "Am", "Am", "Am", "F", "Am", "G", "C", "F", "E"],
+      "instrumente": {"melodie": "floete", "begleitung": "zupf", "bass": "bass"},
+      "melodie": [
+        "E5:8 A4:2 B4:2 C5:2 D5:2", "E5:6 C5:2 E5:6 C5:2", "E5:6 A4:2 C5:2 A4:2 F4:2 C5:2", "A4:10 D5:2 C5:2 B4:2",
+        "E5:8 A4:2 B4:2 C5:2 D5:2", "E5:6 C5:2 E5:6 C5:2", "E5:6 A4:2 C5:2 A4:2 F4:2 C5:2", "A4:12 A4:4",
+        "B4:4 C5:4 D5:4 E5:2 F5:2", "G5:6 F5:2 E5:4 F5:2 G5:2", "A5:6 G5:2 F5:4 G5:2 A5:2", "B5:6 A5:2 E5:2 C5:2 B4:2 A4:2"
+      ],
+      "begleitung": [
+        "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2", "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2", "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 F4:2 C4:2", "A3:2 C4:2 E4:2 C4:2 A3:2 G#3:2 B3:2 D4:2",
+        "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2", "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2", "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 F4:2 C4:2", "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2",
+        "G3:2 B3:2 D4:2 B3:2 G3:2 B3:2 D4:2 B3:2", "G3:2 C4:2 E4:2 C4:2 G3:2 C4:2 E4:2 C4:2", "A3:2 C4:2 F4:2 C4:2 A3:2 C4:2 F4:2 C4:2", "A3:2 C4:2 E4:2 C4:2 G#3:2 B3:2 E4:2 B3:2"
+      ],
+      "bass": [
+        "C3:14 -:2", "A2:14 -:2", "-:8 F2:8", "E2:14 -:2",
+        "C3:14 -:2", "A2:14 -:2", "-:8 F2:8", "E2:14 -:2",
+        "G2:14 -:2", "C3:14 -:2", "F2:14 -:2", "E2:14 -:2"
+      ],
+      "schlagwerk": ["-:16", "-:16", "-:16", "-:16", "-:16", "-:16", "-:16", "-:16", "-:16", "-:16", "-:16", "-:16"]
+    },
+    "wiegenlied-muffin": {
+      "von": "Johannes Brahms, Wiegenlied („Guten Abend, gut' Nacht“), op. 49 Nr. 4, 1868",
+      "tempo": 76,
+      "takt": 12,
+      "akkorde": ["-", "G", "G", "G", "G", "D7", "D7", "D7", "-", "-"],
+      "instrumente": {"melodie": "glocke", "begleitung": "zupf", "bass": "bass"},
+      "melodie": [
+        "-:8 B4:2 B4:2", "D5:6 B4:2 B4:4", "D5:4 -:4 B4:2 D5:2", "G5:4 F#5:6 E5:2",
+        "E5:4 D5:4 A4:2 B4:2", "C5:4 A4:4 A4:2 B4:2", "C5:4 -:4 A4:2 C5:2", "F#5:2 E5:2 D5:4 F#5:4",
+        "-:12", "-:12"
+      ],
+      "begleitung": ["-:12", "-:4 B3:4 D4:4", "-:4 B3:4 D4:4", "-:4 B3:4 D4:4", "-:4 B3:4 D4:4", "-:4 C4:4 F#4:4", "-:4 C4:4 F#4:4", "-:4 D4:4 F#4:4", "-:12", "-:12"],
+      "bass": ["-:12", "G2:11 -:1", "G2:11 -:1", "G2:11 -:1", "G2:11 -:1", "D3:11 -:1", "A2:11 -:1", "C3:11 -:1", "-:12", "-:12"],
+      "schlagwerk": ["-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12"]
+    },
+    "wiegenlied-muffin-schlaeft": {
+      "von": "Johannes Brahms, Wiegenlied („Guten Abend, gut' Nacht“), op. 49 Nr. 4, 1868",
+      "tempo": 66,
+      "takt": 12,
+      "akkorde": ["G", "C", "G", "D7", "G", "C", "G", "D7", "G"],
+      "instrumente": {"melodie": "glocke", "begleitung": "zupf", "bass": "bass"},
+      "melodie": [
+        "G5:4 -:4 G4:2 G4:2", "G5:8 E5:2 C5:2", "D5:8 B4:2 G4:2", "C5:4 D5:4 E5:4",
+        "D5:8 G4:2 G4:2", "G5:8 E5:2 C5:2", "D5:8 B4:2 G4:2", "C5:4 B4:4 A4:4",
+        "G4:12"
+      ],
+      "begleitung": [
+        "-:4 D4:4 G3:4", "-:4 C4:4 E4:4", "-:4 B3:4 D4:4", "-:4 C4:4 F#4:4",
+        "-:4 B3:4 D4:4", "-:4 C4:4 E4:4", "-:4 B3:4 D4:4", "-:4 C4:4 F#4:4",
+        "-:4 B3:4 D4:4"
+      ],
+      "bass": ["B2:11 -:1", "C3:11 -:1", "G2:11 -:1", "D3:11 -:1", "G2:11 -:1", "C3:11 -:1", "G2:11 -:1", "D3:11 -:1", "G2:11 -:1"],
+      "schlagwerk": ["-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12"]
+    },
+    "wiegenlied-brownie": {
+      "von": "Johannes Brahms, Wiegenlied („Guten Abend, gut' Nacht“), op. 49 Nr. 4, 1868",
+      "tempo": 76,
+      "takt": 12,
+      "akkorde": ["-", "C", "Em", "C", "-", "-"],
+      "instrumente": {"melodie": "glocke", "begleitung": "zupf", "bass": "bass"},
+      "melodie": ["-:8 E4:2 E4:2", "G4:6 E4:2 E4:4", "G4:4 -:4 E4:2 G4:2", "C5:4 B4:6 A4:2", "-:12", "-:12"],
+      "begleitung": ["-:12", "-:4 G3:4 C4:4", "-:4 G3:4 B3:4", "-:4 G3:4 C4:4", "-:12", "-:12"],
+      "bass": ["-:12", "C3:11 -:1", "B2:11 -:1", "E3:11 -:1", "-:12", "-:12"],
+      "schlagwerk": ["-:12", "-:12", "-:12", "-:12", "-:12", "-:12"]
+    },
+    "wiegenlied-brownie-schlaeft": {
+      "von": "Johannes Brahms, Wiegenlied („Guten Abend, gut' Nacht“), op. 49 Nr. 4, 1868",
+      "tempo": 66,
+      "takt": 12,
+      "akkorde": ["F", "G7", "G7", "G7", "C", "F", "C", "G7", "C", "F", "C", "G7", "C"],
+      "instrumente": {"melodie": "glocke", "begleitung": "zupf", "bass": "bass"},
+      "melodie": [
+        "A4:4 G4:4 D4:2 E4:2", "F4:4 D4:4 D4:2 E4:2", "F4:4 -:4 D4:2 F4:2", "B4:2 A4:2 G4:4 B4:4",
+        "C5:4 -:4 C4:2 C4:2", "C5:8 A4:2 F4:2", "G4:8 E4:2 C4:2", "F4:4 G4:4 A4:4",
+        "G4:8 C4:2 C4:2", "C5:8 A4:2 F4:2", "G4:8 E4:2 C4:2", "F4:4 E4:4 D4:4",
+        "C4:12"
+      ],
+      "begleitung": [
+        "-:4 A3:4 C4:4", "-:4 B3:4 F4:4", "-:4 B3:4 F4:4", "-:4 B3:4 F4:4",
+        "-:4 G3:4 C4:4", "-:4 A3:4 C4:4", "-:4 G3:4 C4:4", "-:4 B3:4 F4:4",
+        "-:4 G3:4 C4:4", "-:4 A3:4 C4:4", "-:4 G3:4 C4:4", "-:4 B3:4 F4:4",
+        "-:4 G3:4 C4:4"
+      ],
+      "bass": [
+        "F3:11 -:1", "G2:11 -:1", "G2:11 -:1", "G2:11 -:1",
+        "C3:11 -:1", "F3:11 -:1", "C3:11 -:1", "G2:11 -:1",
+        "C3:11 -:1", "F3:11 -:1", "C3:11 -:1", "G2:11 -:1",
+        "C3:11 -:1"
+      ],
+      "schlagwerk": ["-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12", "-:12"]
+    },
+    "komm-lieber-mai": {
+      "von": "Wolfgang Amadeus Mozart, Sehnsucht nach dem Frühling („Komm, lieber Mai, und mache“), KV 596, 1791",
+      "tempo": 176,
+      "takt": 12,
+      "akkorde": ["-", "C", "C", "G7", "C", "C", "C", "G7", "C", "G7", "C", "D7", "G", "C", "F", "G7", "C"],
+      "instrumente": {"melodie": "puls", "begleitung": "zupf", "bass": "bass_kurz"},
+      "melodie": [
+        "-:10 C5:2", "C5:4 E5:2 G5:4 C6:2", "G5:6 E5:4 C5:2", "F5:4 F5:2 F5:2 G5:2 F5:2",
+        "E5:8 -:2 C5:2", "C5:4 E5:2 G5:4 C6:2", "G5:6 E5:4 C5:2", "F5:4 F5:2 F5:2 G5:2 F5:2",
+        "E5:8 -:2 E5:2", "F5:4 E5:2 D5:2 E5:2 F5:2", "G5:6 E5:2 -:2 C6:2", "C6:2 B5:2 A5:2 A5:2 G5:2 F#5:2",
+        "G5:8 -:2 C5:2", "C5:4 E5:2 G5:4 C6:2", "C6:2 A5:2 F5:2 D5:4 A5:2", "G5:2 E5:2 G5:2 F5:2 E5:2 D5:2",
+        "C5:8 -:4"
+      ],
+      "begleitung": [
+        "-:12", "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 D4:2 B3:2 -:2 D4:2 B3:2",
+        "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 D4:2 B3:2 -:2 D4:2 B3:2",
+        "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 D4:2 B3:2 -:2 D4:2 B3:2", "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 C4:2 F#4:2 -:2 C4:2 F#4:2",
+        "-:2 B3:2 D4:2 -:2 B3:2 D4:2", "-:2 E4:2 G4:2 -:2 E4:2 G4:2", "-:2 A3:2 D4:2 -:2 A3:2 D4:2", "-:2 D4:2 B3:2 -:2 D4:2 B3:2",
+        "-:2 E4:2 G4:2 -:2 E4:2 G4:2"
+      ],
+      "bass": [
+        "-:12", "C3:6 G2:6", "C3:6 G2:6", "G2:6 D3:6",
+        "C3:6 G2:6", "C3:6 G2:6", "C3:6 G2:6", "G2:6 D3:6",
+        "C3:6 G2:6", "G2:6 D3:6", "C3:6 G2:6", "D3:6 D3:6",
+        "G2:6 D3:6", "C3:6 G2:6", "F2:6 D3:6", "G2:6 D3:6",
+        "C3:6 G2:6"
+      ],
+      "schlagwerk": [
+        "-:12", "k:6 s:6", "k:6 s:4 s:2", "k:6 s:6",
+        "k:6 s:4 s:2", "k:6 s:6", "k:6 s:4 s:2", "k:6 s:6",
+        "k:6 s:4 s:2", "k:6 s:6", "k:6 s:4 s:2", "k:6 s:6",
+        "k:6 s:4 s:2", "k:6 s:6", "k:6 s:4 s:2", "k:6 s:6",
+        "k:6 s:4 s:2"
+      ]
+    }
+  },
+  "wann": {
+    "titel": {"stueck": "donauwalzer"},
+    "kueche-anfang": {"stueck": "donauwalzer", "bis": 24},
+    "haus-3": {"stueck": "donauwalzer", "tempo": 126, "ohne": ["schlagwerk", "begleitung"]},
+    "haus-4": {"stueck": "donauwalzer", "tempo": 129, "ohne": ["schlagwerk", "begleitung"]},
+    "haus-5": {"stueck": "donauwalzer", "tempo": 132, "ohne": ["schlagwerk"]},
+    "haus-6": {"stueck": "donauwalzer", "tempo": 135, "ohne": ["schlagwerk"]},
+    "haus-7": {"stueck": "donauwalzer", "tempo": 138, "ohne": ["schlagwerk"]},
+    "keller-muffin": {"stueck": "paukenschlag"},
+    "keller-muffin-finster": {"stueck": "paukenschlag", "bis": 8, "ohne": ["melodie", "begleitung", "schlagwerk"]},
+    "keller-brownie": {"stueck": "paukenschlag", "tempo": 66, "melodie": "puls", "schlagwerk": ["-:8", "-:8", "-:8", "-:4 st:4", "-:8", "-:8", "-:8", "-:4 st:4", "-:8", "-:8", "-:8", "-:4 st:4", "-:8", "-:8", "-:8", "-:4 st:4"]},
+    "keller-brownie-finster": {"stueck": "paukenschlag", "tempo": 66, "bis": 8, "ohne": ["melodie", "begleitung", "schlagwerk"]},
+    "garten": {"stueck": "diebische-elster"},
+    "stiege": {"stueck": "schwanensee"},
+    "dachboden-muffin": {"stueck": "wiegenlied-muffin"},
+    "dachboden-muffin-schlaeft": {"stueck": "wiegenlied-muffin-schlaeft", "einmal": true},
+    "dachboden-brownie": {"stueck": "wiegenlied-brownie"},
+    "dachboden-brownie-schlaeft": {"stueck": "wiegenlied-brownie-schlaeft", "einmal": true},
+    "schluss": {"stueck": "donauwalzer", "ab": "halt", "laut": 0.35},
+    "mai": {"stueck": "komm-lieber-mai"}
+  }
+}

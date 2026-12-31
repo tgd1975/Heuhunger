@@ -2,8 +2,13 @@ import daten from '../daten/geraeusche.json';
 import { spieleKlang } from './klang';
 import type { Klang } from './typen';
 
-const GERAEUSCHE: Record<string, Klang> = daten;
+const GERAEUSCHE: Record<string, Klang> = { ...daten };
 const ABSTAND = 0.06;
+
+/** Was ein Spiel an eigenen Geräuschen mitbringt. Gleiche Namen ersetzen die vorhandenen. */
+export function ergaenzeGeraeusche(mehr: Record<string, Klang>): void {
+  Object.assign(GERAEUSCHE, mehr);
+}
 
 /** Spielt Klangrezepte und verhindert, dass sich gleiche Geräusche stapeln. */
 export class Geraeuschspieler {

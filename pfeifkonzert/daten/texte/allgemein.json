@@ -1,0 +1,77 @@
+{
+  "zauber": {
+    "auf": "AUF", "zu": "ZU", "hell": "HELL", "finster": "FINSTER", "leicht": "LEICHT",
+    "schwer": "SCHWER", "hart": "HART", "weich": "WEICH", "laut": "LAUT", "leise": "LEISE"
+  },
+  "woerter": { "cafe": "CAFE", "dach": "DACH", "chef": "CHEF" },
+  "figuren": { "muffin": "MUFFIN", "brownie": "BROWNIE" },
+  "heft": {
+    "vorwaerts": "VORWÄRTS",
+    "rueckwaerts": "RÜCKWÄRTS",
+    "weiter": "WEITER",
+    "loesung": "NUR WENN ES SEIN MUSS",
+    "erste": "VORWÄRTS TUT ES WAS. RÜCKWÄRTS TUT ES DAS GEGENTEIL. MEHR WEISS ICH AUCH NICHT. GUGELHUPF.",
+    "letzte": "DIE LETZTE MELODIE SCHREIB ICH NICHT AUF. DU SAGST SIE EH DEN GANZEN TAG."
+  },
+  "druecken": { "tastatur": "LEERTASTE", "touch": "TIPP DRAUF", "gamepad": "A" },
+  "menue": {
+    "titel": "PFEIFKONZERT",
+    "anfangen": "ANFANGEN",
+    "weiter": "WEITER",
+    "von_vorn": "VON VORN",
+    "wahl": {
+      "muffin": ["MUFFIN, MAGIER:", "AUF IHN HÖRT JEDE LADE."],
+      "brownie": ["BROWNIE, KRIEGERIN:", "AUF SIE HÖRT JEDER MAGEN."]
+    },
+    "weiter_in": "WEITER: {raum}",
+    "alles": "ALLES AUF ANFANG",
+    "mai": "IM MAI",
+    "inzwischen": {
+      "muffin": "UND WAS HAT ER INZWISCHEN GEMACHT?",
+      "brownie": "UND WAS HAT SIE INZWISCHEN GEMACHT?"
+    },
+    "pause": { "titel": "PAUSE", "weiter": "WEITER", "neu": "VON VORN", "menue": "FIGUR WÄHLEN" },
+    "frage": {
+      "muffin": ["MUFFIN NOCH EINMAL VON VORN?", "SEIN HEFT IST DANN LEER."],
+      "brownie": ["BROWNIE NOCH EINMAL VON VORN?", "IHR HEFT IST DANN LEER."],
+      "alles": ["BEIDE NOCH EINMAL VON VORN?", "DANN IST ES WIEDER ZUM", "ERSTEN MAL 17:55."],
+      "nein": "NEIN",
+      "ja": "JA, VON VORN",
+      "ja_alles": "JA, ALLES"
+    }
+  },
+  "ueberall": {
+    "muffin": {
+      "schief": ["DAS STEHT IN KEINEM HEFT.", "DAS WAR EIN UNFALL.", "ZUM GLÜCK HAT DAS KEINER GEHÖRT."],
+      "schon": ["DAS IST SCHON SO."],
+      "ding": ["DAS KANN ES NICHT.", "NOTIERT: NIX."],
+      "jemand": ["NICHT MEIN FACH."],
+      "stab": ["DER FOLGT NICHT. DER GIBT DEN TON AN."],
+      "selten": ["DAS KANN ES NICHT."],
+      "wort": ["SCHÖNES WORT. ABER NICHT HIER."],
+      "haha": ["WORÜBER?"],
+      "affe": ["WO?"],
+      "gaga": ["DAS BLEIBT UNTER UNS."],
+      "cdef": ["ORDENTLICH."],
+      "k": ["EIN K HAB ICH NICHT. ES GEHT AUCH OHNE."]
+    },
+    "brownie": {
+      "schief": ["DAS WAR ABSICHT!", "KLINGT NACH KRÄHE!", "UND JETZT MIT GEFÜHL!"],
+      "schon": ["EH SCHON!"],
+      "ding": ["DAS HAT KEINEN HUNGER!", "KEINER DAHEIM!"],
+      "jemand": ["HALLO? ICH PFEIF GERADE!"],
+      "stab": ["DER HÖRT NICHT ZU. DER SINGT SELBER!"],
+      "selten": ["HALLO? ICH PFEIF GERADE!"],
+      "wort": ["SCHÖNES WORT! ABER NICHT HIER!"],
+      "haha": ["HAHA! SELBER!"],
+      "affe": ["SELBER EINER!"],
+      "gaga": ["DAS WAR DER HELM!"],
+      "cdef": ["DAS KANN JA JEDER!"],
+      "k": ["EIN K HAB ICH NICHT. ES GEHT AUCH OHNE."]
+    },
+    "andere": {
+      "muffin": "ICH BIN KEINE LADE!",
+      "brownie": "ICH NOTIER DAS."
+    }
+  }
+}

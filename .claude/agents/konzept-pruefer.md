@@ -18,7 +18,7 @@ Du liest ein Konzept für die Spielereihe „Muffin und Brownie“ und bist die 
 1. **Widersprüche:** im Konzept selbst (Tabelle gegen Text, Entscheidung gegen Stufe), gegen andere Konzepte, gegen den Code.
 2. **Lücken:** was die Umsetzung braucht und nicht dasteht. Startwerte, Wortlaut, Pause, Verlieren und Neustart, zu zweit, Tastatur, Gamepad und Berührung, Handy im Hoch- und Querformat, Erkennbarkeit ohne Farbe, was gespeichert wird, Kachel in der Auswahl, Hilfe, Impressum.
 3. **Nie gefragt:** ein Wert ohne Begründung, „natürlich“, eine Alternative, die nicht erwähnt wird, besonders bei Aussehen, Wortlaut, Schwierigkeit und Bedienung.
-4. **Spielregeln:** Gibt es einen Weg, der die eigentliche Aufgabe umgeht oder immer der beste ist? Lagen, aus denen es nicht weitergeht? Rechne Punkte und Zeiten an einem Beispiel nach.
+4. **Spielregeln:** Gibt es einen Weg, der die eigentliche Aufgabe umgeht oder immer der beste ist? Lagen, aus denen es nicht weitergeht? Rätsel, bei denen nichts verrät, was zu tun ist (Skill `schwierigkeit`, Abschnitt 1)? Rechne Punkte und Zeiten an einem Beispiel nach.
 5. **Platz:** Geht sich das Bild in 320 x 180 aus, mit den echten Größen der Figuren und der Schrift aus `gemeinsam/daten/`?
 6. **Stufen:** Ist jede für sich spielbar? Kann man „Fertig, wenn“ prüfen?
 7. **Geht nicht oder anders als angenommen**, mit Beleg (Datei und Zeile, Rechnung, Ausgabe). Was das Konzept „schon da“ nennt, suchst du im Code.

@@ -51,9 +51,36 @@ export interface Stueck {
   /** Sechzehntel pro Takt */
   takt: number;
   akkorde: string[];
-  instrumente: { melodie: string; begleitung: string; bass: string };
+  instrumente: { melodie: string; begleitung: string; bass: string; klangstaebe?: string };
   melodie: string[];
   begleitung: string[];
   bass: string[];
   schlagwerk: string[];
+  /** Vierte Stimme: nur C5 bis C6. Es klingt, was in der Uhr hängt. */
+  klangstaebe?: string[];
+}
+
+/** Womit ein Stück anders läuft, als es geschrieben ist. Ohne Angabe bleibt alles wie in den Noten. */
+export interface Zusaetze {
+  /** Viertel pro Minute */
+  tempo?: number;
+  /** Stimmen, die schweigen: melodie, begleitung, bass, klangstaebe oder schlagwerk */
+  ohne?: string[];
+  /** Nur ein Durchgang, danach ist Ruhe. */
+  einmal?: boolean;
+  /**
+   * Einstieg in Sechzehnteln ab Beginn, oder "halt": dort, wo haltMusikVorAntwort zuletzt
+   * angehalten hat (sonst vor der ersten Antwort).
+   */
+  ab?: number | string;
+  /** Nur die ersten so vielen Takte, die werden wiederholt. */
+  bis?: number;
+  /** Lautstärke, 1 = wie immer */
+  laut?: number;
+  /** Anderes Instrument für die Melodie */
+  melodie?: string;
+  /** Anderes Schlagwerk, so viele Takte wie das Stück */
+  schlagwerk?: string[];
+  /** Für Einträge aus den Daten, die den Namen des Stücks gleich dabeihaben. Wird hier nicht gelesen. */
+  stueck?: string;
 }

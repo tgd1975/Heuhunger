@@ -1,0 +1,70 @@
+{
+  "name": "KELLER",
+  "hinein": [
+    ["muffin", "EINE DECKE IST AUCH EIN DACH, NUR DICKER."],
+    ["stimme", "WIR HABEN ZU."],
+    ["muffin", "SEIT WANN?"],
+    ["stimme", "SEIT FÜNF MINUTEN."],
+    ["muffin", "UND WANN MACHT IHR WIEDER AUF?"],
+    ["stimme", "MORGEN."]
+  ],
+  "licht": [
+    ["asseln", "LICHT!"],
+    ["asseln", "ALSO WIRKLICH!"]
+  ],
+  "fundsache": [
+    ["muffin", "HAT WER WAS ABGEGEBEN? MIT KLEINEN PATSCHEN?"],
+    ["assel", "EINE FUNDSACHE. DIE LIEGT IN DER LADE."],
+    ["muffin", "UND DIE LADE?"],
+    ["assel", "HINTER DEN AKTEN."],
+    ["muffin", "UND DIE AKTEN?"],
+    ["assel", "IM WEG."]
+  ],
+  "und_jetzt": [["assel", "UND WAS MACH ICH JETZT?"]],
+  "zettel": [["zettel", "GEFUNDEN IM VORZIMMER. ABGEGEBEN VON: WAR MÜDE."]],
+  "antrag": [
+    ["muffin", "DEN HÄTT ICH AUCH GERN."],
+    ["oberassel", "DAS IST DER AMTSSTAB. HABEN SIE EINEN ANTRAG?"],
+    ["muffin", "WO BEKOMM ICH DEN?"],
+    ["oberassel", "AM SCHALTER."],
+    ["muffin", "DER HAT ZU."],
+    ["oberassel", "JA."]
+  ],
+  "so": [["muffin", "SO."]],
+  "stupsen": {
+    "finster": ["DAS WAR MEIN FUSS.", "DER AUCH."],
+    "birne_finster": ["GLAS. KALT."],
+    "schild": ["KNAPP."],
+    "schalter1": ["BIN GLEICH WEG."],
+    "schalter2": ["SIEHE SCHALTER 3."],
+    "schalter3": ["SIEHE SCHALTER 1."],
+    "berg": ["DER WAR VORHER DA."],
+    "assel": ["VON LINKS NACH RECHTS. DANN WIEDER ZURÜCK."],
+    "assel_schwebt": ["EINE VON DEN LADEN KLINGT. SCHON DEN GANZEN TAG."],
+    "wand": ["TOCK."],
+    "besetzt": ["BESETZT!"],
+    "wand_offen": ["ICH SEH VOR LAUTER PAPIER KEINE LADE."],
+    "zettel": ["ROSA BEI DEN BLAUEN."],
+    "gelb": ["A 38."],
+    "gelb_assel": ["DEN GIBT ES WIRKLICH?"],
+    "oberassel": ["HABEN SIE EINEN ANTRAG?"]
+  },
+  "pfeifen": {
+    "finster.auf": "MORGEN.",
+    "birne.finster": "NA ENDLICH.",
+    "assel.leicht": "HE! ... GEHT DAS AUCH MIT DEN ANDEREN?",
+    "berg.auf": "PAPIER HAT KEINE TÜRSCHNALLE.",
+    "berg.hell": "JETZT SIEHT MAN, WIE VIEL ES IST.",
+    "berg.schwer": "DAS HAT GERADE NOCH GEFEHLT.",
+    "schalter.auf": "MAHLZEIT.",
+    "schalter.zu": "SCHON ERLEDIGT. UM 17:50.",
+    "wand.auf": "EINE HÄTTE GEREICHT.",
+    "wand.hell": "HUNDERT LADEN. KEINE BESCHRIFTET.",
+    "wand.hell_ordentlich": "ALLE BESCHRIFTET.",
+    "wand.leicht": "DER KASTEN IST ANGESCHRAUBT.",
+    "wand.schwer": "SCHWERER ALS AKTEN GEHT NICHT.",
+    "lade.zu": "ZU WAR SIE SCHON.",
+    "lade.leicht": "SIE HÄNGT AM KASTEN.",
+    "oberassel": "SIE HÖRT MICH. SIE TUT NUR NIX."
+  }
+}

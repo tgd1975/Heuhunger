@@ -1,0 +1,39 @@
+{
+  "hinweis": "Tasten des Spiels und der Tafeln. Unter tasten und ziffern zählt der Platz (code), unter toene, buchstaben und zeichen die Beschriftung. Knöpfe des Gamepads nach ihrer Nummer.",
+  "spiel": {
+    "tastatur": {
+      "toene": ["c", "d", "e", "f", "g", "a", "h"],
+      "ziffern": {
+        "Digit1": 0, "Digit2": 1, "Digit3": 2, "Digit4": 3, "Digit5": 4, "Digit6": 5, "Digit7": 6, "Digit8": 7,
+        "Numpad1": 0, "Numpad2": 1, "Numpad3": 2, "Numpad4": 3, "Numpad5": 4, "Numpad6": 5, "Numpad7": 6, "Numpad8": 7
+      },
+      "buchstaben": ["k"],
+      "zeichen": { "p": "pause" },
+      "tasten": {
+        "ArrowLeft": "links", "ArrowRight": "rechts", "ArrowUp": "ziel-zurueck", "ArrowDown": "ziel-weiter",
+        "Space": "stupsen", "Backspace": "zurueck", "Enter": "heft", "NumpadEnter": "heft", "Escape": "pause"
+      }
+    },
+    "gamepad": {
+      "knoepfe": {
+        "0": "stupsen", "1": "zurueck", "3": "heft", "9": "pause",
+        "12": "ziel-zurueck", "13": "ziel-weiter", "14": "links", "15": "rechts"
+      },
+      "schultern": [4, 5, 6, 7],
+      "toene": { "14": 0, "12": 1, "15": 2, "13": 3, "2": 4, "3": 5, "1": 6, "0": 7 },
+      "stick": 0.5
+    }
+  },
+  "menue": {
+    "tastatur": {
+      "ArrowUp": ["hoch"], "ArrowDown": ["runter"], "ArrowLeft": ["links"], "ArrowRight": ["rechts"],
+      "Enter": ["ok"], "NumpadEnter": ["ok"], "Space": ["ok"], "Escape": ["zurueck"], "KeyP": ["pause"]
+    },
+    "gamepad": {
+      "tasten": { "0": ["ok"], "1": ["zurueck"], "9": ["pause"], "12": ["hoch"], "13": ["runter"], "14": ["links"], "15": ["rechts"] },
+      "stick": { "x-": ["links"], "x+": ["rechts"], "y-": ["hoch"], "y+": ["runter"] },
+      "schwelleX": 0.5,
+      "schwelleY": 0.5
+    }
+  }
+}
