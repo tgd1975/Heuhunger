@@ -50,7 +50,7 @@ Man wählt am Anfang eine Figur und bleibt dabei. Beide pfeifen dieselben Melodi
 So spielt sich dasselbe Haus zweimal anders. Bei der Auswahl steht:
 
 > MUFFIN, MAGIER: AUF IHN HÖRT JEDE LADE. LEUTE EHER NICHT.
-> BROWNIE, KRIEGERIN: AUF SIE HÖREN ALLE. MANCHE WISSEN ES NUR NOCH NICHT.
+> BROWNIE, KRIEGERIN: AUF SIE HÖRT JEDER MAGEN. LADEN HABEN KEINEN.
 
 Woran man sie erkennt: Muffin trägt einen spitzen Hut aus blauem Geschenkpapier. Er setzt ihn in der Küche auf, weil ein Hut ein Dach ist, das mitgeht. Brownie fällt dabei eine halbe Nussschale auf den Kopf, und sie behält sie als Helm.
 

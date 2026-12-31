@@ -214,7 +214,7 @@ def titel():
     schreibe(im, 62, 157, "MUFFIN, MAGIER", (182, 196, 255), mitte=True)
     schreibe(im, 62, 168, "AUF IHN HÖRT JEDE LADE.", CREME, mitte=True)
     schreibe(im, 254, 157, "BROWNIE, KRIEGERIN", (255, 190, 140), mitte=True)
-    schreibe(im, 254, 168, "AUF SIE HÖREN ALLE.", CREME, mitte=True)
+    schreibe(im, 254, 168, "AUF SIE HÖRT JEDER MAGEN.", CREME, mitte=True)
     return im
 
 
