@@ -1,0 +1,22 @@
+{
+  "breite": 480, "boden": 146,
+  "weg": [[190, 146], [208, 135], [229, 124], [250, 114], [271, 103], [292, 93], [313, 82], [334, 72], [356, 62]],
+  "dinge": {
+    "schnee": { "bild": "schnee", "x": 240, "y": 120, "ebene": 1, "zustand": "steht1" },
+    "luke": { "bild": "luke-garten", "x": 430, "y": 46, "ebene": 1, "zustand": "leer" },
+    "spalt": { "bild": "spalt-haus", "x": 440, "y": 134, "ebene": 1, "zustand": "offen" },
+    "fussspuren": { "bild": "fussspuren", "x": 240, "y": 146, "ebene": 1, "zustand": "da" },
+    "eiszapfen": { "bild": "eiszapfen", "x": 372, "y": 100, "ebene": 3, "zustand": "mit" },
+    "flocken": { "bild": "flocken", "x": 280, "y": 148, "ebene": 4, "zustand": "weich" },
+    "flocke": { "bild": "flocke", "x": 354, "y": 116, "ebene": 4, "zustand": "hart" },
+    "vogelhaus": { "bild": "vogelhaus", "x": 120, "y": 146, "ebene": 5, "zustand": "da" },
+    "koerndln": { "bild": "koerndln", "x": 120, "y": 107, "ebene": 6, "zustand": "da" },
+    "kraehe1": { "bild": "kraehe", "x": 84, "y": 107, "ebene": 6, "zustand": "steht" },
+    "kraehe2": { "bild": "kraehe", "x": 162, "y": 107, "ebene": 6, "zustand": "steht" },
+    "kraehe3": { "bild": "kraehe", "x": 124, "y": 107, "ebene": 7, "zustand": "gross-g" },
+    "spatzen": { "bild": "spatzen", "x": 49, "y": 147, "ebene": 5, "zustand": "sitzt" },
+    "spatz": { "bild": "spatz", "x": 82, "y": 146, "ebene": 5, "zustand": "sitzt" },
+    "stab-g": { "bild": "stab", "x": 172, "y": 147, "ebene": 5, "zustand": "weg" },
+    "stab-h": { "bild": "stab", "x": 372, "y": 147, "ebene": 5, "zustand": "weg" }
+  }
+}
