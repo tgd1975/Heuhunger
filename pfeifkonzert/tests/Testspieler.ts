@@ -221,6 +221,114 @@ export class Testspieler {
     this.stupse('spalt');
   }
 
+  brownieKapitel1(): void {
+    this.bisZumHeft();
+    this.brownieBisZumGarten();
+    this.brownieGarten();
+  }
+
+  // ---------------------------------------------------------------- Brownie im Garten
+
+  /** Vom Spalt an: zum Vogelhaus, wo die Krähen Eintritt verlangen */
+  brownieZumVogelhaus(): void {
+    this.geh(120);
+    this.geh(120);
+  }
+
+  brownieMachtPlatz(): void {
+    this.waehle('kraehen');
+    this.pfeife('finster');
+  }
+
+  /** Dem Spatzen zuhören, sich selbst leicht machen, und gleich wieder hinausgeworfen werden */
+  brownieErsterFlug(): void {
+    this.lerne('leicht');
+    this.waehle('selbst');
+    this.pfeife('leicht');
+  }
+
+  brownieZiehtDieKraehen(): void {
+    this.geh(96);
+    this.waehle('selbst');
+    this.pfeife('leicht');
+    this.pfeife('schwer');
+  }
+
+  brownieLachen(): void {
+    this.waehle('spatzen');
+    this.pfeife('hell');
+  }
+
+  /** Am Eiszapfen vorbei, durch den Spalt, zur Uhr: das erste Treffen */
+  brownieMitDemG(): void {
+    this.geh(300);
+    this.geh(430);
+    this.geh(430);
+    this.stupse('spalt');
+    this.stupse('uhr');
+  }
+
+  brownieGarten(): void {
+    this.brownieZumVogelhaus();
+    this.brownieMachtPlatz();
+    this.brownieErsterFlug();
+    this.brownieZiehtDieKraehen();
+    this.brownieLachen();
+    this.brownieMitDemG();
+  }
+
+  // ---------------------------------------------------------------- Muffin im Garten
+
+  muffinInDenGarten(): void {
+    this.stupse('spalt');
+  }
+
+  muffinFlocken(): void {
+    this.lerne('hart');
+    // Der Spatz kassiert unterwegs.
+    this.geh(300);
+    this.waehle('flocken');
+    this.pfeife('hart');
+  }
+
+  /** Über die Flocken hinauf: Dafür kommt man von links zum Fuß. Zweimal, ein Gespräch kann dazwischenkommen. */
+  muffinHinauf(): void {
+    for (const x of [150, 150, 356, 356]) this.geh(x);
+  }
+
+  muffinEisWeich(): void {
+    // Nach dem Neuladen steht man wieder unten.
+    if (this.welt.fuss('muffin') > 80) this.muffinHinauf();
+    this.waehle('eiszapfen');
+    this.pfeife('weich');
+  }
+
+  muffinHoltH(): void {
+    this.geh(150);
+    this.stupse('stab-h');
+  }
+
+  /** Zurück zur Uhr: das zweite Treffen */
+  muffinMitDemH(): void {
+    this.stupse('spalt');
+    this.stupse('uhr');
+  }
+
+  muffinGarten(): void {
+    this.muffinInDenGarten();
+    this.muffinFlocken();
+    this.muffinHinauf();
+    this.muffinEisWeich();
+    this.muffinHoltH();
+    this.muffinMitDemH();
+  }
+
+  // ---------------------------------------------------------------- Keller und Stiege
+
+  brownieInDenKeller(): void {
+    this.stupse('kellertuer');
+  }
+
   /** Brownies Kapitel 2, von der Kellertür bis zum A: im Kreis, die Schlafenden wecken, die Oberassel weich */
   brownieKeller(): void {
     for (const schalter of ['schalter1', 'schalter2', 'schalter3']) this.stupse(schalter);
@@ -229,6 +337,16 @@ export class Testspieler {
     this.lerne('hart');
     this.waehle('oberassel');
     this.pfeife('weich');
+  }
+
+  /** Zurück zur Uhr: das zweite Treffen */
+  brownieMitDemA(): void {
+    this.stupse('kellerstiege');
+    this.stupse('uhr');
+  }
+
+  aufDieStiege(): void {
+    this.stupse('stiege');
   }
 
   /** Kapitel 3: hinauf, bis Frau Masche redet, und CAFE auf den Klangstäben tippen */

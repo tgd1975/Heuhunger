@@ -1,5 +1,6 @@
 import type { Wer } from '../../../gemeinsam/figuren/wer';
 import { dachboden } from './dachboden';
+import { garten } from './garten';
 import { keller } from './keller';
 import { kellerBrownie } from './keller-brownie';
 import { kueche } from './kueche';
@@ -18,6 +19,7 @@ const VERZEICHNIS: { raum: Raum; wer?: Wer }[] = [
   { raum: keller, wer: 'muffin' },
   { raum: kellerBrownie, wer: 'brownie' },
   { raum: mitLetztemStab(stiege) },
+  { raum: garten },
   { raum: dachboden },
   // Am Schluss: die stummen Bilder, der Feierabend danach und IM MAI
   ...bilder.map((raum) => ({ raum })),

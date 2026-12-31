@@ -9,7 +9,6 @@ import { BUCHSTABEN, erkenne, paarVon, RUECKSEITE, toeneVon, VERBOTEN, wuerfle }
 import type { Stand } from '../src/welt/stand';
 import type { Ereignis, Wer, Zauber } from '../src/welt/typen';
 import { brich } from '../src/welt/zeilen';
-import { vorDerStiege } from './staende';
 import { Testspieler } from './Testspieler';
 
 const ZAUBER: Zauber[] = ['auf', 'zu', 'hell', 'finster', 'leicht', 'schwer', 'hart', 'weich', 'laut', 'leise'];
@@ -17,16 +16,21 @@ const WOERTER = ['CAFE', 'DACH', 'CHEF', 'HAHA', 'AFFE', 'GAGA', 'CDEF', 'CCCC']
 
 type Schritt = keyof Testspieler & string;
 
-/** Die Geschichte bis zum Ende des ersten Kapitels, Schritt für Schritt */
+/** Die ganze Geschichte, Schritt für Schritt */
 const WEGE: Record<Wer, Schritt[]> = {
-  muffin: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'muffinKellertuer', 'lerneHell', 'muffinInDenKeller', 'muffinBerg', 'muffinLade', 'muffinZurUhr'],
-  brownie: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'brownieKaeferAuf', 'brownieKaeferZu', 'brownieNachDemKaefer'],
-};
-
-/** Kapitel 3 und Schluss, ab einem gesetzten Stand am Fuß der Stiege */
-const AB_DER_STIEGE: Record<Wer, Schritt[]> = {
-  muffin: ['stiege', 'aufDenDachboden', 'muffinDachboden', 'zurUhr', 'letzteStille'],
-  brownie: ['stiege', 'aufDenDachboden', 'brownieDachboden', 'zurUhr', 'letzteStille'],
+  muffin: [
+    ...(['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft'] as const),
+    ...(['muffinKellertuer', 'lerneHell', 'muffinInDenKeller', 'muffinBerg', 'muffinLade', 'muffinZurUhr'] as const),
+    ...(['muffinInDenGarten', 'muffinFlocken', 'muffinHinauf', 'muffinEisWeich', 'muffinHoltH', 'muffinMitDemH'] as const),
+    ...(['aufDieStiege', 'stiege', 'aufDenDachboden', 'muffinDachboden', 'zurUhr', 'letzteStille'] as const),
+  ],
+  brownie: [
+    ...(['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft'] as const),
+    ...(['brownieKaeferAuf', 'brownieKaeferZu', 'brownieNachDemKaefer'] as const),
+    ...(['brownieZumVogelhaus', 'brownieMachtPlatz', 'brownieErsterFlug', 'brownieZiehtDieKraehen', 'brownieLachen', 'brownieMitDemG'] as const),
+    ...(['brownieInDenKeller', 'brownieKeller', 'brownieMitDemA'] as const),
+    ...(['aufDieStiege', 'stiege', 'aufDenDachboden', 'brownieDachboden', 'zurUhr', 'letzteStille'] as const),
+  ],
 };
 
 const tu = (s: Testspieler, schritt: Schritt): void => (s[schritt] as () => void).call(s);
@@ -38,19 +42,14 @@ function ausStand(wer: Wer, stand: Stand): Testspieler {
   return s;
 }
 
-/** Der Spielstand nach jedem Schritt eines Wegs */
-function entlang(s: Testspieler, weg: Schritt[]): { nach: Schritt; stand: Stand }[] {
-  return weg.map((nach) => {
+/** Der Spielstand nach jedem Schritt des Wegs */
+function staende(wer: Wer): { nach: Schritt; stand: Stand }[] {
+  const s = new Testspieler(wer);
+  return WEGE[wer].map((nach) => {
     tu(s, nach);
     return { nach, stand: structuredClone(s.gespeichert!) };
   });
 }
-
-/** Alle Stände beider Wege */
-const staende = (wer: Wer): { nach: Schritt; stand: Stand }[] => [
-  ...entlang(new Testspieler(wer), WEGE[wer]),
-  ...entlang(ausStand(wer, vorDerStiege(wer)), AB_DER_STIEGE[wer]),
-];
 
 /** Alle Ziele eines Raums und eine Stelle, von der aus man jedes erreicht */
 function zieleImRaum(s: Testspieler): Map<string, number> {
@@ -79,6 +78,8 @@ function zieleImRaum(s: Testspieler): Map<string, number> {
 function hin(s: Testspieler, ziel: string, stelle: number): boolean {
   const raum = s.welt.raum.id;
   s.geh(stelle);
+  // Kommt unterwegs ein Gespräch dazwischen, geht man danach weiter.
+  if (s.welt.raum.id === raum) s.geh(stelle);
   const suche = (): boolean => {
     for (let i = 0; i < 12 && s.welt.ziel?.id !== ziel; i++) s.tu({ naechstesZiel: 1 });
     return s.welt.raum.id === raum && s.welt.ziel?.id === ziel;
@@ -268,21 +269,15 @@ describe('Wer lange stehen bleibt', () => {
 describe('Neuladen', () => {
   for (const wer of ['muffin', 'brownie'] as const) {
     it(`nach jedem Schritt führt zum selben Stand (${wer})`, () => {
-      const wege: [() => Testspieler, Schritt[]][] = [
-        [() => new Testspieler(wer), WEGE[wer]],
-        [() => ausStand(wer, vorDerStiege(wer)), AB_DER_STIEGE[wer]],
-      ];
-      for (const [anfang, weg] of wege) {
-        const am = entlang(anfang(), weg).at(-1)!.stand;
-        const s = anfang();
-        for (const schritt of weg) {
-          tu(s, schritt);
-          s.neuLaden();
-        }
-        const neu = s.gespeichert!;
-        expect([...neu.geloest].sort()).toEqual([...am.geloest].sort());
-        expect([...neu.heft.gelernt].sort()).toEqual([...am.heft.gelernt].sort());
+      const am = staende(wer).at(-1)!.stand;
+      const s = new Testspieler(wer);
+      for (const schritt of WEGE[wer]) {
+        tu(s, schritt);
+        s.neuLaden();
       }
+      const neu = s.gespeichert!;
+      expect([...neu.geloest].sort()).toEqual([...am.geloest].sort());
+      expect([...neu.heft.gelernt].sort()).toEqual([...am.heft.gelernt].sort());
     });
   }
 });
@@ -353,7 +348,7 @@ describe('Texte', () => {
 });
 
 describe('Geräusche', () => {
-  const quellen = import.meta.glob<string>('../src/{welt,raeume}/*.ts', { eager: true, query: '?raw', import: 'default' });
+  const quellen = import.meta.glob<string>('../src/{welt,raeume}/**/*.ts', { eager: true, query: '?raw', import: 'default' });
 
   it('die ein Raum nennt, gibt es', () => {
     const namen = Object.values(quellen).flatMap((q) => [...q.matchAll(/klang\('([^']+)'/g)].map((m) => m[1]));

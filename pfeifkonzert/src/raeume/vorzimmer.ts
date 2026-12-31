@@ -1,13 +1,14 @@
 import daten from '../../daten/raeume/vorzimmer.json';
 import ALLGEMEIN from '../../daten/texte/allgemein.json';
 import KUECHE from '../../daten/texte/kueche.json';
+import TREFFEN from '../../daten/texte/treffen.json';
 import T from '../../daten/texte/vorzimmer.json';
 import WERTE from '../../daten/werte.json';
 import { geh, gespraech, sag, schieb, seite, warte, type Szene } from '../welt/szene';
 import type { Ziel, Zauber } from '../welt/typen';
 import { STAEBE, type Welt } from '../welt/Welt';
 import { reihum } from './helfer';
-import { nachDemF } from './treffen';
+import { amPendel, getragen, haengeUndTreffen, kapitel, obenOffen, TREFFEN_RAETSEL } from './treffen';
 import type { Antwort, Dingstand, Raum } from './typen';
 
 const HAKEN = ['c', 'd', 'e', 'f', 'g', 'a', 'h', 'c2'];
@@ -98,33 +99,32 @@ function* zzz(w: Welt): Szene {
   w.loese('zu');
 }
 
-function* haengeF(w: Welt): Szene {
-  yield warte(0.4);
-  w.haltung('muffin', undefined);
-  w.pose('muffin', 'stupsen', 0.5);
-  w.ereignis({ art: 'summ', nr: STAEBE.indexOf('stab-f') });
-  yield warte(0.6);
-  w.loese('stab-f');
-  w.loese('f-in-die-uhr');
-  yield* nachDemF(w);
-}
-
-/** Wer die Uhr anstupst. Der Anschluss für die Treffen. */
+/** Wer die Uhr anstupst. Mit einem Stab im Maul fängt ein Treffen an. */
 function stupseUhr(w: Welt): Szene | void {
-  if (w.wer === 'muffin' && w.geloest('lade') && !w.geloest('stab-f')) return haengeF(w);
+  const stab = getragen(w);
+  if (stab) return haengeUndTreffen(w, stab);
   if (w.wer === 'brownie') return w.sprich(w.wer, T.stupsen.brownie.uhr[0]);
-  const haengen = STAEBE.filter((s) => w.geloest(s)).length;
+  const haengen = STAEBE.filter((_, i) => w.haengt(i)).length;
   if (haengen === 0) w.sprich(w.wer, T.stupsen.muffin.uhr[0]);
   else if (haengen < 3) w.sprich(w.wer, T.stupsen.muffin.uhr_wenige[0]);
   else if (haengen === 3) w.sprich(w.wer, T.stupsen.muffin.uhr_drei[0]);
   else w.sprich(w.wer, T.stupsen.muffin.uhr_mehr[0]);
 }
 
-/** Vom Vorzimmer in den Garten: nur Brownie, und erst wenn alles gelernt ist. */
-function hinaus(w: Welt): void {
-  if (!w.geloest('zu')) return w.sprich('kaefer', T.surrt);
-  if (!w.kann('hell')) return w.sprich('brownie', T.summt_noch);
-  if (!w.gemerkt('muffin-gekichert')) return w.sprich('brownie', T.erst_probieren);
+/** Durch den Spalt in den Garten, oder warum gerade nicht */
+function hinaus(w: Welt): Szene | void {
+  const k = kapitel(w);
+  if (k === 3) return w.sprich(w.wer, TREFFEN.erledigt[w.wer]);
+  if (w.wer === 'muffin') {
+    if (k === 1) return w.sprich('muffin', T.stupsen.muffin.spalt[0]);
+    if (!w.gemerkt('muffin-im-garten')) return obenOffen(w);
+  } else {
+    // In den Garten kommt Brownie erst, wenn alles gelernt ist.
+    if (k === 2) return w.sprich('brownie', TREFFEN.garten_muffin);
+    if (!w.geloest('zu')) return w.sprich('kaefer', T.surrt);
+    if (!w.kann('hell')) return w.sprich('brownie', T.summt_noch);
+    if (!w.gemerkt('muffin-gekichert')) return w.sprich('brownie', T.erst_probieren);
+  }
   w.wechsle('garten');
 }
 
@@ -133,6 +133,8 @@ type Sprueche = Record<string, string[] | undefined>;
 function stupse(w: Welt, ziel: Ziel): Szene | void {
   const meine: Sprueche = T.stupsen[w.wer];
   if (ziel.id === 'begleiter') {
+    // Nach dem zweiten Treffen hält sie das Pendel.
+    if (kapitel(w) === 3) return w.sprich(w.andere, TREFFEN.am_pendel[w.andere]);
     const gefragt = (KUECHE.stupsen[w.wer] as Sprueche)[w.andere]!;
     return w.sprich(w.andere, reihum(w, `kueche.${w.andere}`, gefragt));
   }
@@ -149,11 +151,17 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
       w.wechsle('kueche');
       return;
     case 'spalt':
-      if (w.wer === 'brownie') return hinaus(w);
-      break;
+      return hinaus(w);
     case 'kellertuer':
+      if (kapitel(w) === 3) return w.sprich(w.wer, TREFFEN.erledigt[w.wer]);
       if (w.wer === 'brownie') {
+        if (kapitel(w) === 2) {
+          w.wechsle('keller');
+          return;
+        }
         if (aufgeteilt(w)) return w.sprich('brownie', T.keller_weg);
+      } else if (kapitel(w) === 2) {
+        return w.sprich('muffin', TREFFEN.keller_brownie);
       } else if (tuerOffen(w)) {
         if (zieht(w)) return gespraech(T.zieht);
         if (!w.kann('hell')) return gespraech(T.finster);
@@ -165,6 +173,10 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
       if (kaeferWach(w)) return w.sprich('kaefer', T.surrt);
       break;
     case 'stiege':
+      if (kapitel(w) === 3) {
+        w.wechsle('stiege');
+        return;
+      }
       if (w.wer === 'muffin') {
         if (w.hatHeft) return w.sprich('muffin', T.zuletzt);
       } else {
@@ -297,7 +309,8 @@ export const vorzimmer: Raum = {
   grenzen: () => [22, daten.breite - 40],
 
   anDerGrenze(w, richtung) {
-    if (richtung === -1 && spaltBekannt(w)) hinaus(w);
+    if (richtung === -1 && (spaltBekannt(w) || (w.wer === 'muffin' && kapitel(w) > 1))) return hinaus(w);
+    if (richtung === 1 && kapitel(w) === 3) w.wechsle('stiege');
   },
 
   ankunft(w, von) {
@@ -308,6 +321,7 @@ export const vorzimmer: Raum = {
   },
 
   begleiter(w) {
+    if (kapitel(w) === 3) return amPendel(w);
     return aufgeteilt(w) ? null : { folgt: true };
   },
 
@@ -320,7 +334,8 @@ export const vorzimmer: Raum = {
       // Wie weit sich die Scheibe gedreht hat, sagen die Treffen.
       scheibe: w.geloest('treffen-2') ? '2' : w.geloest('treffen-1') ? '1' : '0',
     };
-    for (const [nr, haken] of HAKEN.entries()) liste[`haken-${haken}`] = w.haengt(nr) ? haken : 'leer';
+    const imMaul = getragen(w);
+    for (const [nr, haken] of HAKEN.entries()) liste[`haken-${haken}`] = w.haengt(nr) && haken !== imMaul ? haken : 'leer';
     for (const id of DREI) if (w.geloest(id)) liste[id] = 'weg';
     if (kaeferWach(w)) {
       // Er surrt vor dem Spalt hin und her.
@@ -375,13 +390,15 @@ export const vorzimmer: Raum = {
   },
 
   sprecher(w, wer) {
+    // Aus dem Garten hört man die Spatzen durch den Spalt.
+    if (wer === 'spatz' || wer === 'spatzen') return { x: w.dingDaten('spalt').x, y: w.dingDaten('spalt').y - 20 };
     if (wer !== 'kaefer') return undefined;
     const k = w.ding('kaefer')!;
     return { x: k.x, y: k.y - 8 };
   },
 
   betreten(w) {
-    if (w.geloest('lade') && !w.geloest('stab-f')) w.haltung(w.wer, 'tragen');
+    if (getragen(w)) w.haltung(w.wer, 'tragen');
     // Nach dem Neuladen geht es dort weiter, wo die Szene noch gefehlt hat.
     if (DREI.every((s) => w.geloest(s)) && !w.geloest('klangstaebe')) return drei(w);
     if (!w.gemerkt('vorzimmer-begruesst')) {
@@ -407,6 +424,7 @@ export const vorzimmer: Raum = {
     { id: 'hinunter', nr: 131, wer: 'muffin', offen: (w) => w.kann('hell'), fertig: (w) => w.gemerkt('keller-begruesst') },
     { id: 'hinaus', nr: 130, wer: 'brownie', offen: (w) => w.gemerkt('muffin-gekichert'), fertig: (w) => w.gemerkt('im-garten') },
     { id: 'f-in-die-uhr', nr: 180, wer: 'muffin', offen: (w) => w.geloest('lade'), fertig: (w) => w.geloest('stab-f') },
+    ...TREFFEN_RAETSEL,
   ],
 };
 

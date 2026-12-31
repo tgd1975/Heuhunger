@@ -237,7 +237,7 @@ export class Welt {
       ziele.push({ id: 'begleiter', art: 'jemand', x: this.figuren[this.andere].x });
     }
     // Brownie trifft sich selbst, wenn niemand neben ihr steht.
-    if (this.wer === 'brownie') ziele.push({ id: 'selbst', art: 'selbst', x: this.x, vorrang: -1 });
+    if (this.wer === 'brownie') ziele.push({ id: 'selbst', art: 'selbst', x: this.x, vorrang: this.raum.selbstZuerst?.(this) ? 2 : -1 });
     return ziele;
   }
 

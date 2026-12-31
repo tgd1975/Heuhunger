@@ -1,5 +1,6 @@
 import { neuerStand, type Stand } from '../src/welt/stand';
 import type { Paar, Wer } from '../src/welt/typen';
+import { Testspieler } from './Testspieler';
 
 /** Spielstände zum Hineinspringen: was vor einem Kapitel schon alles passiert ist. */
 
@@ -45,4 +46,13 @@ export function vorDerStiege(wer: Wer, saat = 1): Stand {
     merker: [...MERKER, ...e.merker, ...(wer === 'brownie' ? ['amt-begruesst'] : [])],
     heft: { gelernt: [...e.gelernt, 'hart'], rueck: ['zu'], woerter: [], wirkungen: [] },
   };
+}
+
+/** Ein Spieler, der mit diesem Stand weitermacht, so wie nach dem Neuladen */
+export function mit(wer: Wer, stand: Stand, aendern: (stand: Stand) => void = () => {}): Testspieler {
+  const kopie = structuredClone(stand);
+  aendern(kopie);
+  const s = new Testspieler(wer, kopie.saat, kopie);
+  s.fertig();
+  return s;
 }
