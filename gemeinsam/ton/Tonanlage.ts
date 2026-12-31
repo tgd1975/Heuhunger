@@ -1,15 +1,22 @@
 import { Geraeuschspieler } from './Geraeuschspieler';
 import { Mischpult } from './Mischpult';
 import { Musikspieler } from './Musikspieler';
+import type { Zusaetze } from './typen';
+
+/** Welches Stück gerade laufen soll. */
+export interface Wunsch {
+  name: string;
+  zusaetze: Zusaetze;
+}
 
 const TAKTGEBER_MS = 40;
 
 /** Alles, was im laufenden Spiel klingt: Kontext, Mischpult, Geräusche, Musik und der Taktgeber dazu. */
 export class Tonanlage {
   readonly geraeusche: Geraeuschspieler;
+  readonly musik: Musikspieler;
   private readonly kontext = new AudioContext();
   private readonly mischpult = new Mischpult(this.kontext);
-  private readonly musik: Musikspieler;
 
   constructor() {
     this.geraeusche = new Geraeuschspieler(this.kontext, this.mischpult.geraeusche);
@@ -27,9 +34,9 @@ export class Tonanlage {
   }
 
   /** Stellt den gewünschten Zustand her; ohne Stück oder ohne Ton schweigt die Musik. */
-  stelleEin(an: boolean, stueck: string | undefined): void {
+  stelleEin(an: boolean, wunsch: Wunsch | undefined): void {
     this.mischpult.schalte(an);
-    if (an && stueck) this.musik.starte(stueck);
+    if (an && wunsch) this.musik.starte(wunsch.name, wunsch.zusaetze);
     else this.musik.stoppe();
   }
 }
