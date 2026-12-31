@@ -58,9 +58,15 @@ export class Heft {
     for (let z = 0; z < 3; z++) for (const x of [SEITE.links, SEITE.rechts]) g.fillRect(x + 4, ORT.y + 43 + z * ZEILE.hoehe, SEITE.breite - 8, 1);
   }
 
+  /** Vorne im Heft steht die erste Seite rechts, hinten die letzte links: nie über den Falz. */
   private einzelseite(text: string): void {
-    const zeilen = brich(text, 34);
-    zeilen.forEach((zeile, i) => this.schreibe(0, 0, zeile).zentriere(160).setY(Math.round(74 - (zeilen.length * 11) / 2 + i * 11)));
+    const zeilen = brich(text, 30);
+    const seite = text === ALLGEMEIN.heft.erste ? SEITE.rechts : SEITE.links;
+    zeilen.forEach((zeile, i) =>
+      this.schreibe(0, 0, zeile)
+        .zentriere(seite + SEITE.breite / 2)
+        .setY(Math.round(74 - (zeilen.length * 11) / 2 + i * 11)),
+    );
   }
 
   private doppelseite(w: Welt, loesung: string | undefined): void {
