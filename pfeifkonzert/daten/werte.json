@@ -7,5 +7,6 @@
   "hinweise": { "fehlversuche": 2, "sekunden": 45 },
   "folgen": 40,
   "kasterl": 1.6,
-  "surren": 8
+  "surren": 8,
+  "blase": { "zeichen": 26, "zeilen": 3 }
 }

@@ -149,10 +149,17 @@ export class Welt {
     return this.geloest('heft');
   }
 
+  /** Hängt dieser Stab in der Uhr? Nach einem Treffen auch die, die die andere Figur geholt hat. */
+  haengt(nr: number): boolean {
+    if (this.geloest(STAEBE[nr])) return true;
+    // Nach dem ersten Treffen C bis G, nach dem zweiten dazu A und H.
+    return (nr < 5 && this.geloest('treffen-1')) || (nr < 7 && this.geloest('treffen-2'));
+  }
+
   /** Vor dem Vorspiel gibt es alle Töne, danach nur, was in der Uhr hängt. */
   hatTon(nr: number): boolean {
     if (!this.geloest('pfiff') && !this.gemerkt('stumm')) return true;
-    return this.geloest(STAEBE[nr]);
+    return this.haengt(nr);
   }
 
   get tonzahl(): number {

@@ -318,7 +318,7 @@ export const vorzimmer: Raum = {
       // Wie weit sich die Scheibe gedreht hat, sagen die Treffen.
       scheibe: w.geloest('treffen-2') ? '2' : w.geloest('treffen-1') ? '1' : '0',
     };
-    for (const [nr, haken] of HAKEN.entries()) liste[`haken-${haken}`] = w.geloest(STAEBE[nr]) ? haken : 'leer';
+    for (const [nr, haken] of HAKEN.entries()) liste[`haken-${haken}`] = w.haengt(nr) ? haken : 'leer';
     for (const id of DREI) if (w.geloest(id)) liste[id] = 'weg';
     if (kaeferWach(w)) {
       // Er surrt vor dem Spalt hin und her.

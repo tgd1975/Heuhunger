@@ -1,0 +1,36 @@
+{
+  "titel": "Pfeifkonzert.",
+  "einleitung": "Es ist 17:55, und zwar schon sehr lang. Hol die Töne zurück, dann gibt es Heu.",
+  "abschnitte": [
+    {
+      "titel": "So geht es",
+      "punkte": [
+        "Bleib stehen, wo etwas summt. Nach einem ganzen Durchgang steht die Melodie in deinem Pfeifheft.",
+        "Stell dich zu etwas hin und pfeif vier Töne. Die goldenen Eckerl zeigen, worauf.",
+        "Rückwärts gepfiffen tut eine Melodie das Gegenteil.",
+        "Stups alles an. Manches klingt.",
+        "Falsch pfeifen kostet nichts, und eilig hat es keiner.",
+        "Du kommst nicht weiter? Die Lösung steht im Pfeifheft unter „NUR WENN ES SEIN MUSS“.",
+        "Von vorn anfangen kannst du in der Pause."
+      ]
+    },
+    {
+      "titel": "Muffin oder Brownie?",
+      "text": ["Muffin pfeift, und die Dinge folgen. Brownie pfeift, und wer Hunger hat, hört hin. Wechseln kannst du in der Pause, beide Spielstände bleiben."]
+    },
+    {
+      "titel": "Steuerung",
+      "spalten": ["", "Tastatur", "Maus oder Finger", "Gamepad"],
+      "tasten": [
+        ["Gehen", "← und →", "hintippen", "Stick"],
+        ["Anderes Ziel", "↑ und ↓", "darauf tippen", "Stick hinauf oder hinunter"],
+        ["Stupsen", "Leertaste", "aufs Ziel mit den goldenen Eckerln tippen", "A"],
+        ["Im Gespräch weiter", "Leertaste", "irgendwohin tippen", "A"],
+        ["Pfeifen", "C D E F G A H oder 1 bis 8", "auf die Klangstäbe tippen", "Schultertaste halten, dann Steuerkreuz und Knöpfe"],
+        ["Ton zurücknehmen", "Rücktaste", "auf die vier Kasterl tippen", "B"],
+        ["Pfeifheft", "Enter", "aufs Heft tippen", "Y"],
+        ["Pause", "Esc oder P", "Pauseknopf oben rechts", "Start"]
+      ]
+    }
+  ]
+}

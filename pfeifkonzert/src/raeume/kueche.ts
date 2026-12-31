@@ -31,11 +31,15 @@ function* oma(w: Welt): Szene {
   yield schieb('oma', griff(w), Math.max(2.6, bisStill - 0.6), ['geh1', 'geh2']);
   w.setze('oma', 'griff');
   yield warte(0.8);
+  // Zurück zu den beiden am Gitter
+  w.blick = undefined;
   w.merke('stumm');
   yield warte(0.6);
   w.pose('brownie', 'stumm', 1.2);
   yield warte(1.4);
   yield* gespraech(T.stille);
+  // Beide sollen im Bild sein, wenn sie auseinanderlaufen.
+  w.blick = (unterTisch(w) + griff(w) - 30) / 2;
   yield geh('brownie', griff(w) - 30);
   yield geh('muffin', unterTisch(w));
   w.haltung('muffin', 'ducken');
