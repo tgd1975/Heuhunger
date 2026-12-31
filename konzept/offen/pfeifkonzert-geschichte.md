@@ -258,7 +258,7 @@ Dann ging sie ins Vogelhaus, setzte sich mitten in die Körndln und pfiff es sic
 
 „He“, sagte die große Krähe.
 
-Brownie war schwer. Sie war schwer wie ein Kasten, wie ein voller Einkauf, wie der Montag. Das Vogelhaus knarrte. Die Krähe nahm sie am linken Ohr und zog. Die zweite nahm die Krähe und zog. Die dritte nahm die zweite. Brownie kaute. Es waren gute Körndln, mit Sonnenblumen darunter, und sie kam eben zu den Haferflocken, als der dreifache Krähenzug abriss und rückwärts aus dem Vogelhaus flog, zack, zack, zack, und nebeneinander am Rücken im Schnee lag, sechs Beine in der Luft.
+Brownie war schwer. Sie war schwer wie ein Kasten, wie ein voller Einkauf, wie der Montag. Das Vogelhaus knarrte. Die Krähe nahm sie am linken Ohr und zog. Die zweite nahm die Krähe und zog. Die dritte nahm die zweite. Brownie kaute. Es waren gute Körndln, mit Sonnenblumen darunter, und sie kam eben zu den Haferflocken, als der dreifache Krähenzug abriss und rückwärts aus dem Vogelhaus flog, zack, zack, zack. Dann saßen sie nebeneinander am Hintern im Schnee, die Beine von sich gestreckt, und jede hatte ein weißes Hauberl auf.
 
 Die Spatzen saßen in ihrer Reihe und rührten sich nicht. Man sah, wie es in ihnen arbeitete. Aber über eine Krähe lacht man nicht. Das weiß jeder Spatz.
 
@@ -266,7 +266,7 @@ Brownie schluckte hinunter. Dann pfiff sie das Kerzenlied, diesmal richtig herum
 
 Beim Spatzen ganz links fing es an. Es war mehr ein Schnackerl. Dann kam der zweite, und dann war es wie in der Schule, wenn man auf keinen Fall lachen darf. Elf Spatzen kugelten durch den Schnee. Je länger sie lachten, desto kleiner wurden die Krähen.
 
-![Drei Krähen liegen am Rücken im Schnee, Brownie frisst, die Spatzen lachen](pfeifkonzert-bilder/garten-brownie.png)
+![Drei Krähen sitzen am Hintern im Schnee, Brownie frisst, die Spatzen lachen](pfeifkonzert-bilder/garten-brownie.png)
 
 Die große stand auf, klopfte sich ab und legte das G auf den Boden.
 
@@ -306,11 +306,11 @@ Tatsächlich standen die Asseln in Gruppen vor den beschrifteten Laden, mitten i
 
 „Ich will zum Chef“, sagte Brownie.
 
-„Schalter zwei“, sagte Schalter eins.
+„Da brauchen Sie den Antrag A 38“, sagte Schalter eins. „Schalter zwei.“
 
-„Schalter drei“, sagte Schalter zwei.
+„A 38“, sagte Schalter zwei. „Das ist der gelbe. Schalter drei.“
 
-„Waren Sie schon bei Schalter eins?“, fragte Schalter drei.
+„Den gelben gibt es nur mit Stempel“, sagte Schalter drei. „Waren Sie schon bei Schalter eins?“
 
 Brownie ging im Kreis. Nach der vierten Runde fiel ihr auf, dass es hinter den Schaltern schnarchte. Sie stellte sich auf die Hinterbeine und schaute über die Ziegel. Da lagen sie, Reihe an Reihe, die Augenschirme im Gesicht: sechzig Asseln, die den ganzen Dienst verschlafen hatten und von allem nichts wussten.
 
@@ -325,6 +325,10 @@ Die Oberassel kam selbst. Sie stützte sich auf ihren Stab und blieb vor Brownie
 „Name?“
 
 „Brownie. Ich hätt gern das A.“
+
+„A 38?“
+
+„Nur das A.“
 
 Die Oberassel zog einen Stempel aus dem Panzer, drückte ihn auf ein Formular, und auf dem Formular stand ABGELEHNT. Dabei summte sie. Es war keine schöne Melodie, sie hatte Kanten. Hart, summte die Oberassel, hart, hart, hart.
 
@@ -346,7 +350,7 @@ Im Keller sagte niemand etwas. Sechzig Asseln dachten an ihre Tische.
 
 „Gib mir das A“, sagte Brownie, „dann habt ihr Dienstschluss.“
 
-Die Oberassel suchte lange in der Lade mit den Stempeln. Der, den sie herausholte, war ganz neu. Er hatte noch das Papier um. Sie musste ihn dreimal anhauchen, bevor er etwas hergab, und dann stand da, ein wenig schief und blass vom langen Liegen: BEWILLIGT.
+Die Oberassel nahm ein neues Formular, ein gelbes, und strich neben dem A die 38 durch. Dann suchte sie lange in der Lade mit den Stempeln. Der, den sie herausholte, war ganz neu. Er hatte noch das Papier um. Sie musste ihn dreimal anhauchen, bevor er etwas hergab, und dann stand da, ein wenig schief und blass vom langen Liegen: BEWILLIGT.
 
 ![Die Oberassel bewilligt zum ersten Mal etwas](pfeifkonzert-bilder/keller-brownie.png)
 

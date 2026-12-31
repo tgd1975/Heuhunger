@@ -160,13 +160,12 @@ SCHWARZ = ((22, 20, 32), (40, 38, 54), (66, 64, 86), (98, 96, 124))
 
 
 def kraehe(pose="steht", stab=False):
-    """Nebelkrähe, schaut nach links: grauer Leib, sonst schwarz. steht, zieht (Schnabel zu), liegt"""
+    """Nebelkrähe, schaut nach links: grauer Leib, sonst schwarz. steht, zieht (Schnabel zu)"""
     im = neu(50, 40)
     d = ImageDraw.Draw(im)
-    if pose != "liegt":
-        for x in (20, 26):
-            d.line((x, 31, x - 1, 39), fill=(46, 42, 56))
-            d.line((x - 4, 39, x + 2, 39), fill=(46, 42, 56))
+    for x in (20, 26):
+        d.line((x, 31, x - 1, 39), fill=(46, 42, 56))
+        d.line((x - 4, 39, x + 2, 39), fill=(46, 42, 56))
     d.polygon([(33, 21), (47, 29), (46, 33), (41, 33), (29, 28)], fill=SCHWARZ[1], outline=SCHWARZ[0])
     d.line((35, 24, 45, 31), fill=SCHWARZ[2])
     f = Fell(50, 40)
@@ -184,22 +183,62 @@ def kraehe(pose="steht", stab=False):
     im.alpha_composite(fluegel)
     d = ImageDraw.Draw(im)
     if pose == "steht":
-        d.polygon([(8, 9), (0, 13), (8, 14)], fill=(70, 68, 84), outline=(26, 24, 36))
+        d.polygon([(8, 9), (0, 13), (8, 14)], fill=SCHNABEL, outline=(26, 24, 36))
     else:
-        d.polygon([(8, 8), (0, 10), (8, 12)], fill=(70, 68, 84), outline=(26, 24, 36))
-        d.polygon([(8, 13), (1, 15), (9, 15)], fill=(70, 68, 84), outline=(26, 24, 36))
+        d.polygon([(8, 8), (0, 10), (8, 12)], fill=SCHNABEL, outline=(26, 24, 36))
+        d.polygon([(8, 13), (1, 15), (9, 15)], fill=SCHNABEL, outline=(26, 24, 36))
     d.ellipse((10, 7, 14, 11), fill=(250, 240, 200))
-    if pose == "liegt":
-        d.line((10, 7, 14, 11), fill=TINTE)
-        d.line((14, 7, 10, 11), fill=TINTE)
-        im = im.transpose(5 - 4)  # auf den Rücken
-        d = ImageDraw.Draw(im)
-        for x in (20, 27):
-            d.line((x, 9, x - 1, 2), fill=(46, 42, 56))
-            d.line((x - 4, 1, x + 1, 2), fill=(46, 42, 56))
+    d.rectangle((10, 9, 11, 10), fill=TINTE)
+    d.line((9, 6, 14, 8), fill=SCHWARZ[0], width=2)
+    return im
+
+
+SCHNABEL = (92, 90, 108)
+
+
+def kraehe_sitzt(blick="empoert"):
+    """Auf den Hintern gefallen, die Beine von sich gestreckt, Schnee am Kopf. empoert, verdutzt, beleidigt"""
+    im = neu(50, 40)
+    d = ImageDraw.Draw(im)
+    d.polygon([(31, 30), (48, 34), (48, 38), (30, 38)], fill=SCHWARZ[1], outline=SCHWARZ[0])  # Schwanz
+    d.line((35, 34, 46, 36), fill=SCHWARZ[2])
+    f = Fell(50, 40)
+    f.ei(25, 27, 10, 11, KRAEHE, 0.35).ei(20, 18, 5.4, 5.4, SCHWARZ).ei(18, 11.5, 7.2, 7, SCHWARZ, 0.1)
+    im.alpha_composite(f.fertig(0.45))
+    f = Fell(50, 40)
+    f.ei(31.5, 26, 5.6, 9.6, SCHWARZ)  # Flügel, auf den Boden gestützt
+    fluegel = f.fertig(0.4)
+    e = ImageDraw.Draw(fluegel)
+    e.polygon([(29, 32), (36, 31), (38, 38), (33, 38)], fill=SCHWARZ[1], outline=SCHWARZ[0])
+    for a in ((30, 21, 33, 34), (34, 21, 35, 33)):
+        e.line(a, fill=SCHWARZ[2])
+    im.alpha_composite(fluegel)
+    d = ImageDraw.Draw(im)
+    bein = (58, 52, 68)
+    for x, y in ((8, 33), (11, 37)):  # Beine nach vorne, die Zehen schauen in die Höhe
+        d.line((x, y, 20, y - 1), fill=bein)
+        d.line((x, y, x - 1, y - 5), fill=bein)
+        d.line((x, y - 1, x - 3, y - 4), fill=bein)
+        d.line((x, y - 1, x + 2, y - 5), fill=bein)
+    if blick == "empoert":  # Schnabel offen
+        d.polygon([(12, 9), (3, 8), (12, 13)], fill=SCHNABEL, outline=(26, 24, 36))
+        d.polygon([(12, 14), (6, 17), (14, 16)], fill=SCHNABEL, outline=(26, 24, 36))
     else:
-        d.rectangle((10, 9, 11, 10), fill=TINTE)
-        d.line((9, 6, 14, 8), fill=SCHWARZ[0], width=2)
+        d.polygon([(12, 10), (4, 14), (12, 15)], fill=SCHNABEL, outline=(26, 24, 36))
+    d.ellipse((13, 7, 18, 12), fill=(250, 240, 200))
+    if blick == "verdutzt":  # schaut hinauf, von wo es gekommen ist
+        d.rectangle((14, 8, 15, 9), fill=TINTE)
+    elif blick == "empoert":
+        d.rectangle((14, 9, 15, 10), fill=TINTE)
+        d.line((12, 6, 18, 8), fill=SCHWARZ[0], width=2)
+    else:  # Lid halb zu
+        d.rectangle((13, 10, 14, 11), fill=TINTE)
+        d.rectangle((13, 7, 18, 9), fill=SCHWARZ[2])
+        d.line((13, 9, 18, 9), fill=SCHWARZ[0])
+    schnee = ((236, 244, 255), (186, 204, 240))
+    d.polygon([(14, 5), (17, 2), (21, 2), (25, 6), (23, 7), (19, 5), (16, 6)], fill=schnee[0], outline=schnee[1])
+    d.line((17, 3, 21, 3), fill=(255, 255, 255))
+    d.rectangle((26, 16, 29, 17), fill=schnee[0])
     return im
 
 

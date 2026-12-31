@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 import figuren
 from figuren import C, POSE, spine
 from mittel import B, BAYER, CREME, GOLD, H, SPIEGEL, TINTE, TOENE, beleuchte, blase, breite, dunkler, klangstab, misch, neu, note, rausch, schatten, schreibe, setze, umrande, verlauf
-from leute import assel, bilch, frau_masche, gugelhupf_vorne, held, kraehe, laterne, magierhut, marienkaefer, nusshelm, oberassel, spatz
+from leute import assel, bilch, frau_masche, gugelhupf_vorne, held, kraehe, kraehe_sitzt, laterne, magierhut, marienkaefer, nusshelm, oberassel, spatz
 from haus import flocken
 
 
@@ -214,7 +214,7 @@ def titel():
     schreibe(im, 62, 157, "MUFFIN, MAGIER", (182, 196, 255), mitte=True)
     schreibe(im, 62, 168, "AUF IHN HÖRT JEDE LADE.", CREME, mitte=True)
     schreibe(im, 254, 157, "BROWNIE, KRIEGERIN", (255, 190, 140), mitte=True)
-    schreibe(im, 254, 168, "AUF SIE HÖRT JEDE KRÄHE.", CREME, mitte=True)
+    schreibe(im, 254, 168, "AUF SIE HÖREN ALLE.", CREME, mitte=True)
     return im
 
 
@@ -247,7 +247,7 @@ def leute():
     reihen = (
         (62, ((held("muffin"), 36, "MUFFIN"), (held("brownie"), 100, "BROWNIE"), (bilch("laterne"), 164, "DER BILCH"), (bilch("schlaeft"), 220, "ENDLICH"), (None, 284, "DER GUGELHUPF"))),
         (126, ((frau_masche(), 40, "FRAU MASCHE"), (oberassel(), 104, "DIE OBERASSEL"), (assel(), 156, "ASSEL"), (marienkaefer(), 202, "MARIENKÄFER"), (None, 274, "WIEDER DA"))),
-        (190, ((kraehe(stab=True), 40, "NEBELKRÄHE"), (kraehe("liegt"), 104, "DIESELBE, SPÄTER"), (spatz(), 156, "SPATZ"), (spatz(True), 204, "SPATZ, SPÄTER"), (None, 274, "NOCH STILL"))),
+        (190, ((kraehe(stab=True), 40, "NEBELKRÄHE"), (kraehe_sitzt(), 104, "DIESELBE, SPÄTER"), (spatz(), 156, "SPATZ"), (spatz(True), 204, "SPATZ, SPÄTER"), (None, 274, "NOCH STILL"))),
     )
     for y, reihe in reihen:
         for bild, x, name in reihe:

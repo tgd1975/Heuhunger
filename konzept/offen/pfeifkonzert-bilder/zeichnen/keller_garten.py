@@ -3,7 +3,7 @@ import math
 import random
 from PIL import ImageDraw
 from mittel import B, CREME, GOLD, H, TINTE, beleuchte, blase, dunkler, klangstab, leiste, misch, neu, note, rausch, schreibe, setze, umrande, verlauf
-from leute import assel, bilch, held, kraehe, oberassel, spatz
+from leute import assel, bilch, held, kraehe, kraehe_sitzt, oberassel, spatz
 from haus import KALT, WARM, flocke, flocken
 from hatschi_keller import steinmauer
 
@@ -28,6 +28,9 @@ def zettel(im, kasten, anzahl, saat, frei=()):
         d.polygon([(x, y), (x + 8, y + s), (x + 8, y + s + 7), (x, y + 7)], fill=f, outline=dunkler(f, 0.62))
         for k in (2, 4):
             d.line((x + 2, y + k + s // 3, x + 6, y + k + s * 2 // 3), fill=dunkler(f, 0.72))
+
+
+GELB = (244, 216, 124)
 
 
 def amt(lampen, umgebung=(0.36, 0.36, 0.54), beschriftet=False):
@@ -96,6 +99,9 @@ def keller():
     d.rectangle((172, 76, 172 + b, 87), fill=CREME, outline=TINTE)
     schreibe(im, 172 + b // 2 + 1, 80, "PARTEIENVERKEHR BIS 17:50", (150, 46, 52), mitte=True)
     zettel(im, (84, 4, 312, 74), 24, 12, ((gx - 8, gy - 12, gx + 24, gy + 14), (110, 72, 172, 92), (172, 64, 282, 90), (274, 66, 320, 104)))
+    d.polygon([(12, 20), (36, 16), (38, 32), (14, 36)], fill=GELB, outline=dunkler(GELB, 0.5))  # das sehr alte in Gelb
+    schreibe(im, 17, 21, "A 38", (92, 66, 48))
+    d.line((18, 31, 33, 29), fill=dunkler(GELB, 0.66))
     # der Aktenberg schwebt
     for i in range(9):
         f, y = FARBEN[i % 4], 104 - i * 8
@@ -123,11 +129,13 @@ def keller_brownie():
     setze(im, oberassel(), 212, 108)
     # das Formular
     d = ImageDraw.Draw(im)
-    d.polygon([(118, 18), (196, 12), (200, 48), (122, 54)], fill=CREME, outline=TINTE)
+    d.polygon([(118, 18), (196, 12), (200, 48), (122, 54)], fill=GELB, outline=TINTE)
     for y in (0, 5):
-        d.line((126, 24 + y, 172 - y * 3, 20 + y), fill=(176, 160, 150))
-    d.polygon([(180, 49), (190, 48), (212, 64)], fill=CREME, outline=TINTE)
-    d.line((181, 48, 189, 47), fill=CREME)
+        d.line((126, 24 + y, 162 - y * 3, 21 + y), fill=dunkler(GELB, 0.66))
+    d.polygon([(180, 49), (190, 48), (212, 64)], fill=GELB, outline=TINTE)
+    d.line((181, 48, 189, 47), fill=GELB)
+    schreibe(im, 173, 18, "A 38", TINTE)
+    d.line((179, 22, 191, 19), fill=(188, 52, 56))
     blatt = neu(66, 17)
     e = ImageDraw.Draw(blatt)
     e.rectangle((0, 0, 65, 16), outline=(188, 52, 56))
@@ -228,9 +236,9 @@ def garten_brownie():
     d = ImageDraw.Draw(im)
     for x, y in ((92, 98), (95, 102), (90, 94)):
         d.point((x, y), fill=(246, 226, 170))
-    for i, x in enumerate((142, 184, 226)):
-        d.ellipse((x - 22, 138, x + 22, 147), fill=(134, 156, 210))
-        setze(im, kraehe("liegt").crop((0, 0, 50, 34)), x, 146)
+    for x, blick in ((142, "empoert"), (184, "verdutzt"), (226, "beleidigt")):
+        d.ellipse((x - 24, 138, x + 23, 148), fill=(134, 156, 210))
+        setze(im, kraehe_sitzt(blick), x, 146)
     im.alpha_composite(klangstab("G", 22).rotate(74, expand=True), (252, 134))
     for i, x in enumerate((8, 24, 42)):
         setze(im, spatz(True), x, 141 + (i % 2) * 5, spiegeln=True, schattig=12)

@@ -26,7 +26,7 @@ Nur die Mechanik. Geschichte, Namen und Melodien sind unsere.
 | Die Melodien sind jedes Mal andere | Auch, bis auf drei besondere (siehe „Drei Wörter“) |
 | Man kann nicht sterben und nichts verbauen | Auch. Falsch gepfiffen gibt einen Spruch, sonst nichts |
 | Gesprochen wird, ohne dass man Sätze auswählt | Auch. Gespräche laufen von selbst, gelöst wird mit Pfeifen |
-| Das Buch zum Mitschreiben | Das Pfeifheft vom alten Gugelhupf |
+| Das Buch zum Mitschreiben | Das Pfeifheft vom alten Gugelhupf. Neben jeder Melodie zeigt ein kleines Bild, was sie bei der eigenen Figur schon bewirkt hat |
 
 Eine Melodie verwendet nur Töne, die man beim Lernen schon hat, und klingt rückwärts immer anders als vorwärts.
 
@@ -50,7 +50,7 @@ Man wählt am Anfang eine Figur und bleibt dabei. Beide pfeifen dieselben Melodi
 So spielt sich dasselbe Haus zweimal anders. Bei der Auswahl steht:
 
 > MUFFIN, MAGIER: AUF IHN HÖRT JEDE LADE. LEUTE EHER NICHT.
-> BROWNIE, KRIEGERIN: AUF SIE HÖRT JEDE KRÄHE. SPÄTESTENS BEIM ZWEITEN PFIFF.
+> BROWNIE, KRIEGERIN: AUF SIE HÖREN ALLE. MANCHE WISSEN ES NUR NOCH NICHT.
 
 Woran man sie erkennt: Muffin trägt einen spitzen Hut aus blauem Geschenkpapier. Er setzt ihn in der Küche auf, weil ein Hut ein Dach ist, das mitgeht. Brownie fällt dabei eine halbe Nussschale auf den Kopf, und sie behält sie als Helm.
 
@@ -134,7 +134,9 @@ Die erste Melodie können beide von Geburt an, es ist der Kühlschrankpfiff: **A
 - **Muffin** pfeift damit die Kellertür auf. Es zieht, und der Staub mit den Spuren fängt zu wandern an. Also schnell hinein und rückwärts: **ZU**.
 - **Brownie** weckt damit einen Marienkäfer, der im Fensterrahmen überwintert. Er zeigt ihr den Spalt in den Garten und ist grantig, weil er bis April schlafen wollte. Also rückwärts: **ZU**, und er schläft weiter. Dass jemand nur schlafen will, kommt am Dachboden wieder.
 
-**HELL** lernen beide in der Küche, von der stehenden Flamme.
+**HELL** lernen beide in der Küche, von der stehenden Flamme, und probieren es gleich aus. Bei Muffin geht die Lampe über der Abwasch an. Bei Brownie muss Muffin kichern und weiß nicht, warum. Das braucht sie später bei den Spatzen.
+
+> MUFFIN: HIHI. ... DAS WAR ICH NICHT.
 
 ## Kapitel 1
 
@@ -166,7 +168,7 @@ Der Schnee hängt in der Luft, jede Flocke auf ihrem Platz. Im Vogelhaus sitzen 
 > BROWNIE: DIE NEUE!
 
 1. Brownie schaut **FINSTER**. Zwei Krähen rücken weg, die große nicht.
-2. Ein Spatz summt beim Hüpfen **LEICHT**. Rückwärts macht Brownie sich selbst **SCHWER** und setzt sich mitten ins Vogelhaus. Drei Krähen ziehen an ihr, sie frisst inzwischen. Dann rutschen alle drei aus und liegen am Rücken im Schnee.
+2. Ein Spatz summt beim Hüpfen **LEICHT**. Rückwärts macht Brownie sich selbst **SCHWER** und setzt sich mitten ins Vogelhaus. Drei Krähen ziehen an ihr, sie frisst inzwischen. Dann rutschen alle drei aus und sitzen am Hintern im Schnee, jede mit einem weißen Hauberl.
 3. Die Spatzen trauen sich nicht zu lachen. Bei **HELL** schon. Vor jemandem, über den alle lachen, fürchtet sich keiner mehr, und die große Krähe rückt das G heraus.
 
 Ab jetzt kassieren die Spatzen. Ganz oben am Haus, an der Dachrinne, sieht Brownie noch einen Stab, eingefroren in einem Eiszapfen. Zu hoch zum Hineinbeißen. Sie hat es probiert.
@@ -211,11 +213,16 @@ Es ist hell, alle Laden sind zu und sauber beschriftet. Die Asseln sind verzweif
 > BROWNIE: UND?
 > ASSEL: WIR FINDEN NICHTS MEHR.
 
-Das **A** ist der Amtsstab der Oberassel. Schalter 1 schickt Brownie zu Schalter 2, der zu 3, der zu 1.
+Das **A** ist der Amtsstab der Oberassel. Schalter 1 schickt Brownie zu Schalter 2, der zu 3, der zu 1:
+
+> BROWNIE: ICH WILL ZUM CHEF.
+> SCHALTER 1: DA BRAUCHEN SIE DEN ANTRAG A 38. SCHALTER 2.
+> SCHALTER 2: A 38. DAS IST DER GELBE. SCHALTER 3.
+> SCHALTER 3: DEN GELBEN GIBT ES NUR MIT STEMPEL. WAREN SIE SCHON BEI SCHALTER 1?
 
 1. Sie pfeift **AUF**: Hinter den Schaltern stehen sechzig Asseln auf, die den ganzen Dienst verschlafen haben. Die Runde ist zu Ende, die Oberassel kommt selbst.
 2. Die stempelt ABGELEHNT und summt dabei **HART**. Rückwärts wird sie **WEICH**, und zum ersten Mal hört sie jemandem zu.
-3. Brownie fragt sie, wann hier Dienstschluss ist.
+3. Brownie fragt sie, wann hier Dienstschluss ist. Den Antrag bekommt sie dann doch noch: Auf dem gelben Formular ist neben dem A die 38 durchgestrichen.
 
 > OBERASSEL: UM 18:00.
 > BROWNIE: UND WIE SPÄT IST ES?
@@ -283,6 +290,8 @@ Der achte Stab hängt. Jetzt pfeift man einmal alle acht Töne hinauf, von C bis
 
 Aber die Uhr wird gleich sechsmal schlagen, und oben schläft jemand.
 
+> FRAU MASCHE: SECHS GONGS HAT SIE NOCH DRIN. UND OBEN SCHLÄFT WER.
+
 - **Muffin** pfeift der Uhr **LEISE**. Sie schlägt so zart, dass man es eher sieht als hört. So macht sie es ab jetzt jede Nacht.
 - **Brownie** steht mit der Laterne vor der Dachbodentür. Die Uhr dröhnt. „WER HAT DIENST?“, murmelt es drinnen. „ICH.“ „GUT.“ Er schläft weiter. Aber jetzt jubelt das ganze Haus: die Krähen, die Spatzen, sechzig Asseln auf der Stiege. Und ausgerechnet Brownie pfeift **LEISE**.
 
@@ -307,9 +316,56 @@ In der [Erzählung](pfeifkonzert-geschichte.md) gehen beide auf den Dachboden, u
 C, D, E, F, G, A und H sind Buchstaben, also kann man mit ihnen schreiben. Drei Melodien sind deshalb immer gleich, und niemand pfeift sie vor:
 
 - **CAFE** auf der Stiege zeigt den Trick, mit einem leichten Rätsel.
-- **DACH** und **CHEF** am Dachboden muss man selbst finden. Beide brauchen das H, vorher gehen sie sich nicht aus. Damit man draufkommt, sagt Muffin an jedem Ort einmal DACH und Brownie einmal CHEF. Wer hängen bleibt, bekommt es von der Figur immer deutlicher gesagt.
+- **DACH** und **CHEF** am Dachboden muss man selbst finden. Beide brauchen das H, vorher gehen sie sich nicht aus. Damit man draufkommt, sagt Muffin an jedem Ort einmal DACH und Brownie einmal CHEF (siehe „Kommt man drauf?“).
 
 Gewürfelt werden diese Wörter nie, sonst wäre die Überraschung weg. Wer auf eigene Faust **HAHA**, **AFFE** oder **GAGA** pfeift, soll auch etwas davon haben.
+
+## Kommt man drauf?
+
+In der Erzählung reicht eine Andeutung. Im Spiel braucht jedes Rätsel eine Spur, sonst bleibt man hängen. Die Tabelle folgt dem Skill `schwierigkeit`: Links steht, woher man das Nötige kennt, dann, was man am Ort sieht und hört, ganz rechts, was die Figur sagt, wenn man nach zwei Fehlversuchen oder 45 Sekunden nicht weiter ist (Startwerte). Danach wird es noch zweimal deutlicher, bis zur Lösung.
+
+| Wer, wo | Zu tun | Schon gelernt | Spuren am Ort | Wer hängt, hört |
+|---|---|---|---|---|
+| Beide, Vorzimmer | Klangstäbe anstupsen | – | Drei Stäbe blinken im grauen Bild, sonst nichts | „DAS GLÄNZT JA.“ |
+| Beide, Vorzimmer | **AUF**, dann **ZU** | Den Kühlschrankpfiff pfeift man gleich am Anfang selbst, danach steht er im Heft | Bei Muffin zieht es, der Staub wandert. Bei Brownie schimpft der Käfer: „ICH WILL SCHLAFEN!“ | „WIE WAR DAS MIT DEM RÜCKWÄRTS?“ |
+| Muffin, Keller | **HELL** | Kerze in der Küche | Ganz finsteres Bild, nur eine Glühbirne spiegelt ein bisserl | „HABEN DIE KEIN LICHT?“ |
+| Muffin, Keller | **LEICHT** auf den Aktenberg | Die Assel summt es beim Schleppen | Der Berg steht vor den Laden, die Assel kommt nicht weiter | „DIE SINGT SICH DAS LEICHT.“ |
+| Muffin, Keller | An die Laden klopfen | Klangstäbe klingen, wenn man sie anstupst | Beim Schweben streift ein Blatt die Wand. Eine Lade klingt und wackelt, und das tut sie ab jetzt bei jeder Berührung | „DA HAT WAS GEKLUNGEN.“ |
+| Brownie, Garten | **FINSTER** auf die Krähen | HELL von der Kerze, rückwärts | Krähe: „DU SCHAUST ZU FREUNDLICH.“ | „ICH KANN AUCH ANDERS SCHAUEN.“ |
+| Brownie, Garten | Sich selbst **SCHWER** machen | Der Spatz summt LEICHT | Die Krähen heben sie aus dem Vogelhaus: „DIE IST JA GANZ LEICHT.“ | „MICH HEBT KEINER MEHR HINAUS!“ |
+| Brownie, Garten | **HELL** auf die Spatzen | In der Küche hat Muffin davon kichern müssen, das Bild dazu steht im Heft | Ein Spatz prustet und hält sich schnell den Schnabel zu: „ÜBER EINE KRÄHE LACHT MAN NICHT. PFEIF JETZT NUR JA NICHTS LUSTIGES!“ | „DIE PLATZEN GLEICH.“ |
+| Muffin, Garten | **HART** auf die Flocken | Das Eis summt es | Unterm Eiszapfen hängt eine gefrorene Flocke, die klirrt und trägt. Die anderen geben nach | „EINE HÄLT. DIE ANDEREN NICHT.“ |
+| Muffin, Garten | **WEICH** auf den Eiszapfen | HART, rückwärts | Das H steckt sichtbar im Eis | „GATSCH WÄR MIR LIEBER.“ |
+| Brownie, Keller | **AUF** auf die Asseln | Vom Anfang | Hinter den Schaltern steigen Zs auf, es schnarcht | „DA SCHLÄFT WER IM DIENST.“ |
+| Brownie, Keller | **WEICH** auf die Oberassel | Sie summt HART beim Stempeln | Jeder Stempel sagt ABGELEHNT und summt es noch einmal | „DAS LIED HAT EINE RÜCKSEITE.“ |
+| Beide, Stiege | **C-A-F-E** | Buchstaben auf den Klangstäben | Dieselben Buchstaben auf den Stufen. „KLEINE TISCHERL. WARMES LICHT.“ | „WIE SCHREIBT MAN CAFE?“ |
+| Beide, Dachboden | **FINSTER, ZU, WEICH** | Alles schon verwendet | Der Bilch blinzelt ins Licht, die Luke klappert, das Nest knarrt | „BEI DEM LICHT KÖNNT ICH AUCH NICHT.“ |
+| Muffin, Dachboden | **D-A-C-H** | CAFE, dazu Muffins Lieblingswort | „ÜBER MIR IST SO VIEL LUFT.“ Koffer und Zelt wackeln, wenn man vorbeigeht | „DEN SATZ KENN ICH. DER IST VON MIR.“ |
+| Brownie, Dachboden | **C-H-E-F** | CAFE, dazu Brownies Lieblingsfrage | „ABLÖSEN KANN MICH NUR DER CHEF.“ | „NACH DEM FRAG ICH SCHON DEN GANZEN TAG.“ |
+| Muffin, Schluss | **LEISE** auf die Uhr | Frau Masches Fäden | Frau Masche: „SECHS GONGS HAT SIE NOCH DRIN. UND OBEN SCHLÄFT WER.“ | „GANZ LAUT IST SIE. UND RÜCKWÄRTS?“ |
+| Brownie, Schluss | **LEISE** auf alle | Frau Masches Fäden | Alle jubeln, hinter der Tür hört das Schnarchen auf | „PSST! ALLE!“ |
+
+**Falsch, aber naheliegend.** Diese Versuche bekommen eine eigene Antwort, damit man nicht glaubt, man hätte sich vertippt:
+
+| Versuch | Was passiert |
+|---|---|
+| AUF an der ganzen Ladenwand | Der Schneesturm aus Formularen |
+| AUF auf die Krähen im Schnee | „AUFSTEHEN? ICH SITZ GRAD SO GUT.“ |
+| LEICHT auf die Krähen | Sie heben kurz ab und sitzen wieder. „NOCH EINMAL!“ |
+| Der großen Krähe das G einfach wegnehmen | „GEHÖRT UNS.“ |
+| SCHWER oder ZU auf die Uhr, damit sie nicht schlägt | „DIE IST LANG GENUG GESTANDEN.“ |
+| Auf der Stiege C-D-E-F, der Reihe nach | „DAS IST DIE STIEGE. DIE HAB ICH SCHON.“ |
+| Für das Café ein K suchen | „EIN K HAB ICH NICHT. ES GEHT AUCH OHNE.“ |
+
+**Die Lieblingswörter** müssen wirklich überall fallen, sonst sind DACH und CHEF am Schluss geraten:
+
+| | Muffin sagt DACH | Brownie sagt CHEF |
+|---|---|---|
+| Küche | „ICH SCHAU AUS WIE JEMAND MIT DACH.“ | „ICH SCHAU AUS WIE DER CHEF.“ |
+| Vorzimmer | „DA IST EWIG KEIN DACH.“ | Vor dem Gugelhupf: „IST DER DER CHEF?“ |
+| Keller | „EINE DECKE IST AUCH EIN DACH, NUR DICKER.“ | „ICH WILL ZUM CHEF.“ |
+| Garten | Auf jeder Flocke: „DACH. DACH. DACH.“ | „WER IST DA DER CHEF?“ |
+| Stiege | „UNTER DER STIEGE WÄR EIN DACH.“ | „UND WER IST HIER DER CHEF?“ |
 
 ## So könnte es ausschauen
 
@@ -337,7 +393,7 @@ Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, 
 
 ## Entscheidungen
 
-Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung und Zahlen, dazu das Urteil über die Bilder.
+Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steuerung und Zahlen, wie schwer es sein soll und ob die Hinweise von selbst kommen, dazu das Urteil über die Bilder.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -346,3 +402,4 @@ Entschieden am 2026-12-31. Offen ist, was der Entwurf noch nicht behandelt: Steu
 | E-3 (Figuren) | Wie unterscheiden sich die beiden? | **Wie Krieger und Magier. Man wählt am Anfang eine Figur, und das Abenteuer wird dadurch ein anderes**, statt beide dabeizuhaben und zu wechseln |
 | E-4 (Titel) | Wie heißt es? | **Pfeifkonzert**, statt „Fünf vor sechs“ oder „Auf dem letzten Loch“ |
 | E-5 (Ton) | Darf es ein bisserl traurig sein? Der Gugelhupf kommt nicht wieder, und der Bilch hat auf ihn gewartet | **Ja**, aber niemand spricht es aus |
+| E-6 (Amt) | Eine Verbeugung vor dem „Haus, das Verrückte macht“ aus Asterix? | **Ja, etwas wie „Antrag A 38“.** Beiläufig: Gelbes Formular, und Brownie will nur das A. Asterix wird im Spiel nicht genannt |
