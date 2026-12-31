@@ -262,6 +262,33 @@ function pfeifeAlle(w: Welt, zauber: Zauber): Antwort {
 
 const PENDEL = ['links', 'mitte', 'rechts', 'mitte'];
 
+/** Das hohe C ist unterwegs zur Uhr. */
+const unterwegs = (w: Welt): boolean => w.geloest('stab-c2') && !gehaengt(w);
+
+/** Brownie leuchtet sich dabei mit der Laterne. */
+function laterne(w: Welt, liste: Record<string, Dingstand>): void {
+  if (muffin(w) || !w.geloest('stab-c2') || w.geloest('schluss')) return;
+  const f = w.figuren.brownie;
+  liste.laterne = { zustand: 'getragen', x: Math.round(f.x + f.blick * 13), y: Math.round(w.fuss('brownie') - 1) };
+}
+
+/** Die Stiege hinunter, mit dem letzten Stab im Maul */
+export function mitLetztemStab(haus: Raum): Raum {
+  return {
+    ...haus,
+    daten: { ...haus.daten, dinge: { ...haus.daten.dinge, laterne: S.dinge.laterne } },
+    dinge(w) {
+      const liste: Record<string, Dingstand> = { ...haus.dinge(w) };
+      laterne(w, liste);
+      return liste;
+    },
+    betreten(w, von) {
+      if (unterwegs(w)) w.haltung(w.wer, 'tragen');
+      return haus.betreten?.(w, von);
+    },
+  };
+}
+
 export function mitSchluss(haus: Raum): Raum {
   const daten: Raumdaten = { ...haus.daten, dinge: { ...haus.daten.dinge, ...S.dinge } };
   return {
@@ -311,10 +338,7 @@ export function mitSchluss(haus: Raum): Raum {
         liste.pendel = w.geloest('pfeifkonzert') ? PENDEL[Math.floor(w.t / 30) % PENDEL.length] : 'mitte';
         if (!w.geloest('leise')) liste.masche = w.t % 90 < 45 ? 'strickt1' : 'strickt2';
       }
-      if (!muffin(w) && w.geloest('stab-c2') && !w.geloest('schluss')) {
-        const f = w.figuren.brownie;
-        liste.laterne = { zustand: 'getragen', x: Math.round(f.x + f.blick * 13), y: Math.round(w.fuss('brownie') - 1) };
-      }
+      laterne(w, liste);
       if (!muffin(w) && wartet(w)) {
         for (const [i, name] of JUBEL.entries()) {
           liste[name] = { zustand: JUBELSTAND[name], y: S.dinge[name].y - (Math.floor(w.t / 9 + i * 2) % 3 === 0 ? 2 : 0) };
@@ -374,7 +398,7 @@ export function mitSchluss(haus: Raum): Raum {
 
     betreten(w, von) {
       // Er trägt ihn noch im Maul.
-      if (w.geloest('stab-c2') && !gehaengt(w)) w.haltung(w.wer, 'tragen');
+      if (unterwegs(w)) w.haltung(w.wer, 'tragen');
       return haus.betreten?.(w, von);
     },
 
@@ -466,7 +490,11 @@ export const feierabend: Raum = {
   grenzen: () => [40, 130],
   begleiter: (w) => ({ x: PLATZ[w.andere], blick: w.andere === 'muffin' ? 1 : -1, pose: 'fressen' }),
   ziele: () => [{ id: 'heu', art: 'ding', x: 62, weit: 30, dinge: ['gehege'], vorrang: 1 }],
-  stupse: (_w, ziel) => (ziel.id === 'heu' ? gespraech(T.heu) : undefined),
+  stupse(w, ziel) {
+    if (ziel.id === 'heu') return gespraech(T.heu);
+    w.pose(w.andere, 'lachen', 0.8);
+    w.klang('kichern');
+  },
   betreten(w) {
     w.figur.blick = w.wer === 'muffin' ? 1 : -1;
     w.haltung(w.wer, 'fressen');

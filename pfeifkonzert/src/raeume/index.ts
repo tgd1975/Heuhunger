@@ -4,7 +4,7 @@ import { keller } from './keller';
 import { kellerBrownie } from './keller-brownie';
 import { kueche } from './kueche';
 import { maiRaum } from './mai';
-import { bilder, feierabend, mitSchluss } from './schluss';
+import { bilder, feierabend, mitLetztemStab, mitSchluss } from './schluss';
 import { stiege } from './stiege';
 import type { Raum } from './typen';
 import { vorzimmer } from './vorzimmer';
@@ -17,7 +17,7 @@ const VERZEICHNIS: { raum: Raum; wer?: Wer }[] = [
   { raum: mitSchluss(vorzimmer) },
   { raum: keller, wer: 'muffin' },
   { raum: kellerBrownie, wer: 'brownie' },
-  { raum: stiege },
+  { raum: mitLetztemStab(stiege) },
   { raum: dachboden },
   // Am Schluss: die stummen Bilder, der Feierabend danach und IM MAI
   ...bilder.map((raum) => ({ raum })),

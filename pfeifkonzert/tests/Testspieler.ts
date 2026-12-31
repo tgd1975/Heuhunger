@@ -41,10 +41,11 @@ export class Testspieler {
     for (let i = 0; i < s * 60; i++) this.tu();
   }
 
-  /** Gespräche weiterdrücken und Szenen abwarten */
+  /** Gespräche weiterdrücken, leuchtende Stäbe pfeifen und Szenen abwarten */
   fertig(): void {
     for (let i = 0; i < 60 * 120; i++) {
-      if (this.welt.wartetAufWeiter) this.tu({ weiter: true });
+      if (this.welt.erwartet !== undefined) this.tu({ ton: this.welt.erwartet });
+      else if (this.welt.wartetAufWeiter) this.tu({ weiter: true });
       else if (this.welt.laeuftSzene) this.tu();
       else return;
     }
@@ -234,5 +235,39 @@ export class Testspieler {
   stiege(): void {
     this.geh(this.welt.dingDaten('masche').x);
     this.tippe([...'CAFE'].map((b) => BUCHSTABEN.indexOf(b)));
+  }
+
+  aufDenDachboden(): void {
+    this.stupse('tuer');
+  }
+
+  muffinDachboden(): void {
+    this.dreiHandgriffe([['laterne', 'finster'], ['luke', 'zu'], ['nest', 'weich']], 'DACH');
+  }
+
+  brownieDachboden(): void {
+    this.dreiHandgriffe([['bilch', 'finster'], ['bilch', 'zu'], ['bilch', 'weich']], 'CHEF');
+  }
+
+  /** Mit dem hohen C die Stiege hinunter, den Stab in die Uhr und durchs Konzert: Die Uhr wartet auf LEISE. */
+  zurUhr(): void {
+    // Solange die Sterne noch da sind, bleibt man oben.
+    for (let i = 0; i < 60 * 60 && !this.welt.gemerkt('sterne-weg'); i++) this.tu();
+    this.stupse('tuer');
+    this.stupse('hinunter');
+    this.stupse('uhr');
+  }
+
+  letzteStille(): void {
+    if (this.wer === 'muffin') this.waehle('uhr');
+    this.pfeife('leise');
+  }
+
+  private dreiHandgriffe(griffe: [string, Zauber][], wort: string): void {
+    for (const [ziel, zauber] of griffe) {
+      this.waehle(ziel);
+      this.pfeife(zauber);
+    }
+    this.tippe([...wort].map((b) => BUCHSTABEN.indexOf(b)));
   }
 }

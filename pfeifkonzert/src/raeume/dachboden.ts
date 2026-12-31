@@ -220,7 +220,8 @@ function* zehenspitzen(w: Welt): Szene {
 
 /** Hinaus auf die Stiege. Solange die Sterne noch da sind, bleibt man. */
 function hinaus(w: Welt): Szene | void {
-  if (sterneLaufen(w)) return;
+  // Ohne Worte: Man setzt sich und schaut zu.
+  if (sterneLaufen(w)) return void w.pose(w.wer, 'sitzen', 1.5);
   if (schlaeft(w) && !w.gemerkt('zehenspitzen')) return zehenspitzen(w);
   w.wechsle('stiege');
 }

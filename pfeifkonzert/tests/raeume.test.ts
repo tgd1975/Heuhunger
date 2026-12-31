@@ -9,6 +9,7 @@ import { BUCHSTABEN, erkenne, paarVon, RUECKSEITE, toeneVon, VERBOTEN, wuerfle }
 import type { Stand } from '../src/welt/stand';
 import type { Ereignis, Wer, Zauber } from '../src/welt/typen';
 import { brich } from '../src/welt/zeilen';
+import { vorDerStiege } from './staende';
 import { Testspieler } from './Testspieler';
 
 const ZAUBER: Zauber[] = ['auf', 'zu', 'hell', 'finster', 'leicht', 'schwer', 'hart', 'weich', 'laut', 'leise'];
@@ -22,6 +23,12 @@ const WEGE: Record<Wer, Schritt[]> = {
   brownie: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'brownieKaeferAuf', 'brownieKaeferZu', 'brownieNachDemKaefer'],
 };
 
+/** Kapitel 3 und Schluss, ab einem gesetzten Stand am Fuß der Stiege */
+const AB_DER_STIEGE: Record<Wer, Schritt[]> = {
+  muffin: ['stiege', 'aufDenDachboden', 'muffinDachboden', 'zurUhr', 'letzteStille'],
+  brownie: ['stiege', 'aufDenDachboden', 'brownieDachboden', 'zurUhr', 'letzteStille'],
+};
+
 const tu = (s: Testspieler, schritt: Schritt): void => (s[schritt] as () => void).call(s);
 
 /** Ein Spiel, das bei diesem Stand aufgemacht wird */
@@ -31,14 +38,19 @@ function ausStand(wer: Wer, stand: Stand): Testspieler {
   return s;
 }
 
-/** Der Spielstand nach jedem Schritt des Wegs */
-function staende(wer: Wer): { nach: Schritt; stand: Stand }[] {
-  const s = new Testspieler(wer);
-  return WEGE[wer].map((nach) => {
+/** Der Spielstand nach jedem Schritt eines Wegs */
+function entlang(s: Testspieler, weg: Schritt[]): { nach: Schritt; stand: Stand }[] {
+  return weg.map((nach) => {
     tu(s, nach);
     return { nach, stand: structuredClone(s.gespeichert!) };
   });
 }
+
+/** Alle Stände beider Wege */
+const staende = (wer: Wer): { nach: Schritt; stand: Stand }[] => [
+  ...entlang(new Testspieler(wer), WEGE[wer]),
+  ...entlang(ausStand(wer, vorDerStiege(wer)), AB_DER_STIEGE[wer]),
+];
 
 /** Alle Ziele eines Raums und eine Stelle, von der aus man jedes erreicht */
 function zieleImRaum(s: Testspieler): Map<string, number> {
@@ -256,15 +268,21 @@ describe('Wer lange stehen bleibt', () => {
 describe('Neuladen', () => {
   for (const wer of ['muffin', 'brownie'] as const) {
     it(`nach jedem Schritt führt zum selben Stand (${wer})`, () => {
-      const am = staende(wer).at(-1)!.stand;
-      const s = new Testspieler(wer);
-      for (const schritt of WEGE[wer]) {
-        tu(s, schritt);
-        s.neuLaden();
+      const wege: [() => Testspieler, Schritt[]][] = [
+        [() => new Testspieler(wer), WEGE[wer]],
+        [() => ausStand(wer, vorDerStiege(wer)), AB_DER_STIEGE[wer]],
+      ];
+      for (const [anfang, weg] of wege) {
+        const am = entlang(anfang(), weg).at(-1)!.stand;
+        const s = anfang();
+        for (const schritt of weg) {
+          tu(s, schritt);
+          s.neuLaden();
+        }
+        const neu = s.gespeichert!;
+        expect([...neu.geloest].sort()).toEqual([...am.geloest].sort());
+        expect([...neu.heft.gelernt].sort()).toEqual([...am.heft.gelernt].sort());
       }
-      const neu = s.gespeichert!;
-      expect([...neu.geloest].sort()).toEqual([...am.geloest].sort());
-      expect([...neu.heft.gelernt].sort()).toEqual([...am.heft.gelernt].sort());
     });
   }
 });
