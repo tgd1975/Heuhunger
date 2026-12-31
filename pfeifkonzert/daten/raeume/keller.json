@@ -1,0 +1,26 @@
+{
+  "breite": 480, "boden": 146,
+  "dinge": {
+    "kellerstiege": { "bild": "kellerstiege", "x": 24, "y": 132, "ebene": 1, "zustand": "da" },
+    "wand": { "bild": "wand", "x": 325, "y": 112, "ebene": 1, "zustand": "zu" },
+    "lade": { "bild": "lade", "x": 332, "y": 68, "ebene": 2, "zustand": "zu" },
+    "stab-f": { "bild": "stab", "x": 332, "y": 59, "ebene": 2, "zustand": "weg" },
+    "asselreihe": { "bild": "asselreihe", "x": 325, "y": 103, "ebene": 2, "zustand": "schlaeft" },
+    "beamte": { "bild": "beamte", "x": 290, "y": 99, "ebene": 2, "zustand": "da" },
+    "schild": { "bild": "schild", "x": 255, "y": 86, "ebene": 3, "zustand": "da" },
+    "schalter1": { "bild": "schalter1", "x": 215, "y": 136, "ebene": 3, "zustand": "zu" },
+    "schalter2": { "bild": "schalter2", "x": 295, "y": 136, "ebene": 3, "zustand": "zu" },
+    "schalter3": { "bild": "schalter3", "x": 375, "y": 136, "ebene": 3, "zustand": "zu" },
+    "oberassel": { "bild": "oberassel", "x": 448, "y": 140, "ebene": 3, "zustand": "steht" },
+    "birne": { "bild": "birne", "x": 90, "y": 36, "ebene": 3, "zustand": "aus" },
+    "berg": { "bild": "berg", "x": 142, "y": 136, "ebene": 4, "zustand": "steht" },
+    "zettel": { "bild": "zettel", "x": 200, "y": 147, "ebene": 4, "zustand": "weg" },
+    "gelb": { "bild": "gelb", "x": 176, "y": 146, "ebene": 5, "zustand": "weg" },
+    "assel": { "bild": "assel", "x": 120, "y": 142, "ebene": 5, "zustand": "traegt1" },
+    "stab-a": { "bild": "stab", "x": 420, "y": 142, "ebene": 5, "zustand": "weg" },
+    "formular": { "bild": "formular", "x": 290, "y": 68, "ebene": 12, "zustand": "weg" },
+    "blatt1": { "bild": "blatt", "x": 196, "y": 40, "ebene": 14, "zustand": "weg" },
+    "blatt2": { "bild": "blatt", "x": 280, "y": 24, "ebene": 14, "zustand": "weg" },
+    "blatt3": { "bild": "blatt", "x": 404, "y": 52, "ebene": 14, "zustand": "weg" }
+  }
+}

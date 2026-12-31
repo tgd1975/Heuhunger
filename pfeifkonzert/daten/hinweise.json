@@ -1,0 +1,65 @@
+{
+  "hinweis": "Je Rätsel zwei Sätze je Figur und die Lösung fürs Pfeifheft. Steht statt eines Satzes {wer, text} da, sagt ihn wer anderer. {hell}, {leicht} und so weiter werden zur Tonfolge.",
+  "pfiff": {
+    "muffin": ["DAS BLINKT NICHT ZUM SPASS.", { "wer": "brownie", "text": "WAS BLINKT, WIRD GEPFIFFEN!" }],
+    "brownie": ["DAS BLINKT!", { "wer": "muffin", "text": "WAS BLINKT, WIRD GEPFIFFEN." }]
+  },
+  "hut": {
+    "muffin": ["AM TISCH LIEGT WAS BLAUES.", "EINE ECKE WÜRDE REICHEN."],
+    "brownie": ["AM TISCH LIEGT WAS BLAUES!", "ZIEH AN DER ECKE!"]
+  },
+  "klangstaebe": {
+    "muffin": ["DAS GLÄNZT JA.", "EINMAL STUPSEN SCHADET NICHT."],
+    "brownie": ["DAS GLÄNZT JA!", "DA STUPS ICH HIN!"]
+  },
+  "heft": {
+    "muffin": ["DA GLÄNZT WAS IM UHRKASTEN.", "EIN HEFT. HEFTE SIND IMMER WICHTIG."],
+    "brownie": ["IM UHRKASTEN GLÄNZT NOCH WAS!", "EIN HEFT! KANN MAN DAS FRESSEN?"]
+  },
+  "kellertuer": {
+    "muffin": ["EINE KELLERTÜR IST AUCH NUR EIN KÜHLSCHRANK.", "DIE ERSTE ZEILE IM HEFT."],
+    "loesung": "STELL DICH VOR DIE KELLERTÜR. PFEIF C E D E."
+  },
+  "kaefer-auf": {
+    "brownie": ["DER WOHNT DA. DER KENNT JEDEN SPALT!", "AUFSTEHEN SOLL ER!"],
+    "loesung": "STELL DICH ZUM MARIENKÄFER. PFEIF C E D E."
+  },
+  "zu": {
+    "muffin": ["WIE WAR DAS MIT DEM RÜCKWÄRTS?", "ICH LES DIE ZEILE EINMAL VON HINTEN."],
+    "brownie": ["RÜCKWÄRTS GEHT DAS SICHER AUCH!", "DIE ZEILE IM HEFT, NUR VERKEHRT!"],
+    "loesung": "PFEIF C E D E RÜCKWÄRTS: E D E C."
+  },
+  "hell": {
+    "muffin": ["IN DER KÜCHE SUMMT NOCH WAS.", "DIE KERZE. ICH STELL MICH DAZU."],
+    "brownie": ["IN DER KÜCHE SUMMT NOCH WAS!", "DIE KERZE! ICH STELL MICH DAZU!"],
+    "loesung": "GEH ZUM ADVENTKRANZ UND WARTE, BIS DIE KERZE FERTIG GESUMMT HAT."
+  },
+  "hell-probiert": {
+    "brownie": ["AN WEM PROBIER ICH DAS AUS?", "MUFFIN! HALT STILL!"],
+    "loesung": "STELL DICH ZU MUFFIN. PFEIF {hell}."
+  },
+  "licht": {
+    "muffin": ["HABEN DIE KEIN LICHT?", "DA HÄNGT EINE GLÜHBIRNE."],
+    "loesung": "PFEIF {hell}."
+  },
+  "berg": {
+    "muffin": ["DIE SINGT SICH DAS LEICHT.", "DAS SING ICH DEM GANZEN BERG VOR."],
+    "loesung": "HÖR DER ASSEL ZU. STELL DICH ZUM AKTENBERG. PFEIF {leicht}."
+  },
+  "laden-zu": {
+    "muffin": ["OFFENE LADEN KLINGEN NICHT.", "ZUERST WIEDER ZUMACHEN. ALLE."],
+    "loesung": "STELL DICH VOR DIE LADENWAND. PFEIF E D E C."
+  },
+  "klopfen": {
+    "muffin": ["DA HAT WAS GEKLUNGEN.", "ICH KLOPF SIE DURCH. ALLE HUNDERT."],
+    "loesung": "GEH DIE LADENWAND ENTLANG UND STUPS, BIS EINE KLINGT."
+  },
+  "lade": {
+    "muffin": ["DIE DA.", "AUF. ABER NUR DIE EINE."],
+    "loesung": "STELL DICH VOR DIE LADE, DIE KLINGT. PFEIF C E D E."
+  },
+  "f-in-die-uhr": {
+    "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "ZURÜCK INS VORZIMMER."],
+    "loesung": "STUPS DIE UHR IM VORZIMMER AN."
+  }
+}

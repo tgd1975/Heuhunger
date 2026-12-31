@@ -1,0 +1,101 @@
+{
+  "name": "VORZIMMER",
+  "hinein": [["muffin", "DA IST EWIG KEIN DACH."]],
+  "drei": [
+    ["brownie", "DREI TÖNE! WO SIND DIE ANDEREN?"],
+    ["muffin", "ACHT HAKEN, DREI STÄBE."],
+    ["brownie", "FÜNF FEHLEN!"],
+    ["muffin", "DU HAST GERECHNET."],
+    ["brownie", "ES IST EIN NOTFALL!"]
+  ],
+  "gugelhupf": [
+    ["brownie", "WER IST GUGELHUPF?"],
+    ["muffin", "DER KUCHEN."],
+    ["brownie", "IST DER DER CHEF?"]
+  ],
+  "patschen": [
+    ["muffin", "KLEINE PATSCHEN. IN DEN KELLER. IN DEN GARTEN. UND HINAUF."],
+    ["brownie", "HINAUF!"],
+    ["muffin", "ZULETZT. DORT SIND SIE NOCH."],
+    ["brownie", "DANN NEHM ICH DEN GARTEN!"],
+    ["muffin", "ICH NEHM DEN KELLER."]
+  ],
+  "spuren": [["muffin", "DIE SPUREN!"]],
+  "zieht": [["muffin", "NICHT, SOLANG ES SO ZIEHT."]],
+  "finster": [
+    ["muffin", "DA SEH ICH MEINE EIGENEN PFOTEN NICHT."],
+    ["muffin", "IN DER KÜCHE SUMMT NOCH WAS."]
+  ],
+  "april": [
+    ["kaefer", "APRIL?"],
+    ["brownie", "DEZEMBER!"],
+    ["kaefer", "ICH HAB BIS APRIL BESTELLT!"],
+    ["kaefer", "VORHIN EINER MIT PATSCHEN, JETZT EINE MIT NUSS!"],
+    ["brownie", "WIE KOMM ICH IN DEN GARTEN?"],
+    ["kaefer", "DA UNTEN IST EIN SPALT. UND JETZT WILL ICH SCHLAFEN!"]
+  ],
+  "zzz": [
+    ["kaefer", "UND ÜBERHAUPT SOLLTE MAN ... ZZZ."],
+    ["brownie", "ENTSCHULDIGUNG."]
+  ],
+  "surrt": "SCHLAFEN! SCHLAFEN!",
+  "summt_noch": "IN DER KÜCHE SUMMT NOCH WAS!",
+  "erst_probieren": "DAS PROBIER ICH ZUERST AN MUFFIN AUS!",
+  "keller_weg": "DEN HAT MUFFIN GENOMMEN!",
+  "zuletzt": "ZULETZT.",
+  "zuletzt_gesagt": "ZULETZT, HAT ER GESAGT.",
+  "stupsen": {
+    "muffin": {
+      "spiegel": ["EIN MAGIER. EHER NIEDRIG."],
+      "fenster": ["ZUGEFROREN."],
+      "kaefer": ["DER SCHLÄFT. ICH BIN LEISE."],
+      "spalt": ["DAHINTER IST ALLES OBEN OFFEN."],
+      "kellertuer": ["ZU.", "DIE HÖRT NICHT AUFS STUPSEN."],
+      "maentel": ["DARUNTER WÄR ES SCHÖN."],
+      "uhr": ["ACHT HAKEN. ALLE LEER."],
+      "uhr_drei": ["FÜNF FEHLEN."],
+      "bild": ["DER KUCHEN HAT AUGEN.", "GUGELHUPF STEHT DRUNTER."],
+      "spuren": ["PATSCHEN. KLEINE.", "ER HAT DIE FÜSSE NICHT MEHR GEHOBEN."],
+      "stiege": ["ACHT STUFEN. OBEN IST ES FINSTER."]
+    },
+    "brownie": {
+      "spiegel": ["DIE SCHAUT GEFÄHRLICH AUS!", "ICH MAG SIE."],
+      "fenster": ["ZU! UND DA SCHLÄFT WER."],
+      "kaefer": ["ER SCHNARCHT. GANZ KLEIN."],
+      "kellertuer": ["AUFMACHEN! HUNGER!"],
+      "maentel": ["IN DER TASCHE IST WAS SÜSSES! ... EIN KNOPF."],
+      "uhr": ["DIE TICKT NICHT RICHTIG!"],
+      "bild": ["SCHAUT GUT AUS! ZUM ANBEISSEN!"],
+      "spuren": ["RIECHT NACH SOCKE!"],
+      "stiege": ["HINAUF!"]
+    }
+  },
+  "pfeifen": {
+    "muffin": {
+      "kellertuer.leicht": "SO GEHT ES AUCH. ABER NICHT ORDENTLICH.",
+      "uhr.auf": "OFFENER GEHT ES NICHT.",
+      "uhr.zu": "DIE WARTET AUF WAS.",
+      "uhr.hell": "AN DEN ZEIGERN LIEGT ES NICHT.",
+      "uhr.leicht": "ES HÄNGT LIEBER SCHIEF.",
+      "bild.auf": "DIE AUGEN HAT ER EH OFFEN.",
+      "bild.zu": "ER SCHAUT WEITER.",
+      "bild.hell": "OBEN IST ER ANGEZUCKERT.",
+      "bild.leicht": "SO.",
+      "maentel.auf": "ELF KNÖPFE. EINER FEHLT.",
+      "maentel.leicht": "ICH WINK NICHT ZURÜCK.",
+      "spiegel": "DER ANDERE HAT AUCH GEPFIFFEN.",
+      "stiege.auf": "DIE IST OFFEN. LEIDER.",
+      "stiege.hell": "ENTSCHULDIGUNG.",
+      "fenster.auf": "DAS FENSTER WILL. DAS EIS NICHT."
+    },
+    "brownie": {
+      "kaefer.hell": "IM DEZEMBER LACH ICH NICHT!",
+      "kaefer.finster": "DAS KANN ICH BESSER!",
+      "kellertuer": "DIE HAT KEINEN HUNGER!",
+      "bild.auf": "AUFSTEHEN, KUCHEN!",
+      "bild.hell": "ER HAT GEGRINST! GLAUB ICH.",
+      "spiegel.finster": "VOR MIR HÄTT ICH AUCH ANGST!",
+      "stiege": "HALLO DA OBEN! ... KEINER."
+    }
+  }
+}

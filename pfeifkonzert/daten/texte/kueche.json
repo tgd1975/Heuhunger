@@ -1,0 +1,108 @@
+{
+  "name": "KÜCHE",
+  "vorspiel": [
+    ["muffin", "ICH PFEIF, UND DER KÜHLSCHRANK GEHT AUF."],
+    ["brownie", "ICH PFEIF, UND DIE OMA STEHT AUF."],
+    ["muffin", "DAS IST DERSELBE PFIFF."],
+    ["brownie", "ABER MEINER HAT FÜSSE!"]
+  ],
+  "stille": [
+    ["brownie", "..."],
+    ["muffin", "SAG DAS NOCH EINMAL."],
+    ["brownie", "ICH HAB GEPFIFFEN! GANZ LAUT!"],
+    ["muffin", "DAS WAR DAS LEISESTE, WAS DU JE GESAGT HAST."]
+  ],
+  "warten": [
+    ["muffin", "SIE MACHT IHN GERADE AUF. SCHON SEHR LANG."],
+    ["brownie", "DAS HEU IST FÜNF MINUTEN WEIT WEG!"],
+    ["muffin", "UND DIE FÜNF MINUTEN KOMMEN NICHT."]
+  ],
+  "kein_dach": [
+    ["muffin", "DA VORN IST KEIN DACH MEHR."],
+    ["brownie", "DANN NIMM EINS MIT!"]
+  ],
+  "hut": [
+    ["brownie", "DU SCHAUST AUS WIE EIN ZAUBERER!"],
+    ["muffin", "ICH SCHAU AUS WIE JEMAND MIT DACH."],
+    ["brownie", "UND ICH?"],
+    ["muffin", "DIR IST WAS AUF DEN KOPF GEFALLEN."],
+    ["brownie", "ICH SCHAU AUS WIE DER CHEF!"]
+  ],
+  "stupsen": {
+    "muffin": {
+      "tuerl": ["ANGELEHNT. WIE IMMER."],
+      "haeusl": ["DAS GEHT NICHT MIT."],
+      "oma": ["SIE SCHAUT ZUM KÜHLSCHRANK. ICH AUCH."],
+      "kuehlschrank": ["EINEN HALBEN FINGER OFFEN.", "ICH HAB NACHGEMESSEN."],
+      "spueler": ["17:55.", "17:55. SCHON WIEDER."],
+      "wasserhahn": ["DER WÄR FERTIG."],
+      "fenster": ["412 FLOCKEN. ES WERDEN NICHT MEHR.", "413. ICH HAB MICH VERZÄHLT."],
+      "kranz": ["DIE KERZEN WERDEN NICHT KÜRZER. SPARSAM."],
+      "kranz_summt": ["MITNEHMEN GEHT NICHT. MITPFEIFEN SCHON."],
+      "lampe": ["ACHT MUFFINS HOCH."],
+      "lampe_hut": ["SIEBEN."],
+      "papier": ["DA FEHLT EINE ECKE."],
+      "brownie": ["HAST DU WAS ZUM FRESSEN?", "HAST DU JETZT WAS ZUM FRESSEN?"]
+    },
+    "brownie": {
+      "tuerl": ["OFFEN! SELBER SCHULD!"],
+      "haeusl": ["DA IST NICHTS MEHR DRIN. HAB ICH SCHON GEFRESSEN."],
+      "oma": ["OMA? ... OMA!", "SIE IST VON ALLEN SEITEN GLEICH."],
+      "kuehlschrank": ["ICH SEH EIN SALATBLATT!", "ES SCHAUT ZURÜCK!"],
+      "spueler": ["DA SIND NUR TELLER DRIN! LEERE!"],
+      "wasserhahn": ["", "ICH HAB ZEIT!"],
+      "fenster": ["DIE DICKE FLOCKE GEHÖRT MIR!"],
+      "kranz": ["RIECHT NACH WALD. SCHMECKT NACH WACHS."],
+      "kranz_summt": ["AU! HEISS! ABER SIE SINGT SCHÖN."],
+      "lampe": ["ZU HOCH! UND SCHMECKT SICHER NICHT."],
+      "papier": ["KNISTERT GUT!"],
+      "muffin": ["HIER IST ES GUT. HIER IST EIN TISCH."]
+    }
+  },
+  "pfeifen": {
+    "muffin": {
+      "lampe.hell": "NOTIERT.",
+      "lampe.finster": "AUCH NOTIERT.",
+      "kuehlschrank.auf": "DA HÄLT WER DAGEGEN.",
+      "kuehlschrank.zu": "SICHER NICHT.",
+      "kuehlschrank.hell": "DRINNEN BRENNT EH LICHT.",
+      "kuehlschrank.finster": "DANN FIND ICH DAS GRÜNZEUG NICHT.",
+      "kuehlschrank.leicht": "DER IST GUT GEFÜLLT.",
+      "wasserhahn.auf": "OFFEN WÄR ER.",
+      "wasserhahn.leicht": "FALSCHE RICHTUNG.",
+      "wasserhahn.schwer": "ER ÜBERLEGT.",
+      "spueler.auf": "TELLER.",
+      "spueler.leicht": "LIEBER NICHT.",
+      "fenster.auf": "KALT. UND OBEN OFFEN.",
+      "kranz.hell": "DIE DRITTE IST ERST AM SONNTAG DRAN.",
+      "kranz.finster": "ICH HAB MIR NIX GEWÜNSCHT.",
+      "kranz.leicht": "DER GEHÖRT AUF DEN TISCH.",
+      "papier.leicht": "DEN REST BRAUCHT DAS CHRISTKIND.",
+      "tuerl.zu": "ICH BIN EH SCHON DRAUSSEN.",
+      "oma.auf": "DIE OMA STEHT EH SCHON.",
+      "oma.zu": "DIE OMA GEHT NICHT ZU.",
+      "oma.hell": "DIE OMA HAT KEINEN SCHALTER.",
+      "oma.leicht": "GANZ VORSICHTIG WIEDER HINUNTER.",
+      "oma.schwer": "SO WAS SAGT MAN NICHT ÜBER DIE OMA.",
+      "brownie.leicht": "HE! MEIN HELM!",
+      "brownie.schwer": "WER HAT DAS LICHT ABGEDREHT?"
+    },
+    "brownie": {
+      "muffin.hell": "HIHI. ... DAS WAR ICH NICHT.",
+      "muffin.finster": "ICH HAB NIX ANGEKNABBERT.",
+      "muffin.auf": "ICH STEH SCHON.",
+      "muffin.zu": "ICH HAB NUR NACHGEDACHT.",
+      "muffin.leicht": "ICH BIN KEIN SPATZ.",
+      "muffin.schwer": "SO BLEIB ICH.",
+      "oma.auf": "JETZT NUR NOCH ZIEHEN, OMA!",
+      "oma.zu": "NICHT VOR DEM HEU!",
+      "oma.hell": "SONST LACHT SIE DA IMMER.",
+      "oma.finster": "WER ZUERST BLINZELT, VERLIERT! ... MIST.",
+      "oma.leicht": "OMA, HUPF! ... NA GUT.",
+      "kuehlschrank": "DER IST SCHON SATT!",
+      "selbst.auf": "ICH BIN EH MUNTER!",
+      "selbst.zu": "ICH BIN NICHT MÜ...",
+      "selbst.hell": "HIHI! WORÜBER LACH ICH?"
+    }
+  }
+}
