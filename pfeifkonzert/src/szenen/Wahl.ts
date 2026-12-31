@@ -70,7 +70,7 @@ export class Wahl extends Phaser.Scene {
       if (stand) {
         const raeume = raeumeFuer(wer);
         schreibe(KARTE.y + 22, ALLGEMEIN.menue.weiter_in.replace('{raum}', (raeume[stand.raum] ?? raeume.kueche).name), FARBE.tafel);
-      }
+      } else schreibe(KARTE.y + 22, ALLGEMEIN.menue.neu_mit[wer], FARBE.tafel);
       const andere = FIGUREN[1 - i];
       if (fertig.includes(andere) && !fertig.includes(wer)) {
         const zeilen = brich(ALLGEMEIN.menue.inzwischen[wer], 22);
