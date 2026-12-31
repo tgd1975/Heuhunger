@@ -16,7 +16,7 @@
     "kraehe3": { "bild": "kraehe", "x": 122, "y": 107, "ebene": 7, "zustand": "gross-g" },
     "spatzen": { "bild": "spatzen", "x": 49, "y": 147, "ebene": 5, "zustand": "sitzt" },
     "spatz": { "bild": "spatz", "x": 82, "y": 146, "ebene": 5, "zustand": "sitzt" },
-    "stab-g": { "bild": "stab", "x": 172, "y": 146, "ebene": 5, "zustand": "g" },
-    "stab-h": { "bild": "stab", "x": 372, "y": 146, "ebene": 5, "zustand": "h" }
+    "stab-g": { "bild": "stab", "x": 172, "y": 147, "ebene": 5, "zustand": "weg" },
+    "stab-h": { "bild": "stab", "x": 372, "y": 147, "ebene": 5, "zustand": "weg" }
   }
 }

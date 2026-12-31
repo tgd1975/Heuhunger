@@ -3,20 +3,20 @@
   "dinge": {
     "tuer": { "bild": "tuer-vorzimmer", "x": 14, "y": 132, "ebene": 1, "zustand": "offen" },
     "fenster": { "bild": "fenster", "x": 236, "y": 48, "ebene": 1, "zustand": "zu" },
-    "sessel": { "bild": "sessel", "x": 206, "y": 134, "ebene": 1, "zustand": "da" },
+    "sessel": { "bild": "sessel", "x": 232, "y": 136, "ebene": 1, "zustand": "da" },
     "kuehlschrank": { "bild": "kuehlschrank", "x": 446, "y": 132, "ebene": 1, "zustand": "spalt" },
     "spueler": { "bild": "spueler", "x": 335, "y": 130, "ebene": 1, "zustand": "zu" },
     "lampenschein": { "bild": "lampenschein", "x": 300, "y": 66, "ebene": 2, "zustand": "aus" },
     "lampe": { "bild": "lampe", "x": 300, "y": 32, "ebene": 3, "zustand": "aus" },
     "wasserhahn": { "bild": "wasserhahn", "x": 286, "y": 68, "ebene": 3, "zustand": "zu" },
     "tropfen": { "bild": "tropfen", "x": 278, "y": 60, "ebene": 3, "zustand": "normal" },
-    "oma": { "bild": "oma", "x": 205, "y": 140, "ebene": 3, "zustand": "sitzt" },
+    "oma": { "bild": "oma", "x": 222, "y": 140, "ebene": 3, "zustand": "sitzt" },
     "gehege": { "bild": "gehege", "x": 62, "y": 142, "ebene": 5, "zustand": "da" },
-    "haeusl": { "bild": "haeusl", "x": 48, "y": 140, "ebene": 5, "zustand": "da" },
-    "tuerl": { "bild": "tuerl", "x": 92, "y": 143, "ebene": 5, "zustand": "offen" },
-    "tisch": { "bild": "tisch", "x": 150, "y": 146, "ebene": 5, "zustand": "da" },
-    "kranz": { "bild": "kranz", "x": 128, "y": 81, "ebene": 5, "zustand": "brennt" },
-    "nuesse": { "bild": "nuesse", "x": 196, "y": 81, "ebene": 5, "zustand": "zwei" },
-    "papier": { "bild": "papier", "x": 172, "y": 108, "ebene": 6, "zustand": "ganz" }
+    "haeusl": { "bild": "haeusl", "x": 46, "y": 140, "ebene": 5, "zustand": "da" },
+    "tuerl": { "bild": "tuerl", "x": 100, "y": 144, "ebene": 5, "zustand": "offen" },
+    "tisch": { "bild": "tisch", "x": 146, "y": 146, "ebene": 5, "zustand": "da" },
+    "kranz": { "bild": "kranz", "x": 128, "y": 80, "ebene": 5, "zustand": "brennt" },
+    "nuesse": { "bild": "nuesse", "x": 184, "y": 79, "ebene": 5, "zustand": "zwei" },
+    "papier": { "bild": "papier", "x": 170, "y": 107, "ebene": 6, "zustand": "ganz" }
   }
 }

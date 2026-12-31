@@ -63,7 +63,8 @@ def straeube(ins,sp,W,H):
         buschel(i,ty/L,-tx/L)
     for nx,ny in((-.72,-.69),(-.98,-.2),(-.95,.3)): buschel(0,nx,ny)
 def draw(who,pose):
-    p=POSE[pose];W,H=p['sz'];im=Image.new('RGBA',(W,H));px=im.load();sp=spine(p['sp']);col=muffin if who=='muffin' else brownie
+    """pose: ein Name aus POSE oder ein eigenes Wörterbuch gleicher Bauart (klein: kleines Ohr)."""
+    p=pose if isinstance(pose,dict) else POSE[pose];W,H=p['sz'];im=Image.new('RGBA',(W,H));px=im.load();sp=spine(p['sp']);col=muffin if who=='muffin' else brownie
     foot=C['blk2'] if who=='muffin' else C['pinkd']
     for i,(fx,fy) in enumerate(p['feet']):
         c=foot
@@ -102,7 +103,7 @@ def draw(who,pose):
         for dx in range(5): P(x+dx-2,y,foot);P(x+dx-2,y+1,foot)
         P(x+3,y+1,C['pink'] if who=='brownie' else C['blk'])
     ex,ey=p['ear'];ed=C['rust'] if who=='muffin' else C['pink'];eo=(96,50,34) if who=='muffin' else C['agu']
-    small=pose in('kriechen','kriechen2')
+    small=p.get('klein',pose in('kriechen','kriechen2'))
     shape=["oo..","oeeo","oeeo",".oo."] if small else [".oo..","oeeo.","oeeeo",".oeeo","..oo."]
     for r,row in enumerate(shape):
         for c,k in enumerate(row):

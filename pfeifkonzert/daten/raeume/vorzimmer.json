@@ -1,7 +1,7 @@
 {
   "breite": 640, "boden": 146,
   "dinge": {
-    "spalt": { "bild": "spalt", "x": 30, "y": 132, "ebene": 1, "zustand": "offen" },
+    "spalt": { "bild": "spalt", "x": 30, "y": 137, "ebene": 1, "zustand": "offen" },
     "fenster": { "bild": "fenster-vorzimmer", "x": 60, "y": 100, "ebene": 1, "zustand": "zu" },
     "tuer-kueche": { "bild": "tuer-kueche", "x": 130, "y": 132, "ebene": 1, "zustand": "offen" },
     "spiegel": { "bild": "spiegel", "x": 192, "y": 108, "ebene": 1, "zustand": "leer" },
@@ -25,7 +25,7 @@
     "haken-c2": { "bild": "haken", "x": 451, "y": 124, "ebene": 3, "zustand": "leer" },
     "heft": { "bild": "heft", "x": 446, "y": 121, "ebene": 4, "zustand": "liegt" },
     "uhr-kasten": { "bild": "uhr-kasten", "x": 420, "y": 130, "ebene": 4, "zustand": "offen" },
-    "kaefer": { "bild": "kaefer", "x": 74, "y": 101, "ebene": 4, "zustand": "schlaeft" },
+    "kaefer": { "bild": "kaefer", "x": 74, "y": 95, "ebene": 4, "zustand": "schlaeft" },
     "stab-e": { "bild": "stab", "x": 548, "y": 123, "ebene": 5, "zustand": "e" },
     "stab-d": { "bild": "stab", "x": 532, "y": 134, "ebene": 5, "zustand": "d" },
     "stab-c": { "bild": "stab", "x": 520, "y": 142, "ebene": 5, "zustand": "c" }
