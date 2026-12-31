@@ -134,9 +134,10 @@ export function* haengeUndTreffen(w: Welt, stab: Stab): Szene {
 }
 
 /** Wo die andere Figur nach dem zweiten Treffen das Pendel hält: Brownie mit den Zähnen, Muffin im Kasten. */
-export function amPendel(w: Welt): { x: number; blick: 1; pose: 'fressen' | 'sitzen' } {
+export function amPendel(w: Welt): { x: number; blick: 1; pose: 'stehen' | 'sitzen' } {
   const uhr = w.dingDaten('uhr').x;
-  return w.andere === 'brownie' ? { x: uhr - 16, blick: 1, pose: 'fressen' } : { x: uhr, blick: 1, pose: 'sitzen' };
+  // Brownie stellt sich auf, mit der Schnauze am Pendel. Muffin sitzt im Kasten.
+  return w.andere === 'brownie' ? { x: uhr - 6, blick: 1, pose: 'stehen' } : { x: uhr, blick: 1, pose: 'sitzen' };
 }
 
 /** Muffin geht zum ersten Mal in den Garten. */

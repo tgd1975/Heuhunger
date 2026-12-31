@@ -4,7 +4,7 @@ import type { Welt } from '../../welt/Welt';
 import { reihum } from '../helfer';
 import type { Antwort, Dingstand } from '../typen';
 import { kraehe, type Kraehe } from './kraehen';
-import { boden, rede, ruft, T, x, type Gartenteil } from './teil';
+import { boden, rede, ruft, SCHLANGE_WEIT, SPATZ_WEIT, SPATZEN_WEIT, T, x, type Gartenteil } from './teil';
 
 /** Muffin im Garten, Kapitel 2: das H aus dem Eis */
 
@@ -129,7 +129,7 @@ function* holen(w: Welt): Szene {
   w.setze('stab-h', 'weg');
   w.haltung('muffin', 'tragen');
   yield schieb('spatz', w.x - 34, 0.9, ['hupft']);
-  w.setze('spatz', 'sitzt');
+  w.setze('spatz', 'kassiert');
   yield* rede(w, T.oben_schoen);
   w.loese('h-geholt');
 }
@@ -257,10 +257,10 @@ export const muffin: Gartenteil = {
     }
     const ziele: Ziel[] = [
       { id: 'spalt', art: 'ding', x: x(w, 'spalt'), ausgang: true },
-      { id: 'spatzen', art: 'jemand', x: x(w, 'spatzen') },
-      { id: 'spatz', art: 'jemand', x: 164 },
+      { id: 'spatzen', art: 'jemand', x: x(w, 'spatzen'), weit: SPATZEN_WEIT },
+      { id: 'spatz', art: 'jemand', x: 164, weit: SPATZ_WEIT },
       { id: 'vogelhaus', art: 'ding', x: x(w, 'vogelhaus'), weit: 30 },
-      { id: 'kraehen', art: 'jemand', x: SCHLANGE[2].x, weit: 36, dinge: ['kraehe1', 'kraehe2', 'kraehe3'] },
+      { id: 'kraehen', art: 'jemand', x: SCHLANGE[2].x, weit: SCHLANGE_WEIT, dinge: ['kraehe1', 'kraehe2', 'kraehe3'] },
       { id: 'fussspuren', art: 'ding', x: x(w, 'fussspuren'), weit: 40 },
       flocken,
     ];

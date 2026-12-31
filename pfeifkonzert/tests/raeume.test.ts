@@ -67,6 +67,8 @@ function zieleImRaum(s: Testspieler): Map<string, number> {
 function hin(s: Testspieler, ziel: string, stelle: number): boolean {
   const raum = s.welt.raum.id;
   s.geh(stelle);
+  // Kommt unterwegs ein Gespräch dazwischen, geht man danach weiter.
+  if (s.welt.raum.id === raum) s.geh(stelle);
   const suche = (): boolean => {
     for (let i = 0; i < 12 && s.welt.ziel?.id !== ziel; i++) s.tu({ naechstesZiel: 1 });
     return s.welt.raum.id === raum && s.welt.ziel?.id === ziel;
@@ -285,7 +287,7 @@ describe('Texte', () => {
 });
 
 describe('Geräusche', () => {
-  const quellen = import.meta.glob<string>('../src/{welt,raeume}/*.ts', { eager: true, query: '?raw', import: 'default' });
+  const quellen = import.meta.glob<string>('../src/{welt,raeume}/**/*.ts', { eager: true, query: '?raw', import: 'default' });
 
   it('die ein Raum nennt, gibt es', () => {
     const namen = Object.values(quellen).flatMap((q) => [...q.matchAll(/klang\('([^']+)'/g)].map((m) => m[1]));

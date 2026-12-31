@@ -53,7 +53,8 @@ export const garten: Raum = {
       'kleine-kraehe': ['kraehe1', -10, 32],
       spatz: ['spatz', 0, 18],
       spatzen: ['spatzen', 0, 24],
-      bilch: ['luke', 0, 24],
+      // Ein Stück nach links, sonst sitzt die Blase auf dem Pausenknopf.
+      bilch: ['luke', -18, 24],
     };
     const ort = orte[wer];
     if (!ort) return undefined;

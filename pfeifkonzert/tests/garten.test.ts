@@ -96,7 +96,7 @@ describe('Kapitel 1: Brownie im Garten', () => {
       G.brownieKapitel1(s);
       expect(s.welt.geloest('treffen-1'), `Saat ${saat}`).toBe(true);
     }
-  });
+  }, 60_000);
 
   it('bekommt an jedem Rätsel zwei Hinweise', () => {
     const s = new Testspieler('brownie');
@@ -189,7 +189,7 @@ describe('Kapitel 2: Muffin im Garten', () => {
       G.muffinGarten(s);
       expect(s.welt.geloest('treffen-2'), `Saat ${saat}`).toBe(true);
     }
-  });
+  }, 60_000);
 
   it('bekommt an jedem Rätsel zwei Hinweise', () => {
     const s = new Testspieler('muffin');

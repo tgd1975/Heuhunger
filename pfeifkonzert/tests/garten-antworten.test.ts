@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toeneVon } from '../src/welt/melodien';
+import { BUCHSTABEN, paarVon, toeneVon } from '../src/welt/melodien';
 import type { Stand } from '../src/welt/stand';
 import type { Paar, Wer, Zauber } from '../src/welt/typen';
 import { Testspieler } from './Testspieler';
@@ -9,6 +9,7 @@ import * as G from './garten-wege';
 
 const ZAUBER: Zauber[] = ['auf', 'zu', 'hell', 'finster', 'leicht', 'schwer', 'hart', 'weich', 'laut', 'leise'];
 const PAARE: Paar[] = ['auf', 'hell', 'leicht', 'hart', 'laut'];
+const WOERTER = ['CAFE', 'DACH', 'CHEF', 'HAHA', 'AFFE', 'GAGA', 'CDEF', 'CCCC'];
 
 type Lage = { name: string; wer: Wer; mach: () => Testspieler };
 
@@ -72,6 +73,20 @@ function lagen(): Lage[] {
 
 const ALLE = lagen();
 
+/** Das Vorzimmer nach den zwei Treffen, da gelten andere Antworten als vorher. */
+function lagenBeiDerUhr(): Lage[] {
+  const b = new Testspieler('brownie');
+  G.brownieKapitel1(b);
+  const m = new Testspieler('muffin');
+  G.muffinBisKapitel2(m);
+  const liste = [lage('Brownie nach dem ersten Treffen', 'brownie', b.gespeichert!), lage('Muffin nach dem ersten Treffen', 'muffin', m.gespeichert!)];
+  G.muffinGarten(m);
+  const zweites = G.mit('brownie', b.gespeichert!, (st) => st.geloest.push('stab-a'));
+  zweites.stupse('uhr');
+  liste.push(lage('Brownie nach dem zweiten Treffen', 'brownie', zweites.gespeichert!), lage('Muffin nach dem zweiten Treffen', 'muffin', m.gespeichert!));
+  return liste;
+}
+
 /** Die Ziele, an die man aus dieser Lage herankommt. Im Vogelhaus steht man fest. */
 const ziele = (s: Testspieler): string[] => {
   const [links, rechts] = s.welt.grenzen();
@@ -93,7 +108,7 @@ const pfeifbar = (s: Testspieler): Zauber[] => ZAUBER.filter((z) => toeneVon(s.w
 const stand = (s: Testspieler): string => JSON.stringify([s.welt.stand.geloest, s.welt.stand.merker, s.welt.raum.id]);
 
 describe('Jedes Ziel, jede Melodie', () => {
-  for (const l of ALLE) {
+  for (const l of [...ALLE, ...lagenBeiDerUhr()]) {
     it(`${l.name}: antwortet genau einmal`, () => {
       for (const ziel of ziele(l.mach())) {
         for (const zauber of pfeifbar(l.mach())) {
@@ -102,13 +117,32 @@ describe('Jedes Ziel, jede Melodie', () => {
           const ab = s.gesagt.length;
           const vorher = stand(s);
           const flug = [...s.welt.fluechtig].join();
+          const ereignisse = s.ereignisse.length;
           s.tippe(toeneVon(s.welt.melodien, zauber));
           s.warte(0.2);
           const neu = s.gesagt.slice(ab);
           const wo = `${ziel} / ${zauber}: ${neu.join(' | ')}`;
-          expect(neu.length, wo).toBeGreaterThanOrEqual(1);
+          // Im Vorzimmer antwortet manches ohne Worte: Die Kellertür geht einfach zu.
+          const stumm = s.welt.raum.id === 'vorzimmer' && s.ereignisse.slice(ereignisse).some((e) => e.art === 'klang');
+          if (!stumm) expect(neu.length, wo).toBeGreaterThanOrEqual(1);
           // Ohne Szene ist es genau ein Spruch.
-          if (vorher === stand(s) && flug === [...s.welt.fluechtig].join()) expect(neu.length, wo).toBe(1);
+          if (!stumm && vorher === stand(s) && flug === [...s.welt.fluechtig].join()) expect(neu.length, wo).toBe(1);
+        }
+      }
+    });
+
+    it(`${l.name}: auf jedes Wort und das K kommt ein Spruch`, () => {
+      for (const ziel of ziele(l.mach())) {
+        for (const wort of [...WOERTER, 'K']) {
+          const s = l.mach();
+          // Alle Töne, damit man jedes Wort pfeifen kann.
+          s.welt.hatTon = () => true;
+          hin(s, ziel);
+          const ab = s.gesagt.length;
+          if (wort === 'K') s.tu({ buchstabe: 'K' });
+          else s.tippe([...wort].map((b) => BUCHSTABEN.indexOf(b)));
+          s.warte(0.2);
+          expect(s.gesagt.length, `${ziel} / ${wort}`).toBeGreaterThan(ab);
         }
       }
     });
@@ -122,49 +156,121 @@ describe('Jedes Ziel, jede Melodie', () => {
         const ab = s.gesagt.length;
         const vorher = stand(s);
         s.stupse(ziel);
-        expect(s.gesagt.length > ab || vorher !== stand(s), ziel).toBe(true);
+        // Keller und Stiege bauen andere: Gibt es sie noch nicht, meldet sich der Anschluss.
+        expect(s.gesagt.length > ab || vorher !== stand(s) || s.ereignisse.some((e) => e.art === 'anschluss'), ziel).toBe(true);
       }
     });
   }
 });
 
+/** Alle Lagen, in die man mit irgendeiner Tat kommt: Von jeder aus muss es noch bis zum Treffen gehen. */
+function sucheSackgassen(wer: Wer, start: Stand, geschafft: (stand: Stand) => boolean, orte: ((s: Testspieler) => void)[]) {
+  const schluessel = (st: Stand): string => JSON.stringify([st.raum, st.von, [...st.geloest].sort(), [...st.merker].sort(), [...st.heft.gelernt].sort()]);
+  const mach = (st: Stand): Testspieler => G.mit(wer, st);
+
+  /** Alles, was man in dieser Lage tun kann, am Boden und von oben aus */
+  function taten(st: Stand): ((s: Testspieler) => void)[] {
+    const liste: ((s: Testspieler) => void)[] = [(s) => s.geh(-100), (s) => s.geh(1000), ...orte];
+    const hier = mach(st);
+    for (const q of hier.welt.raum.summen?.(hier.welt) ?? []) if (!hier.welt.kann(q.paar)) liste.push((s) => s.lerne(q.paar));
+    for (const vorher of [undefined, ...orte]) {
+      const s = mach(st);
+      vorher?.(s);
+      const pfeifen = pfeifbar(s).filter((z) => s.welt.kann(paarVon(z)));
+      for (const id of ziele(s)) {
+        const bei = (tat: (t: Testspieler) => void) => (t: Testspieler) => {
+          vorher?.(t);
+          try {
+            hin(t, id);
+          } catch {
+            // Von hier aus nicht zu erreichen
+            return;
+          }
+          tat(t);
+        };
+        liste.push(
+          bei((t) => {
+            t.tu({ stupsen: true });
+            t.fertig();
+          }),
+        );
+        for (const z of pfeifen) liste.push(bei((t) => t.tippe(toeneVon(t.welt.melodien, z))));
+      }
+    }
+    return liste;
+  }
+
+  const lagen = new Map<string, Stand>([[schluessel(start), start]]);
+  const vorgaenger = new Map<string, Set<string>>();
+  const fertig = new Set<string>();
+  const offen = [schluessel(start)];
+  while (offen.length) {
+    const von = offen.pop()!;
+    const st = lagen.get(von)!;
+    for (const tat of taten(st)) {
+      const s = mach(st);
+      tat(s);
+      const neu = s.gespeichert!;
+      if (geschafft(neu)) {
+        fertig.add(von);
+        continue;
+      }
+      const nach = schluessel(neu);
+      if (!vorgaenger.has(nach)) vorgaenger.set(nach, new Set());
+      vorgaenger.get(nach)!.add(von);
+      if (!lagen.has(nach)) {
+        lagen.set(nach, neu);
+        offen.push(nach);
+      }
+    }
+    expect(lagen.size, 'Die Suche läuft davon.').toBeLessThan(600);
+  }
+  const kommtAn = [...fertig];
+  for (let i = 0; i < kommtAn.length; i++) {
+    for (const davor of vorgaenger.get(kommtAn[i]) ?? []) {
+      if (!fertig.has(davor)) {
+        fertig.add(davor);
+        kommtAn.push(davor);
+      }
+    }
+  }
+  return { lagen: lagen.size, haengt: [...lagen.keys()].filter((l) => !fertig.has(l)) };
+}
+
 describe('Keine Sackgasse', () => {
   it('Brownie kommt aus jeder Lage noch bis zum ersten Treffen', () => {
-    const rest: ((s: Testspieler) => void)[] = [G.machPlatz, G.ersterFlug, G.ziehen, G.zumLachen, G.mitDemGZurUhr];
     const s = new Testspieler('brownie');
     s.bisZumHeft();
     s.brownieBisZumGarten();
-    G.zumVogelhaus(s);
-    for (let i = 0; i < rest.length; i++) {
-      // Spiel zu und wieder auf, und von dort weiter
-      const weiter = G.mit('brownie', s.gespeichert!);
-      for (const schritt of rest.slice(i)) schritt(weiter);
-      expect(weiter.welt.geloest('treffen-1'), `ab Schritt ${i}`).toBe(true);
-      rest[i](s);
-    }
-  });
+    const hinauf = (t: Testspieler): void => {
+      if (t.welt.raum.id !== 'garten' || !t.welt.gemerkt('hinausgeworfen') || t.welt.geloest('kraehen-im-schnee')) return;
+      t.geh(96);
+      t.waehle('selbst');
+      t.pfeife('leicht');
+    };
+    // Sie selbst ist überall, darum auch einmal unterm Vogelhaus probieren.
+    const unterm = (t: Testspieler): void => {
+      if (t.welt.raum.id !== 'garten') return;
+      t.geh(96);
+      t.geh(96);
+    };
+    const { lagen, haengt } = sucheSackgassen('brownie', s.gespeichert!, (st) => st.geloest.includes('treffen-1'), [unterm, hinauf]);
+    expect(lagen).toBeGreaterThan(8);
+    expect(haengt).toEqual([]);
+  }, 240_000);
 
   it('Muffin kommt aus jeder Lage noch bis zum zweiten Treffen', () => {
-    const unten = (s: Testspieler): void => {
-      s.geh(150);
-      s.geh(150);
-      G.hinauf(s);
-    };
-    const rest: ((s: Testspieler) => void)[] = [G.lerneHart, G.frierFlocken, G.hinauf, G.eisWeich, G.holH, G.mitDemHZurUhr];
     const s = new Testspieler('muffin');
     G.muffinBisKapitel2(s);
-    s.stupse('spalt');
-    for (let i = 0; i < rest.length; i++) {
-      const weiter = G.mit('muffin', s.gespeichert!);
-      // Nach dem Neuladen steht er beim Spalt: Erst zum Fuß der Flocken, vor dem Eis gleich ganz hinauf.
-      if (rest[i] === G.hinauf) weiter.geh(150);
-      if (rest[i] === G.hinauf) weiter.geh(150);
-      if (rest[i] === G.eisWeich) unten(weiter);
-      for (const schritt of rest.slice(i)) schritt(weiter);
-      expect(weiter.welt.geloest('treffen-2'), `ab Schritt ${i}`).toBe(true);
-      rest[i](s);
-    }
-  });
+    // Zweimal nach links: Ein Gespräch kann dazwischenkommen.
+    const hinauf = (t: Testspieler): void => {
+      if (t.welt.raum.id !== 'garten' || !t.welt.geloest('flocken-hart')) return;
+      for (const x of [150, 150, 356, 356]) t.geh(x);
+    };
+    const { lagen, haengt } = sucheSackgassen('muffin', s.gespeichert!, (st) => st.geloest.includes('treffen-2'), [hinauf]);
+    expect(lagen).toBeGreaterThan(8);
+    expect(haengt).toEqual([]);
+  }, 240_000);
 });
 
 /** Schaut bei jedem Spruch nach, ob sich jede Krähe noch bewegt. */

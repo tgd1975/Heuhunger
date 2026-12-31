@@ -6,6 +6,11 @@ import type { Antwort, Dingstand, Raetsel, Summquelle } from '../typen';
 
 export { T };
 
+/** So weit vor den Vögeln bleibt man beim Antippen stehen, damit man nicht mitten unter ihnen steht. */
+export const SPATZEN_WEIT = 30;
+export const SPATZ_WEIT = 14;
+export const SCHLANGE_WEIT = 58;
+
 /** Der Garten ist für beide ein anderer: je Figur eine Datei mit diesen Teilen. */
 export interface Gartenteil {
   dinge(w: Welt): Record<string, Dingstand>;

@@ -4,7 +4,7 @@ import type { Welt } from '../../welt/Welt';
 import { reihum } from '../helfer';
 import type { Antwort, Dingstand } from '../typen';
 import { kraehe, type Haltung, type Kraehe } from './kraehen';
-import { boden, rede, ruft, T, x, type Gartenteil } from './teil';
+import { boden, rede, ruft, SCHLANGE_WEIT, SPATZ_WEIT, SPATZEN_WEIT, T, x, type Gartenteil } from './teil';
 
 /** Brownie im Garten, Kapitel 1: das G von den Krähen */
 
@@ -15,8 +15,8 @@ const HAUS: Kraehe[] = [
   { nr: 3, x: 124, y: 107 },
 ];
 const GERUECKT: Kraehe[] = [
-  { nr: 1, x: 152, y: 103 },
-  { nr: 2, x: 178, y: 103 },
+  { nr: 1, x: 150, y: 103 },
+  { nr: 2, x: 172, y: 103 },
   { nr: 3, x: 128, y: 107 },
 ];
 const SCHNEE: Kraehe[] = [
@@ -30,6 +30,8 @@ const BRETT = { x: 90, y: 107 };
 const BEIM_HAUS = 66;
 /** Der Spatz neben den Krähen im Schnee */
 const SPATZ_DANEBEN = 168;
+/** Wo er kassiert, wenn sie anstehen */
+const SPATZ_KASSA = 150;
 
 const platz = (w: Welt): boolean => w.geloest('platz');
 const unten = (w: Welt): boolean => w.geloest('kraehen-im-schnee');
@@ -66,12 +68,13 @@ function kraehenDinge(w: Welt): Record<string, Dingstand> {
       stelle(
         [
           { nr: 1, x: BRETT.x - 28, y: BRETT.y },
-          { nr: 2, x: BRETT.x + 32, y: BRETT.y },
+          { nr: 2, x: BRETT.x + 28, y: BRETT.y },
         ],
         'zieht',
         false,
       );
-      stelle([GERUECKT[2]], 'haus', true);
+      // Die große macht ein Stück zur Seite, sonst sieht man die zweite nicht.
+      stelle([{ ...GERUECKT[2], x: 150 }], 'haus', true);
       break;
     case 'ziehen':
       stelle(
@@ -107,7 +110,7 @@ function kraehenDinge(w: Welt): Record<string, Dingstand> {
 /** Ein Spatz hüpft aufs Brett und wieder herunter, solange dort Platz ist. */
 function spatz(w: Welt): Dingstand {
   const hier = x(w, 'spatz');
-  if (hat(w)) return { x: SPATZ_DANEBEN, zustand: 'kassiert' };
+  if (hat(w)) return { x: SPATZ_KASSA, zustand: 'kassiert' };
   if (unten(w)) return { x: SPATZ_DANEBEN, zustand: Math.floor(w.t / 40) % 3 ? 'sitzt' : 'hupft' };
   if (!platz(w) || oben(w)) return { zustand: w.t % 140 < 12 ? 'hupft' : 'sitzt' };
   const takt = w.t % 210;
@@ -234,17 +237,18 @@ function* lachen(w: Welt): Szene {
   zeige(w, 'gibt-her');
   w.klang('kichern');
   yield warte(0.7);
-  w.setze('stab-g', { zustand: 'g', x: 194, y: 148 });
+  w.setze('spatz', { x: SPATZ_KASSA });
+  w.setze('stab-g', { zustand: 'g', x: 190, y: 148 });
   w.klang('gong-leise');
   yield* rede(w, [T.lachen[3]]);
-  yield geh('brownie', 180);
+  yield geh('brownie', 178);
   w.figuren.brownie.blick = 1;
   w.pose('brownie', 'stupsen', 0.4);
   w.ereignis({ art: 'summ', nr: 4 });
   yield warte(0.5);
   w.setze('stab-g', 'weg');
   w.haltung('brownie', 'tragen');
-  w.setze('spatz', { zustand: 'kassiert', x: 150 });
+  w.setze('spatz', 'kassiert');
   w.setze('spatzen', 'sitzt');
   zeige(w, 'anstellen');
   yield warte(0.6);
@@ -453,16 +457,16 @@ export const brownie: Gartenteil = {
       { id: 'spalt', art: 'ding', x: x(w, 'spalt'), ausgang: true },
       { id: 'flocken', art: 'ding', x: 273, weit: 70 },
       { id: 'eiszapfen', art: 'ding', x: x(w, 'eiszapfen'), vorrang: 1 },
-      { id: 'spatzen', art: 'jemand', x: x(w, 'spatzen') },
+      { id: 'spatzen', art: 'jemand', x: x(w, 'spatzen'), weit: SPATZEN_WEIT },
       // Beim Hüpfen zählt die Mitte seiner Bahn, so zappeln die Eckerl nicht.
-      { id: 'spatz', art: 'jemand', x: platz(w) && !unten(w) ? x(w, 'spatz') : spatzX },
+      { id: 'spatz', art: 'jemand', x: platz(w) && !unten(w) ? x(w, 'spatz') : spatzX, weit: SPATZ_WEIT },
     ];
     const gross = platz(w) && !unten(w);
     ziele.push({
       id: 'kraehen',
       art: 'jemand',
       x: unten(w) ? SCHNEE[2].x : x(w, 'vogelhaus'),
-      weit: unten(w) ? 36 : 44,
+      weit: unten(w) ? SCHLANGE_WEIT : 44,
       vorrang: 1,
       dinge: gross && !oben(w) ? ['kraehe3'] : ['kraehe1', 'kraehe2', 'kraehe3'],
     });
