@@ -81,6 +81,7 @@ Es bleibt: Kühlschrank, Süßkartoffel, Leckerli. Fehlt ein Wort in der Liste, 
 | Dreierketten, gehäufte Adjektive | ein treffendes Wort |
 | Schablonen: „Nicht nur …, sondern auch …“, „Bist du bereit für …?“ | den Satz einfach sagen |
 | Schluss mit Moral oder Zusammenfassung | aufhören, wenn alles gesagt ist |
+| Holzhammer: Pointe, Gefühl oder Anspielung erklären | beiläufig fallen lassen: „DAS MIT DEM HEUHUNGER IST EINE ANDERE GESCHICHTE.“ Braucht man den Satz zum Weiterspielen, vorher Skill `schwierigkeit` |
 | Rufzeichen-Ketten, Emojis, „Super gemacht!“ | trocken: „PASST.“ |
 | ein Gedankenstrich-Einschub nach dem anderen | zwei kurze Sätze |
 | alle Sprüche einer Liste nach demselben Muster | Bau und Länge abwechseln |
