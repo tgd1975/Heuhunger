@@ -107,7 +107,7 @@ function stupseUhr(w: Welt): Szene | void {
   const haengen = STAEBE.filter((_, i) => w.haengt(i)).length;
   if (haengen === 0) w.sprich(w.wer, T.stupsen.muffin.uhr[0]);
   else if (haengen <= 3) w.sprich(w.wer, T.stupsen.muffin.uhr_drei[0]);
-  else w.sprich(w.wer, ALLGEMEIN.ueberall.muffin.schon[0]);
+  else w.sprich(w.wer, T.stupsen.muffin.uhr_mehr[0]);
 }
 
 /** Durch den Spalt in den Garten, oder warum gerade nicht */
