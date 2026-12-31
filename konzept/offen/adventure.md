@@ -1,0 +1,325 @@
+# Konzept: Fünf vor sechs (Arbeitstitel)
+
+Stand: 2026-12-31 · Status: **in Diskussion** · betrifft einen neuen Ordner für das Spiel, `gemeinsam/`, `start/`, `werkzeuge/grafik/`, `impressum/`
+
+Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte**. Steuerung, Bilder und Zahlen kommen dazu, wenn sie steht.
+
+## Ziel
+
+Um 18:00 gibt es Heu. Es ist 17:55, und zwar schon sehr lange. Jemand hat der alten Uhr im Vorzimmer die Töne gestohlen, und ohne Töne geht die Zeit nicht weiter. Man sucht sich Muffin oder Brownie aus, holt die Töne zurück und zaubert dabei mit Melodien aus vier Tönen.
+
+Nicht Ziel: zu zweit spielen, Kämpfe, Sterben, Zeitdruck, ein Rucksack voller Dinge.
+
+## Was wir von Loom nehmen
+
+Nur die Mechanik. Geschichte, Namen und Melodien sind unsere.
+
+| Loom | Bei uns |
+|---|---|
+| Eine Oktave, acht Töne | Muffin und Brownie **pfeifen**. Unter jedem Ton steht sein Buchstabe: C D E F G A H C |
+| Ein Zauber sind vier Töne | Eine Melodie sind vier Töne |
+| Rückwärts gespielt wirkt das Gegenteil | Genauso: AUF ist rückwärts ZU |
+| Man lernt durchs Zuhören | Was noch einen Ton hat, summt seine Melodie. Wer hinhört, kann sie nachpfeifen |
+| Am Anfang hat man wenige Töne | Drei, jeder gefundene Klangstab bringt den nächsten |
+| Die Melodien sind jedes Mal andere | Auch, bis auf drei besondere (siehe „Drei Wörter“) |
+| Man kann nicht sterben und nichts verbauen | Auch. Falsch gepfiffen gibt einen Spruch, sonst nichts |
+| Gesprochen wird, ohne dass man Sätze auswählt | Auch. Gespräche laufen von selbst, gelöst wird mit Pfeifen |
+| Das Buch zum Mitschreiben | Das Pfeifheft vom alten Gugelhupf |
+
+Eine Melodie verwendet nur Töne, die man beim Lernen schon hat, und klingt rückwärts immer anders als vorwärts.
+
+Die Musik gehört zur Geschichte: Am Anfang ist es **still**. Danach verwendet sie nur Töne, die schon wieder da sind, und wird mit jedem Klangstab voller.
+
+## Magier und Kriegerin
+
+Man wählt am Anfang eine Figur und bleibt dabei. Beide pfeifen dieselben Melodien, aber sie wirken anders:
+
+- **Muffin, der Magier: Bei ihm folgen die Dinge.** Laden, Lampen, Eis, Stiegen. Mit Leuten kann er nicht so.
+- **Brownie, die Kriegerin: Bei ihr folgen die Leute.** Leute sind alle, die Hunger haben, auch Krähen und Asseln. Und sie selbst. Gebissen hat sie noch nie jemanden, das wissen die anderen nur nicht.
+
+| Melodie | Rückwärts | Muffin, bei Dingen | Brownie, bei Leuten |
+|---|---|---|---|
+| **AUF** | **ZU** | Türen und Laden gehen auf oder zu | Wer schläft, steht auf. Oder es fallen ihm die Augen zu |
+| **HELL** | **FINSTER** | Licht an, Licht aus | Alle lachen. Oder sie schaut so finster, dass alle einen Schritt zurückgehen |
+| **LEICHT** | **SCHWER** | Ein Kasten schwebt. Oder er rührt sich nicht mehr | Man hüpft wie nach einem Leckerli. Oder man ist nicht vom Fleck zu bringen |
+| **WEICH** | **HART** | Eis wird Gatsch, Schnee wird Stein | Jemand gibt nach. Oder bleibt hart |
+| **LAUT** | **LEISE** | Ein Ding tönt, oder es ist still | Wer sich nicht traut, redet. Oder alle halten den Mund |
+
+So spielt sich dasselbe Haus zweimal anders. Bei der Auswahl steht:
+
+> MUFFIN, MAGIER: KANN ES MIT DINGEN. MIT LEUTEN WENIGER.
+> BROWNIE, KRIEGERIN: KANN ES MIT LEUTEN. OB DIE WOLLEN ODER NICHT.
+
+Zwei Regeln gelten überall, und man hört sie, sobald man dagegen anpfeift:
+
+- **Klangstäbe folgen keiner Melodie.** Muffin kann also keinen herbeischweben lassen. „DER FOLGT NICHT. DER GIBT DEN TON AN.“
+- **Wer auf etwas aufpasst, lässt sich nicht in den Schlaf pfeifen:** nicht die große Krähe, nicht die Oberassel, nicht Frau Masche. „DIE PASST AUF. DA GEHT KEIN AUGE ZU.“ Am Dachboden ist genau das die Lösung.
+
+## Wer vorkommt
+
+| Wer | Was man wissen muss | Worauf er um 18:00 wartet |
+|---|---|---|
+| **Muffin und Brownie** | Pfeifen seit jeher, und es hat immer gewirkt. Warum, haben sie sich nie gefragt | Heu |
+| **Die Oma** | Ist zu Besuch und füttert. Steht vor dem Kühlschrank, die Hand am Griff. Seit 17:55 | Merkt nix |
+| **Der Gugelhupf** | Das erste Meerschweinchen im Haus, lang vor den beiden. Er hat der Uhr das Schlagen beigebracht. Man kennt ihn nur vom Bild überm Uhrkasten und aus seinem Pfeifheft | – |
+| **Die Kellerasseln** | Führen im Keller ein Amt mit drei Schaltern. Offen bis 17:50 | Dienstschluss |
+| **Die Oberassel** | Leitet das Amt. Hat in ihrem Leben noch nichts bewilligt | Auch Dienstschluss |
+| **Drei Nebelkrähen** | Haben das Vogelhaus besetzt und verlangen von den Spatzen Eintritt | Frische Körndln |
+| **Frau Masche** | Eine Spinne auf der Stiege. Strickt, spannt Netze, weiß alles | Eine Fliege. Im Dezember |
+| **Der Bilch** | Ein Siebenschläfer am Dachboden, in Filzpatschen. Er hat die Töne gestohlen | Dass es endlich Nacht wird |
+
+**Warum die einen stehen und die anderen gehen:** Stehen geblieben ist, was sich nach der Uhr richtet: die Menschen, der Geschirrspüler, sogar der Schnee, denn der war für 17:00 angesagt. Tiere richten sich nach dem Magen, auch wenn sie die Uhr lesen können. Sie gehen herum und merken bloß, dass nix weitergeht. Wer die Oma anpfeift, bekommt je Melodie einen Spruch, sonst passiert nichts. Bei AUF: „DIE OMA STEHT EH SCHON.“
+
+## Was vorher war
+
+Das weiß am Anfang niemand. Man erfährt es stückweise, auf der Uhr und am Dachboden.
+
+Der Gugelhupf hat vor Jahren acht Klangstäbe in die Uhr gehängt, von C bis C. Seither hängt der Tag im Haus an diesen acht Tönen, und wer sie nachpfeift, kann ein bisserl daran drehen. Ein junger Siebenschläfer hat ihm die Leiter gehalten. „Pass auf die Uhr auf, bis ich wiederkomm“, hat der Gugelhupf gesagt. Dann ist er nicht mehr gekommen.
+
+Der Bilch hat aufgepasst. Jede Nacht, jeden Winter. Ein Siebenschläfer braucht sieben Monate Schlaf am Stück, und jede Stunde hat ihn die Uhr geweckt. Heuer im Dezember hat er nicht mehr können. Er hat die Stäbe ausgehängt, einen nach dem anderen, und im ganzen Haus weggegeben, damit sie nie wieder zusammenkommen. Beim achten war es 17:55.
+
+Jetzt hat er seine Ruhe. Nur ist es seither immer 17:55. Und um 17:55 schläft keiner von selber ein.
+
+## Der Ablauf
+
+| | Muffin | Brownie | Töne danach |
+|---|---|---|---|
+| **Vorspiel** | Küche und Vorzimmer | Küche und Vorzimmer | C D E |
+| **Kapitel 1** | Keller: das F aus der Lade | Garten: das G von den Krähen | je einer mehr |
+| **Treffen bei der Uhr** | beide bringen einander ihren Ton bei | | C bis G |
+| **Kapitel 2** | Garten: das H aus dem Eis | Keller: das A von der Oberassel | je einer mehr |
+| **Treffen bei der Uhr** | wie vorhin | | C bis H |
+| **Kapitel 3** | Stiege: Frau Masche | Stiege: Frau Masche | |
+| **Kapitel 4** | Dachboden: ein Dach | Dachboden: eine Ablöse | das hohe C |
+| **Schluss** | Uhr und Küche | Uhr und Küche | alle acht |
+
+Im Keller und im Garten liegt je ein Ton bei einem **Ding** und einer bei **jemandem**. Deshalb braucht es beide, und deshalb tauschen sie nach dem ersten Treffen die Plätze. Wer in Kapitel 2 ankommt, sieht, was die andere Figur dort angestellt hat. Beim zweiten Durchspielen ist man es selbst.
+
+## Vorspiel: Es ist 17:55
+
+Dezember, draußen schneit es, die Oma ist da. Muffin und Brownie pfeifen, wie jeden Tag um diese Zeit.
+
+> MUFFIN: ICH PFEIF, UND DER KÜHLSCHRANK GEHT AUF.
+> BROWNIE: ICH PFEIF, UND DIE OMA STEHT AUF.
+> MUFFIN: DAS IST DERSELBE PFIFF.
+> BROWNIE: ABER MEINER HAT FÜSSE!
+
+In der Küche steht die Oma auf, geht zum Kühlschrank, legt die Hand an den Griff.
+
+Dann nichts mehr. Brownie pfeift noch einmal. Es kommt kein Ton heraus.
+
+> BROWNIE: ...
+> MUFFIN: SAG DAS NOCH EINMAL.
+> BROWNIE: ICH HAB GEPFIFFEN! GANZ LAUT!
+> MUFFIN: DAS WAR DAS LEISESTE, WAS DU JE GESAGT HAST.
+
+**Küche.** Am Wasserhahn hängt ein Tropfen und fällt nicht. Die Flamme am Adventkranz steht still. Die Oma auch.
+
+> MUFFIN: SIE MACHT IHN GERADE AUF. SCHON SEHR LANG.
+> BROWNIE: DAS HEU IST FÜNF MINUTEN WEIT WEG!
+> MUFFIN: UND DIE FÜNF MINUTEN KOMMEN NICHT.
+
+**Vorzimmer.** Der Uhrkasten steht offen. Acht Haken, kein Klangstab. Am Boden im Staub Spuren von kleinen Patschen. Auf der untersten Stufe der Stiege liegen drei Stäbe, die hat jemand fallen lassen. Man stupst sie an: **C, D, E.** Es sind die ersten Töne im Spiel, und auf einmal kann man wieder pfeifen. Drei Töne weit.
+
+Im Uhrkasten liegt das **Pfeifheft**. Auf der ersten Seite steht: „Vorwärts tut es was. Rückwärts tut es das Gegenteil. Mehr weiß ich auch nicht. Gugelhupf.“ Auf der letzten: „Die letzte Melodie schreib ich nicht auf. Du sagst sie eh den ganzen Tag.“
+
+Die erste Melodie können beide von Geburt an, es ist der Kühlschrankpfiff: **AUF**.
+
+- **Muffin** pfeift damit die Kellertür auf. Es zieht, und der Staub mit den Spuren fängt zu wandern an. Also schnell hinein und rückwärts: **ZU**.
+- **Brownie** weckt damit einen Marienkäfer, der im Fensterrahmen überwintert. Er zeigt ihr den Spalt in den Garten und ist grantig, weil er bis April schlafen wollte. Also rückwärts: **ZU**, und er schläft weiter. Dass jemand nur schlafen will, kommt am Dachboden wieder.
+
+**HELL** lernen beide in der Küche, von der stehenden Flamme.
+
+## Kapitel 1
+
+### Muffin im Keller: F wie Fundsache
+
+Finster, eine Wand aus hundert kleinen Laden, davor drei Schalter. An jedem hängt ein Schild: PARTEIENVERKEHR BIS 17:50.
+
+> ASSEL: WIR HABEN ZU.
+> MUFFIN: SEIT WANN?
+> ASSEL: SEIT FÜNF MINUTEN.
+> MUFFIN: UND WANN MACHT IHR WIEDER AUF?
+> ASSEL: MORGEN.
+
+Morgen kommt nicht. Der Klangstab ist als Fundsache abgegeben worden und liegt in einer der Laden. Mit den Asseln reden hilft Muffin nichts, also hält er sich an die Dinge:
+
+1. Mit **HELL** geht die Lampe an. Asseln mögen kein Licht, die Schalter leeren sich. Nur eine schleppt weiter Akten und summt dabei **LEICHT**.
+2. Damit lässt Muffin den Aktenberg schweben, der vor den Laden steht.
+3. Eine Lade klingt, wenn man anklopft. Die pfeift er **AUF**. Wer gleich die ganze Wand aufpfeift, bekommt hundert offene Laden und einen Schneesturm aus Formularen, und nach ZU darf man klopfen.
+
+Den Rest räumt er ein und beschriftet ihn. Er kann nicht anders. Am Weg hinaus sieht er noch einen Stab: Die Oberassel stützt sich darauf. Der Stab folgt keiner Melodie, und mit ihr reden kann er nicht.
+
+### Brownie im Garten: G wie „Gehört uns“
+
+Der Schnee hängt in der Luft, jede Flocke auf ihrem Platz. Im Vogelhaus sitzen drei Nebelkrähen, davor eine Reihe verfrorener Spatzen. Die größte Krähe hat das **G** unterm Flügel.
+
+> KRÄHE: EINTRITT.
+> BROWNIE: WER IST DA DER CHEF?
+> KRÄHE: WER FRAGT?
+> BROWNIE: DIE NEUE!
+
+1. Brownie schaut **FINSTER**. Zwei Krähen rücken weg, die große nicht.
+2. Ein Spatz summt beim Hüpfen **LEICHT**. Rückwärts macht Brownie sich selbst **SCHWER** und setzt sich mitten ins Vogelhaus. Drei Krähen ziehen an ihr, sie frisst inzwischen. Dann rutschen alle drei aus und liegen am Rücken im Schnee.
+3. Die Spatzen trauen sich nicht zu lachen. Bei **HELL** schon. Vor jemandem, über den alle lachen, fürchtet sich keiner mehr, und die große Krähe rückt das G heraus.
+
+Ab jetzt kassieren die Spatzen. Über dem Schuppen sieht Brownie noch einen Stab, eingefroren in einem Eiszapfen. Zu hoch zum Hineinbeißen. Sie hat es probiert.
+
+## Treffen bei der Uhr
+
+Beide hängen ihren Stab ein und pfeifen einander den neuen Ton vor. Unter dem Zifferblatt dreht sich eine Scheibe mit gemalten Figuren, wie bei alten Uhren. Mit jedem Treffen rückt sie ein Bild weiter:
+
+1. Ein Meerschweinchen hängt Klangstäbe auf. Ein kleines Tier mit buschigem Schwanz hält die Leiter.
+2. Das Meerschweinchen geht fort. Das kleine Tier bleibt mit einer Laterne neben der Uhr stehen.
+
+> MUFFIN: IM KELLER IST NOCH EINER. DEN HAT DIE OBERASSEL. MIT DER MÜSSTE MAN REDEN.
+> BROWNIE: IM GARTEN AUCH! IM EIS! MIT DEM KANN MAN NICHT REDEN!
+> MUFFIN: DANN TAUSCHEN WIR.
+> BROWNIE: GIBT ES IM KELLER WAS ZUM FRESSEN?
+> MUFFIN: FORMULARE.
+
+Die Kellertür pfeift er ihr noch auf. Durch den Spalt in den Garten passt er selbst.
+
+## Kapitel 2
+
+### Muffin im Garten: H wie Heu
+
+Die Krähen stehen an, in Zweierreihe. Ein Spatz verlangt Eintritt.
+
+> MUFFIN: ICH SEH, SIE WAR SCHON DA.
+
+Das H steckt im Eiszapfen an der Dachrinne, ganz oben. Dazwischen ist nur Luft, und Muffin geht nicht ohne Dach.
+
+1. Das Eis summt **HART**. Damit werden aus den hängenden Schneeflocken Stufen.
+2. Er steigt hinauf. Unter ihm nichts, über ihm nichts. Bei jeder Flocke murmelt er dasselbe Wort: „DACH. DACH. DACH.“
+3. Oben rückwärts: **WEICH**. Der Eiszapfen wird Gatsch, das H fällt in den Schnee. Die Flocken bleiben hart, er muss also auch wieder hinunter.
+
+> SPATZ: WAR'S SCHÖN OBEN?
+> MUFFIN: ES WAR OBEN.
+
+### Brownie im Keller: A wie Amt
+
+Es ist hell, alle Laden sind zu und sauber beschriftet. Die Asseln sind verzweifelt.
+
+> ASSEL: JEMAND WAR DA. ER HAT ORDNUNG GEMACHT.
+> BROWNIE: UND?
+> ASSEL: WIR FINDEN NICHTS MEHR.
+
+Das **A** ist der Amtsstab der Oberassel. Schalter 1 schickt Brownie zu Schalter 2, der zu 3, der zu 1.
+
+1. Sie pfeift **AUF**: Hinter den Schaltern stehen sechzig Asseln auf, die den ganzen Dienst verschlafen haben. Die Runde ist zu Ende, die Oberassel kommt selbst.
+2. Die stempelt ABGELEHNT und summt dabei **HART**. Rückwärts wird sie **WEICH**, und zum ersten Mal hört sie jemandem zu.
+3. Brownie fragt sie, wann hier Dienstschluss ist.
+
+> OBERASSEL: UM 18:00.
+> BROWNIE: UND WIE SPÄT IST ES?
+> OBERASSEL: 17:55. SCHON DEN GANZEN TAG.
+> BROWNIE: GIB MIR DEN STAB, DANN WIRD ES SECHS.
+> OBERASSEL: ... BEWILLIGT.
+
+Im Keller ist es danach sehr still. Dann klatscht eine Assel, mit sehr vielen Füßen.
+
+## Kapitel 3: Die Stiege
+
+Sieben Stäbe hängen, einer fehlt. Die Patschenspuren führen hinauf. Jemand muss unten das Pendel halten, damit die Uhr nicht zu früh losgeht. Das macht die andere Figur. Ab hier ist man allein.
+
+Die Stiege hat acht Stufen, und in jede hat der Gugelhupf einen Buchstaben geritzt: C D E F G A H C. Oben hat Frau Masche ihr Netz quer gespannt. Sie hat dem Bilch die Patschen gestrickt.
+
+> FRAU MASCHE: FRÜHER IST ER LEISE GEGANGEN. JETZT GEHT ER MÜDE.
+
+An den Fäden vom Netz lernt man **LAUT** und **LEISE**. Das Netz ist schon leicht und schon weich, da hilft kein Pfeifen, und Frau Masche passt auf. Vorbei lässt sie nur, wer errät, was sie sich wünscht:
+
+> FRAU MASCHE: KLEINE TISCHERL. WARMES LICHT. UND WER SICH HINSETZT, BLEIBT SITZEN.
+
+Ein CAFE. Und das kann man pfeifen: **C-A-F-E**. Hier merkt man zum ersten Mal, dass die Töne Buchstaben sind.
+
+## Kapitel 4: Der Dachboden
+
+Alte Koffer, ein Zelt, Regenschirme. Die Dachluke ist offen, darunter hängt der Schnee in der Luft. Mitten im kalten Licht liegt ein Nest aus Socken, und daneben steht der Bilch in seinen Patschen. Er hat Ringe unter den Augen bis zum Schnurrbart. Sein Kopfpolster ist der achte Stab.
+
+> BILCH: SIEBEN MONATE HAB ICH BESTELLT. BEKOMMEN HAB ICH JEDE STUNDE EINEN GONG.
+> BILCH: JETZT IST ES STILL. JETZT HÖR ICH MICH DENKEN. DAS IST LAUTER ALS DIE UHR.
+
+Er gibt den Stab nicht her, solange er wach ist. Er ist aber auch nicht böse. Er ist so müde, dass er nicht mehr weiß, wie man schläft. Beide versuchen es mit denselben drei Melodien, und bei beiden fehlt danach noch etwas:
+
+| | Muffin | Brownie |
+|---|---|---|
+| **FINSTER** | Das Licht geht aus | Er zuckt nicht einmal: „ICH SCHAU SEIT OKTOBER SO.“ |
+| **ZU** | Die Dachluke geht zu | Ihm fallen die Augen zu. Er reißt sie wieder auf: „ICH DARF NICHT. ICH HAB DIENST.“ |
+| **WEICH** | Das Nest wird weich | Er erzählt vom Gugelhupf: „BIS ICH WIEDERKOMM, HAT ER GESAGT.“ |
+| **Was noch fehlt** | „SCHÖN. ABER ÜBER MIR IST SO VIEL LUFT.“ | „ABLÖSEN KANN MICH NUR DER CHEF. DEN GIBT ES NICHT MEHR.“ |
+
+### Muffin: D-A-C-H
+
+Den Satz kennt Muffin. Er hat ihn selbst schon oft gesagt. Und im Heft steht: „Du sagst sie eh den ganzen Tag.“
+
+Pfeift man **D-A-C-H**, lehnen sich die Koffer aneinander, die Schirme gehen auf, das Zelt legt sich darüber. Unter dem Dach steht jetzt noch ein Dach, ein kleines, genau so groß wie ein Siebenschläfer. Drinnen ist es nicht mehr 17:55, drinnen ist einfach Nacht. Der Bilch will nur kurz schauen, ob es hält. Er schläft, bevor der letzte Schirm sitzt.
+
+> MUFFIN: MAN KANN EINES MACHEN. DAS HÄTTE MIR WER SAGEN KÖNNEN.
+
+### Brownie: C-H-E-F
+
+Brownie hat überall gefragt, wer da der Chef ist. Und im Heft steht: „Du sagst sie eh den ganzen Tag.“
+
+Pfeift man **C-H-E-F**, steht der Bilch stramm. Brownie nimmt ihm die Laterne ab.
+
+> BROWNIE: DIENSTSCHLUSS. AB JETZT PASS ICH AUF.
+> BILCH: DIE GANZE NACHT?
+> BROWNIE: DIE GANZE NACHT.
+
+Er schläft im Stehen ein. Sie fängt ihn auf. Und dann muss sie leise sein, zum ersten Mal in ihrem Leben, und es ist das Schwerste im ganzen Spiel.
+
+## Schluss: Es ist 18:00
+
+Der achte Stab hängt. Jetzt pfeift man einmal alle acht Töne hinauf, von C bis C, und die andere Figur pfeift mit. Das Pendel schwingt.
+
+Aber die Uhr wird gleich sechsmal schlagen, und oben schläft jemand.
+
+- **Muffin** pfeift der Uhr **LEISE**. Sie schlägt so zart, dass man es eher sieht als hört. So macht sie es ab jetzt jede Nacht.
+- **Brownie** steht mit der Laterne vor der Dachbodentür. Die Uhr dröhnt. „WER HAT DIENST?“, murmelt es drinnen. „ICH.“ „GUT.“ Er schläft weiter. Aber jetzt jubelt das ganze Haus: die Krähen, die Spatzen, sechzig Asseln auf der Stiege. Und ausgerechnet Brownie pfeift **LEISE**.
+
+Der Tropfen fällt. Der Schnee fällt. Die Asseln gehen heim, auf Zehenspitzen, das dauert. Die Oma macht den Kühlschrank auf und schaut kurz auf die Uhr. Sie sagt nix.
+
+> MUFFIN: HEU.
+> BROWNIE: HEU!
+> MUFFIN: WANN GIBT ES WIEDER WAS?
+> BROWNIE: IN DER FRÜH.
+> MUFFIN: DAS IST LANG.
+> BROWNIE: KANN MAN DIE UHR AUCH VORSTELLEN?
+
+**Wer beide durchgespielt hat, bekommt noch eine Szene: Im Mai.** Die Tür vom Dachboden geht auf. Heraus kommt der Bilch, ausgeschlafen, zum ersten Mal seit Jahren. Er ist unerträglich gut aufgelegt.
+
+> BILCH: GUTEN MORGEN! WER TURNT MIT?
+> BROWNIE: WIE GEHT DIE MELODIE FÜR ZU?
+
+## Drei Wörter
+
+C, D, E, F, G, A und H sind Buchstaben, also kann man mit ihnen schreiben. Drei Melodien sind deshalb immer gleich, und niemand pfeift sie vor:
+
+- **CAFE** auf der Stiege zeigt den Trick, mit einem leichten Rätsel.
+- **DACH** und **CHEF** am Dachboden muss man selbst finden. Beide brauchen das H, vorher gehen sie sich nicht aus. Damit man draufkommt, sagt Muffin an jedem Ort einmal DACH und Brownie einmal CHEF. Wer hängen bleibt, bekommt es von der Figur immer deutlicher gesagt.
+
+Gewürfelt werden diese Wörter nie, sonst wäre die Überraschung weg. Wer auf eigene Faust **HAHA**, **AFFE** oder **GAGA** pfeift, soll auch etwas davon haben.
+
+## Umfang
+
+Sechs Orte mit zusammen etwa zwölf Bildern: Küche, Vorzimmer, Keller, Garten, Stiege, Dachboden. Beide Figuren verwenden dieselben Bilder. Ziel ist eine gute halbe Stunde je Figur, nach der Probe wissen wir es besser.
+
+## Stufen der Umsetzung
+
+| Stufe | Inhalt | Fertig, wenn |
+|---|---|---|
+| Stufe 1 (Probe) | Vorspiel und Kapitel 1 mit Muffin im Keller, bis das F in der Uhr hängt, dann „FORTSETZUNG FOLGT“. Dazu Hilfe und Kachel mit dem Zusatz PROBE | Lösungstest für beides. Jemand, der Loom nicht kennt, kommt ohne Erklärung durch |
+| Stufe 2 (Garten) | Vorspiel und Kapitel 1 mit Brownie, Figurenwahl, erstes Treffen | Lösungstest je Figur. Ein Test zeigt, dass dieselbe Melodie bei beiden anders wirkt |
+| Stufe 3 (Tausch) | Kapitel 2 für beide, zweites Treffen | Lösungstest je Figur. An beiden Orten sieht man, was die andere Figur getan hat |
+| Stufe 4 (Dachboden) | Stiege, Dachboden, beide Schlüsse, die Szene im Mai | Lösungstest je Figur vom Anfang bis zum Schluss, der Zusatz PROBE ist weg |
+
+## Entscheidungen
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| E-1 (Vorbild) | Welche Mechanik? | **Die von Loom**, mit den Noten auf einer Oktave (2026-12-31) |
+| E-2 (Allein) | Zu zweit? | **Nein, für eine Person** (2026-12-31) |
+| E-3 (Figuren) | Wie unterscheiden sich die beiden? | **Wie Krieger und Magier** (2026-12-31). Offen: Wählt man am Anfang eine Figur, und das Abenteuer wird dadurch ein anderes? So ist es hier geschrieben. Oder hat man beide dabei und wechselt? |
+| E-4 (Titel) | Wie heißt es? | Offen. Vorschlag: „Fünf vor sechs“. Sonst: „Pfeifkonzert“ oder „Auf dem letzten Loch“ |
+| E-5 (Ton) | Darf es ein bisserl traurig sein? Der Gugelhupf kommt nicht wieder, und der Bilch hat auf ihn gewartet | Offen. Vorschlag: ja, aber niemand spricht es aus |
