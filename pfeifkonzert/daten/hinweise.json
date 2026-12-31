@@ -66,6 +66,28 @@
     "muffin": ["DIE DA.", "AUF. ABER NUR DIE EINE."],
     "loesung": "STELL DICH VOR DIE LADE, DIE KLINGT. PFEIF C E D E."
   },
+  "hinunter-brownie": {
+    "brownie": ["FORMULARE! DIE KOST ICH!", "DIE KELLERTÜR IST EH OFFEN!"],
+    "loesung": "GEH DURCH DIE KELLERTÜR."
+  },
+  "asseln": {
+    "brownie": ["DA SCHLÄFT WER IM DIENST!", "AUFSTEHEN SOLLEN DIE!"],
+    "loesung": "STELL DICH ZU DEN SCHLAFENDEN ASSELN. PFEIF C E D E."
+  },
+  "oberassel": {
+    "brownie": ["DAS LIED HAT EINE RÜCKSEITE!", "DIE IST SO HART! ICH PFEIF IHR DAS GEGENTEIL!"],
+    "loesung": "HÖR DER OBERASSEL BEIM STEMPELN ZU. PFEIF ES RÜCKWÄRTS."
+  },
+  "hinauf": {
+    "muffin": ["ZULETZT IST JETZT.", "ACHT STUFEN."],
+    "brownie": ["HINAUF! ENDLICH!", "DIE STIEGE! DA!"],
+    "loesung": "GEH IM VORZIMMER GANZ NACH RECHTS."
+  },
+  "cafe": {
+    "muffin": ["WIE SCHREIBT MAN CAFE?", "DIE STUFEN HABEN BUCHSTABEN. DIE TÖNE AUCH."],
+    "brownie": ["WIE SCHREIBT MAN CAFE?!", "C HAB ICH! A HAB ICH AUCH!"],
+    "loesung": "PFEIF C A F E."
+  },
   "f-in-die-uhr": {
     "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "ZURÜCK INS VORZIMMER."],
     "loesung": "STUPS DIE UHR IM VORZIMMER AN."
@@ -94,10 +116,6 @@
     "muffin": ["DURCH DEN SPALT. ES HILFT JA NIX.", "UNTERM FENSTER, GANZ LINKS."],
     "loesung": "GEH IM VORZIMMER GANZ NACH LINKS."
   },
-  "hinunter-brownie": {
-    "brownie": ["FORMULARE! DIE KOST ICH!", "DIE KELLERTÜR IST EH OFFEN!"],
-    "loesung": "GEH DURCH DIE KELLERTÜR."
-  },
   "flocken-hart": {
     "muffin": ["EINE HÄLT.", "DAS EIS SUMMT. DEN FLOCKEN SUMMT KEINER WAS."],
     "loesung": "HÖR DEM EISZAPFEN ZU. STELL DICH ZU DEN FLOCKEN. PFEIF {hart}."
@@ -121,10 +139,5 @@
   "a-in-die-uhr": {
     "brownie": ["AB IN DIE UHR DAMIT!", "DER HAKEN IST NOCH FREI!"],
     "loesung": "STUPS DIE UHR IM VORZIMMER AN."
-  },
-  "hinauf": {
-    "muffin": ["ZULETZT IST JETZT.", "ACHT STUFEN."],
-    "brownie": ["HINAUF! ENDLICH!", "DIE STIEGE! DA!"],
-    "loesung": "GEH IM VORZIMMER GANZ NACH RECHTS."
   }
 }

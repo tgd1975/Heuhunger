@@ -16,10 +16,21 @@ const WOERTER = ['CAFE', 'DACH', 'CHEF', 'HAHA', 'AFFE', 'GAGA', 'CDEF', 'CCCC']
 
 type Schritt = keyof Testspieler & string;
 
-/** Die Geschichte bis zum Ende des ersten Kapitels, Schritt für Schritt */
+/** Die Geschichte bis auf die Stiege, Schritt für Schritt */
 const WEGE: Record<Wer, Schritt[]> = {
-  muffin: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'muffinKellertuer', 'lerneHell', 'muffinInDenKeller', 'muffinBerg', 'muffinLade', 'muffinZurUhr'],
-  brownie: ['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft', 'brownieKaeferAuf', 'brownieKaeferZu', 'brownieNachDemKaefer'],
+  muffin: [
+    ...(['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft'] as const),
+    ...(['muffinKellertuer', 'lerneHell', 'muffinInDenKeller', 'muffinBerg', 'muffinLade', 'muffinZurUhr'] as const),
+    ...(['muffinInDenGarten', 'muffinFlocken', 'muffinHinauf', 'muffinEisWeich', 'muffinHoltH', 'muffinMitDemH'] as const),
+    'aufDieStiege',
+  ],
+  brownie: [
+    ...(['vorspiel', 'holHut', 'insVorzimmer', 'holKlangstaebe', 'holHeft'] as const),
+    ...(['brownieKaeferAuf', 'brownieKaeferZu', 'brownieNachDemKaefer'] as const),
+    ...(['brownieZumVogelhaus', 'brownieMachtPlatz', 'brownieErsterFlug', 'brownieZiehtDieKraehen', 'brownieLachen', 'brownieMitDemG'] as const),
+    ...(['brownieInDenKeller', 'brownieKeller', 'brownieMitDemA'] as const),
+    'aufDieStiege',
+  ],
 };
 
 const tu = (s: Testspieler, schritt: Schritt): void => (s[schritt] as () => void).call(s);

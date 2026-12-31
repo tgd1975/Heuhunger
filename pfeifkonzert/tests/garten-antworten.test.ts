@@ -3,7 +3,7 @@ import { BUCHSTABEN, paarVon, toeneVon } from '../src/welt/melodien';
 import type { Stand } from '../src/welt/stand';
 import type { Paar, Wer, Zauber } from '../src/welt/typen';
 import { Testspieler } from './Testspieler';
-import * as G from './garten-wege';
+import { mit } from './staende';
 
 /** Jedes Ziel gibt auf jede Melodie genau eine Antwort, und die Krähen halten nie still. */
 
@@ -18,7 +18,7 @@ function lage(name: string, wer: Wer, stand: Stand, danach: (s: Testspieler) => 
     name,
     wer,
     mach: () => {
-      const s = G.mit(wer, stand, (st) => (st.heft.gelernt = [...PAARE]));
+      const s = mit(wer, stand, (st) => (st.heft.gelernt = [...PAARE]));
       danach(s);
       return s;
     },
@@ -31,13 +31,13 @@ function lagen(): Lage[] {
   const b = new Testspieler('brownie');
   b.bisZumHeft();
   b.brownieBisZumGarten();
-  G.zumVogelhaus(b);
+  b.brownieZumVogelhaus();
   liste.push(lage('Brownie, Flügel an Flügel', 'brownie', b.gespeichert!));
   liste.push(lage('Brownie, Flügel an Flügel, beim Vogelhaus', 'brownie', b.gespeichert!, (s) => s.geh(96)));
-  G.machPlatz(b);
+  b.brownieMachtPlatz();
   liste.push(lage('Brownie, Platz', 'brownie', b.gespeichert!));
   liste.push(lage('Brownie, Platz, unterm Brett', 'brownie', b.gespeichert!, (s) => s.geh(96)));
-  G.ersterFlug(b);
+  b.brownieErsterFlug();
   liste.push(
     lage('Brownie im Vogelhaus', 'brownie', b.gespeichert!, (s) => {
       s.geh(96);
@@ -45,28 +45,24 @@ function lagen(): Lage[] {
       s.pfeife('leicht');
     }),
   );
-  G.ziehen(b);
+  b.brownieZiehtDieKraehen();
   liste.push(lage('Brownie, Krähen im Schnee', 'brownie', b.gespeichert!));
-  G.zumLachen(b);
+  b.brownieLachen();
   liste.push(lage('Brownie, mit dem G', 'brownie', b.gespeichert!));
 
   const m = new Testspieler('muffin');
-  G.muffinBisKapitel2(m);
+  m.bisZumHeft();
+  m.muffinKapitel1();
   m.stupse('spalt');
   liste.push(lage('Muffin, Flocken weich', 'muffin', m.gespeichert!));
-  G.lerneHart(m);
-  G.frierFlocken(m);
+  m.muffinFlocken();
   liste.push(lage('Muffin, Flocken hart, unten', 'muffin', m.gespeichert!));
-  const obenAuf = (s: Testspieler): void => {
-    s.geh(150);
-    s.geh(150);
-    G.hinauf(s);
-  };
+  const obenAuf = (s: Testspieler): void => s.muffinHinauf();
   liste.push(lage('Muffin, oben auf den Flocken', 'muffin', m.gespeichert!, obenAuf));
-  G.hinauf(m);
-  G.eisWeich(m);
+  m.muffinHinauf();
+  m.muffinEisWeich();
   liste.push(lage('Muffin, Eis weich', 'muffin', m.gespeichert!));
-  G.holH(m);
+  m.muffinHoltH();
   liste.push(lage('Muffin, mit dem H', 'muffin', m.gespeichert!));
   return liste;
 }
@@ -76,13 +72,16 @@ const ALLE = lagen();
 /** Das Vorzimmer nach den zwei Treffen, da gelten andere Antworten als vorher. */
 function lagenBeiDerUhr(): Lage[] {
   const b = new Testspieler('brownie');
-  G.brownieKapitel1(b);
+  b.brownieKapitel1();
   const m = new Testspieler('muffin');
-  G.muffinBisKapitel2(m);
+  m.bisZumHeft();
+  m.muffinKapitel1();
   const liste = [lage('Brownie nach dem ersten Treffen', 'brownie', b.gespeichert!), lage('Muffin nach dem ersten Treffen', 'muffin', m.gespeichert!)];
-  G.muffinGarten(m);
-  const zweites = G.mit('brownie', b.gespeichert!, (st) => st.geloest.push('stab-a'));
-  zweites.stupse('uhr');
+  m.muffinGarten();
+  const zweites = mit('brownie', b.gespeichert!);
+  zweites.brownieInDenKeller();
+  zweites.brownieKeller();
+  zweites.brownieMitDemA();
   liste.push(lage('Brownie nach dem zweiten Treffen', 'brownie', zweites.gespeichert!), lage('Muffin nach dem zweiten Treffen', 'muffin', m.gespeichert!));
   return liste;
 }
@@ -166,7 +165,7 @@ describe('Jedes Ziel, jede Melodie', () => {
 /** Alle Lagen, in die man mit irgendeiner Tat kommt: Von jeder aus muss es noch bis zum Treffen gehen. */
 function sucheSackgassen(wer: Wer, start: Stand, geschafft: (stand: Stand) => boolean, orte: ((s: Testspieler) => void)[]) {
   const schluessel = (st: Stand): string => JSON.stringify([st.raum, st.von, [...st.geloest].sort(), [...st.merker].sort(), [...st.heft.gelernt].sort()]);
-  const mach = (st: Stand): Testspieler => G.mit(wer, st);
+  const mach = (st: Stand): Testspieler => mit(wer, st);
 
   /** Alles, was man in dieser Lage tun kann, am Boden und von oben aus */
   function taten(st: Stand): ((s: Testspieler) => void)[] {
@@ -261,11 +260,10 @@ describe('Keine Sackgasse', () => {
 
   it('Muffin kommt aus jeder Lage noch bis zum zweiten Treffen', () => {
     const s = new Testspieler('muffin');
-    G.muffinBisKapitel2(s);
-    // Zweimal nach links: Ein Gespräch kann dazwischenkommen.
+    s.bisZumHeft();
+    s.muffinKapitel1();
     const hinauf = (t: Testspieler): void => {
-      if (t.welt.raum.id !== 'garten' || !t.welt.geloest('flocken-hart')) return;
-      for (const x of [150, 150, 356, 356]) t.geh(x);
+      if (t.welt.raum.id === 'garten' && t.welt.geloest('flocken-hart')) t.muffinHinauf();
     };
     const { lagen, haengt } = sucheSackgassen('muffin', s.gespeichert!, (st) => st.geloest.includes('treffen-2'), [hinauf]);
     expect(lagen).toBeGreaterThan(8);
@@ -310,11 +308,11 @@ describe('Die Krähen sind nie starr', () => {
     const s = new Zuschauer('brownie');
     s.bisZumHeft();
     s.brownieBisZumGarten();
-    G.zumVogelhaus(s);
-    G.machPlatz(s);
-    G.ersterFlug(s);
-    G.ziehen(s);
-    G.zumLachen(s);
+    s.brownieZumVogelhaus();
+    s.brownieMachtPlatz();
+    s.brownieErsterFlug();
+    s.brownieZiehtDieKraehen();
+    s.brownieLachen();
     expect(s.gesehen).toBeGreaterThan(15);
     expect(s.starr).toEqual([]);
   });

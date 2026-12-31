@@ -128,11 +128,6 @@ function hinaus(w: Welt): Szene | void {
   w.wechsle('garten');
 }
 
-/** Über die Stiege hinauf, nach dem zweiten Treffen */
-function hinauf(w: Welt): void {
-  if (w.wechsle('stiege')) w.merke('auf-der-stiege');
-}
-
 type Sprueche = Record<string, string[] | undefined>;
 
 function stupse(w: Welt, ziel: Ziel): Szene | void {
@@ -161,7 +156,7 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
       if (kapitel(w) === 3) return w.sprich(w.wer, TREFFEN.erledigt[w.wer]);
       if (w.wer === 'brownie') {
         if (kapitel(w) === 2) {
-          if (w.wechsle('keller')) w.merke('brownie-unten');
+          w.wechsle('keller');
           return;
         }
         if (aufgeteilt(w)) return w.sprich('brownie', T.keller_weg);
@@ -178,7 +173,10 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
       if (kaeferWach(w)) return w.sprich('kaefer', T.surrt);
       break;
     case 'stiege':
-      if (kapitel(w) === 3) return hinauf(w);
+      if (kapitel(w) === 3) {
+        w.wechsle('stiege');
+        return;
+      }
       if (w.wer === 'muffin') {
         if (w.hatHeft) return w.sprich('muffin', T.zuletzt);
       } else {
@@ -312,7 +310,7 @@ export const vorzimmer: Raum = {
 
   anDerGrenze(w, richtung) {
     if (richtung === -1 && (spaltBekannt(w) || (w.wer === 'muffin' && kapitel(w) > 1))) return hinaus(w);
-    if (richtung === 1 && kapitel(w) === 3) hinauf(w);
+    if (richtung === 1 && kapitel(w) === 3) w.wechsle('stiege');
   },
 
   ankunft(w, von) {

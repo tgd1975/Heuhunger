@@ -146,7 +146,7 @@ export function* obenOffen(w: Welt): Szene {
   w.wechsle('garten');
 }
 
-/** Was zwischen den Kapiteln zu tun ist, soweit es im Vorzimmer passiert */
+/** Was zwischen den Kapiteln zu tun ist, soweit es im Vorzimmer passiert. Den Weg in Keller und Stiege merken sich die Räume selbst. */
 export const TREFFEN_RAETSEL: Raetsel[] = [
   { id: 'g-in-die-uhr', nr: 180, wer: 'brownie', offen: (w) => w.geloest('g-geholt'), fertig: (w) => w.geloest('stab-g') || kapitel(w) > 1 },
   {
@@ -156,14 +156,6 @@ export const TREFFEN_RAETSEL: Raetsel[] = [
     offen: (w) => kapitel(w) === 2,
     fertig: (w) => w.gemerkt('muffin-im-garten') || kapitel(w) === 3,
   },
-  {
-    id: 'hinunter-brownie',
-    nr: 200,
-    wer: 'brownie',
-    offen: (w) => kapitel(w) === 2,
-    fertig: (w) => w.gemerkt('brownie-unten') || w.geloest('stab-a') || kapitel(w) === 3,
-  },
   { id: 'h-in-die-uhr', nr: 250, wer: 'muffin', offen: (w) => w.geloest('h-geholt'), fertig: (w) => w.geloest('stab-h') || kapitel(w) === 3 },
   { id: 'a-in-die-uhr', nr: 290, wer: 'brownie', offen: (w) => w.geloest('stab-a'), fertig: (w) => w.geloest('a-in-die-uhr') || kapitel(w) === 3 },
-  { id: 'hinauf', nr: 298, offen: (w) => kapitel(w) === 3, fertig: (w) => w.gemerkt('auf-der-stiege') || w.geloest('cafe') },
 ];
