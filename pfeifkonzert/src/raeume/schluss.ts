@@ -399,7 +399,8 @@ export function mitSchluss(haus: Raum): Raum {
     sprecher(w, wer) {
       const orte: Record<string, { x: number; y: number }> = {
         uhr: { x: S.uhr_x, y: 44 },
-        bilch: { x: 578, y: 34 },
+        // Der Bilch redet hinter der Tür: Die Spitze zeigt dorthin, nicht auf Brownie.
+        bilch: { x: 616, y: 38 },
         kraehen: { x: S.dinge.kraehe2.x, y: S.dinge.kraehe2.y - 40 },
         spatzen: { x: S.dinge.spatzen.x, y: S.dinge.spatzen.y - 28 },
         asseln: { x: 520, y: 124 },

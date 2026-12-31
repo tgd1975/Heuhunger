@@ -10,11 +10,17 @@ import { Testspieler } from './Testspieler';
 const ANFANG = ['pfiff', 'hut', 'stab-c', 'stab-d', 'stab-e', 'klangstaebe', 'heft', 'zu'];
 const BISHER: Record<Wer, { geloest: string[]; merker: string[] }> = {
   muffin: {
-    geloest: ['kellertuer', 'licht', 'berg', 'lade', 'stab-f', 'f-in-die-uhr', 'treffen-1', 'stab-h', 'h-in-die-uhr', 'treffen-2', 'cafe'],
+    geloest: [
+      ...['kellertuer', 'licht', 'berg', 'lade', 'stab-f', 'f-in-die-uhr', 'treffen-1'],
+      ...['flocken-hart', 'eis-weich', 'h-geholt', 'stab-h', 'h-in-die-uhr', 'treffen-2', 'cafe'],
+    ],
     merker: ['aufgeteilt', 'keller-begruesst'],
   },
   brownie: {
-    geloest: ['kaefer-auf', 'stab-g', 'g-in-die-uhr', 'treffen-1', 'stab-a', 'a-in-die-uhr', 'treffen-2', 'cafe'],
+    geloest: [
+      ...['kaefer-auf', 'platz', 'kraehen-im-schnee', 'g-geholt', 'stab-g', 'g-in-die-uhr', 'treffen-1'],
+      ...['asseln', 'a-geholt', 'stab-a', 'a-in-die-uhr', 'treffen-2', 'cafe'],
+    ],
     merker: ['aufgeteilt', 'muffin-gekichert', 'im-garten'],
   },
 };
