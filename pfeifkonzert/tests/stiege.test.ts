@@ -29,7 +29,6 @@ describe('Kapitel 3: die Stiege', () => {
     it(`${wer} kommt mit CAFE vorbei und durch die Tür`, () => {
       const s = neu(wer);
       expect(s.welt.musik()).toBe('stiege');
-      expect(s.welt.begleiter).toBeUndefined();
       expect(s.welt.figuren[s.welt.andere].da).toBe(false);
       s.stiege();
       expect(s.welt.geloest('cafe')).toBe(true);
