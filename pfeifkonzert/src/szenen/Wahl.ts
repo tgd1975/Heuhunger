@@ -15,7 +15,7 @@ import type { Wer } from '../welt/typen';
 import { brich } from '../welt/zeilen';
 
 /** Unter den Figuren des Titelbilds: je ein Brett mit drei Zeilen. Die Ecken unten gehören den Knöpfen am Rand. */
-const KARTE = { y: 149, b: 128, h: 30, x: [31, 161] };
+const KARTE = { y: 147, b: 126, h: 32, x: [33, 161] };
 /** Mitte der Figuren im Titelbild */
 const MITTE = [62, 254];
 const FIGUREN: Wer[] = ['muffin', 'brownie'];
@@ -84,13 +84,14 @@ export class Wahl extends Phaser.Scene {
       const stand = staende[i];
       if (stand) {
         const raeume = raeumeFuer(wer);
-        schreibe(KARTE.y + 21, ALLGEMEIN.menue.weiter_in.replace('{raum}', (raeume[stand.raum] ?? raeume.kueche).name), FARBE.tafel);
+        schreibe(KARTE.y + 22, ALLGEMEIN.menue.weiter_in.replace('{raum}', (raeume[stand.raum] ?? raeume.kueche).name), FARBE.tafel);
       }
       const andere = FIGUREN[1 - i];
       if (fertig.includes(andere) && !fertig.includes(wer)) {
         const zeilen = brich(ALLGEMEIN.menue.inzwischen[wer], 22);
-        maleHolz(tafel.grund, MITTE[i] - 58, 30, 116, zeilen.length * 9 + 6);
-        zeilen.forEach((zeile, z) => tafel.schreibe(33 + z * 9, zeile).zentriere(MITTE[i]));
+        // Am Bauch der Figur: Titel und Gesicht bleiben frei.
+        maleHolz(tafel.grund, MITTE[i] - 58, 102, 116, zeilen.length * 9 + 6);
+        zeilen.forEach((zeile, z) => tafel.schreibe(105 + z * 9, zeile).zentriere(MITTE[i]));
       }
     });
   }
