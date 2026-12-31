@@ -181,7 +181,7 @@ describe('4: nach HART auf den Flocken', () => {
     s.muffinHinauf();
     const ab = s.gesagt.length;
     s.geh(600);
-    expect(s.gesagt.slice(ab)).toContain('WEITER GEHT ES NICHT. GUT SO.');
+    expect(s.gesagt.slice(ab)).toContain('WEITER GEHT ES NICHT. GUT.');
     expect(s.welt.raum.id).toBe('garten');
   });
 });

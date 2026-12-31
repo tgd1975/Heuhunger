@@ -194,7 +194,7 @@ Spielt man Muffin, sagt er beim Spalt:
 
 (Oben am Ende der Flocken, wenn er noch weiter will.)
 
-> MUFFIN: WEITER GEHT ES NICHT. GUT SO.
+> MUFFIN: WEITER GEHT ES NICHT. GUT.
 
 (Oben WEICH auf den Eiszapfen: Er wird Gatsch, das H fällt in den Schnee. In der Luke steht der Bilch mit der Schlafhaube.)
 
