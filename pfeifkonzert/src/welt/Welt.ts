@@ -1,9 +1,10 @@
 import type { Wer } from '../../../gemeinsam/figuren/wer';
 import { lesezeitSchritte } from '../../../gemeinsam/schrift/lesezeit';
+import ALLGEMEIN from '../../daten/texte/allgemein.json';
 import WERTE from '../../daten/werte.json';
 import { raeumeFuer, type Raeume } from '../raeume';
 import type { Dingdaten, Dingstand, Raum, Raetsel } from '../raeume/typen';
-import { erkenne, paarVon, wuerfle, type Melodien } from './melodien';
+import { erkenne, HEFTSEITEN, paarVon, wuerfle, type Melodien } from './melodien';
 import { Hinweisleiter } from './hinweise';
 import { Vorsummen } from './summen';
 import { neuerStand, type Stand } from './stand';
@@ -94,6 +95,8 @@ export class Welt {
   private gesichert = '';
   private gewaehlt?: string;
   private weg?: { x: number; ziel?: string };
+  /** Wann zuletzt ein Spruch weggedrückt oder weggetippt worden ist */
+  private weggedrueckt = -999;
   /** In diesem Schritt ging man von selbst, weil man etwas angetippt hat: `ziel`, oder ohne ein Stück Boden. */
   angetippt?: { ziel?: string };
   /** Der Raum ist mit seinem `schritt` dran. */
@@ -266,6 +269,9 @@ export class Welt {
     if (this.erwartet !== undefined) return this.erwartet;
     const blinken = this.raum.blinkt?.(this);
     if (blinken?.length && !this.wartetAufWeiter && !this.szene) {
+      // Wer richtig angefangen hat, bekommt den nächsten gezeigt, statt dass die Reihe davonläuft.
+      const da = this.kasterl.toene;
+      if (da.length && da.length < blinken.length && da.every((t, i) => t === blinken[i])) return blinken[da.length];
       // Jeder Stab blinkt eine halbe Sekunde, nach der Reihe eine ganze Pause.
       const nr = Math.floor((this.t % (blinken.length * 36 + 60)) / 36);
       return blinken[nr];
@@ -304,6 +310,8 @@ export class Welt {
   lerne(paar: Paar): void {
     if (this.kann(paar)) return;
     this.stand.heft.gelernt.push(paar);
+    // Dort schlägt man es dann auf.
+    if (!this.heft.offen) this.heft.seite = Math.max(0, HEFTSEITEN.findIndex((s) => s.includes(paar)));
     this.ereignis({ art: 'gelernt', paar });
   }
 
@@ -491,6 +499,7 @@ export class Welt {
     if (e.buchstabe && !this.szene) this.buchstabe(e.buchstabe);
     if (this.wartetAufWeiter) {
       if (e.weiter || e.stupsen || e.ziel !== undefined || e.gehZu !== undefined) {
+        if (e.stupsen || e.weiter) this.weggedrueckt = this.t;
         this.blase = undefined;
         this.seite = undefined;
         if (this.szene && (this.szene.anweisung?.tu === 'sag' || this.szene.anweisung?.tu === 'seite')) this.weiterSzene(0);
@@ -523,7 +532,8 @@ export class Welt {
       const ziel = this.alleZiele().find((z) => z.id === e.ziel);
       if (ziel) this.geheZu(ziel);
     } else if (e.gehZu !== undefined) this.weg = { x: e.gehZu };
-    if (e.stupsen) this.stupse();
+    // Wer ein Gespräch schnell wegdrückt, soll nicht gleich das Nächste anstupsen oder durch die Tür gehen.
+    if (e.stupsen && this.t - this.weggedrueckt >= schritte(WERTE.nach_gespraech)) this.stupse();
   }
 
   /** Ein Ziel wurde angetippt. */
@@ -554,12 +564,24 @@ export class Welt {
     this.brichAb();
     this.pose(this.wer, 'stupsen', 0.25);
     this.klang('stupsen');
+    const davor = this.blase;
     const szene = this.raum.stupse(this, ziel);
     if (szene) this.starte(szene);
+    else if (ziel.id === 'selbst' && this.blase === davor) this.sprich(this.wer, ALLGEMEIN.ueberall.brownie.stupsen);
   }
 
   private ton(nr: number): void {
     if (!this.hatTon(nr)) {
+      this.pose(this.wer, 'stumm', 0.5);
+      return;
+    }
+    // Ist alles gesagt, drückt der erste Ton die Sprechblase weg und zählt schon.
+    if (this.blase?.wartet && this.szene?.anweisung?.tu === 'sag' && this.szene.anweisung.letzte) {
+      this.blase = undefined;
+      this.weiterSzene(0);
+    }
+    // Redet noch wer, hört keiner zu. Dann soll es auch nicht klingen, als hätte es gezählt.
+    if ((this.wartetAufWeiter || this.szene) && this.erwartet === undefined) {
       this.pose(this.wer, 'stumm', 0.5);
       return;
     }

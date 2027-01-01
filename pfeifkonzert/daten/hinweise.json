@@ -1,5 +1,17 @@
 {
-  "hinweis": "Je Rätsel zwei Sätze je Figur und die Lösung fürs Pfeifheft. Steht statt eines Satzes {wer, text} da, sagt ihn wer anderer. {hell}, {leicht} und so weiter werden zur Tonfolge.",
+  "hinweis": "Je Rätsel zwei Sätze je Figur und die Lösung fürs Pfeifheft. Steht statt eines Satzes {wer, text} da, sagt ihn wer anderer. {hell}, {leicht} und so weiter werden zur Tonfolge. „woanders“: Das Rätsel liegt in diesem Raum, man ist aber gerade nicht dort. „heftwink“: nach beiden Sätzen.",
+  "heftwink": {
+    "muffin": "FÜR DEN NOTFALL KLEBT UNTEN IM HEFT EIN ZETTEL.",
+    "brownie": "IM HEFT KLEBT UNTEN EIN ZETTEL!"
+  },
+  "woanders": {
+    "kueche": { "muffin": "IN DER KÜCHE WAR NOCH WAS.", "brownie": "MUFFIN SITZT NOCH IN DER KÜCHE!" },
+    "vorzimmer": { "muffin": "IM VORZIMMER IST NOCH WAS OFFEN.", "brownie": "INS VORZIMMER! DA WAR NOCH WAS!" },
+    "keller": { "muffin": "IM KELLER BIN ICH NOCH NICHT FERTIG. LEIDER.", "brownie": "ZURÜCK IN DEN KELLER! DIE HABEN MEIN A NOCH!" },
+    "garten": { "muffin": "DER GARTEN ERLEDIGT SICH NICHT VON SELBST.", "brownie": "ICH WILL WIEDER IN DEN GARTEN!" },
+    "stiege": { "muffin": "DIE STIEGE WARTET NOCH. ALLE ACHT STUFEN.", "brownie": "HINAUF! DIE STIEGE WARTET!" },
+    "dachboden": { "muffin": "AM DACHBODEN IST NOCH WER MUNTER.", "brownie": "DER BILCH IST NOCH MUNTER! HINAUF!" }
+  },
   "pfiff": {
     "muffin": ["DAS BLINKT NICHT ZUM SPASS.", { "wer": "brownie", "text": "WAS BLINKT, WIRD GEPFIFFEN!" }],
     "brownie": ["DAS BLINKT!", { "wer": "muffin", "text": "WAS BLINKT, WIRD GEPFIFFEN." }]
@@ -13,8 +25,8 @@
     "brownie": ["WAS IST EIGENTLICH HINTER DER TÜR?", "LINKS IST OFFEN! NIX WIE HINAUS!"]
   },
   "klangstaebe": {
-    "muffin": ["DAS GLÄNZT JA.", "EINMAL STUPSEN SCHADET NICHT."],
-    "brownie": ["DAS GLÄNZT JA!", "DA STUPS ICH HIN!"]
+    "muffin": ["RECHTS GLÄNZT WAS.", "EINMAL STUPSEN SCHADET NICHT."],
+    "brownie": ["DA RECHTS GLÄNZT WAS!", "DA STUPS ICH HIN!"]
   },
   "heft": {
     "muffin": ["DA GLÄNZT WAS IM UHRKASTEN.", "EIN HEFT. HEFTE SIND IMMER WICHTIG."],
@@ -25,11 +37,11 @@
     "loesung": "STELL DICH VOR DIE KELLERTÜR. PFEIF C E D E."
   },
   "kaefer-auf": {
-    "brownie": ["DER WOHNT DA. DER KENNT JEDEN SPALT!", "AUFSTEHEN SOLL ER!"],
+    "brownie": ["LINKS BEIM FENSTER WOHNT WER! DER KENNT SICHER JEDEN SPALT!", "AUFSTEHEN SOLL ER!"],
     "loesung": "STELL DICH ZUM MARIENKÄFER. PFEIF C E D E."
   },
   "zu": {
-    "muffin": ["WIE WAR DAS MIT DEM RÜCKWÄRTS?", "ICH LES DIE ZEILE EINMAL VON HINTEN."],
+    "muffin": ["WIE WAR DAS MIT DEM RÜCKWÄRTS?", "DIE KELLERTÜR. ICH LES DIE ZEILE EINMAL VON HINTEN."],
     "brownie": ["RÜCKWÄRTS GEHT DAS SICHER AUCH!", "DIE ZEILE IM HEFT, NUR VERKEHRT!"],
     "loesung": "PFEIF C E D E RÜCKWÄRTS: E D E C."
   },
@@ -67,7 +79,7 @@
     "loesung": "GEH DIE LADENWAND ENTLANG UND STUPS, BIS EINE KLINGT."
   },
   "lade": {
-    "muffin": ["DIE DA.", "AUF. ABER NUR DIE EINE."],
+    "muffin": ["DIE DA. ICH STELL MICH GENAU DARUNTER.", "AUF. ABER NUR DIE EINE."],
     "loesung": "STELL DICH VOR DIE LADE, DIE KLINGT. PFEIF C E D E."
   },
   "hinunter-brownie": {
@@ -83,8 +95,8 @@
     "loesung": "HÖR DER OBERASSEL BEIM STEMPELN ZU. PFEIF ES RÜCKWÄRTS."
   },
   "hinauf": {
-    "muffin": ["ZULETZT IST JETZT.", "ACHT STUFEN."],
-    "brownie": ["HINAUF! ENDLICH!", "DIE STIEGE! DA!"],
+    "muffin": ["ZULETZT IST JETZT.", "DIE STIEGE. IM VORZIMMER GANZ RECHTS."],
+    "brownie": ["HINAUF! ENDLICH!", "DIE STIEGE! IM VORZIMMER GANZ RECHTS!"],
     "loesung": "GEH IM VORZIMMER GANZ NACH RECHTS."
   },
   "stufen": {
@@ -98,7 +110,7 @@
     "loesung": "PFEIF C A F E."
   },
   "f-in-die-uhr": {
-    "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "ZURÜCK INS VORZIMMER."],
+    "muffin": ["IN DER UHR SIND NOCH FÜNF HAKEN FREI.", "AB IN DIE UHR DAMIT. IM VORZIMMER."],
     "loesung": "STUPS DIE UHR IM VORZIMMER AN."
   },
   "zum-vogelhaus": {
@@ -114,7 +126,7 @@
     "loesung": "HÖR DEM SPATZEN ZU. STELL DICH UNTERS VOGELHAUS, WÄHL DICH SELBST UND PFEIF {leicht}."
   },
   "schwer-selbst": {
-    "brownie": ["MICH HEBT KEINER MEHR HINAUS!", "DAS LEICHTE HAT JA EINE RÜCKSEITE!"],
+    "brownie": ["MICH HEBT KEINER MEHR HINAUS!", "DAS LEICHTE HAT JA EINE RÜCKSEITE! DIE BRAUCH ICH OBEN!"],
     "loesung": "HUPF WIEDER HINAUF. PFEIF OBEN {leicht} RÜCKWÄRTS: {schwer}."
   },
   "spatzen-hell": {
@@ -134,7 +146,7 @@
     "loesung": "HÖR DEM EISZAPFEN ZU. STELL DICH ZU DEN FLOCKEN. PFEIF {hart}."
   },
   "hinauf-flocken": {
-    "muffin": ["ES IST NUR SCHNEE. HOHER SCHNEE.", "ICH SCHAU EINFACH NICHT HINUNTER."],
+    "muffin": ["ES IST NUR SCHNEE. HOHER SCHNEE.", "LINKS IST DIE ERSTE FLOCKE. ICH SCHAU EINFACH NICHT HINUNTER."],
     "loesung": "GEH ÜBER DIE FLOCKEN NACH RECHTS HINAUF."
   },
   "eis-weich": {
@@ -179,7 +191,7 @@
     "loesung": "STELL DICH ZUM BILCH. PFEIF RÜCKWÄRTS: {hell}, {auf} UND {hart}. DIE REIHENFOLGE IST EGAL."
   },
   "dach": {
-    "muffin": ["MIR HAT EIN HUT GEREICHT.", "WAS SAG ICH DEN GANZEN TAG?"],
+    "muffin": ["MIR HAT EIN HUT GEREICHT.", "WAS SAG ICH DEN GANZEN TAG? VIER BUCHSTABEN."],
     "loesung": "PFEIF D A C H."
   },
   "chef": {

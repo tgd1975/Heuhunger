@@ -332,10 +332,10 @@ export const muffin: Gartenteil = {
   },
 
   raetsel: [
-    { id: 'flocken-hart', nr: 210, wer: 'muffin', offen: (w) => w.gemerkt('muffin-im-garten'), fertig: (w) => hart(w) || hat(w) },
-    { id: 'hinauf-flocken', nr: 220, wer: 'muffin', offen: hart, fertig: (w) => w.gemerkt('oben-gewesen') || weich(w) || hat(w) },
-    { id: 'eis-weich', nr: 230, wer: 'muffin', offen: (w) => w.gemerkt('oben-gewesen'), fertig: (w) => weich(w) || hat(w) },
-    { id: 'h-holen', nr: 240, wer: 'muffin', offen: (w) => weich(w) && auf(w), fertig: hat },
-    { id: 'h-unten', nr: 240, wer: 'muffin', offen: (w) => weich(w) && !auf(w), fertig: hat },
+    { id: 'flocken-hart', nr: 210, wer: 'muffin', offen: (w) => w.gemerkt('muffin-im-garten'), fertig: (w) => hart(w) || hat(w), nurIn: 'garten' },
+    { id: 'hinauf-flocken', nr: 220, wer: 'muffin', offen: hart, fertig: (w) => w.gemerkt('oben-gewesen') || weich(w) || hat(w), nurIn: 'garten' },
+    { id: 'eis-weich', nr: 230, wer: 'muffin', offen: (w) => w.gemerkt('oben-gewesen'), fertig: (w) => weich(w) || hat(w), nurIn: 'garten' },
+    { id: 'h-holen', nr: 240, wer: 'muffin', offen: (w) => weich(w) && auf(w), fertig: hat, nurIn: 'garten' },
+    { id: 'h-unten', nr: 240, wer: 'muffin', offen: (w) => weich(w) && !auf(w), fertig: hat, nurIn: 'garten' },
   ],
 };

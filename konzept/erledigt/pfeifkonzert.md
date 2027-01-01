@@ -9,6 +9,13 @@ Umgesetzt am 2026-12-31, alle Stufen auf einmal. Abweichungen von der Planung:
 - Wer ein Ding antippt und schon im Hingehen pfeift, verliert keinen Ton: Die Melodie wirkt bei der Ankunft.
 - Im offenen Pfeifheft blättern auch die Pfeile zur Seite.
 - Nach dem ersten Probespielen (jemand stand mit dem Hut beim Kühlschrank und wollte die Figur wechseln): Nach dem Papier läuft die andere Figur zur Tür, in der Küche gibt es dafür zwei eigene Hinweise, der Kühlschrank sagt am Anfang, dass er erst um 18:00 aufgeht, und bei der Figurenwahl steht „NEU: SEINE GESCHICHTE“ oder „NEU: IHRE GESCHICHTE“.
+- Nach zwei blinden Durchgängen mit je einer Figur (2027-01-01):
+  - Jedes Rätsel weiß, in welchem Raum es liegt. Woanders hört man zuerst, wo es weitergeht.
+  - Nach dem zweiten Satz kommt doch noch etwas von selbst: Das Pfeifheft glänzt, die Taste steht dabei, und ein Spruch zeigt hin. Die Lösung selbst liest man weiterhin nur, wenn man will (E-8).
+  - Auf den letzten Satz eines Gesprächs hin zählt der erste Ton schon. Mitten im Gespräch bleibt der Pfiff stumm, statt zu klingen und nicht zu zählen. Nach dem Wegdrücken wirkt die Stupstaste eine Drittelsekunde lang nicht.
+  - Beim Anfangspfiff bleibt das Blinken beim nächsten richtigen Ton stehen.
+  - Kleine Pfeile neben den Eckerln zeigen, dass mehrere Dinge in Reichweite sind. Am Dachboden geht vor, was den Bilch noch stört.
+  - Brownie sieht den Spalt schon vor dem Käfer als Ziel. Oben im Vogelhaus droht die große Krähe einmal, bevor sie hinauswirft.
 - Was am Dachboden und beim Schluss dazugekommen ist, steht im [eigenen Abschnitt](#beim-bauen-dazugekommen-dachboden-und-schluss).
 
 Siebentes Spiel der Reihe, ein kleines Adventure nach dem Vorbild von „Loom“ (1990). Dieser Entwurf ist die **Geschichte** als Ablauf fürs Spiel. Zum Lesen gibt es sie als [Erzählung](pfeifkonzert-geschichte.md), der Wortlaut für die ersten Räume steht in den [Texten](pfeifkonzert-texte.md). Die Zahlen sind Startwerte, die Bilder Entwürfe.
@@ -463,7 +470,7 @@ Gewürfelt werden diese Wörter nie, sonst wäre die Überraschung weg. Wer auf 
 
 ## Kommt man drauf?
 
-In der Erzählung reicht eine Andeutung. Im Spiel braucht jedes Rätsel eine Spur, sonst bleibt man hängen. Die Tabelle folgt dem Skill `schwierigkeit`: Links steht, woher man das Nötige kennt, dann, was man am Ort sieht und hört, ganz rechts, was die Figur sagt, wenn man nach zwei Fehlversuchen oder 45 Sekunden nicht weiter ist (Startwerte). Wer danach immer noch hängt, bekommt nach derselben Zeit einen zweiten, deutlicheren Satz. Mehr kommt nicht von selbst: Die ganze Lösung steht nur im Pfeifheft, hinten unter „NUR WENN ES SEIN MUSS“, und zwar immer für das Rätsel, bei dem man gerade ist. Nachschauen kostet nichts. Für die Probe stehen alle zweiten Hinweise und die Lösungen in den [Texten](pfeifkonzert-texte.md#hinweise).
+In der Erzählung reicht eine Andeutung. Im Spiel braucht jedes Rätsel eine Spur, sonst bleibt man hängen. Die Tabelle folgt dem Skill `schwierigkeit`: Links steht, woher man das Nötige kennt, dann, was man am Ort sieht und hört, ganz rechts, was die Figur sagt, wenn man nach zwei Fehlversuchen oder 45 Sekunden nicht weiter ist (Startwerte). Wer danach immer noch hängt, bekommt nach derselben Zeit einen zweiten, deutlicheren Satz. Danach glänzt nur noch das Pfeifheft und ein Spruch zeigt hin. Mehr kommt nicht von selbst: Die ganze Lösung steht nur dort, hinten unter „NUR WENN ES SEIN MUSS“, und zwar immer für das Rätsel, bei dem man gerade ist. Nachschauen kostet nichts. Für die Probe stehen alle zweiten Hinweise und die Lösungen in den [Texten](pfeifkonzert-texte.md#hinweise).
 
 Schwer soll es nicht sein (E-7): Man darf grübeln, aber niemand bleibt hängen.
 

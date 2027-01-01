@@ -183,13 +183,14 @@ function* hinauf(w: Welt): Szene {
   w.figuren.brownie.blick = 1;
   yield hupf('brownie', BRETT.x, BRETT.y, 0.9, 24);
   if (!w.gemerkt('hinausgeworfen')) {
-    yield* rede(w, [['brownie', T.hui]]);
+    yield* rede(w, [['brownie', T.hui]], true);
     w.pose('brownie', 'fressen', 2);
-    yield* rede(w, T.frisst);
+    yield* rede(w, T.frisst, true);
     yield* hinaus(w);
     return;
   }
   // Beim zweiten Mal bleibt sie oben, bis sie etwas tut.
+  w.fluechtig.delete('gewarnt');
   w.fluechtig.add('oben');
   w.sprich('brownie', T.hui);
 }
@@ -217,7 +218,7 @@ function* ziehen(w: Welt): Szene {
   w.figuren.brownie.blick = 1;
   w.blick = 190;
   const [kraeheSagt, pff, psst] = T.im_schnee;
-  yield* rede(w, [kraeheSagt]);
+  yield* rede(w, [kraeheSagt], true);
   w.klang('kichern');
   yield* rede(w, [pff, psst]);
   w.loese('kraehen-im-schnee');
@@ -230,17 +231,17 @@ function* lachen(w: Welt): Szene {
   w.setze('spatz', 'lacht');
   w.klang('kichern');
   yield warte(0.6);
-  yield* rede(w, [T.lachen[0]]);
-  yield* rede(w, [T.lachen[1]]);
+  yield* rede(w, [T.lachen[0]], true);
+  yield* rede(w, [T.lachen[1]], true);
   w.klang('kichern');
-  yield* rede(w, [T.lachen[2]]);
+  yield* rede(w, [T.lachen[2]], true);
   zeige(w, 'gibt-her');
   w.klang('kichern');
   yield warte(0.7);
   w.setze('spatz', { x: SPATZ_KASSA });
   w.setze('stab-g', { zustand: 'g', x: 190, y: 148 });
   w.klang('gong-leise');
-  yield* rede(w, [T.lachen[3]]);
+  yield* rede(w, [T.lachen[3]], true);
   yield geh('brownie', 178);
   w.figuren.brownie.blick = 1;
   w.pose('brownie', 'stupsen', 0.4);
@@ -310,7 +311,12 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
     return;
   }
   // Wer oben steht und etwas anrührt, wird hinausgeworfen.
-  if (oben(w)) return hinaus(w);
+  // Beim ersten Mal droht die große nur: Das war meist noch der Druck aufs „weiter“.
+  if (oben(w)) {
+    if (w.fluechtig.has('gewarnt')) return hinaus(w);
+    w.fluechtig.add('gewarnt');
+    return ruft(w, 'kraehe', s.oben[0]);
+  }
   switch (ziel.id) {
     case 'flocken':
       w.pose('brownie', 'fressen', 0.8);
@@ -371,7 +377,7 @@ function aufKraehen(w: Welt, zauber: Zauber): Antwort {
       return 'nein';
     case 'leicht':
       for (const k of kraehen(w)) w.kurz(`kraehe${k.nr}`, { y: k.y - 7 }, 0.6);
-      sagt('kraehen.leicht', 'kleine-kraehe');
+      sagt(w.zaehle('garten.kraehen.leicht') ? 'kraehen.leicht_wieder' : 'kraehen.leicht', 'kleine-kraehe');
       return 'wirkt';
     case 'schwer':
       w.klang('tuer-auf');
@@ -520,9 +526,9 @@ export const brownie: Gartenteil = {
       offen: (w) => w.gemerkt('im-garten'),
       fertig: (w) => w.gemerkt('kraehen-begruesst') || platz(w) || hat(w),
     },
-    { id: 'kraehen-finster', nr: 140, wer: 'brownie', offen: (w) => w.gemerkt('kraehen-begruesst'), fertig: (w) => platz(w) || hat(w) },
-    { id: 'leicht-selbst', nr: 150, wer: 'brownie', offen: platz, fertig: (w) => w.gemerkt('hinausgeworfen') || unten(w) || hat(w) },
-    { id: 'schwer-selbst', nr: 160, wer: 'brownie', offen: (w) => w.gemerkt('hinausgeworfen'), fertig: (w) => unten(w) || hat(w) },
+    { id: 'kraehen-finster', nr: 140, wer: 'brownie', offen: (w) => w.gemerkt('kraehen-begruesst'), fertig: (w) => platz(w) || hat(w), nurIn: 'garten' },
+    { id: 'leicht-selbst', nr: 150, wer: 'brownie', offen: platz, fertig: (w) => w.gemerkt('hinausgeworfen') || unten(w) || hat(w), nurIn: 'garten' },
+    { id: 'schwer-selbst', nr: 160, wer: 'brownie', offen: (w) => w.gemerkt('hinausgeworfen'), fertig: (w) => unten(w) || hat(w), nurIn: 'garten' },
     // Durch den Spalt hört man die Spatzen noch, weiter drinnen nicht.
     { id: 'spatzen-hell', nr: 170, wer: 'brownie', offen: unten, fertig: hat, nurIn: ['garten', 'vorzimmer'] },
   ],

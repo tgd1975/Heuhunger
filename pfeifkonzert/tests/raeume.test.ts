@@ -116,20 +116,19 @@ describe('Jedes Ziel antwortet', () => {
             // Alle Töne, damit auch Melodien drankommen, die man erst später hat.
             s.welt.hatTon = () => true;
             if (!hin(s, ziel, stelle)) return void stumm.add(`${stand.raum}/${ziel}: nicht auszusuchen (nach ${nach})`);
+            // Gleich nach einem Gespräch wirkt das Stupsen noch nicht.
+            s.warte(WERTE.nach_gespraech);
             const vorher = s.ereignisse.length;
             tat(s);
             if (!s.ereignisse.slice(vorher).some(antwortet)) stumm.add(`${stand.raum}/${ziel}: ${was} (nach ${nach})`);
           };
-          // Sich selbst anstupsen ist kein Rätsel und hat keinen Spruch.
-          if (ziel !== 'selbst') {
-            probe('stupsen', (s) => {
-              s.tu({ stupsen: true });
-              // Manches antwortet ohne Worte, mit einer eigenen Haltung.
-              const haltung = s.welt.figur.kurz?.pose;
-              if (haltung && haltung !== 'stupsen') s.ereignisse.push({ art: 'klang', name: `haltung-${haltung}` });
-              s.fertig();
-            });
-          }
+          probe('stupsen', (s) => {
+            s.tu({ stupsen: true });
+            // Manches antwortet ohne Worte, mit einer eigenen Haltung.
+            const haltung = s.welt.figur.kurz?.pose;
+            if (haltung && haltung !== 'stupsen') s.ereignisse.push({ art: 'klang', name: `haltung-${haltung}` });
+            s.fertig();
+          });
           for (const z of ZAUBER) probe(z, (s) => s.tippe(toeneVon(s.welt.melodien, z)));
           for (const wort of WOERTER) probe(wort, (s) => s.tippe([...wort].map((b) => BUCHSTABEN.indexOf(b))));
           probe('K', (s) => {

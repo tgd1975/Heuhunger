@@ -21,10 +21,11 @@
     ["muffin", "ICH NEHM DEN KELLER."]
   ],
   "spuren": [["muffin", "DIE SPUREN!"]],
-  "zieht": [["muffin", "NICHT, SOLANG ES SO ZIEHT."]],
+  "zieht": "NICHT, SOLANG ES DA SO HERAUFZIEHT.",
+  "beruhigt": "SO. JETZT KANN SICH DER KELLER BERUHIGEN.",
   "finster": [
     ["muffin", "DA SEH ICH MEINE EIGENEN PFOTEN NICHT."],
-    ["muffin", "IN DER KÜCHE SUMMT NOCH WAS."]
+    ["muffin", "IN DER KÜCHE SUMMT NOCH WAS. UND HELL IST ES DORT."]
   ],
   "april": [
     ["kaefer", "APRIL?"],
@@ -38,8 +39,9 @@
     ["kaefer", "UND ÜBERHAUPT SOLLTE MAN ... ZZZ."],
     ["brownie", "ENTSCHULDIGUNG."]
   ],
+  "zug": "DA ZIEHT ES HEREIN! WOHER, WEISS SICHER DER KÄFER!",
   "surrt": "SCHLAFEN! SCHLAFEN!",
-  "summt_noch": "IN DER KÜCHE SUMMT NOCH WAS!",
+  "summt_noch": "IN DER KÜCHE SUMMT WAS! ES RIECHT NACH WACHS!",
   "erst_probieren": "DAS PROBIER ICH ZUERST AN MUFFIN AUS!",
   "keller_weg": "DEN HAT MUFFIN GENOMMEN!",
   "zuletzt": "ZULETZT.",
@@ -74,6 +76,7 @@
   },
   "pfeifen": {
     "muffin": {
+      "tuer-kueche.zu": "DIE STÖRT KEINEN. KELLERTÜREN SIND SCHLIMMER.",
       "kellertuer.leicht": "SO GEHT ES AUCH. ABER NICHT ORDENTLICH.",
       "uhr.auf": "OFFENER GEHT ES NICHT.",
       "uhr.zu": "DIE WARTET AUF WAS.",

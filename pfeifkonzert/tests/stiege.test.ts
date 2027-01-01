@@ -188,7 +188,7 @@ describe('Hinweise an der Stiege', () => {
       s.warte(48);
       s.warte(48);
       expect(s.gesagt).toContain(wer === 'muffin' ? 'ZULETZT IST JETZT.' : 'HINAUF! ENDLICH!');
-      expect(s.gesagt).toContain(wer === 'muffin' ? 'ACHT STUFEN.' : 'DIE STIEGE! DA!');
+      expect(s.gesagt).toContain(wer === 'muffin' ? 'DIE STIEGE. IM VORZIMMER GANZ RECHTS.' : 'DIE STIEGE! IM VORZIMMER GANZ RECHTS!');
     });
   }
 });

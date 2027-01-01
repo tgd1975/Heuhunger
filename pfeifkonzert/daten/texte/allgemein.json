@@ -9,6 +9,7 @@
     "vorwaerts": "VORWÄRTS",
     "rueckwaerts": "RÜCKWÄRTS",
     "weiter": "WEITER",
+    "taste": { "tastatur": "ENTER", "touch": "", "gamepad": "Y" },
     "loesung": "NUR WENN ES SEIN MUSS",
     "erste": "VORWÄRTS TUT ES WAS. RÜCKWÄRTS TUT ES DAS GEGENTEIL. MEHR WEISS ICH AUCH NICHT. GUGELHUPF.",
     "letzte": "DIE LETZTE MELODIE SCHREIB ICH NICHT AUF. DU SAGST SIE EH DEN GANZEN TAG."
@@ -57,6 +58,7 @@
       "k": ["EIN K HAB ICH NICHT. ES GEHT AUCH OHNE."]
     },
     "brownie": {
+      "stupsen": "MICH STUPS ICH NICHT! MICH PFEIF ICH HÖCHSTENS AN!",
       "schief": ["DAS WAR ABSICHT!", "KLINGT NACH KRÄHE!", "UND JETZT MIT GEFÜHL!"],
       "schon": ["EH SCHON!"],
       "ding": ["DAS HAT KEINEN HUNGER!", "KEINER DAHEIM!"],

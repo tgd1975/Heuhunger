@@ -95,6 +95,8 @@ export type Ereignis =
   /** Hierher geht es, aber den Raum gibt es (noch) nicht. */
   | { art: 'anschluss'; raum: string }
   | { art: 'gelernt'; paar: Paar }
+  /** Wer lange hängt: Das Heft glänzt, dort steht die Lösung. */
+  | { art: 'heftwink' }
   /** Harter Schnitt, kurz schwarz */
   | { art: 'schnitt' }
   | { art: 'gespeichert'; stand: Stand }

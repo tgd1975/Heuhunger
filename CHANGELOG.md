@@ -4,6 +4,16 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.12.2 – 2027-01-01
+
+### Behoben
+
+- Pfeifkonzert: Wer nach dem letzten Satz gleich lospfeift, verliert keinen Ton mehr. Und wer ein Gespräch schnell wegdrückt, steht nicht gleich wieder hinter der Tür.
+- Pfeifkonzert: In jedem Raum kommt jetzt ein Hinweis, auch wenn es woanders weitergeht. Hilft das alles nicht, glänzt das Pfeifheft: Dort steht die Lösung.
+- Pfeifkonzert: Beim Anfangspfiff wartet der nächste Klangstab, bis man ihn trifft. Im Vorzimmer sieht man gleich, was da glänzt, und einen gefundenen Ton hat man sichtbar im Maul.
+- Pfeifkonzert: Stehen zwei Dinge nebeneinander, zeigen kleine Pfeile bei den goldenen Eckerln, dass man mit ↑ und ↓ aussuchen kann.
+- Pfeifkonzert: Der Bilch, die Krähe, der Käfer und das halbe Amt antworten deutlicher, wenn man auf der falschen Spur ist.
+
 ## 0.12.1 – 2026-12-31
 
 ### Behoben
