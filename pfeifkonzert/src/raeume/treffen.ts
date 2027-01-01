@@ -2,7 +2,7 @@ import T from '../../daten/texte/treffen.json';
 import { geh, gespraech, warte, type Szene } from '../welt/szene';
 import type { Wer } from '../welt/typen';
 import { STAEBE, type Welt } from '../welt/Welt';
-import type { Raetsel } from './typen';
+import type { Raetsel, Raum } from './typen';
 
 /** Die beiden Treffen bei der Uhr und was dazwischen gilt. Alles hier spielt im Vorzimmer. */
 
@@ -25,6 +25,17 @@ export function getragen(w: Welt): Stab | undefined {
     if (hat('a-geholt', 'stab-a') && !w.geloest('treffen-2')) return 'a';
   }
   return undefined;
+}
+
+/** Wer einen Stab heimträgt, hat ihn im Stehen sichtbar im Maul. Sonst sucht man ihn weiter. */
+export function mitStabImMaul(raum: Raum): Raum {
+  return {
+    ...raum,
+    schritt(w) {
+      raum.schritt?.(w);
+      if (getragen(w) && !w.laeuftSzene && !w.figur.geht && !w.figur.dauer) w.haltung(w.wer, 'tragen');
+    },
+  };
 }
 
 const nr = (stab: Stab): number => STAEBE.indexOf(`stab-${stab}`);
@@ -64,10 +75,10 @@ function* scheibe(w: Welt, bild: '1' | '2'): Szene {
 
 function* erstes(w: Welt, eigener: Stab): Szene {
   yield* dazu(w, eigener, w.wer === 'muffin' ? 'g' : 'f');
-  yield* gespraech(T.treffen1[w.wer]);
+  yield* gespraech(T.treffen1[w.wer], true);
   yield* scheibe(w, '1');
-  yield* gespraech(T.treffen1.scheibe);
-  yield* gespraech(T.treffen1.plan);
+  yield* gespraech(T.treffen1.scheibe, true);
+  yield* gespraech(T.treffen1.plan, true);
   w.pose('muffin', 'staunen', 1.2);
   w.pose('brownie', 'staunen', 1.2);
   yield warte(1.2);
@@ -97,9 +108,9 @@ function* erstes(w: Welt, eigener: Stab): Szene {
 
 function* zweites(w: Welt, eigener: Stab): Szene {
   yield* dazu(w, eigener, w.wer === 'muffin' ? 'a' : 'h');
-  yield* gespraech(T.treffen2[w.wer]);
+  yield* gespraech(T.treffen2[w.wer], true);
   yield* scheibe(w, '2');
-  yield* gespraech(T.treffen2.scheibe);
+  yield* gespraech(T.treffen2.scheibe, true);
   // Sie schauen die Stiege hinauf.
   const uhr = w.dingDaten('uhr').x;
   w.blick = uhr + 70;
@@ -109,7 +120,7 @@ function* zweites(w: Welt, eigener: Stab): Szene {
   }
   yield warte(1.4);
   w.figuren[w.wer].blick = -1;
-  yield* gespraech(T.treffen2.pendel);
+  yield* gespraech(T.treffen2.pendel, true);
   yield* gespraech(T.hinauf[w.wer]);
   const platz = amPendel(w);
   yield geh(w.andere, platz.x);

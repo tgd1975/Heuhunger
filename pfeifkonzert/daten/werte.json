@@ -8,5 +8,6 @@
   "folgen": 40,
   "kasterl": 1.6,
   "surren": 8,
+  "nach_gespraech": 0.35,
   "blase": { "zeichen": 26, "zeilen": 3 }
 }

@@ -75,6 +75,7 @@
       "spatzen_schnee": ["PFEIF JETZT NUR JA NICHTS LUSTIGES!"],
       "spatzen_danach": ["WER FRISST, ZAHLT. DU NICHT."],
       "kraehen": ["EINTRITT.", "DU SCHAUST ZU FREUNDLICH."],
+      "oben": ["IMMER NOCH SO LEICHT. GLEICH FLIEGT SIE."],
       "kraehe_gross": ["GEHÖRT UNS."],
       "kraehen_schnee": ["WIR SITZEN FREIWILLIG."],
       "kraehen_danach": ["WIR STEHEN AN."],
@@ -83,7 +84,7 @@
       "eiszapfen": ["AU! KALT!", "ICH BEISS NOCH EINMAL. ... AU!"]
     },
     "muffin": {
-      "flocken_weich": ["HAB ICH MIR GEDACHT."],
+      "flocken_weich": ["WEICH. HAB ICH MIR GEDACHT."],
       "flocke": ["DIE HÄLT."],
       "flocken_hart": ["GEZÄHLT HAB ICH SIE NICHT. LIEBER NICHT."],
       "eiszapfen_unten": ["DA IST EIN H DRIN. UND VIEL LUFT DRUNTER."],
@@ -103,6 +104,7 @@
       "kraehen.hell": "ICH FIND DAS NICHT LUSTIG.",
       "kraehen.finster": "MEINE MUTTER HAT FINSTERER GESCHAUT.",
       "kraehen.leicht": "NOCH EINMAL!",
+      "kraehen.leicht_wieder": "LUSTIG. ABER WIR SIND JA SCHON OBEN.",
       "kraehen.schwer": "WIR WOLLTEN EH NICHT WEG.",
       "schnee.auf": "AUFSTEHEN? ICH SITZ GRAD SO GUT.",
       "schnee.hell": "ICH LACH NICHT. UND DIE DORT AUCH NICHT.",
@@ -116,7 +118,7 @@
       "selbst.schwer": "UFF! SO KOMM ICH NIE HINAUF!",
       "selbst.besetzt": "BESETZT.",
       "selbst.tock": "TOCK!",
-      "kalt": "DAS HAT KEINEN HUNGER!"
+      "kalt": "DAS HAT KEINEN HUNGER! DAS IST WAS FÜR MUFFIN!"
     },
     "muffin": {
       "flocken.weich": "WEICHER GEHT ES NICHT.",

@@ -23,7 +23,9 @@ aus dem Stand: `w.geloest(id)` (einmal und für immer), `w.gemerkt(id)` (geht au
 - Rätsel: `{ id, nr, wer?, offen?, fertig, vormachen? }`. Das offene mit der kleinsten `nr` ist „das Rätsel,
   bei dem man ist“; unter `id` stehen in `daten/hinweise.json` zwei Sätze je Figur und die Lösung.
   Kapitel 1 liegt bei 100 bis 199, das nächste ab 200.
-  Passen die Sätze nur in einem Raum (oder in einigen), steht das in `nurIn`. `vormachen` läuft auch anderswo:
+  Passen die Sätze nur in einem Raum (oder in einigen), steht das in `nurIn`, der wichtigste zuerst: Anderswo sagt
+  die Figur den Satz aus `woanders` in `hinweise.json`. Der Test „hört nach jedem Schritt in jedem Raum einen Wink“
+  findet stille Stellen. `vormachen` läuft auch anderswo:
   nie ein Ding aus dem falschen Raum verlangen.
 - `summen(w)`: was eine Melodie vorsummt. Wer daneben stehen bleibt, lernt sie.
 

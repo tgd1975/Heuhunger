@@ -100,12 +100,13 @@ export class Spiel extends Phaser.Scene {
 
   private zeichne(): void {
     const w = this.welt;
-    this.raumbild.zeichne(w, w.ziel, ALLGEMEIN.druecken[this.eingabe.geraet]);
+    this.raumbild.zeichne(w, w.ziel, ALLGEMEIN.druecken[this.eingabe.geraet], this.eingabe.geraet !== 'touch');
     this.blase.zeichne(w, this.cameras.main.scrollX);
     this.leiste.zeichne(w, {
       angeschlagen: (ton) => w.t < (this.angeschlagen[ton] ?? 0),
       schulter: this.eingabe.schulter,
       neu: this.heftNeu,
+      taste: ALLGEMEIN.heft.taste[this.eingabe.geraet],
     });
     this.heftbild.zeichne(w, w.heft.offen && w.heft.loesung ? w.hinweise.loesung() : undefined);
     if (w.heft.offen) this.heftNeu = false;
@@ -123,7 +124,7 @@ export class Spiel extends Phaser.Scene {
         musik.angehalten();
         void haltMusikVorAntwort().then((s) => this.eingabe.gib({ musikDauer: s }));
       } else if (e.art === 'gespeichert') speichere(this.welt.wer, e.stand);
-      else if (e.art === 'gelernt') this.heftNeu = true;
+      else if (e.art === 'gelernt' || e.art === 'heftwink') this.heftNeu = true;
       else if (e.art === 'schnitt') {
         this.schwarz.setAlpha(1);
         this.tweens.add({ targets: this.schwarz, alpha: 0, delay: 350, duration: 300 });

@@ -87,8 +87,8 @@ function* lade(w: Welt): Szene {
   w.setze('wand', 'ordentlich');
   for (const d of ['berg', 'zettel', 'gelb', 'blatt1', 'blatt2', 'blatt3']) w.setze(d, 'weg');
   yield warte(1.4);
-  yield* gespraech(T.so);
   w.loese('lade');
+  yield* gespraech(T.so);
 }
 
 /** Klopfen: Die richtige Lade klingt mit, je näher, desto lauter. */
@@ -129,6 +129,7 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
       w.pose('muffin', 'stupsen', 0.8);
       return sag('muffin', s.berg);
     case 'assel':
+      if (fertig(w)) return sag('assel', s.assel_fertig, 'assel_fertig');
       if (schwebt(w)) return sag('assel', s.assel_schwebt);
       if (!w.gemerkt('assel-gefragt')) {
         w.merke('assel-gefragt');
@@ -148,7 +149,7 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
         ['stimme', s.gelb_assel[0]],
       ]);
     case 'oberassel':
-      return sag('oberassel', s.oberassel);
+      return sag('oberassel', fertig(w) ? s.oberassel_fertig : s.oberassel);
   }
 }
 
@@ -157,6 +158,10 @@ function wand(w: Welt, zauber: Zauber): Antwort {
   const texte = T.pfeifen;
   if (zauber === 'auf') {
     if (offen(w)) return 'schon';
+    if (w.gemerkt('aufgeraeumt')) {
+      w.sprich('muffin', texte['wand.auf_ordentlich']);
+      return 'nein';
+    }
     w.merke('wand-offen');
     w.klang('schneesturm');
     w.kurz('formular', 'leer', 1.5);
@@ -366,10 +371,10 @@ export const keller: Raum = {
   },
 
   raetsel: [
-    { id: 'licht', nr: 140, wer: 'muffin', offen: (w) => w.gemerkt('keller-begruesst'), fertig: (w) => hell(w) || fertig(w) },
-    { id: 'berg', nr: 150, wer: 'muffin', offen: (w) => w.geloest('licht'), fertig: schwebt },
-    { id: 'laden-zu', nr: 155, wer: 'muffin', offen: offen, fertig: (w) => !offen(w) },
-    { id: 'klopfen', nr: 160, wer: 'muffin', offen: schwebt, fertig: (w) => w.gemerkt('lade-gehoert') || fertig(w) },
-    { id: 'lade', nr: 170, wer: 'muffin', offen: (w) => w.gemerkt('lade-gehoert'), fertig },
+    { id: 'licht', nr: 140, wer: 'muffin', offen: (w) => w.gemerkt('keller-begruesst'), fertig: (w) => hell(w) || fertig(w), nurIn: 'keller' },
+    { id: 'berg', nr: 150, wer: 'muffin', offen: (w) => w.geloest('licht'), fertig: schwebt, nurIn: 'keller' },
+    { id: 'laden-zu', nr: 155, wer: 'muffin', offen: (w) => offen(w) && !fertig(w), fertig: (w) => !offen(w) || fertig(w), nurIn: 'keller' },
+    { id: 'klopfen', nr: 160, wer: 'muffin', offen: schwebt, fertig: (w) => w.gemerkt('lade-gehoert') || fertig(w), nurIn: 'keller' },
+    { id: 'lade', nr: 170, wer: 'muffin', offen: (w) => w.gemerkt('lade-gehoert'), fertig, nurIn: 'keller' },
   ],
 };

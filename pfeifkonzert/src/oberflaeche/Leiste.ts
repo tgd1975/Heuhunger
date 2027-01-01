@@ -29,6 +29,8 @@ export interface Leistenlage {
   schulter: boolean;
   /** Etwas Neues steht im Heft. */
   neu: boolean;
+  /** Womit man das Heft aufmacht, leer beim Tippen */
+  taste: string;
 }
 
 export class Leiste {
@@ -38,6 +40,7 @@ export class Leiste {
   private readonly kasterl: Phaser.GameObjects.Image[] = [];
   private readonly buchstaben: Pixeltext[] = [];
   private readonly name: Pixeltext;
+  private readonly hefttaste: Pixeltext;
   private readonly heft: Phaser.GameObjects.Image;
   private readonly pause: Phaser.GameObjects.Image;
   private readonly pad: (Phaser.GameObjects.Image | Pixeltext)[] = [];
@@ -69,6 +72,7 @@ export class Leiste {
     }
     this.name = new Pixeltext(szene, 0, 172, ' ', FARBE.hell).fest().setDepth(TIEFE + 2);
     this.heft = fest(szene.add.image(LEISTE.heft.x, LEISTE.heft.y, ...this.rahmen('heftknopf', 'zu')).setOrigin(0));
+    this.hefttaste = new Pixeltext(szene, 0, 141, ' ', FARBE.hell).fest().setDepth(TIEFE + 2);
     this.pause = fest(szene.add.image(LEISTE.pause.x, LEISTE.pause.y, ...this.rahmen('pauseknopf', 'da')).setOrigin(0));
     if (!gibtEs(szene, 'pauseknopf-da')) {
       this.pause.setVisible(false);
@@ -121,6 +125,10 @@ export class Leiste {
     this.name.setVisible(!!name);
     if (name) this.name.setze(name).zentriere(LEISTE.kasterl.x + 25);
     this.heft.setVisible(w.hatHeft);
+    // Glänzt es, steht dabei, womit man es aufmacht.
+    const zeigeTaste = w.hatHeft && lage.neu && !w.heft.offen && lage.taste !== '' && !w.laeuftSzene;
+    this.hefttaste.setVisible(zeigeTaste);
+    if (zeigeTaste) this.hefttaste.setze(lage.taste).zentriere(LEISTE.heft.x + 18);
     this.heft.setTexture(...this.rahmen('heftknopf', w.heft.offen ? 'offen' : lage.neu ? 'glanz' : 'zu'));
   }
 }

@@ -28,9 +28,10 @@
     ["muffin", "WO BEKOMM ICH DEN?"],
     ["oberassel", "AM SCHALTER."],
     ["muffin", "DER HAT ZU."],
-    ["oberassel", "JA."]
+    ["oberassel", "JA."],
+    ["muffin", "DANN SCHICK ICH BROWNIE."]
   ],
-  "so": [["muffin", "SO."]],
+  "so": [["muffin", "SO."], ["muffin", "UND DAS F KOMMT IN DIE UHR."]],
   "stupsen": {
     "finster": ["DAS WAR MEIN FUSS.", "DER AUCH."],
     "birne_finster": ["GLAS. KALT."],
@@ -41,13 +42,15 @@
     "berg": ["DER WAR VORHER DA."],
     "assel": ["VON LINKS NACH RECHTS. DANN WIEDER ZURÜCK."],
     "assel_schwebt": ["EINE VON DEN LADEN KLINGT. SCHON DEN GANZEN TAG."],
+    "assel_fertig": ["ALLES IN DER LADE. NUR DAS F NICHT."],
     "wand": ["TOCK."],
     "besetzt": ["BESETZT!"],
     "wand_offen": ["ICH SEH VOR LAUTER PAPIER KEINE LADE."],
     "zettel": ["ROSA BEI DEN BLAUEN."],
     "gelb": ["A 38."],
     "gelb_assel": ["DEN GIBT ES WIRKLICH?"],
-    "oberassel": ["HABEN SIE EINEN ANTRAG?"]
+    "oberassel": ["HABEN SIE EINEN ANTRAG?"],
+    "oberassel_fertig": ["SCHICKEN SIE WEN, DER LAUTER IST."]
   },
   "pfeifen": {
     "finster.auf": "MORGEN.",
@@ -59,6 +62,7 @@
     "schalter.auf": "MAHLZEIT.",
     "schalter.zu": "SCHON ERLEDIGT. UM 17:50.",
     "wand.auf": "EINE HÄTTE GEREICHT.",
+    "wand.auf_ordentlich": "NEIN. JETZT IST ES GERADE ORDENTLICH.",
     "wand.hell": "HUNDERT LADEN. KEINE BESCHRIFTET.",
     "wand.hell_ordentlich": "ALLE BESCHRIFTET.",
     "wand.leicht": "DER KASTEN IST ANGESCHRAUBT.",

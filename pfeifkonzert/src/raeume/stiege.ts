@@ -55,10 +55,10 @@ function tritt(w: Welt, klingt: boolean): void {
 function* begegnung(w: Welt): Szene {
   yield geh(w.wer, w.dingDaten('netz').x - NETZ_HAELT - 6);
   w.figuren[w.wer].blick = 1;
-  yield* gespraech(T.patschen);
-  yield* gespraech(T.vorbei[w.wer]);
+  yield* gespraech(T.patschen, true);
+  yield* gespraech(T.vorbei[w.wer], true);
   w.setze('masche', 'schaut');
-  yield* gespraech(T.wunsch);
+  yield* gespraech(T.wunsch, true);
   yield* gespraech(T.geraten[w.wer]);
   w.merke('masche-gefragt');
 }
@@ -271,6 +271,6 @@ export const stiege: Raum = {
     },
     // Auf der Stiege, bevor Frau Masche etwas gefragt hat
     { id: 'stufen', nr: 305, offen: (w) => w.raum.id === 'stiege', fertig: (w) => w.gemerkt('masche-gefragt') || offen(w) },
-    { id: 'cafe', nr: 310, offen: (w) => w.gemerkt('masche-gefragt'), fertig: offen },
+    { id: 'cafe', nr: 310, offen: (w) => w.gemerkt('masche-gefragt'), fertig: offen, nurIn: 'stiege' },
   ],
 };

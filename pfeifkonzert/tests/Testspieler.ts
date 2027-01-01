@@ -1,3 +1,4 @@
+import WERTE from '../daten/werte.json';
 import { BUCHSTABEN, paarVon, toeneVon } from '../src/welt/melodien';
 import type { Stand } from '../src/welt/stand';
 import type { Eingabe, Ereignis, Paar, Wer, Zauber } from '../src/welt/typen';
@@ -97,6 +98,8 @@ export class Testspieler {
 
   stupse(id: string): void {
     this.waehle(id);
+    // Gleich nach einem Gespräch wirkt das Stupsen noch nicht.
+    this.warte(WERTE.nach_gespraech);
     this.tu({ stupsen: true });
     this.fertig();
   }

@@ -57,7 +57,7 @@ export interface Raetsel {
   /** Ohne Angabe immer offen */
   offen?(w: Welt): boolean;
   fertig(w: Welt): boolean;
-  /** Die Sätze passen nur in diesem Raum oder diesen Räumen. Woanders macht gleich die andere Figur etwas vor. */
+  /** Die Sätze passen nur in diesem Raum oder diesen Räumen. Woanders hört man zuerst, dass es im ersten davon weitergeht. */
   nurIn?: string | string[];
   /** Ohne Heft macht es nach dem zweiten Hinweis die andere Figur vor. */
   vormachen?(w: Welt): Szene;

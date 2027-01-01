@@ -319,7 +319,7 @@ export const kellerBrownie: Raum = {
       offen: (w) => w.geloest('treffen-1'),
       fertig: (w) => w.gemerkt('amt-begruesst') || bewilligt(w),
     },
-    { id: 'asseln', nr: 210, wer: 'brownie', offen: (w) => w.gemerkt('amt-begruesst'), fertig: wach },
-    { id: 'oberassel', nr: 220, wer: 'brownie', offen: wach, fertig: bewilligt },
+    { id: 'asseln', nr: 210, wer: 'brownie', offen: (w) => w.gemerkt('amt-begruesst'), fertig: wach, nurIn: 'keller' },
+    { id: 'oberassel', nr: 220, wer: 'brownie', offen: wach, fertig: bewilligt, nurIn: 'keller' },
   ],
 };

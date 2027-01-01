@@ -107,7 +107,7 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
   let id = ziel.id;
   if (id === 'kranz' && kerzeSummt(w)) id = 'kranz_summt';
   // Solange kein Ton da ist, soll er nicht nach einem Rätsel ausschauen.
-  if (id === 'kuehlschrank' && !w.geloest('klangstaebe')) id = 'kuehlschrank_zeit';
+  if (id === 'kuehlschrank' && !w.geloest('klangstaebe')) id = w.geloest('hut') ? 'kuehlschrank_hut' : 'kuehlschrank_zeit';
   if (id === 'lampe' && w.wer === 'muffin' && w.geloest('hut')) id = 'lampe_hut';
   if (id === 'wasserhahn' && w.wer === 'brownie') w.pose(w.wer, 'pfeifen', 1.5);
   const liste = meine[id];
@@ -331,6 +331,6 @@ export const kueche: Raum = {
     { id: 'hut', nr: 20, offen: (w) => w.geloest('pfiff'), fertig: (w) => w.geloest('hut'), vormachen: zupfVor },
     { id: 'ins-vorzimmer', nr: 25, offen: (w) => w.geloest('hut'), fertig: (w) => w.gemerkt('vorzimmer-begruesst') || w.geloest('klangstaebe'), nurIn: 'kueche', vormachen: zurTuer },
     { id: 'hell', nr: 120, offen: (w) => w.hatHeft, fertig: (w) => w.kann('hell') },
-    { id: 'hell-probiert', nr: 125, wer: 'brownie', offen: (w) => w.kann('hell'), fertig: (w) => w.gemerkt('muffin-gekichert') },
+    { id: 'hell-probiert', nr: 125, wer: 'brownie', offen: (w) => w.kann('hell'), fertig: (w) => w.gemerkt('muffin-gekichert'), nurIn: 'kueche' },
   ],
 };

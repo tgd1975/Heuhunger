@@ -26,6 +26,8 @@ export class Raumbild {
   private readonly ecken: Phaser.GameObjects.Image[];
   private readonly glitzer: Phaser.GameObjects.Graphics;
   private readonly druecken: Pixeltext;
+  /** Zwei Pfeile neben den Eckerln: Hier steht man bei mehr als einem Ding. */
+  private readonly auswahl: Phaser.GameObjects.Graphics;
   /** Wo die Kamera ungerundet steht, und bis zu welchem Schritt sie nachgezogen ist */
   private sicht = 0;
   private zuletzt = 0;
@@ -42,6 +44,7 @@ export class Raumbild {
     });
     this.glitzer = szene.add.graphics().setDepth(TIEFE.glitzer);
     this.druecken = new Pixeltext(szene, 0, 0, ' ', 0xfffadc).setDepth(TIEFE.ecken);
+    this.auswahl = szene.add.graphics().setDepth(TIEFE.ecken);
   }
 
   /** Hintergrund des Raums, als Platzhalter eine Wand mit Boden und dem Namen */
@@ -76,7 +79,8 @@ export class Raumbild {
     this.szene.cameras.main.scrollX = Math.round(this.sicht);
   }
 
-  zeichne(w: Welt, ziel: Ziel | undefined, hinweistaste: string): void {
+  /** `blaettert`: Man sucht sich das Ziel mit Tasten aus und tippt es nicht an. */
+  zeichne(w: Welt, ziel: Ziel | undefined, hinweistaste: string, blaettert: boolean): void {
     const neu = w.raum.id !== this.raum;
     if (neu) {
       this.raum = w.raum.id;
@@ -106,7 +110,7 @@ export class Raumbild {
     for (const wer of ['muffin', 'brownie'] as const) this.figur(w, wer, finster ? schatten : undefined);
     this.zeigeGlitzer(w);
     this.zeigeNoten(w);
-    this.zeigeEcken(w, ziel, hinweistaste);
+    this.zeigeEcken(w, ziel, hinweistaste, blaettert);
   }
 
   private pose(w: Welt, wer: Wer): string {
@@ -153,7 +157,8 @@ export class Raumbild {
     return [links, oben, Math.max(...teile.map((k) => k[0] + k[2])) - links, Math.max(...teile.map((k) => k[1] + k[3])) - oben];
   }
 
-  private zeigeEcken(w: Welt, ziel: Ziel | undefined, hinweistaste: string): void {
+  private zeigeEcken(w: Welt, ziel: Ziel | undefined, hinweistaste: string, blaettert: boolean): void {
+    this.auswahl.clear();
     const k = ziel && !w.laeuftSzene && !w.wartetAufWeiter && !w.heft.offen ? this.kasten(w, ziel) : undefined;
     for (const e of this.ecken) e.setVisible(!!k);
     this.druecken.setVisible(false);
@@ -164,12 +169,25 @@ export class Raumbild {
     const oben = Math.round(Math.max(1, k[1] - 2));
     const unten = Math.round(Math.min(BILD.hoehe - 1, k[1] + k[3] + 2));
     this.ecken.forEach((e, i) => e.setPosition(i % 2 ? rechts : links, i < 2 ? oben : unten));
+    if (blaettert && w.zieleNahe().filter((z) => z.id !== 'selbst').length > 1) this.zeigeAuswahl(rechts + 7 < sicht + BILD.breite ? rechts + 2 : links - 7, Math.round((oben + unten) / 2));
     // Solange man das Heft noch nicht hat, steht dabei, was man drückt. Sich selbst stupst man nicht.
     if (!w.hatHeft && ziel?.id !== 'selbst') {
       this.druecken.setVisible(true).setze(hinweistaste);
       const mitte = Math.max(sicht + this.druecken.breite / 2 + 2, Math.min(sicht + BILD.breite - this.druecken.breite / 2 - 2, (links + rechts) / 2));
       this.druecken.zentriere(mitte).setY(oben > 11 ? oben - 10 : unten + 2);
     }
+  }
+
+  private zeigeAuswahl(x: number, mitte: number): void {
+    const dreieck = (y: number, farbe: number): void => {
+      this.auswahl.fillStyle(farbe);
+      for (let i = 0; i < 3; i++) {
+        this.auswahl.fillRect(x + 2 - i, mitte - 5 + i + y, 1 + 2 * i, 1);
+        this.auswahl.fillRect(x + 2 - i, mitte + 4 - i + y, 1 + 2 * i, 1);
+      }
+    };
+    dreieck(1, 0x281c28);
+    dreieck(0, 0xffe88c);
   }
 
   private zeigeGlitzer(w: Welt): void {

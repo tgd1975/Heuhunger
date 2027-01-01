@@ -40,6 +40,15 @@ function* drei(w: Welt): Szene {
   w.loese('klangstaebe');
 }
 
+/** Zum ersten Mal hier: ein Blick nach rechts, wo es glänzt. Von der Tür aus sieht man so weit nicht. */
+function* hinein(w: Welt): Szene {
+  yield* gespraech(T.hinein);
+  w.blick = w.dingDaten('stab-d').x;
+  w.klang('gong-leise');
+  yield warte(2);
+  w.merke('vorzimmer-begruesst');
+}
+
 /** Das Pfeifheft: erste und letzte Seite, dann trennen sich die zwei. */
 function* heft(w: Welt): Szene {
   w.setze('heft', 'weg');
@@ -52,7 +61,7 @@ function* heft(w: Welt): Szene {
   yield sag(frage[0], frage[1]);
   w.pose('muffin', 'staunen', 2);
   yield warte(0.7);
-  yield* gespraech(antwort);
+  yield* gespraech(antwort, true);
   yield* gespraech(T.patschen);
   if (w.wer === 'muffin') {
     // Brownie zwängt sich durch den Spalt, der Helm bleibt kurz stecken.
@@ -121,6 +130,8 @@ function hinaus(w: Welt): Szene | void {
   } else {
     // In den Garten kommt Brownie erst, wenn alles gelernt ist.
     if (k === 2) return w.sprich('brownie', TREFFEN.garten_muffin);
+    // Sehen kann man den Spalt, aber erst der Käfer zeigt ihn ihr.
+    if (!spaltBekannt(w)) return w.sprich('brownie', T.zug);
     if (!w.geloest('zu')) return w.sprich('kaefer', T.surrt);
     if (!w.kann('hell')) return w.sprich('brownie', T.summt_noch);
     if (!w.gemerkt('muffin-gekichert')) return w.sprich('brownie', T.erst_probieren);
@@ -163,7 +174,7 @@ function stupse(w: Welt, ziel: Ziel): Szene | void {
       } else if (kapitel(w) === 2) {
         return w.sprich('muffin', TREFFEN.keller_brownie);
       } else if (tuerOffen(w)) {
-        if (zieht(w)) return gespraech(T.zieht);
+        if (zieht(w)) return w.sprich('muffin', T.zieht);
         if (!w.kann('hell')) return gespraech(T.finster);
         w.wechsle('keller');
         return;
@@ -205,7 +216,10 @@ function kellertuer(w: Welt, zauber: Zauber): Antwort {
     if (!tuerOffen(w)) return 'schon';
     w.vergiss('kellertuer-auf');
     w.klang('tuer-zu');
-    if (w.geloest('kellertuer')) w.loese('zu');
+    if (w.geloest('kellertuer') && !w.geloest('zu')) {
+      w.loese('zu');
+      w.sprich('muffin', T.beruhigt);
+    }
     return 'wirkt';
   }
   if (zauber === 'leicht') {
@@ -309,7 +323,7 @@ export const vorzimmer: Raum = {
   grenzen: () => [22, daten.breite - 40],
 
   anDerGrenze(w, richtung) {
-    if (richtung === -1 && (spaltBekannt(w) || (w.wer === 'muffin' && kapitel(w) > 1))) return hinaus(w);
+    if (richtung === -1 && (w.wer === 'brownie' ? w.hatHeft : kapitel(w) > 1)) return hinaus(w);
     if (richtung === 1 && kapitel(w) === 3) w.wechsle('stiege');
   },
 
@@ -365,7 +379,7 @@ export const vorzimmer: Raum = {
     // Solange er surrt, zählt die Mitte seiner Bahn: So zappeln die Eckerl nicht davon.
     const kaefer = kaeferWach(w) ? { x: x('spalt') + 14, weit: 24 } : { x: x('kaefer'), weit: 0 };
     ziele.push({ id: 'kaefer', art: 'jemand', ...kaefer, vorrang: w.wer === 'brownie' && !w.geloest('zu') ? 1 : 0 });
-    if (w.wer === 'muffin' || spaltBekannt(w)) ziele.push({ id: 'spalt', art: 'ding', x: x('spalt') });
+    if (w.wer === 'muffin' || w.hatHeft) ziele.push({ id: 'spalt', art: 'ding', x: x('spalt') });
     for (const id of DREI) if (!w.geloest(id)) ziele.push({ id, art: 'stab', x: x(id), vorrang: 2 });
     if (w.geloest('klangstaebe') && !w.hatHeft) ziele.push({ id: 'heft', art: 'ding', x: x('heft'), weit: 16, vorrang: 3 });
     return ziele;
@@ -402,8 +416,7 @@ export const vorzimmer: Raum = {
     // Nach dem Neuladen geht es dort weiter, wo die Szene noch gefehlt hat.
     if (DREI.every((s) => w.geloest(s)) && !w.geloest('klangstaebe')) return drei(w);
     if (!w.gemerkt('vorzimmer-begruesst')) {
-      w.merke('vorzimmer-begruesst');
-      return gespraech(T.hinein);
+      return hinein(w);
     }
   },
 
@@ -411,8 +424,8 @@ export const vorzimmer: Raum = {
     { id: 'klangstaebe', nr: 30, offen: (w) => w.geloest('hut'), fertig: (w) => w.geloest('klangstaebe'), nurIn: 'vorzimmer', vormachen: stupsVor('stab-c') },
     { id: 'heft', nr: 40, offen: (w) => w.geloest('klangstaebe'), fertig: (w) => w.hatHeft, vormachen: stupsVor('heft') },
     { id: 'kellertuer', nr: 100, wer: 'muffin', offen: (w) => w.hatHeft, fertig: (w) => w.geloest('kellertuer') },
-    { id: 'kaefer-auf', nr: 100, wer: 'brownie', offen: (w) => w.hatHeft, fertig: (w) => w.geloest('kaefer-auf') },
-    { id: 'zu', nr: 110, offen: (w) => w.hatHeft, fertig: (w) => w.geloest('zu') },
+    { id: 'kaefer-auf', nr: 100, wer: 'brownie', offen: (w) => w.hatHeft, fertig: (w) => w.geloest('kaefer-auf'), nurIn: 'vorzimmer' },
+    { id: 'zu', nr: 110, offen: (w) => w.hatHeft, fertig: (w) => w.geloest('zu'), nurIn: 'vorzimmer' },
     // Zum zweiten Mal dieselbe Tür: Ist sie wieder zu, gelten die alten Sätze.
     {
       id: 'kellertuer',

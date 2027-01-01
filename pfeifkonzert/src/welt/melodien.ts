@@ -63,3 +63,9 @@ export function erkenne(melodien: Melodien, gepfiffen: readonly number[]): Ruf {
   for (const jux of JUX) if (gleich(gepfiffen, toene(jux))) return { art: 'jux', jux };
   return { art: 'schief' };
 }
+
+/** Was auf welcher Doppelseite im Pfeifheft steht */
+export const HEFTSEITEN: (Paar | 'woerter')[][] = [
+  ['auf', 'hell', 'leicht'],
+  ['hart', 'laut', 'woerter'],
+];
