@@ -4,6 +4,8 @@ Was sich im Spiel ändert, das Neueste oben. Welche Zahl wann steigt, steht in [
 
 ## Unveröffentlicht
 
+## 0.12.2 – 2027-01-01
+
 ### Behoben
 
 - Pfeifkonzert: Wer nach dem letzten Satz gleich lospfeift, verliert keinen Ton mehr. Und wer ein Gespräch schnell wegdrückt, steht nicht gleich wieder hinter der Tür.
