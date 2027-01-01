@@ -61,7 +61,7 @@ function* heft(w: Welt): Szene {
   yield sag(frage[0], frage[1]);
   w.pose('muffin', 'staunen', 2);
   yield warte(0.7);
-  yield* gespraech(antwort);
+  yield* gespraech(antwort, true);
   yield* gespraech(T.patschen);
   if (w.wer === 'muffin') {
     // Brownie zwängt sich durch den Spalt, der Helm bleibt kurz stecken.

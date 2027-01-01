@@ -183,9 +183,9 @@ function* hinauf(w: Welt): Szene {
   w.figuren.brownie.blick = 1;
   yield hupf('brownie', BRETT.x, BRETT.y, 0.9, 24);
   if (!w.gemerkt('hinausgeworfen')) {
-    yield* rede(w, [['brownie', T.hui]]);
+    yield* rede(w, [['brownie', T.hui]], true);
     w.pose('brownie', 'fressen', 2);
-    yield* rede(w, T.frisst);
+    yield* rede(w, T.frisst, true);
     yield* hinaus(w);
     return;
   }
@@ -218,7 +218,7 @@ function* ziehen(w: Welt): Szene {
   w.figuren.brownie.blick = 1;
   w.blick = 190;
   const [kraeheSagt, pff, psst] = T.im_schnee;
-  yield* rede(w, [kraeheSagt]);
+  yield* rede(w, [kraeheSagt], true);
   w.klang('kichern');
   yield* rede(w, [pff, psst]);
   w.loese('kraehen-im-schnee');
@@ -231,17 +231,17 @@ function* lachen(w: Welt): Szene {
   w.setze('spatz', 'lacht');
   w.klang('kichern');
   yield warte(0.6);
-  yield* rede(w, [T.lachen[0]]);
-  yield* rede(w, [T.lachen[1]]);
+  yield* rede(w, [T.lachen[0]], true);
+  yield* rede(w, [T.lachen[1]], true);
   w.klang('kichern');
-  yield* rede(w, [T.lachen[2]]);
+  yield* rede(w, [T.lachen[2]], true);
   zeige(w, 'gibt-her');
   w.klang('kichern');
   yield warte(0.7);
   w.setze('spatz', { x: SPATZ_KASSA });
   w.setze('stab-g', { zustand: 'g', x: 190, y: 148 });
   w.klang('gong-leise');
-  yield* rede(w, [T.lachen[3]]);
+  yield* rede(w, [T.lachen[3]], true);
   yield geh('brownie', 178);
   w.figuren.brownie.blick = 1;
   w.pose('brownie', 'stupsen', 0.4);

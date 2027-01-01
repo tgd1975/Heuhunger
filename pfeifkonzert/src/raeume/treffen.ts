@@ -75,10 +75,10 @@ function* scheibe(w: Welt, bild: '1' | '2'): Szene {
 
 function* erstes(w: Welt, eigener: Stab): Szene {
   yield* dazu(w, eigener, w.wer === 'muffin' ? 'g' : 'f');
-  yield* gespraech(T.treffen1[w.wer]);
+  yield* gespraech(T.treffen1[w.wer], true);
   yield* scheibe(w, '1');
-  yield* gespraech(T.treffen1.scheibe);
-  yield* gespraech(T.treffen1.plan);
+  yield* gespraech(T.treffen1.scheibe, true);
+  yield* gespraech(T.treffen1.plan, true);
   w.pose('muffin', 'staunen', 1.2);
   w.pose('brownie', 'staunen', 1.2);
   yield warte(1.2);
@@ -108,9 +108,9 @@ function* erstes(w: Welt, eigener: Stab): Szene {
 
 function* zweites(w: Welt, eigener: Stab): Szene {
   yield* dazu(w, eigener, w.wer === 'muffin' ? 'a' : 'h');
-  yield* gespraech(T.treffen2[w.wer]);
+  yield* gespraech(T.treffen2[w.wer], true);
   yield* scheibe(w, '2');
-  yield* gespraech(T.treffen2.scheibe);
+  yield* gespraech(T.treffen2.scheibe, true);
   // Sie schauen die Stiege hinauf.
   const uhr = w.dingDaten('uhr').x;
   w.blick = uhr + 70;
@@ -120,7 +120,7 @@ function* zweites(w: Welt, eigener: Stab): Szene {
   }
   yield warte(1.4);
   w.figuren[w.wer].blick = -1;
-  yield* gespraech(T.treffen2.pendel);
+  yield* gespraech(T.treffen2.pendel, true);
   yield* gespraech(T.hinauf[w.wer]);
   const platz = amPendel(w);
   yield geh(w.andere, platz.x);

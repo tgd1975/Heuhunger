@@ -29,9 +29,9 @@
     ["oberassel", "AM SCHALTER."],
     ["muffin", "DER HAT ZU."],
     ["oberassel", "JA."],
-    ["muffin", "DANN SOLL DAS BROWNIE MACHEN."]
+    ["muffin", "DANN SCHICK ICH BROWNIE."]
   ],
-  "so": [["muffin", "SO. UND DAS F KOMMT IN DIE UHR."]],
+  "so": [["muffin", "SO."], ["muffin", "UND DAS F KOMMT IN DIE UHR."]],
   "stupsen": {
     "finster": ["DAS WAR MEIN FUSS.", "DER AUCH."],
     "birne_finster": ["GLAS. KALT."],

@@ -95,7 +95,7 @@ export class Welt {
   private gesichert = '';
   private gewaehlt?: string;
   private weg?: { x: number; ziel?: string };
-  /** Wann die Stupstaste zuletzt einen Spruch weggedrückt hat */
+  /** Wann zuletzt ein Spruch weggedrückt oder weggetippt worden ist */
   private weggedrueckt = -999;
   /** In diesem Schritt ging man von selbst, weil man etwas angetippt hat: `ziel`, oder ohne ein Stück Boden. */
   angetippt?: { ziel?: string };
@@ -499,7 +499,7 @@ export class Welt {
     if (e.buchstabe && !this.szene) this.buchstabe(e.buchstabe);
     if (this.wartetAufWeiter) {
       if (e.weiter || e.stupsen || e.ziel !== undefined || e.gehZu !== undefined) {
-        if (e.stupsen) this.weggedrueckt = this.t;
+        if (e.stupsen || e.weiter) this.weggedrueckt = this.t;
         this.blase = undefined;
         this.seite = undefined;
         if (this.szene && (this.szene.anweisung?.tu === 'sag' || this.szene.anweisung?.tu === 'seite')) this.weiterSzene(0);

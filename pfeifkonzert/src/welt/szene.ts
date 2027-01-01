@@ -33,7 +33,9 @@ export const erwarte = (ton: number): Anweisung => ({ tu: 'erwarte', ton });
 /** Die Musik hält vor der nächsten Antwort an. Liefert die Sekunden bis dahin. */
 export const musikHalt = (): Anweisung => ({ tu: 'musikHalt' });
 
-/** Zeilen [Sprecher, Text] aus den Textdateien nacheinander als Gespräch. Nach der letzten darf man gleich lospfeifen. */
-export function* gespraech(zeilen: string[][]): Szene {
-  for (const [i, [wer, text]] of zeilen.entries()) yield sag(wer, text, undefined, i === zeilen.length - 1);
+/**
+ * Zeilen [Sprecher, Text] aus den Textdateien nacheinander als Gespräch. Nach der letzten darf man gleich lospfeifen,
+ * außer es geht danach noch `weiter`. */
+export function* gespraech(zeilen: string[][], weiter = false): Szene {
+  for (const [i, [wer, text]] of zeilen.entries()) yield sag(wer, text, undefined, !weiter && i === zeilen.length - 1);
 }

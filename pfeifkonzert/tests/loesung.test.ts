@@ -34,7 +34,7 @@ describe('Kapitel 1: Muffin im Keller', () => {
     s.muffinLade();
     expect(s.welt.geloest('lade')).toBe(true);
     expect(s.gesagt).toContain('GEFUNDEN IM VORZIMMER. ABGEGEBEN VON: WAR MÜDE.');
-    expect(s.gesagt).toContain('SO. UND DAS F KOMMT IN DIE UHR.');
+    expect(s.gesagt).toContain('SO.');
     s.muffinZurUhr();
     expect(s.welt.geloest('stab-f')).toBe(true);
     expect(s.welt.geloest('f-in-die-uhr')).toBe(true);

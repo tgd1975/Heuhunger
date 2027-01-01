@@ -39,7 +39,7 @@
     ["kaefer", "UND ÜBERHAUPT SOLLTE MAN ... ZZZ."],
     ["brownie", "ENTSCHULDIGUNG."]
   ],
-  "zug": "DA ZIEHT ES HEREIN! DER DA OBEN WEISS SICHER, WOHER!",
+  "zug": "DA ZIEHT ES HEREIN! WOHER, WEISS SICHER DER KÄFER!",
   "surrt": "SCHLAFEN! SCHLAFEN!",
   "summt_noch": "IN DER KÜCHE SUMMT WAS! ES RIECHT NACH WACHS!",
   "erst_probieren": "DAS PROBIER ICH ZUERST AN MUFFIN AUS!",
@@ -76,7 +76,7 @@
   },
   "pfeifen": {
     "muffin": {
-      "tuer-kueche.zu": "DIE STÖRT KEINEN. AUS DEM KELLER ZIEHT ES.",
+      "tuer-kueche.zu": "DIE STÖRT KEINEN. KELLERTÜREN SIND SCHLIMMER.",
       "kellertuer.leicht": "SO GEHT ES AUCH. ABER NICHT ORDENTLICH.",
       "uhr.auf": "OFFENER GEHT ES NICHT.",
       "uhr.zu": "DIE WARTET AUF WAS.",

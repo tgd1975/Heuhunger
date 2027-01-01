@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import HINWEISE from '../daten/hinweise.json';
 import KELLER from '../daten/texte/keller.json';
+import STIEGE from '../daten/texte/stiege.json';
 import VORZIMMER from '../daten/texte/vorzimmer.json';
 import WERTE from '../daten/werte.json';
 import { gespraech } from '../src/welt/szene';
@@ -128,15 +129,17 @@ describe('Was beim Probespielen hängen ließ', () => {
     return s;
   };
 
-  it('wer ein Gespräch schnell wegdrückt, geht nicht gleich durch die Tür zurück', () => {
+  it.each(['stupsen', 'weiter'] as const)('wer ein Gespräch schnell wegdrückt (%s), geht nicht gleich durch die Tür zurück', (womit) => {
     const s = bis('muffin', 'holKlangstaebe');
     s.waehle('tuer-kueche');
     s.welt.starte(gespraech([['muffin', 'EINS.'], ['muffin', 'ZWEI.']]));
     for (let n = 0; n < 9; n++) s.tu();
-    for (let i = 0; i < 3; i++) {
-      s.tu({ stupsen: true });
+    for (let i = 0; i < 2; i++) {
+      s.tu({ [womit]: true });
       for (let n = 0; n < 9; n++) s.tu();
     }
+    expect(s.welt.wartetAufWeiter).toBe(false);
+    s.tu({ stupsen: true });
     expect(s.welt.raum.id).toBe('vorzimmer');
     for (let n = 0; n < 30; n++) s.tu();
     s.tu({ stupsen: true });
@@ -193,6 +196,22 @@ describe('Was beim Probespielen hängen ließ', () => {
     s.stupse('spalt');
     expect(s.welt.raum.id).toBe('vorzimmer');
     expect(s.gesagt.at(-1)).toBe(VORZIMMER.zug);
+  });
+
+  it('ein alter Spielstand mit offener Ladenwand schickt nicht für immer in den Keller', () => {
+    const s = bis('muffin', 'muffinMitDemH');
+    const stand = structuredClone(s.gespeichert!);
+    stand.merker.push('wand-offen');
+    expect(new Testspieler('muffin', 1, stand).welt.hinweise.aktuell()?.id).toBe('hinauf');
+  });
+
+  it('beim Wunsch von Frau Masche überspringt ein Ton keinen Satz', () => {
+    const s = bis('muffin', 'aufDieStiege');
+    const letzter = STIEGE.wunsch.at(-1)![1];
+    for (let i = 0; i < 60 * 60 && s.welt.blase?.text !== letzter; i++) s.tu(s.welt.wartetAufWeiter ? { weiter: true } : s.welt.laeuftSzene ? {} : { gehe: 1 });
+    expect(s.welt.blase?.text).toBe(letzter);
+    s.tu({ ton: 0 });
+    expect(s.welt.blase?.text).toBe(letzter);
   });
 
   it('nach der Lade sieht man das F im Maul, und niemand schickt Muffin noch einmal zu den Laden', () => {

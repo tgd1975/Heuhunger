@@ -373,7 +373,7 @@ export const keller: Raum = {
   raetsel: [
     { id: 'licht', nr: 140, wer: 'muffin', offen: (w) => w.gemerkt('keller-begruesst'), fertig: (w) => hell(w) || fertig(w), nurIn: 'keller' },
     { id: 'berg', nr: 150, wer: 'muffin', offen: (w) => w.geloest('licht'), fertig: schwebt, nurIn: 'keller' },
-    { id: 'laden-zu', nr: 155, wer: 'muffin', offen: offen, fertig: (w) => !offen(w), nurIn: 'keller' },
+    { id: 'laden-zu', nr: 155, wer: 'muffin', offen: (w) => offen(w) && !fertig(w), fertig: (w) => !offen(w) || fertig(w), nurIn: 'keller' },
     { id: 'klopfen', nr: 160, wer: 'muffin', offen: schwebt, fertig: (w) => w.gemerkt('lade-gehoert') || fertig(w), nurIn: 'keller' },
     { id: 'lade', nr: 170, wer: 'muffin', offen: (w) => w.gemerkt('lade-gehoert'), fertig, nurIn: 'keller' },
   ],

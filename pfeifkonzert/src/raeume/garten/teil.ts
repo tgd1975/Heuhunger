@@ -24,11 +24,11 @@ export interface Gartenteil {
 }
 
 /** Wessen Stimme ein Gespräch gerade hat, hört man auch. */
-export function* rede(w: Welt, zeilen: string[][]): Szene {
+export function* rede(w: Welt, zeilen: string[][], weiter = false): Szene {
   for (const [i, [wer, text]] of zeilen.entries()) {
     if (wer === 'kraehe' || wer === 'kleine-kraehe') w.klang('kraechzen');
     else if (wer === 'spatz' || wer === 'spatzen') w.klang('tschilpen');
-    yield sag(wer, text, undefined, i === zeilen.length - 1);
+    yield sag(wer, text, undefined, !weiter && i === zeilen.length - 1);
   }
 }
 

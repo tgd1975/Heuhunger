@@ -1,15 +1,15 @@
 {
   "hinweis": "Je Rätsel zwei Sätze je Figur und die Lösung fürs Pfeifheft. Steht statt eines Satzes {wer, text} da, sagt ihn wer anderer. {hell}, {leicht} und so weiter werden zur Tonfolge. „woanders“: Das Rätsel liegt in diesem Raum, man ist aber gerade nicht dort. „heftwink“: nach beiden Sätzen.",
   "heftwink": {
-    "muffin": "FÜR DEN NOTFALL STEHT HINTEN IM HEFT WAS.",
-    "brownie": "IM HEFT STEHT HINTEN NOCH WAS!"
+    "muffin": "FÜR DEN NOTFALL KLEBT UNTEN IM HEFT EIN ZETTEL.",
+    "brownie": "IM HEFT KLEBT UNTEN EIN ZETTEL!"
   },
   "woanders": {
     "kueche": { "muffin": "IN DER KÜCHE WAR NOCH WAS.", "brownie": "MUFFIN SITZT NOCH IN DER KÜCHE!" },
     "vorzimmer": { "muffin": "IM VORZIMMER IST NOCH WAS OFFEN.", "brownie": "INS VORZIMMER! DA WAR NOCH WAS!" },
-    "keller": { "muffin": "IM KELLER BIN ICH NOCH NICHT FERTIG. LEIDER.", "brownie": "ZURÜCK IN DEN KELLER! ICH WAR NOCH NICHT FERTIG!" },
+    "keller": { "muffin": "IM KELLER BIN ICH NOCH NICHT FERTIG. LEIDER.", "brownie": "ZURÜCK IN DEN KELLER! DIE HABEN MEIN A NOCH!" },
     "garten": { "muffin": "DER GARTEN ERLEDIGT SICH NICHT VON SELBST.", "brownie": "ICH WILL WIEDER IN DEN GARTEN!" },
-    "stiege": { "muffin": "AUF DER STIEGE WAR ICH NOCH NICHT FERTIG.", "brownie": "HINAUF! DIE STIEGE WARTET!" },
+    "stiege": { "muffin": "DIE STIEGE WARTET NOCH. ALLE ACHT STUFEN.", "brownie": "HINAUF! DIE STIEGE WARTET!" },
     "dachboden": { "muffin": "AM DACHBODEN IST NOCH WER MUNTER.", "brownie": "DER BILCH IST NOCH MUNTER! HINAUF!" }
   },
   "pfiff": {
@@ -146,7 +146,7 @@
     "loesung": "HÖR DEM EISZAPFEN ZU. STELL DICH ZU DEN FLOCKEN. PFEIF {hart}."
   },
   "hinauf-flocken": {
-    "muffin": ["ES IST NUR SCHNEE. HOHER SCHNEE.", "LINKS FANGEN SIE AN. ICH SCHAU EINFACH NICHT HINUNTER."],
+    "muffin": ["ES IST NUR SCHNEE. HOHER SCHNEE.", "LINKS IST DIE ERSTE FLOCKE. ICH SCHAU EINFACH NICHT HINUNTER."],
     "loesung": "GEH ÜBER DIE FLOCKEN NACH RECHTS HINAUF."
   },
   "eis-weich": {

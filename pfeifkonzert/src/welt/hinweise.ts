@@ -87,7 +87,8 @@ export class Hinweisleiter {
     if (r.hilf) return r.hilf(w, this.stufe++);
     const orte = [r.nurIn ?? []].flat();
     const passt = !orte.length || orte.includes(w.raum.id);
-    if (!passt && !this.fern) {
+    if (passt) this.fern = false;
+    else if (!this.fern) {
       this.fern = true;
       return w.sprich(w.wer, WOANDERS[orte[0]]![w.wer]!);
     }

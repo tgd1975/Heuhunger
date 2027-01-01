@@ -399,8 +399,8 @@ function dinge(w: Welt): Record<string, Dingstand> {
   if (muffin(w)) liste.laterne = laterneAus(w) ? 'aus' : 'steht';
 
   if (!schlaeft(w)) {
-    // Bei Brownie wird er mit jedem richtigen Pfiff müder, und das sieht man.
-    const muede = muffin(w) ? 0 : DREI_BROWNIE.filter((id) => w.geloest(id)).length;
+    // Bei Brownie wird er mit jedem richtigen Pfiff müder, und das sieht man. Ganz zu fallen ihm die Augen erst am Schluss.
+    const muede = muffin(w) ? 0 : Math.min(2, DREI_BROWNIE.filter((id) => w.geloest(id)).length);
     const blinzelt = !laterneAus(w) && w.t % (250 - muede * 60) < 26 + muede * 18;
     let bilch: Dingstand = { zustand: blinzelt ? 'blinzelt' : 'wach' };
     if (muffin(w) && drei(w)) bilch = { x: ORTE.bilch_liegt[0], y: ORTE.bilch_liegt[1], zustand: 'wach' };
