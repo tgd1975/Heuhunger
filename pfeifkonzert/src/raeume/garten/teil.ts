@@ -1,5 +1,5 @@
 import T from '../../../daten/texte/garten.json';
-import { gespraech, type Szene } from '../../welt/szene';
+import { sag, type Szene } from '../../welt/szene';
 import type { Ziel, Zauber } from '../../welt/typen';
 import type { Welt } from '../../welt/Welt';
 import type { Antwort, Dingstand, Raetsel, Summquelle } from '../typen';
@@ -25,11 +25,10 @@ export interface Gartenteil {
 
 /** Wessen Stimme ein Gespräch gerade hat, hört man auch. */
 export function* rede(w: Welt, zeilen: string[][]): Szene {
-  for (const zeile of zeilen) {
-    const [wer] = zeile;
+  for (const [i, [wer, text]] of zeilen.entries()) {
     if (wer === 'kraehe' || wer === 'kleine-kraehe') w.klang('kraechzen');
     else if (wer === 'spatz' || wer === 'spatzen') w.klang('tschilpen');
-    yield* gespraech([zeile]);
+    yield sag(wer, text, undefined, i === zeilen.length - 1);
   }
 }
 

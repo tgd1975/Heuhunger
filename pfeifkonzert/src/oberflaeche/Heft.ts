@@ -3,8 +3,8 @@ import { FARBE } from '../../../gemeinsam/oberflaeche/farben';
 import { Pixeltext } from '../../../gemeinsam/schrift/Pixeltext';
 import ALLGEMEIN from '../../daten/texte/allgemein.json';
 import { gibtEs, teil } from '../darstellung/laden';
-import { BUCHSTABEN, RUECKSEITE, toeneVon } from '../welt/melodien';
-import type { Paar, Wort, Zauber } from '../welt/typen';
+import { BUCHSTABEN, HEFTSEITEN, RUECKSEITE, toeneVon } from '../welt/melodien';
+import type { Wort, Zauber } from '../welt/typen';
 import type { Welt } from '../welt/Welt';
 import { brich } from '../welt/zeilen';
 
@@ -13,10 +13,6 @@ const TIEFE = 650;
 const ORT = { x: 22, y: 6, b: 278, h: 140 };
 const SEITE = { links: 26, rechts: 161, breite: 134 };
 const ZEILE = { oben: 24, hoehe: 27 };
-const DOPPELSEITEN: (Paar | 'woerter')[][] = [
-  ['auf', 'hell', 'leicht'],
-  ['hart', 'laut', 'woerter'],
-];
 /** Wohin man im Heft tippen kann */
 export const HEFTFELDER = {
   weiter: [28, 114, 80, 22],
@@ -72,7 +68,7 @@ export class Heft {
   private doppelseite(w: Welt, loesung: string | undefined): void {
     this.schreibe(SEITE.links + 6, 12, ALLGEMEIN.heft.vorwaerts, FARBE.tafel);
     this.schreibe(SEITE.rechts + 6, 12, ALLGEMEIN.heft.rueckwaerts, FARBE.tafel);
-    DOPPELSEITEN[w.heft.seite].forEach((was, nr) => {
+    HEFTSEITEN[w.heft.seite].forEach((was, nr) => {
       const y = ZEILE.oben + nr * ZEILE.hoehe;
       if (was === 'woerter') return this.woerter(w, y);
       if (!w.kann(was)) return;

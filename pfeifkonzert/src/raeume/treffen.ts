@@ -2,7 +2,7 @@ import T from '../../daten/texte/treffen.json';
 import { geh, gespraech, warte, type Szene } from '../welt/szene';
 import type { Wer } from '../welt/typen';
 import { STAEBE, type Welt } from '../welt/Welt';
-import type { Raetsel } from './typen';
+import type { Raetsel, Raum } from './typen';
 
 /** Die beiden Treffen bei der Uhr und was dazwischen gilt. Alles hier spielt im Vorzimmer. */
 
@@ -25,6 +25,17 @@ export function getragen(w: Welt): Stab | undefined {
     if (hat('a-geholt', 'stab-a') && !w.geloest('treffen-2')) return 'a';
   }
   return undefined;
+}
+
+/** Wer einen Stab heimträgt, hat ihn im Stehen sichtbar im Maul. Sonst sucht man ihn weiter. */
+export function mitStabImMaul(raum: Raum): Raum {
+  return {
+    ...raum,
+    schritt(w) {
+      raum.schritt?.(w);
+      if (getragen(w) && !w.laeuftSzene && !w.figur.geht && !w.figur.dauer) w.haltung(w.wer, 'tragen');
+    },
+  };
 }
 
 const nr = (stab: Stab): number => STAEBE.indexOf(`stab-${stab}`);

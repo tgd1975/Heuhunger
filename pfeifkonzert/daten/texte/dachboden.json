@@ -100,8 +100,12 @@
       "koffer.auf": "LEER. SAG ICH JA.",
       "koffer.leicht": "ZUM VERREISEN IST ES ZU SPÄT.",
       "schirme.auf": "IM HAUS BRINGT DAS UNGLÜCK. SAGT MAN.",
+      "schirme.auf_danach": "EINER ALLEIN IST NOCH KEIN DACH.",
       "zelt.auf": "ALLEIN STEHT DAS NICHT.",
-      "bilch": "HÜBSCH. NOCH EINMAL?",
+      "bilch": "HÜBSCH. ABER DA OBEN IST SO VIEL LUFT.",
+      "bilch.licht": "HÜBSCH. NUR SO HELL IST ES.",
+      "bilch.zug": "HÜBSCH. NUR ZIEHEN TUT ES.",
+      "bilch.nest": "HÜBSCH. NUR LIEGEN KANN MAN DA NICHT.",
       "laut": "ICH BIN MUNTER! ICH BIN MUNTER.",
       "leise": "DAS IST ES JA."
     },

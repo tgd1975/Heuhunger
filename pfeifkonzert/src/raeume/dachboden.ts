@@ -262,6 +262,8 @@ function zuFrueh(w: Welt): void {
 /** Einer der drei Handgriffe ist getan. Beim dritten geht die Geschichte weiter. */
 function getan(w: Welt, id: string, wer: string, spruch: string, dann: (spruch: string) => Szene): Antwort {
   w.loese(id);
+  // Ein Drittel geschafft: Die Hinweise fangen wieder klein an.
+  w.hinweise.fortschritt();
   if (drei(w)) return dann(spruch);
   w.sprich(wer, spruch);
   return 'wirkt';
@@ -285,7 +287,8 @@ function pfeifeMuffin(w: Welt, ziel: Ziel | undefined, zauber: Zauber): Antwort 
       STILL.set(w, w.t + Math.round(2 / SCHRITT));
       return nein('leise', 'bilch');
     }
-    if (id === 'bilch') return nein('bilch', 'bilch');
+    // Ihn selbst trifft er nicht. Der Bilch sagt dafür, was noch stört.
+    if (id === 'bilch') return nein(!laterneAus(w) ? 'bilch.licht' : !lukeZu(w) ? 'bilch.zug' : !nestWeich(w) ? 'bilch.nest' : 'bilch', 'bilch');
   }
   switch (`${id}.${zauber}`) {
     case 'laterne.finster':
@@ -337,7 +340,7 @@ function pfeifeMuffin(w: Welt, ziel: Ziel | undefined, zauber: Zauber): Antwort 
     case 'schirme.auf':
       w.klang('schirme-auf');
       w.kurz('schirme', 'wackelt', 1);
-      return nein('schirme.auf');
+      return nein(drei(w) ? 'schirme.auf_danach' : 'schirme.auf');
     case 'zelt.auf':
       w.klang('papier');
       w.kurz('zelt', { y: daten.dinge.zelt.y - 5, zustand: 'wackelt' }, 0.8);
@@ -396,7 +399,9 @@ function dinge(w: Welt): Record<string, Dingstand> {
   if (muffin(w)) liste.laterne = laterneAus(w) ? 'aus' : 'steht';
 
   if (!schlaeft(w)) {
-    const blinzelt = !laterneAus(w) && w.t % 250 < 26;
+    // Bei Brownie wird er mit jedem richtigen Pfiff müder, und das sieht man.
+    const muede = muffin(w) ? 0 : DREI_BROWNIE.filter((id) => w.geloest(id)).length;
+    const blinzelt = !laterneAus(w) && w.t % (250 - muede * 60) < 26 + muede * 18;
     let bilch: Dingstand = { zustand: blinzelt ? 'blinzelt' : 'wach' };
     if (muffin(w) && drei(w)) bilch = { x: ORTE.bilch_liegt[0], y: ORTE.bilch_liegt[1], zustand: 'wach' };
     else if (!muffin(w) && w.geloest('bilch-weich')) bilch = { x: ORTE.bilch_rand[0], y: ORTE.bilch_rand[1], zustand: blinzelt ? 'blinzelt' : 'wach' };
@@ -431,15 +436,17 @@ function dinge(w: Welt): Record<string, Dingstand> {
 
 function ziele(w: Welt): Ziel[] {
   const ding = (id: string, um: number): Ziel => ({ id, art: 'ding', x: um });
-  const liste: Ziel[] = [{ id: 'tuer', art: 'ding', x: x('tuer'), ausgang: true }, ding('luke', x('luke'))];
+  // Muffin meint die Dinge: Was noch stört, geht dem Bilch und dem Polster vor.
+  const stoert = (id: string, um: number, offen: boolean): Ziel => ({ ...ding(id, um), vorrang: muffin(w) && offen && !schlaeft(w) ? 1 : 0 });
+  const liste: Ziel[] = [{ id: 'tuer', art: 'ding', x: x('tuer'), ausgang: true }, stoert('luke', x('luke'), !lukeZu(w))];
   // Man stellt sich neben ihn, nicht auf ihn.
   liste.push({ id: 'bilch', art: 'jemand', x: w.ding('bilch')!.x, weit: ABSTAND });
   const gebaut = muffin(w) && schlaeft(w);
   if (gebaut) return [...liste, ding('laterne', ORTE.laterne_draussen[0])];
   for (const name of BAUZEUG) liste.push(ding(name, x(name)));
-  liste.push(ding('nest', x('nest')));
+  liste.push(stoert('nest', x('nest'), !nestWeich(w)));
   if (!w.geloest('stab-c2')) liste.push({ id: 'stab-c2', art: 'stab', x: x('stab-c2') - 12 });
-  if (!w.gemerkt('laterne-genommen') || muffin(w)) liste.push(ding('laterne', x('laterne')));
+  if (!w.gemerkt('laterne-genommen') || muffin(w)) liste.push(stoert('laterne', x('laterne'), !laterneAus(w)));
   return liste;
 }
 

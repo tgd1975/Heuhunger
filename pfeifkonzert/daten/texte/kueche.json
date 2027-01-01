@@ -33,6 +33,7 @@
       "tuerl": ["ANGELEHNT. WIE IMMER."],
       "haeusl": ["DAS GEHT NICHT MIT."],
       "oma": ["SIE SCHAUT ZUM KÜHLSCHRANK. ICH AUCH."],
+      "kuehlschrank_hut": ["DER GEHT UM 18:00 AUF. DAS VORZIMMER GEHT SICH NOCH AUS."],
       "kuehlschrank_zeit": ["DER GEHT UM 18:00 AUF.", "ES IST 17:55."],
       "kuehlschrank": ["EINEN HALBEN FINGER OFFEN.", "ICH HAB NACHGEMESSEN."],
       "spueler": ["17:55.", "17:55. SCHON WIEDER."],
@@ -49,6 +50,7 @@
       "tuerl": ["OFFEN! SELBER SCHULD!"],
       "haeusl": ["DA IST NICHTS MEHR DRIN. HAB ICH SCHON GEFRESSEN."],
       "oma": ["OMA? ... OMA!", "SIE IST VON ALLEN SEITEN GLEICH."],
+      "kuehlschrank_hut": ["ERST UM 18:00! BIS DAHIN GEH ICH HINAUS!"],
       "kuehlschrank_zeit": ["DER GEHT ERST UM 18:00 AUF! DAS IST JA NIE!"],
       "kuehlschrank": ["ICH SEH EIN SALATBLATT!", "ES SCHAUT ZURÜCK!"],
       "spueler": ["DA SIND NUR TELLER DRIN! LEERE!"],
@@ -102,6 +104,7 @@
       "oma.finster": "WER ZUERST BLINZELT, VERLIERT! ... MIST.",
       "oma.leicht": "OMA, HUPF! ... NA GUT.",
       "kuehlschrank": "DER IST SCHON SATT!",
+      "lampe.hell": "DIE HAT KEINEN MAGEN! DAS IST WAS FÜR MUFFIN!",
       "selbst.auf": "ICH BIN EH MUNTER!",
       "selbst.zu": "ICH BIN NICHT MÜ...",
       "selbst.hell": "HIHI! WORÜBER LACH ICH?"
